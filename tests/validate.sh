@@ -5,7 +5,8 @@
 # frontmatter. Catches what `claude plugin validate --strict` does not: a skill directory
 # without a SKILL.md, frontmatter names that differ from their directory, a `skills` field
 # that would stop Claude Code from loading all of a plugin's skills/, a plugin folder whose
-# name differs from its plugin, a stray marketplace.json.
+# name differs from its plugin, a stray marketplace.json. In a repository that keeps
+# tests/scenarios/, also a skill with no recorded value-gate outcome (rule V1).
 #
 # Usage: bash tests/validate.sh [repo-root]    (requires jq; bash 3.2 compatible)
 set -euo pipefail
@@ -17,6 +18,9 @@ NAME_RE='^[a-z0-9]+(-[a-z0-9]+)*$'
 SEMVER_RE='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$'
 MAX_NAME=64
 MAX_DESCRIPTION=1024
+SCENARIOS="$ROOT/tests/scenarios"
+GATE_PENDING="$SCENARIOS/gate-pending.txt"
+GATE_OUTCOME_RE='(outcome|value gate): *(go|reshape)'
 ERRORS=0
 
 error() { echo "ERROR: $*"; ERRORS=$((ERRORS + 1)); }
@@ -62,6 +66,21 @@ check_skill() {
     fi
 }
 
+# check_gate <skill-name> <rel>: the skill's baseline.md records a value-gate outcome, unless
+# the skill is listed in gate-pending.txt (skills older than the check). Skipped in a
+# repository without tests/scenarios/.
+check_gate() {
+    local name="$1" rel="$2" baseline="$SCENARIOS/$1/baseline.md" pending=0 recorded=0
+    [[ -d "$SCENARIOS" ]] || return 0
+    if [[ -f "$GATE_PENDING" ]] && grep -qx "$name" "$GATE_PENDING"; then pending=1; fi
+    if [[ -f "$baseline" ]] && grep -qiE "$GATE_OUTCOME_RE" "$baseline"; then recorded=1; fi
+    if [[ $recorded -eq 1 && $pending -eq 1 ]]; then
+        error "STALE EXEMPTION $name: remove it from tests/scenarios/gate-pending.txt, its outcome is recorded"
+    elif [[ $recorded -eq 0 && $pending -eq 0 ]]; then
+        error "NO GATE OUTCOME $rel: record 'Outcome: go' or 'Outcome: reshape' in tests/scenarios/$name/baseline.md"
+    fi
+}
+
 # check_plugin <manifest> <label> [expected-name]: prints name@version on success.
 check_plugin() {
     local manifest="$1" label="$2" expected="${3:-}" name version
@@ -98,6 +117,7 @@ check_skills() {
         [[ -d "$d" ]] || continue
         d="${d%/}"
         check_skill "$d" "$prefix/skills/$(basename "$d")"
+        check_gate "$(basename "$d")" "$prefix/skills/$(basename "$d")"
         COUNT=$((COUNT + 1))
     done
 }

@@ -3,11 +3,18 @@
 ### S1. The description says what, when and what not
 
 Say what the skill does, when to use it (concrete situations and the words a user would use) and what it
-is not for, in the third person. Never summarize the workflow step by step: an agent that reads a summary
-of the steps tends to follow the summary and skip the body. Keep it within 1024 characters and as short
-as the triggers allow, because every description is loaded into every session.
+is not for. What it does is in the third person; the triggers may follow in a "Use when" clause. Never
+summarize the workflow step by step: an agent that reads a summary of the steps tends to follow the
+summary and skip the body. Keep it within 1024 characters and as short
+as the triggers allow, because every description is loaded into every session: aim for 100 to 200 words
+at most. Make it more insistent only when the trigger tests (T4) show that the skill is not picked when it
+should be.
 
-Official source: docs-skills · Checked by: both
+Differs from skill-creator, whose description tuner writes in the imperative ("Use this skill for"),
+leans towards insistent wording and has no "not for" clause. After a tuning run, put the result back in
+the third person, restore the "not for" clause and run the trigger tests once more.
+
+Official source: docs-skills, skill-creator · Checked by: both
 
 ### S2. Triggers use the user's words
 
@@ -109,4 +116,7 @@ Portable keys work in every harness: `name`, `description`, `license`, `compatib
 plugin-only skill. A skill also distributed through the `skills` CLI may carry them only if it still works
 in a harness that ignores them. Any other key is a mistake.
 
-Official source: docs-skills, agentskills-spec · Checked by: validator
+Differs from plugin-dev, whose skill template carries a `version` key and a title-case `name`, and from
+skill-creator, whose `quick_validate.py` rejects the Claude Code keys: neither is the check here.
+
+Official source: docs-skills, agentskills-spec, plugin-dev, skill-creator · Checked by: validator

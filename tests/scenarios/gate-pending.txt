@@ -1,0 +1,10 @@
+# Skills written before tests/validate.sh required a recorded value-gate outcome (rule V1).
+# One skill name per line. Remove a name when its tests/scenarios/<skill>/baseline.md records
+# the outcome; never add a new skill here.
+kaizen
+skill-audit
+skill-check
+skill-readme
+voice-learn
+voice-maintain
+voice-write

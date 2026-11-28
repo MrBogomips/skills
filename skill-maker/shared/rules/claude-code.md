@@ -9,6 +9,9 @@ An agent has a `name` and a `description` that says when to dispatch it. Its bod
 inputs it receives, the format of its output and a "done when" that can be checked. The caller's
 procedure stays in the caller.
 
+Differs from plugin-dev, whose template lists `model` and `color` as required: the documentation
+requires only `name` and `description`, and an agent with no `model` inherits the caller's.
+
 Official source: docs-sub-agents, plugin-dev · Checked by: both (the validator checks the two keys)
 
 ### C2. Read-only means read-only tools

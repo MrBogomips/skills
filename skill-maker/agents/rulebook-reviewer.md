@@ -19,8 +19,9 @@ The prompt gives you:
 - in `drift` mode, the affected rule IDs and local files holding the changed official material.
 
 Optional, in `check` and `audit` mode: usage and cost data per skill (without it, judge V5 on the files
-alone); the project's own value gate (it wins over rules V1–V6); each skill's recorded baseline run, the
-evidence for V1 (without it, report the missing baseline as a T1 suggestion).
+alone); the project's own value rules (where they differ from V1–V6, they win); each skill's recorded
+baseline run and gate outcome, the evidence for V1; whether the skill is new. Without a recorded outcome,
+report a T1 error for a new skill and a T1 suggestion for any other.
 
 If a required input is missing, say which one and stop; a missing optional one never stops the run.
 Read the rulebook's `README.md` first: it gives the precedence between project rules, official guidance

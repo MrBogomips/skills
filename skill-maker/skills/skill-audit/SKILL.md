@@ -35,7 +35,7 @@ plugin: say so and stop.
 4. **Usage and value.** The value rules (V) come first. When the audited skills are installed in the
    user's Claude Code, ask the user once to run `/skill-doctor` and share the output (see
    `official-references.md`, Built-in commands); without it, say so in the report. When the project
-   keeps its own value gate (a `DESIGN.md` or a section of its instruction files), pass its path to the
+   keeps its own value rules (a `DESIGN.md` or a section of its instruction files), pass its path to the
    reviewer: it wins over rules V1–V6.
 5. **Review in batches.** Split the skills into batches of about 20 and dispatch the `rulebook-reviewer`
    agent in `audit` mode for each batch, in parallel when the harness allows, with the batch's paths,

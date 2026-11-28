@@ -15,11 +15,15 @@ cite, a reason, and a line that says who checks it: the validator (`scripts/vali
 ## Precedence
 
 1. The rules of the repository or project the skill lives in (its `AGENTS.md` or `CLAUDE.md`).
-2. Official guidance: the documentation pages and the official tools listed in
-   [`../official-references.md`](../official-references.md).
+2. Official documentation: the pages listed in [`../official-references.md`](../official-references.md).
 3. This rulebook, which settles what the first two leave open.
 
-A rule marked `Official source: <key>` rests on official guidance. The key names an entry of
+The official authoring tools (skill-creator, plugin-dev) are not in this order. skill-maker hands work
+to them, and their guidance is advice: the two disagree with each other in places, and neither has a
+value gate. Where a rule departs from what one of them says or does, the rule says so in a sentence
+that starts with "Differs from" and gives the reason.
+
+A rule marked `Official source: <key>` rests on official guidance, or departs from it on purpose. The key names an entry of
 [`../official-baseline.json`](../official-baseline.json). When that source changes, the rule is
 re-checked (see the repository's `AGENTS.md`, section Official drift).
 
