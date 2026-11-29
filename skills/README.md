@@ -1,10 +1,10 @@
 ---
-summary: Thirteen general-purpose skills for coding agents: session handoff, pause and close, plan stress-testing, shared AGENTS.md files, web research, translation, editorial review and images.
+summary: General-purpose skills for coding agents: session handoff, pause and close, plan stress-testing, shared AGENTS.md files, web research, translation, editorial review and images.
 ---
 
 # skills
 
-Thirteen small skills for daily work with coding agents. They let you pause and close a session, hand off a task to another session or a colleague, stress-test a plan, keep one short instruction file for every agent, and delegate web research, translation, editorial review and image generation to other tools. Each skill works on its own.
+Small skills for daily work with coding agents. They let you pause and close a session, hand off a task to another session or a colleague, stress-test a plan, keep one short instruction file for every agent, and delegate web research, translation, editorial review and image generation to other tools. Each skill works on its own.
 
 ## Why
 
@@ -35,7 +35,7 @@ They follow the [Agent Skills](https://agentskills.io) format and do not depend 
 /plugin install skills@mrbogomips
 ```
 
-The plugin installs all twelve skills, which you invoke as `/skills:<name>`.
+The plugin installs all the skills, which you invoke as `/skills:<name>`.
 
 **Standalone skills: yes.** Each skill also installs on its own in any agent supported by the [`skills`](https://github.com/vercel-labs/skills) CLI (requires Node.js 22.20 or later), without losing anything. It is installed under its own name, without the `skills:` prefix.
 

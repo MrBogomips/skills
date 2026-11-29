@@ -1,0 +1,73 @@
+// Unit tests of the site's source check (check.mjs) on small sites written to a temporary folder.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { checkSources, siteLinks } from "./check.mjs";
+
+function site(files) {
+  const root = mkdtempSync(join(tmpdir(), "site-check-"));
+  const all = {
+    "src/content/docs/index.mdx": "# Home\n\nSee [why](/skills/#why) and [done](/skills/plugins/skills/done/).\n\n## <a id=\"why\" />Why\n",
+    "src/content/docs/it/index.mdx": "Vedi [perché](/skills/it/#perche) e [done](/skills/it/plugins/skills/done/).\n\n## <a id=\"perche\" />Perché\n",
+    "src/content/docs/404.md": "Not found.\n",
+    "src/content/docs/plugins/skills/done.md": "Generated.\n",
+    ...files,
+  };
+  for (const [path, text] of Object.entries(all)) {
+    if (text === null) continue;
+    mkdirSync(dirname(join(root, path)), { recursive: true });
+    writeFileSync(join(root, path), text);
+  }
+  return root;
+}
+
+function problemsOf(files) {
+  const root = site(files);
+  try {
+    return checkSources(root);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
+test("a site with both languages, kept anchors and links to generated pages passes", () => {
+  assert.deepEqual(problemsOf({}), []);
+});
+
+test("passes before the generated pages are written", () => {
+  assert.deepEqual(problemsOf({ "src/content/docs/plugins/skills/done.md": null }), []);
+});
+
+test("reads the language, page and anchor of nested links to the site", () => {
+  assert.deepEqual(siteLinks("[a](/skills/it/plugins/kaizen/#why) [b](/skills/) [c](/skills/install/)"), [
+    { lang: "it", page: "plugins/kaizen", anchor: "why" },
+    { lang: "en", page: "index", anchor: undefined },
+    { lang: "en", page: "install", anchor: undefined },
+  ]);
+});
+
+test("ignores the base path inside an external URL", () => {
+  assert.deepEqual(siteLinks("[repo](https://github.com/MrBogomips/skills/tree/main/skills/) [x](/skills/install/)"), [
+    { lang: "en", page: "install", anchor: undefined },
+  ]);
+});
+
+test("reports a link to an anchor of the same page that it does not declare", () => {
+  assert.deepEqual(problemsOf({ "src/content/docs/index.mdx": "[a](#why) [b](#nope)\n\n## <a id=\"why\" />Why\n" }), ["en/index: links to #nope, which the page does not declare"]);
+});
+
+test("reports a hand-written page missing in one language", () => {
+  assert.deepEqual(problemsOf({ "src/content/docs/guide.mdx": "Guide.\n" }), ["en/guide: no Italian page"]);
+});
+
+test("reports an Italian page that links an English page, and a missing anchor", () => {
+  const problems = problemsOf({ "src/content/docs/it/index.mdx": "Vedi [qui](/skills/plugins/kaizen/) e [là](/skills/it/#nope).\n" });
+  assert.deepEqual(problems, ["it/index: links to the en page plugins/kaizen", "it/index: links to #nope, which it/index does not declare"]);
+});
+
+test("reports AI attribution", () => {
+  const problems = problemsOf({ "src/content/docs/index.mdx": "## <a id=\"why\" />Why\n\nGenerated with Claude.\n" });
+  assert.ok(problems.some((p) => p.startsWith("src/content/docs/index.mdx: forbidden text")), problems.join("\n"));
+});

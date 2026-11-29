@@ -1,0 +1,173 @@
+---
+title: "skills: skill di uso generale per agenti di coding"
+description: "Piccole skill per il lavoro quotidiano con agenti di coding: chiudere una sessione con prove, passare le consegne, decidere prima e far rivedere i testi."
+template: splash
+hero:
+  title: "Meno tempo a sorvegliare l'agente, <em>più lavoro di cui fidarsi.</em>"
+  tagline: "Piccole skill di uso generale per i compiti che tornano in ogni progetto: dimostrare che una sessione è davvero finita, passare un'attività ad altri insieme al suo contesto, prendere le decisioni prima di scrivere codice e far verificare ricerche e testi da un secondo modello. Una nuova skill entra solo dopo una prova in cui gli agenti, da soli, non bastano."
+  actions:
+    - text: "Installa"
+      link: "/skills/it/install/"
+      icon: right-arrow
+    - text: "Sfoglia le skill"
+      link: "/skills/it/plugins/skills/"
+      variant: minimal
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<div class="hero-extra">
+  <Tabs syncKey="channel">
+    <TabItem label="Qualsiasi agente">
+      ```sh
+      npx skills add MrBogomips/skills
+      ```
+    </TabItem>
+
+    <TabItem label="Claude Code">
+      ```text
+      /plugin marketplace add MrBogomips/claude-plugins
+      /plugin install skills@mrbogomips
+      ```
+    </TabItem>
+  </Tabs>
+</div>
+
+<div class="feature">
+  <p class="eyebrow">A chi serve</p>
+
+  ## <a id="per-chi-lavora-ogni-giorno-con-gli-agenti-di-coding" />Per chi lavora ogni giorno con gli agenti di coding.
+
+  <div class="cards three">
+    <div class="card">
+      <span class="num">01</span>
+
+      ### <a id="usi-piu-di-un-agente" />Usi più di un agente
+
+      Le skill autonome seguono il formato Agent Skills e non dipendono da configurazioni personali. La stessa skill funziona in Claude Code, Codex, Cursor, OpenCode e negli altri agenti compatibili con la CLI `skills`; installi solo quelle che ti servono.
+    </div>
+
+    <div class="card">
+      <span class="num">02</span>
+
+      ### <a id="lavori-in-claude-code" />Lavori in Claude Code
+
+      Due plugin vanno oltre quello che può fare una skill: `kaizen` include un hook che suggerisce una retrospettiva dopo una sessione con attriti e un agente revisore che controlla le modifiche proposte; `personal-voice` conserva un profilo del tuo stile di scrittura che ti segue in ogni progetto.
+    </div>
+
+    <div class="card">
+      <span class="num">03</span>
+
+      ### <a id="scrivi-skill" />Scrivi skill
+
+      `skill-maker` verifica se una nuova skill serve davvero prima che qualcuno la scriva, controlla skill e plugin secondo un unico regolamento e confronta i README con il codice, o ne prepara una bozza.
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <p class="eyebrow">Gli attriti che toglie</p>
+
+  ## <a id="le-incombenze-che-tornano-in-ogni-progetto" />Le incombenze che tornano in ogni progetto.
+
+  <p class="sub">Gli agenti sono veloci, ma il lavoro di contorno resta spesso manuale: verificare, passare le consegne, decidere e rileggere. Queste skill se ne fanno carico, ciascuna con un metodo che puoi esaminare.</p>
+
+  <div class="cards three">
+    <div class="card">
+      ### <a id="finito-vuol-dire-dimostrato" />[Finito vuol dire dimostrato](/skills/it/plugins/skills/done/)
+
+      Gli agenti dichiarano concluso un lavoro anche quando una pull request è ancora aperta o restano bozze in giro. `done` verifica ogni criterio della tua Definition of Done con un comando o un file e, quando l'esito lo consente, fa pulizia solo di ciò che può dimostrare superfluo.
+    </div>
+
+    <div class="card">
+      ### <a id="il-lavoro-passa-di-mano-intatto" />[Il lavoro passa di mano con il suo contesto](/skills/it/plugins/skills/handoff/)
+
+      Passare un'attività a un'altra sessione o a un collega di solito vuol dire riscriverne il contesto. `handoff` scrive il prompt e raccoglie ciò a cui il destinatario non può accedere; `pause` ti permette di fermarti e riprendere ore dopo nella stessa sessione.
+    </div>
+
+    <div class="card">
+      ### <a id="prima-le-decisioni-poi-il-codice" />[Prima le decisioni, poi il codice](/skills/it/plugins/skills/maieutic/)
+
+      Un piano rivisto solo dall'agente che l'ha scritto può portarsi dietro le stesse zone d'ombra. `maieutic` ti fa poche domande alla volta, in brevi round con risposte consigliate, e registra cosa viene deciso, cosa viene scartato e perché.
+    </div>
+
+    <div class="card">
+      ### <a id="un-secondo-modello-verifica-il-lavoro" />[Un secondo modello verifica il lavoro](/skills/it/plugins/skills/gemini-web-research/)
+
+      Ricerca, traduzione e revisione editoriale passano a Gemini tramite la CLI `agy` o la tua chiave API. Poi alcuni script verificano il risultato: confrontano la citazione a sostegno di ogni affermazione della ricerca con le pagine effettivamente lette e controllano codice, link e segnaposto di ogni testo.
+    </div>
+
+    <div class="card">
+      ### <a id="dagli-attriti-alle-correzioni" />[Dagli attriti alle correzioni](/skills/it/plugins/kaizen/)
+
+      Errori e rilavorazioni in una sessione dipendono spesso da una riga di `CLAUDE.md` o da una skill che porta fuori strada. `kaizen` collega ogni problema alla sua causa e applica solo le correzioni che approvi.
+    </div>
+
+    <div class="card">
+      ### <a id="testi-con-la-tua-voce" />[Testi con la tua voce](/skills/it/plugins/personal-voice/)
+
+      `personal-voice` scrive documenti, email e messaggi con il tuo tono e il tuo lessico, impara dalle tue revisioni e ne ricava regole solo con la tua approvazione, una modifica alla volta.
+    </div>
+  </div>
+</div>
+
+<div class="feature alt">
+  <p class="eyebrow">Come entra una skill</p>
+
+  ## <a id="ogni-skill-si-guadagna-il-posto" />Una skill deve guadagnarsi il posto.
+
+  <p class="sub">Una skill entra nel repository solo quando aggiunge qualcosa che i modelli di frontiera e gli harness degli agenti non fanno già bene: un metodo, un processo, una disciplina o l'integrazione con strumenti che hai già, mai un doppione di ciò che l'agente sa fare da solo.</p>
+
+  <div class="ticks">
+    - **Messa alla prova prima di essere scritta.** Prima di scrivere una nuova skill, si affida il compito ad agenti che partono da zero, senza la skill, secondo un criterio di fallimento concordato in anticipo. Se ci riescono, l'idea non passa: scartare è l'esito predefinito.
+    - **Nulla cambia alle tue spalle.** Le skill che riscrivono i tuoi file di istruzioni, le skill o le regole di scrittura ti mostrano in anticipo ogni modifica e applicano solo ciò che approvi.
+    - **Portabile per regola.** Una skill autonoma contiene nella propria cartella ciò che le serve, non dipende da configurazioni personali e verifica al momento dell'uso gli strumenti necessari, o te li chiede.
+    - **Verificata a ogni pull request.** L'integrazione continua convalida ogni manifest e ogni skill ed esegue i test sugli script inclusi.
+  </div>
+
+  <a class="arrow" href="https://github.com/MrBogomips/skills/blob/main/DESIGN.md">Leggi i principi di progettazione (in inglese) →</a>
+</div>
+
+<div class="band">
+  <p class="eyebrow">Cosa contiene</p>
+
+  ## <a id="quattro-plugin-un-marketplace" />Quattro plugin, un marketplace.
+
+  <p class="sub">Le skill autonome si installano con la CLI `skills`, scegliendo quali, oppure tutte insieme come plugin `skills` per Claude Code. Gli altri tre sono plugin per Claude Code e si installano per intero; delle loro skill, solo `kaizen` si installa anche da sola, senza il suo hook.</p>
+
+  <div class="cards two">
+    <div class="card">
+      ### <a id="plugin-skills" />[skills](/skills/it/plugins/skills/)
+
+      Skill di uso generale per qualsiasi agente: passaggi di consegne, verifiche di chiusura, pause, domande che mettono alla prova i piani e file `AGENTS.md` più snelli; oltre a ricerca, traduzione e revisione con Gemini, e immagini con Codex o Gemini.
+    </div>
+
+    <div class="card">
+      ### <a id="plugin-kaizen" />[kaizen](/skills/it/plugins/kaizen/)
+
+      Una retrospettiva sulla sessione di Claude Code che riconduce gli attriti alla tua configurazione e applica solo le correzioni che approvi.
+    </div>
+
+    <div class="card">
+      ### <a id="plugin-personal-voice" />[personal-voice](/skills/it/plugins/personal-voice/)
+
+      Documenti, email e messaggi scritti con il tuo tono e il tuo lessico, a partire da un profilo che impara dalle tue revisioni.
+    </div>
+
+    <div class="card">
+      ### <a id="plugin-skill-maker" />[skill-maker](/skills/it/plugins/skill-maker/)
+
+      Una verifica di utilità, un regolamento unico e controlli sui README per le skill e i plugin che scrivi.
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div>
+      ## <a id="il-quadro-completo-su-github" />Il quadro completo su GitHub.
+
+      Il README del repository elenca ogni skill e ogni plugin e mostra come installarli, mentre `DESIGN.md` spiega come una skill si guadagna il posto. Entrambi sono in inglese, come le pagine delle skill. Per confrontare i canali di installazione c'è <a class="arrow" href="/skills/it/install/">Installazione e uso</a>.
+    </div>
+
+    <a class="btn btn-primary" href="https://github.com/MrBogomips/skills#readme">Apri il README</a>
+  </div>
+</div>
