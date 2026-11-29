@@ -136,6 +136,28 @@ d="$(new_repo submarket)"; write_plugin "$d"; write_subplugin "$d" extra
 printf '{"name":"m","owner":{"name":"o"},"plugins":[]}\n' > "$d/extra/.claude-plugin/marketplace.json"
 expect_fail "marketplace.json inside a plugin folder" "$d" "STRAY marketplace.json next to extra"
 
+# --- value-gate outcome (only in repositories that keep tests/scenarios) ------
+
+d="$(new_repo gatemissing)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/tests/scenarios"
+expect_fail "skill with no recorded gate outcome" "$d" "NO GATE OUTCOME ./skills/alpha"
+
+d="$(new_repo gateok)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/tests/scenarios/alpha"
+printf '# alpha baseline\n\n**Value gate: go.**\n' > "$d/tests/scenarios/alpha/baseline.md"
+expect_pass "skill with a recorded gate outcome" "$d"
+
+d="$(new_repo gateempty)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/tests/scenarios/alpha"
+printf '# alpha baseline\n\nNotes only.\n' > "$d/tests/scenarios/alpha/baseline.md"
+expect_fail "baseline file without an outcome line" "$d" "NO GATE OUTCOME ./skills/alpha"
+
+d="$(new_repo gateexempt)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/tests/scenarios"
+printf '# older skills\nalpha\n' > "$d/tests/scenarios/gate-pending.txt"
+expect_pass "skill listed in gate-pending.txt" "$d"
+
+d="$(new_repo gatestale)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/tests/scenarios/alpha"
+printf '**Value gate: go.**\n' > "$d/tests/scenarios/alpha/baseline.md"
+printf 'alpha\n' > "$d/tests/scenarios/gate-pending.txt"
+expect_fail "exempt skill that now has an outcome" "$d" "STALE EXEMPTION alpha"
+
 echo ""
 if [[ $FAILURES -gt 0 ]]; then
     echo "selftest: $FAILURES case(s) failed"

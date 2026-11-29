@@ -49,9 +49,11 @@ facts the scripts rely on. Last checked: 2026-11-26.
 ## Official tools
 
 Skills and plugins published by Anthropic, or built into Claude Code, are the official tier. Their
-guidance wins over any other source, except where the rules of the repository or project in use say
-otherwise. Where one of them already does a job, skill-maker hands off to it and covers only what it
-leaves out. The skills built into Claude Code are covered through the documentation pages above.
+guidance wins over any third-party source. Against the rulebook it is advice: the documentation pages
+above outrank the rules, the tools' own prose and templates do not, and a rule that departs from a tool
+says so and why (see the precedence in [`rules/README.md`](rules/README.md)). Where one of them already
+does a job, skill-maker hands off to it, with a brief that carries the rules it would otherwise miss,
+and covers only what it leaves out. The skills built into Claude Code are covered through the documentation pages above.
 
 ### Recommended tools
 

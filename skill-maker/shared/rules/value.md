@@ -5,8 +5,19 @@ their own: one that copies a capability they already have costs context and main
 overtaken. A skill therefore distils a method, a process, a discipline or an integration of tools the
 user owns, never a capability the model or the harness already has.
 
-A repository may keep its own value gate (for example a `DESIGN.md`); where it does, it wins (see the
+These rules are the value gate. `skill-new` runs it before a skill is written; `skill-check` and
+`skill-audit` apply it to skills that exist. A repository may add rules of its own (where outcomes are
+recorded, what its continuous integration checks); where they differ from these, they win (see the
 precedence in [README.md](README.md)).
+
+The gate ends in one of three outcomes. **Go**: the skill is written, holding only the difference the
+baseline showed. **Reshape**: the scope or the goal changes, and the gate runs again on the new shape; recorded, it
+means that the skill written is narrower than the idea, and says how.
+**Drop**: the skill is not written. Go and reshape are recorded, with the reason, at the top of the
+skill's baseline file, which lives with the project's test material (rule T7; by default
+`tests/scenarios/<skill>/baseline.md`). A drop is recorded in one line (the idea, the date, the models
+it was measured on, the reason) in a register next to it, by default `tests/scenarios/dropped.md`: a
+drop holds for the models it was measured on, and the line is the evidence that reopens it.
 
 ### V1. Not native
 
@@ -15,7 +26,25 @@ skills and plugins) already does the job well. Evidence: the baseline run of rul
 repeats, and the official documentation shows no equivalent feature. A skill whose baseline does not fail
 is not written; an existing one is a retire candidate.
 
-Checked by: reviewer
+A baseline run fails in one of four ways, which are the value a skill can add:
+
+- **Wrong**: the result misses what the task needs.
+- **Unstable**: runs of the same request differ in structure or outcome. Different wording is not a
+  failure.
+- **Costly**: the run reaches the result by rewriting the same deterministic work, or by a detour a
+  fixed procedure would spare.
+- **Unstable format**: a structured output (a report, a table, a file) changes shape between runs.
+
+The measure: the same plain request, in the user's own words, on three fresh agents without the skill
+(two for a shortcut skill, rule V4). The failure repeats when at least two runs show it; for the two
+unstable forms, when the runs do not share one structure or one outcome. The requests and
+what counts as a failure are written down, and agreed with the user, before the runs: a criterion chosen
+after reading the results bends to the verdict one hoped for. The default outcome is drop.
+
+Differs from skill-creator, which drafts first, compares with a baseline afterwards and makes testing
+optional: it helps write a skill and never asks whether the skill should exist.
+
+Official source: skill-creator · Checked by: reviewer
 
 ### V2. Durable value
 
@@ -40,7 +69,8 @@ a request of five to seven meaningful words already conveys needs no skill.
 A longer request is the exception: a **shortcut skill** stands for the ten or twenty words a user would
 otherwise type every time (a report format, a structure of questions, labels, limits). It is invoked by
 the human, by name or by a few exact trigger words that its description names (or, in Claude Code, with
-`disable-model-invocation: true`), and its body holds only that standard behaviour.
+`disable-model-invocation: true`), and its body holds only that standard behaviour. Its baseline: a
+plain short request does not produce that behaviour reliably, or it takes the long wording to get it.
 
 Checked by: reviewer
 

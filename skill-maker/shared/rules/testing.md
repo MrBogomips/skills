@@ -7,18 +7,28 @@ the manual method each rule gives.
 
 Before writing a skill, run its task on a fresh agent without the skill and write down how it fails, in
 the agent's own words. Then write the least text that fixes those failures, run again, and close the
-loopholes the new run shows. Required for a skill that enforces a discipline (rules an agent tends to
-dodge: approvals, checks before claiming done). Recommended for the others.
+loopholes the new run shows. Required for every new skill: the baseline is the evidence of rule V1, which
+sets how many runs and what counts as a failure, and a new skill with no recorded outcome is a blocking
+finding. For a skill that existed before this rule, a missing baseline is a suggestion.
 
-Manual method: one subagent with the task alone, one with the task and the skill; record both outputs
+Run the baseline where nothing already tells the agent the answer: an empty folder outside the project,
+when the project's instruction files describe the gate or the skill's subject.
+
+Manual method: fresh agents with the task alone, then with the task and the skill; record the outputs
 side by side.
 
-Checked by: reviewer
+Differs from skill-creator, whose baseline is an optional comparison made after the draft.
+
+Official source: skill-creator · Checked by: reviewer
 
 ### T2. Compare with a baseline
 
 Judge a skill by comparing runs with it against runs without it: no skill for a new skill, the previous
 version for a change. A skill that does not beat its baseline is not finished.
+
+When the output is a matter of taste (style, tone, the quality of prose), the comparison is a person's
+judgement of paired outputs, with and without the skill, and not a set of assertions. Whatever can still
+be measured is measured: the structure and the format of the output (rule V1).
 
 In Claude Code (v2.1.269 or later), `claude plugin eval <plugin> --ablation with-without` runs a plugin's
 eval cases with and without it and reports the difference.
@@ -28,7 +38,8 @@ Official source: skill-creator, docs-plugin-evals · Checked by: reviewer
 ### T3. Assertions that discriminate
 
 Write checks that can be judged objectively, and drop those that pass with and without the skill: they
-measure nothing. Script the checks a script can make.
+measure nothing. Script the checks a script can make. A skill whose output is a matter of taste has no
+such checks for its quality (see T2): do not invent them.
 
 Official source: skill-creator · Checked by: reviewer
 
@@ -63,7 +74,12 @@ Checked by: reviewer
 Tests, scenarios, eval workspaces and notes on how the skill was made never live inside the skill
 directory. Installers ship that directory, and an agent may read those files as instructions.
 
-Checked by: validator (see P6)
+Differs from skill-creator, which saves its eval cases in `evals/` inside the skill and removes them
+only when it packages the skill: a plugin or the `skills` CLI installs the folder as it is. Give
+skill-creator a workspace outside the skill, and move the eval cases to the project's test material
+when the run ends.
+
+Official source: skill-creator · Checked by: validator (see P6)
 
 ### T8. Findings cite their evidence
 
