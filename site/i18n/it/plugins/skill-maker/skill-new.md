@@ -6,7 +6,7 @@ summary: "Verifica alla prova dei fatti se una nuova skill debba esistere, poi l
 
 # skill-new
 
-Parte da un'idea e verifica prima di tutto se debba davvero diventare una skill. Fa eseguire il compito a nuovi agenti senza la skill, li valuta in base a un criterio di fallimento concordato in anticipo e si conclude con un via libera, una riformulazione o uno scarto. Ottenuto il via libera, fa scrivere la skill includendo solo ciò che è mancato nelle esecuzioni e chiude con `skill-check`.
+Parte da un'idea e verifica prima di tutto se debba davvero diventare una skill. Fa eseguire il compito ad agenti che partono da zero, senza la skill, li valuta in base a un criterio di fallimento concordato in anticipo e si conclude con un via libera, una riformulazione o uno scarto. Ottenuto il via libera, fa scrivere la skill includendo solo ciò che le esecuzioni hanno dimostrato mancare e chiude con `skill-check`.
 
 ## Perché
 

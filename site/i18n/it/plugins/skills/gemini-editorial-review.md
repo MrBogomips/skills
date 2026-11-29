@@ -48,7 +48,7 @@ Passa `--via agy|api` per scegliere il backend in una singola esecuzione, oppure
 
 ## Limiti
 
-- Lo script elabora ogni documento in un'unica chiamata (ritenta le chiamate API in caso di errore del server o timeout) e rifiuta i testi che superano i 150.000 caratteri; suddividi per capitolo i documenti più lunghi.
+- Lo script elabora ogni documento in un'unica chiamata (ritenta una sola volta le chiamate API in caso di errore del server o timeout) e rifiuta i testi che superano i 150.000 caratteri; suddividi per capitolo i documenti più lunghi.
 - La skill include note linguistiche dettagliate per italiano e inglese; per le altre lingue valgono le regole generali.
 - Le istruzioni dicono a Gemini di lasciare invariati link relativi, ancore, percorsi e numeri, ma lo script non li verifica; inoltre intestazioni e tabelle possono essere riordinate o unite.
 

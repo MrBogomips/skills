@@ -1,12 +1,12 @@
 ---
 source: "personal-voice/skills/voice-learn/README.md"
 sourceHash: "8b7e2546fedfed5c"
-summary: "Registra come scrivi, a partire dalle revisioni delle bozze di Claude e dai testi scritti in autonomia, salvando osservazioni in attesa di verifica nel profilo di voce."
+summary: "Registra come scrivi, a partire dalle revisioni delle bozze di Claude e dai testi scritti in autonomia, salvando nel profilo di voce osservazioni in attesa che tu le riveda di voce."
 ---
 
 # voice-learn
 
-`voice-learn` registra come scrivi. Confronta le bozze di Claude con le versioni che hai poi usato, prende nota delle correzioni dirette come "Non scrivo mai 'altresì'" e legge i testi che hai scritto senza IA. Ogni abitudine diventa un'osservazione in attesa di verifica nel profilo di voce. Registra senza chiedere e non modifica mai nessuna regola.
+`voice-learn` registra come scrivi. Confronta le bozze di Claude con le versioni che hai poi usato, prende nota delle correzioni dirette come "Non scrivo mai 'altresì'" e legge i testi che hai scritto senza IA. Ogni abitudine diventa un'osservazione nel profilo di voce, in attesa che tu la riveda. Registra senza chiedere e non modifica mai nessuna regola.
 
 ## Perché
 
@@ -72,5 +72,5 @@ Il plugin `personal-voice` con `store_dir` configurato. Finché `store_dir` non 
 - `voice-learn` impara solo durante una sessione di Claude Code. Non rileva le revisioni fatte in seguito, come le modifiche a un'email già inviata, a meno che tu non fornisca entrambe le versioni.
 - Senza la bozza originale, `voice-learn` non fa confronti e non registra nulla da quel testo.
 - Un testo nato come bozza dell'IA conta come revisione, non come testo scritto da te.
-- `voice-learn` ignora qualsiasi modifica che possa riguardare sia lo stile sia il contenuto.
+- `voice-learn` ignora ogni modifica per cui non è chiaro se riguardi lo stile o il contenuto.
 - Gli estratti non includono mai nomi di clienti o di progetti. Se un testo non contiene passaggi privi di questi nomi, `voice-learn` registra le osservazioni ma non salva nessun estratto.

@@ -1,16 +1,16 @@
 ---
 source: "kaizen/skills/kaizen/README.md"
 sourceHash: "d27ccd7b1ea3eb2f"
-summary: "Esamina la sessione corrente di Claude Code e trasforma errori, rifacimenti e ambiguità in piccole correzioni ai file del progetto, ma applica solo gli elementi che indichi."
+summary: "Esamina la sessione corrente di Claude Code e trasforma errori, rilavorazioni e ambiguità in piccole correzioni ai file del progetto, ma applica solo gli elementi che indichi."
 ---
 
 # kaizen
 
-`kaizen` esamina la sessione corrente di Claude Code. Riconduce errori, correzioni, rifacimenti e ambiguità alla skill, alla regola, alla riga di `CLAUDE.md`, all'hook o all'impostazione che li ha causati, e propone piccole modifiche ai file del progetto. Applica solo gli elementi che indichi.
+`kaizen` esamina la sessione corrente di Claude Code. Riconduce errori, correzioni, rilavorazioni e ambiguità alla skill, alla regola, alla riga di `CLAUDE.md`, all'hook o all'impostazione che li ha causati, e propone piccole modifiche ai file del progetto. Applica solo gli elementi che indichi.
 
 ## Perché
 
-Quando una riga di `CLAUDE.md` indica il comando sbagliato, una skill punta a una cartella mancante o due regole entrano in conflitto, la sessione ne paga il prezzo in errori e rifacimenti. `kaizen` esamina solo ciò che è successo nella sessione corrente, quindi ogni proposta cita un episodio concreto; se non c'è nulla da correggere, si ferma con "nulla da rivedere". Un revisore separato in sola lettura controlla il testo delle istruzioni proposte prima che tu lo veda. Per le risorse che non appartengono al progetto, come un plugin o la configurazione utente, fornisce suggerimenti e ne indica il proprietario. Non modifica alcun file finché non indichi gli elementi da applicare.
+Quando una riga di `CLAUDE.md` indica il comando sbagliato, una skill punta a una cartella mancante o due regole entrano in conflitto, la sessione ne paga il prezzo in errori e rilavorazioni. `kaizen` esamina solo ciò che è successo nella sessione corrente, quindi ogni proposta cita un episodio concreto; se non c'è nulla da correggere, si ferma con "nulla da rivedere". Un revisore separato in sola lettura controlla il testo delle istruzioni proposte prima che tu lo veda. Per le risorse che non appartengono al progetto, come un plugin o la configurazione utente, fornisce suggerimenti e ne indica il proprietario. Non modifica alcun file finché non indichi gli elementi da applicare.
 
 ## Installazione
 
@@ -37,11 +37,11 @@ Per applicare le modifiche, rispondi indicando gli ID degli elementi e le letter
 ## Requisiti
 
 - Claude Code: la retrospettiva legge la sessione corrente e la sua trascrizione.
-- Un progetto in un repository git: senza un repository git, ogni risultato è solo un suggerimento.
+- Un progetto in un repository git: senza un repository git, ogni rilievo viene presentato solo come suggerimento.
 
 ## Limiti
 
 - Modifica solo i file del progetto tracciati da git. Per la configurazione utente, i plugin, le impostazioni gestite, i file generati e i file non tracciati fornisce solo suggerimenti. Non modifica mai la memoria automatica; se però contiene un'informazione che si è rivelata rilevante, può proporla per un file del progetto.
 - Non crea mai skill o agenti e non esegue mai il commit delle modifiche.
 - Esamina solo la sessione in cui la esegui e non scrive alcun file di report; sia il riepilogo sia il resoconto restano in chat.
-- Rimanda allo strumento competente per un determinato risultato, come `/doctor` o `/insights`, invece di sostituirlo.
+- Per ciascun rilievo rimanda allo strumento competente, come `/doctor` o `/insights`, anziché svolgerne il compito.

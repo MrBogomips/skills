@@ -6,7 +6,7 @@ summary: "Mantiene un profilo di come scrivi, lo costruisce dalle tue revisioni 
 
 # personal-voice
 
-`personal-voice` mantiene un profilo di come scrivi, lo costruisce dalle revisioni alle tue bozze e dai tuoi testi e lo applica quando Claude scrive documenti, email e messaggi per te. Funziona in qualsiasi lingua e il profilo cambia solo con la tua approvazione.
+`personal-voice` mantiene un profilo di come scrivi, lo costruisce a partire dalle modifiche che apporti alle bozze e dai testi che scrivi tu e lo applica quando Claude scrive documenti, email e messaggi per te. Funziona in qualsiasi lingua e il profilo cambia solo con la tua approvazione.
 
 ## Perché
 
