@@ -1,18 +1,18 @@
 ---
 source: "skills/image-gen/README.md"
 sourceHash: "ba93d433213091f1"
-summary: "Genera o modifica immagini raster e le salva in un percorso, tramite la CLI codex sulla tua quota Codex o, quando lo chiedi, tramite l'API Google Gemini sulla tua chiave."
+summary: "Genera o modifica immagini raster e le salva nel percorso indicato, usando la CLI codex con la tua quota Codex oppure, quando lo chiedi, l'API Google Gemini con la tua chiave."
 ---
 
 # image-gen
 
-`image-gen` genera o modifica immagini raster (illustrazioni, foto, icone, mockup, concept di loghi e scontorni trasparenti) e le salva nel percorso specificato. Per impostazione predefinita usa lo strumento per le immagini integrato nella CLI `codex` sulla tua quota di login Codex; su richiesta usa i modelli per immagini Gemini di Google ("Nano Banana"), addebitati sulla tua chiave API.
+`image-gen` genera o modifica immagini raster (illustrazioni, foto, icone, mockup, concept di loghi e scontorni trasparenti) e le salva nel percorso indicato. Per impostazione predefinita usa lo strumento per le immagini integrato nella CLI `codex`, sulla quota del tuo accesso a Codex; su richiesta passa ai modelli per immagini di Google Gemini ("Nano Banana"), addebitati sulla tua chiave API.
 
 ## Perché
 
-`codex exec` non prevede un'opzione per scrivere un'immagine in un percorso su file, e una richiesta semplice restituisce spesso del testo o un disegno realizzato con ImageMagick anziché un'immagine generata. Questa skill scrive l'immagine generata nel percorso specificato, oppure segnala perché non ne è stata prodotta alcuna.
+`codex exec` non offre un'opzione per salvare un'immagine in un percorso su disco, e una richiesta semplice restituisce spesso testo o un disegno realizzato con ImageMagick anziché un'immagine generata. Questa skill salva l'immagine generata nel percorso indicato, oppure segnala perché non ne è stata prodotta nessuna.
 
-La spesa resta sotto il tuo controllo: l'API Gemini viene usata solo quando chiedi Google, Gemini, Nano Banana o Imagen, oppure quando accetti di usarla dopo un errore di Codex. Non entra mai in loop, non richiede varianti extra per sicurezza e non ripiega mai sull'API di OpenAI.
+La spesa resta sotto il tuo controllo: la skill chiama l'API Gemini solo quando chiedi di usare Google, Gemini, Nano Banana o Imagen, oppure quando accetti di farlo dopo un errore di Codex. Non entra mai in loop, non richiede varianti extra per sicurezza e non ripiega mai sull'API di OpenAI.
 
 ## Installazione
 
@@ -24,30 +24,30 @@ Questo comando installa la stessa skill inclusa nel plugin `skills`, con il nome
 
 ## Uso
 
-Chiedi all'agente di generare un'immagine o di modificarne una esistente ("rendi il cielo viola"); menziona Google o Gemini per usare la tua chiave API anziché Codex. In Claude Code con il plugin puoi anche invocare `/skills:image-gen`. L'agente esegue lo script incluso dalla cartella della skill:
+Chiedi all'agente di generare un'immagine o di modificarne una esistente ("rendi il cielo viola"); nomina Google o Gemini per usare la tua chiave API anziché Codex. Con il plugin installato in Claude Code puoi anche invocare `/skills:image-gen`. Dalla cartella della skill, l'agente esegue lo script incluso:
 
 ```bash
 python3 scripts/image_gen.py -p "a lone red bicycle against a wet stone wall at dusk, cinematic photograph" -o bike.png
 python3 scripts/image_gen.py --backend api -p "a lone red bicycle at dusk" -o bike.png
 ```
 
-Ogni comando salva `bike.png` e ne stampa il percorso. Passa `--print-prompt` per vedere cosa verrebbe inviato senza spendere nulla. Consulta [SKILL.md](SKILL.md) per proporzioni, immagini di riferimento, modifiche, varianti multiple, dimensioni esatte in pixel e selezione del modello.
+Entrambi i comandi salvano `bike.png` e ne stampano il percorso. Passa `--print-prompt` per vedere cosa verrebbe inviato, senza spendere nulla. Consulta [SKILL.md](SKILL.md) per proporzioni, immagini di riferimento, modifiche, più varianti, dimensioni esatte in pixel e selezione del modello.
 
 ## Input e output
 
-- L'immagine viene salvata nel percorso passato a `-o`. L'estensione rispecchia il formato effettivo: un output PNG richiesto come `bike.jpg` viene salvato come `bike.png`.
-- Le varianti multiple (`-n 3`) vengono salvate come `opt.png`, `opt-2.png` e `opt-3.png`.
+- L'immagine viene salvata nel percorso passato a `-o`, con l'estensione del formato effettivo: un output PNG richiesto come `bike.jpg` diventa `bike.png`.
+- Con più varianti (`-n 3`), i file prodotti sono `opt.png`, `opt-2.png` e `opt-3.png`.
 - `--fit WxH` salva sempre un file PNG.
 
 ## Requisiti
 
-- Python 3.9 o versione successiva, solo libreria standard. Pillow è richiesto solo per `--fit`.
-- Backend Codex (predefinito): la CLI `codex` nel `PATH`, con accesso effettuato tramite `codex login`. Imposta `CODEX_BIN` per usare un binario diverso.
+- Python 3.9 o superiore: basta la libreria standard, mentre Pillow serve solo per `--fit`.
+- Backend Codex (predefinito): la CLI `codex` nel `PATH`, autenticata tramite `codex login`. Imposta `CODEX_BIN` per usare un binario diverso.
 - Backend API: accesso alla rete e una chiave API Gemini in `GEMINI_API_KEY` o `GOOGLE_API_KEY`, di solito su un progetto Google con fatturazione abilitata. Il modello predefinito è `gemini-nano-banana-2.1`; passa `--model <id>` o imposta `GOOGLE_IMAGE_MODEL` per sceglierne un altro.
 
 ## Limiti
 
-- Ogni modifica genera una nuova immagine anziché intervenire sui singoli pixel, perciò inquadratura e dettagli si discostano a ogni passaggio.
-- Con Codex, `--aspect` è solo un suggerimento; l'API rifiuta le proporzioni non supportate dal modello. Solo `--fit` garantisce le dimensioni esatte, tramite padding o ritaglio.
-- Con l'API, ogni variante è una chiamata separata a pagamento (`-n 3` corrisponde a tre chiamate, massimo 8). Con Codex, il modello può restituire meno varianti di quelle richieste.
+- Ogni modifica genera una nuova immagine anziché intervenire sui singoli pixel, quindi inquadratura e dettagli cambiano a ogni passaggio.
+- Con Codex, `--aspect` è un semplice suggerimento; l'API rifiuta invece le proporzioni non ammesse dal modello. Solo `--fit` garantisce dimensioni esatte, tramite padding o ritaglio.
+- Con l'API ogni variante è una chiamata separata a pagamento (`-n 3` corrisponde a tre chiamate, massimo 8). Con Codex il modello può restituire meno varianti di quelle richieste.
 - I modelli a volte sbagliano il testo, il numero di elementi o i dettagli richiesti. Controlla il risultato.

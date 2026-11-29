@@ -1,29 +1,29 @@
 ---
 source: "personal-voice/README.md"
 sourceHash: "30f943826f55572e"
-summary: "Mantiene un profilo di come scrivi, lo impara dalle tue revisioni e dai tuoi testi e lo applica quando Claude scrive documenti, email e messaggi per te."
+summary: "Mantiene un profilo di come scrivi, lo costruisce dalle tue revisioni e dai tuoi testi e lo applica quando Claude scrive documenti, email e messaggi per te."
 ---
 
 # personal-voice
 
-`personal-voice` mantiene un profilo di come scrivi, lo costruisce a partire dalle revisioni delle tue bozze e dai tuoi testi e lo applica quando Claude scrive documenti, email e messaggi per te. Funziona in qualsiasi lingua e il profilo cambia solo con la tua approvazione.
+`personal-voice` mantiene un profilo di come scrivi, lo costruisce dalle revisioni alle tue bozze e dai tuoi testi e lo applica quando Claude scrive documenti, email e messaggi per te. Funziona in qualsiasi lingua e il profilo cambia solo con la tua approvazione.
 
 ## Perché
 
-I testi scritti da un assistente suonano spesso impersonali rispetto ai tuoi: riflettono le abitudini degli LLM e mancano del tuo tono, del tuo vocabolario e delle tue espressioni ricorrenti. Finisci per correggere le bozze a mano ogni volta, e da quelle revisioni non viene appreso nulla.
+I testi scritti da un assistente suonano spesso impersonali rispetto ai tuoi: riflettono le abitudini degli LLM e non hanno il tuo tono, il tuo lessico né le tue espressioni ricorrenti. Finisci per correggere le bozze a mano ogni volta, e da quelle revisioni non si impara nulla.
 
 - Il plugin registra le tue revisioni mentre lavori, senza fare domande.
-- Un'osservazione diventa una regola solo dopo essere comparsa in due testi indipendenti e dopo che l'hai approvata.
-- Il profilo viene salvato sotto forma di file Markdown in una directory a tua scelta, così puoi leggerli e modificarli direttamente.
-- I termini relativi a clienti e progetti restano in un archivio di progetto, separato dal tuo profilo personale.
+- Un'osservazione diventa una regola solo quando compare in due testi indipendenti e la approvi.
+- Il profilo è composto da file Markdown salvati in una directory a tua scelta, così puoi leggerli e modificarli direttamente.
+- I termini legati a clienti e progetti restano in un archivio di progetto, separato dal profilo personale.
 
 ## Componenti inclusi
 
 | Skill | Cosa fa |
 |---|---|
-| [`voice-write`](skills/voice-write/README.md) | Applica il tuo profilo quando Claude scrive testi destinati a lettori umani |
-| [`voice-learn`](skills/voice-learn/README.md) | Registra osservazioni a partire dalle tue revisioni e dai tuoi testi |
-| [`voice-maintain`](skills/voice-maintain/README.md) | Trasforma le osservazioni in regole e mantiene il profilo compatto, con approvazione per singolo elemento |
+| [`voice-write`](skills/voice-write/README.md) | Applica il tuo profilo quando Claude scrive testi per lettori umani |
+| [`voice-learn`](skills/voice-learn/README.md) | Registra osservazioni dalle tue revisioni e dai tuoi testi |
+| [`voice-maintain`](skills/voice-maintain/README.md) | Trasforma le osservazioni in regole e mantiene il profilo compatto, chiedendo approvazione per ogni elemento |
 
 ## Installazione
 
@@ -34,13 +34,13 @@ claude plugin marketplace add MrBogomips/claude-plugins
 claude plugin install personal-voice@mrbogomips
 ```
 
-Le skill non funzionano come skill autonome; installa l'intero plugin. Condividono il formato dell'archivio definito in `shared/store-format.md` e leggono la posizione dell'archivio globale dall'impostazione `store_dir` del plugin. Se le installi singolarmente (ad esempio con `npx skills add`), non trovano nessuno dei due e `voice-learn` e `voice-maintain` non scrivono nulla.
+Le skill non funzionano come skill autonome: installa l'intero plugin. Condividono il formato dell'archivio definito in `shared/store-format.md` e leggono il percorso dell'archivio globale dall'impostazione `store_dir` del plugin. Se le installi singolarmente (ad esempio con `npx skills add`), non trovano nessuno dei due e `voice-learn` e `voice-maintain` non scrivono nulla.
 
-Se in precedenza avevi installato `personal-voice@mrbogomips-tools` (dove le skill si chiamavano `write`, `learn` e `maintain`), disinstallalo e installa `personal-voice@mrbogomips`, perché le installazioni non possono essere spostate da un marketplace all'altro. Il tuo archivio della voce rimane intatto.
+Se avevi già installato `personal-voice@mrbogomips-tools` (dove le skill si chiamavano `write`, `learn` e `maintain`), disinstallalo e installa `personal-voice@mrbogomips`, perché non si può spostare un'installazione da un marketplace all'altro. Il tuo archivio della voce rimane intatto.
 
 ## Avvio rapido
 
-Imposta la directory dell'archivio della voce quando Claude Code te la richiede, poi fornisci a Claude alcuni testi scritti da te:
+Imposta la directory dell'archivio della voce quando Claude Code te la chiede, poi passa a Claude alcuni testi scritti da te:
 
 ```text
 Ecco tre email che ho scritto personalmente a dei clienti, senza IA. Impara il mio stile da queste.
@@ -50,11 +50,11 @@ Ecco tre email che ho scritto personalmente a dei clienti, senza IA. Impara il m
 
 ## Configurazione
 
-`store_dir` (**Directory dell'archivio della voce**, obbligatorio, nessun valore predefinito): la directory che contiene il tuo profilo globale. Claude Code te la richiede quando abiliti il plugin e puoi modificarla in seguito da `/config`. Scegli un percorso incluso nei tuoi backup: la disinstallazione del plugin non la elimina mai.
+`store_dir` (**Directory dell'archivio della voce**, obbligatorio, nessun valore predefinito): la directory che contiene il tuo profilo globale. Claude Code te la chiede quando abiliti il plugin e puoi modificarla in seguito da `/config`. Scegli una directory inclusa nei backup: disinstallare il plugin non la elimina mai.
 
 Finché `store_dir` non è impostato, le skill spiegano come configurarlo e non scrivono nulla nel profilo.
 
-Per evitare richieste di permesso per l'archivio, vedi [Permessi](#permissions).
+Per evitare le richieste di permesso sull'archivio, vedi [Permessi](#permissions).
 
 ## Limiti
 
@@ -63,7 +63,7 @@ Per evitare richieste di permesso per l'archivio, vedi [Permessi](#permissions).
 
 ## Permessi
 
-Le skill scrivono nell'archivio usando gli strumenti per i file di Claude Code. In modalità manuale, ogni scrittura richiede il permesso; in modalità `acceptEdits`, le scritture esterne al progetto (nell'archivio globale) continuano a richiederlo. Per evitare queste richieste, aggiungi le seguenti regole di consenso alle impostazioni utente (`~/.claude/settings.json`), sostituendo il percorso di esempio con quello del tuo archivio:
+Le skill scrivono nell'archivio usando gli strumenti per i file di Claude Code. In modalità manuale ogni scrittura richiede il permesso; in modalità `acceptEdits` le scritture fuori dal progetto (nell'archivio globale) continuano a richiederlo. Per evitare le richieste, aggiungi queste regole `allow` alle impostazioni utente (`~/.claude/settings.json`), sostituendo il percorso di esempio con quello del tuo archivio:
 
 ```json
 {
@@ -77,15 +77,15 @@ Le skill scrivono nell'archivio usando gli strumenti per i file di Claude Code. 
 }
 ```
 
-`//` indica un percorso assoluto; per un archivio situato nella tua directory home puoi usare invece `~/path/to/voice-store/**`. La regola `Read` consente alle skill di leggere l'archivio globale al di fuori dei tuoi progetti, mentre le regole `Edit` coprono le scritture sia nell'archivio globale sia negli archivi di progetto.
+`//` indica un percorso assoluto; per un archivio nella directory home puoi usare invece `~/path/to/voice-store/**`. La regola `Read` consente alle skill di leggere l'archivio globale fuori dai tuoi progetti, mentre le regole `Edit` coprono le scritture sia nell'archivio globale sia negli archivi di progetto.
 
-La creazione di un archivio di progetto in un repository git modifica `.git/info/exclude`. Poiché Claude Code protegge `.git/`, tale modifica richiede sempre il permesso indipendentemente dalle regole di consenso configurate.
+Creare un archivio di progetto in un repository git modifica `.git/info/exclude`. Poiché Claude Code protegge `.git/`, questa modifica richiede sempre il permesso, indipendentemente dalle regole `allow` configurate.
 
 ## Privacy
 
 L'archivio globale contiene estratti dei tuoi testi e note su come scrivi. Resta nella directory che hai scelto e il plugin non lo invia mai da nessuna parte. Le osservazioni in sospeso registrano il percorso del progetto in cui è stato scritto un testo, così la manutenzione può distinguere i vari progetti; quel percorso non viene mai scritto in un archivio di progetto.
 
-L'archivio di progetto contiene solo materiale del progetto, mai estratti di testi personali. In un repository git puoi scegliere se mantenerlo locale (impostazione predefinita) o tracciarlo insieme al progetto, nel qual caso chiunque abbia accesso in lettura al repository potrà vedere i termini relativi al cliente.
+L'archivio di progetto contiene solo materiale del progetto, mai estratti di testi personali. In un repository git puoi scegliere se mantenerlo locale (impostazione predefinita) o tracciarlo insieme al progetto: in quel caso chiunque abbia accesso in lettura al repository può vedere i termini legati al cliente.
 
 ## Licenza
 
