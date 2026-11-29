@@ -10,8 +10,9 @@ export const BASE = "/skills/";
 export const REPO_URL = "https://github.com/MrBogomips/skills";
 
 /**
- * The plugins in the order of the repository README. `title` is the overview page's title: with the
- * site name appended it must stay within the 30 to 60 characters the title rule wants.
+ * The plugins in the order of the repository README. `title` is the overview page's title in each
+ * language: with the site name appended it must stay within the 30 to 60 characters the title rule
+ * wants.
  */
 export const PLUGINS = [
   {
@@ -19,7 +20,7 @@ export const PLUGINS = [
     readme: "skills/README.md",
     manifest: ".claude-plugin/plugin.json",
     skillsDir: "skills",
-    title: "skills plugin: standalone agent skills",
+    title: { en: "skills plugin: standalone agent skills", it: "plugin skills: skill autonome per agenti" },
     label: { en: "skills", it: "skills" },
   },
   {
@@ -27,7 +28,7 @@ export const PLUGINS = [
     readme: "kaizen/README.md",
     manifest: "kaizen/.claude-plugin/plugin.json",
     skillsDir: "kaizen/skills",
-    title: "kaizen plugin: session retrospectives",
+    title: { en: "kaizen plugin: session retrospectives", it: "plugin kaizen: retrospettive di sessione" },
     label: { en: "kaizen", it: "kaizen" },
   },
   {
@@ -35,7 +36,7 @@ export const PLUGINS = [
     readme: "personal-voice/README.md",
     manifest: "personal-voice/.claude-plugin/plugin.json",
     skillsDir: "personal-voice/skills",
-    title: "personal-voice plugin: write in your voice",
+    title: { en: "personal-voice plugin: write in your voice", it: "plugin personal-voice: scrivi con la tua voce" },
     label: { en: "personal-voice", it: "personal-voice" },
   },
   {
@@ -43,7 +44,7 @@ export const PLUGINS = [
     readme: "skill-maker/README.md",
     manifest: "skill-maker/.claude-plugin/plugin.json",
     skillsDir: "skill-maker/skills",
-    title: "skill-maker plugin: skills that hold up",
+    title: { en: "skill-maker plugin: skills that hold up", it: "plugin skill-maker: skill che reggono alla prova" },
     label: { en: "skill-maker", it: "skill-maker" },
   },
 ];

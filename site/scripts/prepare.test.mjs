@@ -63,7 +63,7 @@ Small skills for daily work.
 `;
 
 const PLUGINS = [
-  { id: "skills", readme: "skills/README.md", manifest: ".claude-plugin/plugin.json", skillsDir: "skills", title: "skills plugin: standalone agent skills", label: { en: "Standalone skills", it: "Skill autonome" } },
+  { id: "skills", readme: "skills/README.md", manifest: ".claude-plugin/plugin.json", skillsDir: "skills", title: { en: "skills plugin: standalone agent skills", it: "plugin skills: skill autonome per agenti" }, label: { en: "Standalone skills", it: "Skill autonome" } },
 ];
 
 function repo(files) {
@@ -124,9 +124,12 @@ test("keeps a description that fits and shortens a long one at a word boundary",
 test("names a skill page within the title limits", () => {
   assert.equal(skillTitle("done", "skills"), "done skill (skills plugin)");
   for (const [s, p] of [["tldr", "skills"], ["gemini-editorial-review", "skills"], ["voice-maintain", "personal-voice"]]) {
-    const full = `${skillTitle(s, p)} · skills`;
-    assert.ok(full.length >= 30 && full.length <= 60, full);
+    for (const lang of ["en", "it"]) {
+      const full = `${skillTitle(s, p, lang)} · skills`;
+      assert.ok(full.length >= 30 && full.length <= 60, full);
+    }
   }
+  assert.equal(skillTitle("done", "skills", "it"), "skill done (plugin skills)");
 });
 
 test("gives a language to bare code fences only", () => {

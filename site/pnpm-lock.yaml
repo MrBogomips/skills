@@ -23,6 +23,9 @@ importers:
       astro:
         specifier: ^7.4.13
         version: 7.4.13(@types/node@26.6.11)(yaml@2.9.1)
+      github-slugger:
+        specifier: ^2.0.0
+        version: 2.0.0
     devDependencies:
       playwright:
         specifier: ^1.65.1
