@@ -3,8 +3,8 @@
 // gates (build, browser, previews) run in the Pages workflow. Fails (exit 1) on: AI attribution or
 // AI-service links in a source; a hand-written page that exists in one language only; a link between
 // pages that leaves the page's language; a link to an anchor the target page does not declare.
-// The pages written from the READMEs (install, plugins/**) are English only and may be missing when
-// this runs: links to them are checked by the build. Prints one line per problem.
+// The pages written from the READMEs and their translations (install, plugins/**, in both languages)
+// may be missing when this runs: links to them are checked by the build. Prints one line per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,8 +21,11 @@ export const FORBIDDEN = [
 
 const BASE = "/skills/";
 
-/** Pages written once, in English, and shown to Italian readers as untranslated pages. */
-export const englishOnly = (page) => page === "404" || page === "install" || page === "plugins" || page.startsWith("plugins/");
+/**
+ * Pages that need no hand-written twin: the 404, which is English only (GitHub Pages serves only the
+ * root 404.html), and the pages scripts/prepare.mjs writes from the READMEs and their translations.
+ */
+export const untwinned = (page) => page === "404" || page === "install" || page === "plugins" || page.startsWith("plugins/");
 
 function walk(dir) {
   if (!existsSync(dir)) return [];
@@ -39,7 +42,7 @@ function pagesOf(docs, lang) {
   for (const file of walk(dir)) {
     const id = relative(dir, file).replace(/\\/g, "/").replace(/\.mdx?$/, "").replace(/(^|\/)index$/, "") || "index";
     if (!/\.mdx?$/.test(file) || (lang === "en" && id.startsWith("it/")) || id === "it") continue;
-    if (!englishOnly(id) || id === "404") pages.set(id, readFileSync(file, "utf8"));
+    if (!untwinned(id) || id === "404") pages.set(id, readFileSync(file, "utf8"));
   }
   return pages;
 }
@@ -59,7 +62,7 @@ export function siteLinks(text) {
 
 export function checkSources(siteDir) {
   const problems = [];
-  const sources = ["src", "astro.config.mjs", "README.md", "scripts"]
+  const sources = ["src", "i18n", "astro.config.mjs", "README.md", "scripts"]
     .flatMap((p) => (statSync(join(siteDir, p), { throwIfNoEntry: false })?.isDirectory() ? walk(join(siteDir, p)) : [join(siteDir, p)]))
     .filter((f) => existsSync(f) && /\.(mdx?|astro|mjs|ts|css|json|svg)$/.test(f));
   for (const file of sources) {
@@ -71,7 +74,7 @@ export function checkSources(siteDir) {
   const pages = { en: pagesOf(docs, "en"), it: pagesOf(docs, "it") };
   for (const [lang, other] of [["en", "it"], ["it", "en"]]) {
     for (const id of pages[lang].keys()) {
-      if (!englishOnly(id) && !pages[other].has(id)) problems.push(`${lang}/${id}: no ${other === "it" ? "Italian" : "English"} page`);
+      if (!untwinned(id) && !pages[other].has(id)) problems.push(`${lang}/${id}: no ${other === "it" ? "Italian" : "English"} page`);
     }
   }
   for (const lang of ["en", "it"]) {
@@ -79,7 +82,7 @@ export function checkSources(siteDir) {
       for (const link of siteLinks(text)) {
         const where = `${lang}/${id}`;
         if (link.lang !== lang) problems.push(`${where}: links to the ${link.lang} page ${link.page}`);
-        if (englishOnly(link.page)) continue;
+        if (untwinned(link.page)) continue;
         const target = pages[link.lang].get(link.page);
         if (!target) {
           problems.push(`${where}: links to a missing page ${link.lang}/${link.page}`);

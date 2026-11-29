@@ -39,7 +39,7 @@ link Italian pages, every link to an anchor finds it, and no source carries AI a
 ## Generated pages
 
 The site keeps no copy of what the repository already says. Before every build, `scripts/prepare.mjs`
-writes these pages, which git ignores:
+writes these pages, which git ignores (their Italian versions are under [Translations](#translations)):
 
 | Page | Written from |
 | --- | --- |
@@ -56,8 +56,49 @@ missing file.
 In a generated page, the README's H1 gives way to the page title, links between READMEs become links between
 pages, other relative links point to the file on GitHub, and a bare code fence gets the language `text`. The
 `summary:` becomes the meta description, cut at a word boundary when it is longer than the 160 characters the
-gates allow; the page dates come from the README's git history. The Italian site shows these pages in English,
-as untranslated pages with Starlight's notice and `noindex`. To change one, edit the README.
+gates allow; the page dates come from the README's git history. To change one, edit the README.
+
+## Translations
+
+Each generated page also has an Italian version, written by `scripts/prepare.mjs` from a committed
+translation under `i18n/it/`, at the page's path: `install.md`, `plugins/<plugin>/index.md` for an overview,
+`plugins/<plugin>/<skill>.md` for a skill. The READMEs stay the only English source.
+
+```md
+---
+source: "skills/done/README.md"
+sourceHash: "d1f2fead6abb0022"
+summary: "Verifica sulla base di prove se una sessione di lavoro soddisfa la propria Definition of Done, …"
+---
+
+# done
+
+…the translated README…
+```
+
+`sourceHash` is the start of the SHA-256 of the English text the translation was made from: the whole README,
+or the three sections of the repository README for `install`. The Italian page is written while the hash matches.
+When a README changes, its Italian page falls back to the English one (Starlight's notice and `noindex`) and the
+build prints a warning, without failing: a README edit never blocks a deploy. The same happens, with its own
+warning, when a translation's headings no longer match the source's. The Italian headings carry the English
+ids too, so links such as `#installation` land in both languages. Titles and the lines that do not come from a
+README (plugin, version, source) are in `scripts/prepare.mjs` and `src/lib/catalog.mjs`; the edit link of an
+Italian page opens the English README.
+
+```bash
+pnpm i18n:status                                   # each page: fresh, stale, missing or orphan
+node scripts/i18n.mjs status --strict              # ... exit 1 unless every page is fresh
+node scripts/i18n.mjs export <dir>                 # <dir>/<page>.en.md for each page not fresh (--all: every page)
+node scripts/i18n.mjs import <dir>                 # each <dir>/<page>.it.md into i18n/it/, with the hash
+```
+
+To translate after a README change: export the stale pages, translate each `.en.md` into a `.it.md` next to it,
+keeping the `<!-- summary -->` and `<!-- body -->` markers, code, commands, file names, skill and field names
+and the headings' structure, then import. The import refuses a page whose README changed since the export. Keep
+the terms of the hand-written Italian home page; translate the example prompts a user would type.
+
+The 404 page stays English only: GitHub Pages serves only the root `404.html`, and an Italian 404 would end up
+in the sitemap and break the `hreflang` check.
 
 ## Layout
 
@@ -67,7 +108,9 @@ as untranslated pages with Starlight's notice and `noindex`. To change one, edit
 | `src/content/docs/` | The hand-written pages in MDX, English at the root and Italian under `it/` |
 | `src/lib/catalog.mjs` | The plugins, their skills and the sidebar |
 | `src/styles/site.css` | The home page's sections, cards, lists and call to action, on the harness's tokens |
-| `scripts/prepare.mjs` | Writes the generated pages before each build |
+| `scripts/prepare.mjs` | Writes the generated pages before each build, in English and from fresh translations in Italian |
+| `scripts/i18n.mjs` | The translations' freshness, and the export and import of pages to translate |
+| `i18n/it/` | The Italian translations of the generated pages |
 
 ## Writing a hand-written page
 
@@ -78,7 +121,7 @@ name under `it/`.
 - **Headings** carry a fixed anchor before their text: `## <a id="why" />Why it exists`. Links to a heading use
   the anchor, so they survive a change of wording.
 - **Links** between pages are absolute paths with the base: `/skills/install/` in English, `/skills/it/install/`
-  in Italian, the generated pages included (the Italian ones are their untranslated copies).
+  in Italian, the generated pages included.
 - Use fenced code blocks with a language (`text` for plain output).
 
 Tone: a colleague explaining the tools. Technical and exact, saying why as well as what; no marketing filler,
@@ -88,4 +131,5 @@ no invented facts. Every claim must match the READMEs, `DESIGN.md` and `AGENTS.m
 
 `.github/workflows/pages.yml` checks the sources, runs the unit tests, builds the site with the harness's
 build checks, runs the browser and preview gates on every push to `main` that touches the site or a file it
-reads, and deploys `site/dist/` to GitHub Pages (the repository's Pages source must be "GitHub Actions").
+reads, and deploys `site/dist/` to GitHub Pages (the repository's Pages source must be "GitHub Actions"). A pull
+request to `main` that touches the same files runs the same checks, without upload or deploy.

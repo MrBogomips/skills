@@ -5,14 +5,17 @@
 // - src/content/docs/plugins/<plugin>/<skill>.md, one page per skill, from its README;
 // - src/content/docs/install.md, from the "Skills and plugins", "Install" and "Plugins" sections of
 //   the repository README.
-// The pages are written in English only; the Italian site shows them as untranslated pages. Links
-// between READMEs become links between the pages, other relative links point to the file on GitHub,
+// Each page is also written in Italian, under it/, from its translation in site/i18n/it/ while that
+// translation is fresh (see scripts/i18n.mjs); otherwise the Italian site shows the English page as an
+// untranslated page and the build warns. Links between READMEs become relative links between the
+// pages, so they stay in the reader's language; other relative links point to the file on GitHub,
 // and a link to a missing file fails the build and names it.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, posix, resolve } from "node:path";
+import { dirname, join, posix, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { catalog, pluginSlug, REPO_URL, skillSlug } from "../src/lib/catalog.mjs";
+import { catalog, PLUGINS, pluginSlug, REPO_URL, skillSlug } from "../src/lib/catalog.mjs";
+import { anchorHeadings, translationStatus } from "./i18n.mjs";
 
 const SITE_NAME = "skills";
 const TITLE_MAX = 60 - ` · ${SITE_NAME}`.length;
@@ -44,10 +47,26 @@ export function metaDescription(summary) {
 }
 
 /** The title of a skill's page: with the site name appended, within the title rule's limits. */
-export function skillTitle(skill, plugin) {
-  const title = `${skill} skill (${plugin} plugin)`;
-  return title.length <= TITLE_MAX ? title : `${skill} skill`;
+export function skillTitle(skill, plugin, lang = "en") {
+  const [full, short] = lang === "it" ? [`skill ${skill} (plugin ${plugin})`, `skill ${skill}`] : [`${skill} skill (${plugin} plugin)`, `${skill} skill`];
+  return full.length <= TITLE_MAX ? full : short;
 }
+
+/** The words of the generated pages that do not come from a README, in each language. */
+const TEXT = {
+  en: {
+    skillLead: (plugin, link, dir) => `Part of the [\`${plugin.id}\`](${link}) plugin, version ${plugin.version}. Source: [\`${dir}/\`](${REPO_URL}/tree/main/${dir}).`,
+    pluginLead: (plugin, dir) => `Version ${plugin.version}. Source: [\`${dir}/\`](${REPO_URL}/tree/main/${dir}).`,
+    installTitle: "Install and use the skills",
+    installDescription: "Install the skills in any coding agent with the skills CLI, or in Claude Code as plugins from the mrbogomips marketplace.",
+  },
+  it: {
+    skillLead: (plugin, link, dir) => `Fa parte del plugin [\`${plugin.id}\`](${link}), versione ${plugin.version}. Sorgente: [\`${dir}/\`](${REPO_URL}/tree/main/${dir}).`,
+    pluginLead: (plugin, dir) => `Versione ${plugin.version}. Sorgente: [\`${dir}/\`](${REPO_URL}/tree/main/${dir}).`,
+    installTitle: "Installare e usare le skill",
+    installDescription: "Installa le skill in qualsiasi agente di coding con la CLI skills, o in Claude Code come plugin dal marketplace mrbogomips.",
+  },
+};
 
 /**
  * What each line of a Markdown text is: "text", or "open", "code" and "close" for a fenced code
@@ -154,78 +173,122 @@ function pageDates(context, readmePath, others = []) {
   return { published: own.published, updated };
 }
 
-function page(readmePath, title, context, { lead = "", here, sources = [] }) {
-  const { summary, body } = parseReadme(readFileSync(join(context.root, readmePath), "utf8"), readmePath);
+/**
+ * A page from a README, or from its Italian `translation` (`{ summary, body }`), whose headings take
+ * the ids of the English ones. The edit link always opens the English README.
+ */
+function page(readmePath, title, context, { lead = "", here, sources = [], translation }) {
+  const english = parseReadme(readFileSync(join(context.root, readmePath), "utf8"), readmePath);
+  const { summary, body } = translation ? { summary: translation.summary, body: anchorHeadings(english.body, translation.body) } : english;
   const text = fenceLanguages(rewriteLinks(body, readmePath, { ...context, here }));
-  const head = frontMatter({ title, description: metaDescription(summary), dates: pageDates(context, readmePath, sources), editPath: readmePath });
+  const dates = translation ? translationDates(context, readmePath, translation.file, sources) : pageDates(context, readmePath, sources);
+  const head = frontMatter({ title, description: metaDescription(summary), dates, editPath: readmePath });
   return `${head}\n${lead ? `${lead}\n\n` : ""}${text}\n`;
 }
 
-/** A skill's page, from its README, after a line naming its plugin and its source. */
-export function skillPage(plugin, skill, context) {
-  const here = `${skillSlug(plugin, skill)}/`;
-  const lead =
-    `Part of the [\`${plugin.id}\`](${relativeLink(here, `${pluginSlug(plugin)}/`)}) plugin, version ${plugin.version}. ` +
-    `Source: [\`${skill.dir}/\`](${REPO_URL}/tree/main/${skill.dir}).`;
-  return page(skill.readme, skillTitle(skill.name, plugin.id), context, { lead, here, sources: [plugin.manifest] });
+/** The dates of a translated page: published with its translation, updated with the newest of it and its sources. */
+function translationDates(context, readmePath, file, sources) {
+  const own = context.dates(file);
+  const updated = [own.updated, pageDates(context, readmePath, sources).updated].filter(Boolean).sort().pop();
+  return { published: own.published, updated };
 }
 
-/** A plugin's overview page, from its README. */
-export function pluginPage(plugin, context) {
-  if (plugin.title.length > TITLE_MAX || plugin.title.length < 30 - ` · ${SITE_NAME}`.length) {
-    throw new Error(`plugin ${plugin.id}: title ${JSON.stringify(plugin.title)} breaks the 30 to 60 characters of the title rule`);
+/** A skill's page, from its README or its translation, after a line naming its plugin and its source. */
+export function skillPage(plugin, skill, context, { lang = "en", translation } = {}) {
+  const here = `${skillSlug(plugin, skill)}/`;
+  const lead = TEXT[lang].skillLead(plugin, relativeLink(here, `${pluginSlug(plugin)}/`), skill.dir);
+  return page(skill.readme, skillTitle(skill.name, plugin.id, lang), context, { lead, here, sources: [plugin.manifest], translation });
+}
+
+/** A plugin's overview page, from its README or its translation. */
+export function pluginPage(plugin, context, { lang = "en", translation } = {}) {
+  const title = plugin.title[lang];
+  if (!title || title.length > TITLE_MAX || title.length < 30 - ` · ${SITE_NAME}`.length) {
+    throw new Error(`plugin ${plugin.id}: ${lang} title ${JSON.stringify(title)} breaks the 30 to 60 characters of the title rule`);
   }
   const dir = posix.dirname(plugin.readme);
-  const lead = `Version ${plugin.version}. Source: [\`${dir}/\`](${REPO_URL}/tree/main/${dir}).`;
-  return page(plugin.readme, plugin.title, context, { lead, here: `${pluginSlug(plugin)}/`, sources: [plugin.manifest] });
+  return page(plugin.readme, title, context, { lead: TEXT[lang].pluginLead(plugin, dir), here: `${pluginSlug(plugin)}/`, sources: [plugin.manifest], translation });
 }
 
-/** The install page: the named H2 sections of the repository README, in their order there. */
-export function installPage(context, sections = INSTALL_SECTIONS) {
-  const path = "README.md";
-  const lines = readFileSync(join(context.root, path), "utf8").replace(/\r\n/g, "\n").split("\n");
+/** The named H2 sections of a README, in their order there, joined. */
+export function installSections(text, path, sections = INSTALL_SECTIONS) {
+  const lines = text.replace(/\r\n/g, "\n").split("\n");
   const kinds = scanFences(lines);
   const heading = (i) => kinds[i].kind === "text" && /^## /.test(lines[i]);
-  const blocks = sections.map((name) => {
-    const at = lines.findIndex((l, i) => heading(i) && l.trim() === `## ${name}`);
-    if (at < 0) throw new Error(`${path}: no "## ${name}" section`);
-    let end = at + 1;
-    while (end < lines.length && !heading(end)) end++;
-    return lines.slice(at, end).join("\n").trim();
-  });
-  const text = fenceLanguages(rewriteLinks(blocks.join("\n\n"), path, { ...context, here: "install/" }));
-  const head = frontMatter({
-    title: "Install and use the skills",
-    description: "Install the skills in any coding agent with the skills CLI, or in Claude Code as plugins from the mrbogomips marketplace.",
-    dates: context.dates(path),
-    editPath: path,
-  });
+  return sections
+    .map((name) => {
+      const at = lines.findIndex((l, i) => heading(i) && l.trim() === `## ${name}`);
+      if (at < 0) throw new Error(`${path}: no "## ${name}" section`);
+      let end = at + 1;
+      while (end < lines.length && !heading(end)) end++;
+      return lines.slice(at, end).join("\n").trim();
+    })
+    .join("\n\n");
+}
+
+/** The install page: the named H2 sections of the repository README, or their translation. */
+export function installPage(context, sections = INSTALL_SECTIONS, { lang = "en", translation } = {}) {
+  const path = "README.md";
+  const english = installSections(readFileSync(join(context.root, path), "utf8"), path, sections);
+  const body = translation ? anchorHeadings(english, translation.body) : english;
+  const text = fenceLanguages(rewriteLinks(body, path, { ...context, here: "install/" }));
+  const dates = translation ? translationDates(context, path, translation.file, []) : context.dates(path);
+  const head = frontMatter({ title: TEXT[lang].installTitle, description: TEXT[lang].installDescription, dates, editPath: path });
   return `${head}\n${text}\n`;
 }
 
-/** Writes every generated page under `docs` from the repository at `root`. */
-export function writePages(root, docs) {
-  const plugins = catalog(root);
+/**
+ * Writes every generated page under `docs` from the repository at `root`: in English, and in Italian
+ * under `it/` for each fresh translation in `i18n`. A missing or stale translation, or one that no
+ * longer fits its source, is reported through `warn` and leaves the page to Starlight's fallback.
+ * Returns the files written and the slugs of the Italian pages.
+ */
+export function writePages(root, docs, { plugins: list = PLUGINS, i18n, dates = (path) => gitDates(root, path), warn = console.warn } = {}) {
+  const plugins = catalog(root, list);
   const pages = new Map();
   for (const plugin of plugins) {
     pages.set(plugin.readme, `${pluginSlug(plugin)}/`);
     for (const skill of plugin.skills) pages.set(skill.readme, `${skillSlug(plugin, skill)}/`);
   }
-  const context = { root, pages, dates: (path) => gitDates(root, path) };
-  const out = join(docs, "plugins");
-  rmSync(out, { recursive: true, force: true });
+  const context = { root, pages, dates };
+  for (const dir of [join(docs, "plugins"), join(docs, "it/plugins"), join(docs, "install.md"), join(docs, "it/install.md")]) rmSync(dir, { recursive: true, force: true });
   const written = [];
   const write = (file, text) => {
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, text);
     written.push(file);
   };
+
+  const status = new Map(i18n ? translationStatus(root, i18n, list).map((s) => [s.slug, s]) : []);
+  const italian = [];
+  const translated = (slug, render) => {
+    const s = status.get(slug);
+    if (!i18n) return;
+    if (!s || s.state === "missing") return warn(`prepare: it/${slug.replace(/\/index$/, "")}: no translation of ${s?.source ?? "its source"}; the Italian site shows the English page`);
+    if (s.state !== "fresh") return warn(`prepare: it/${slug.replace(/\/index$/, "")}: stale translation of ${s.source} (the source changed); the Italian site shows the English page`);
+    try {
+      const text = render({ ...s.translation, file: relative(root, join(i18n, `${slug}.md`)) });
+      write(join(docs, "it", `${slug}.md`), text);
+      italian.push(slug);
+    } catch (err) {
+      warn(`prepare: it/${slug.replace(/\/index$/, "")}: ${err.message}; the Italian site shows the English page`);
+    }
+  };
+
   for (const plugin of plugins) {
-    write(join(out, plugin.id, "index.md"), pluginPage(plugin, context));
-    for (const skill of plugin.skills) write(join(out, plugin.id, `${skill.name}.md`), skillPage(plugin, skill, context));
+    const overview = `${pluginSlug(plugin)}/index`;
+    write(join(docs, `${overview}.md`), pluginPage(plugin, context));
+    translated(overview, (translation) => pluginPage(plugin, context, { lang: "it", translation }));
+    for (const skill of plugin.skills) {
+      const slug = skillSlug(plugin, skill);
+      write(join(docs, `${slug}.md`), skillPage(plugin, skill, context));
+      translated(slug, (translation) => skillPage(plugin, skill, context, { lang: "it", translation }));
+    }
   }
   write(join(docs, "install.md"), installPage(context));
-  return written;
+  translated("install", (translation) => installPage(context, INSTALL_SECTIONS, { lang: "it", translation }));
+  for (const s of status.values()) if (s.state === "orphan") warn(`prepare: ${relative(root, join(i18n, `${s.slug}.md`))}: a translation of no page; remove it`);
+  return { written, italian };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -233,8 +296,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
     const docs = join(site, "src/content/docs");
     if (!existsSync(docs)) throw new Error(`${docs}: missing`);
-    const written = writePages(resolve(site, ".."), docs);
-    console.log(`prepare: ${written.length} pages written from the repository's READMEs`);
+    const { written, italian } = writePages(resolve(site, ".."), docs, { i18n: join(site, "i18n/it") });
+    console.log(`prepare: ${written.length} pages written from the repository's READMEs, ${italian.length} of them in Italian`);
   } catch (err) {
     console.error(`prepare: ${err.message}`);
     process.exit(1);

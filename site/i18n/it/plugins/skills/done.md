@@ -1,0 +1,62 @@
+---
+source: "skills/done/README.md"
+sourceHash: "d1f2fead6abb0022"
+summary: "Verifica in base a prove se una sessione di lavoro soddisfa la Definition of Done, poi sistema i file temporanei, i branch già uniti, il branch di integrazione locale e il titolo della sessione."
+---
+
+# done
+
+`done` verifica se una sessione di lavoro è conclusa controllando ogni criterio con un comando o un file, anziché affidarsi alla memoria. Quando il verdetto lo consente, ripulisce i file temporanei, i branch già uniti e il branch di integrazione locale, e sistema il titolo della sessione.
+
+## Perché
+
+Gli agenti tendono a dare per concluso il lavoro anche quando i test erano passati in precedenza, una pull request è ancora aperta o restano bozze in giro. `done` restituisce un verdetto fondato su prove (`NOT DONE` con ciò che manca, `DONE` o `DONE, closable`), valutato su criteri sotto il tuo controllo: il file `DoD.md` del repository, le istruzioni del progetto o una configurazione predefinita generica.
+
+La pulizia rimuove solo ciò che è dimostrabilmente eliminabile. Il merge richiede la tua approvazione, a meno che il file `DoD.md` nella root non lo autorizzi; eliminare qualsiasi elemento di cui non sia provato il merge richiede sempre approvazione.
+
+## Installazione
+
+```bash
+npx skills add MrBogomips/skills --skill done
+```
+
+Questo comando installa la stessa skill dal plugin `skills`, con il nome `done` invece di `skills:done`.
+
+## Uso
+
+```text
+/skills:done [init] [--check] [free text]
+```
+
+| Argomento | Comportamento |
+| --- | --- |
+| Nessuno | Valuta la sessione, poi esegue la pulizia consentita dal verdetto. |
+| `--check` | Mostra il verdetto e la pulizia prevista senza modificare nulla. |
+| `init` | Crea o aggiorna il file `DoD.md` nella root del repository senza valutare la sessione. |
+| Testo libero | Modifica solo l'esecuzione corrente: "ignora la PR della documentazione" o "elimina anche il branch di spike". |
+
+Puoi anche invocare `done` in linguaggio naturale, ad esempio con "abbiamo finito?" o "finalizza e ripulisci".
+
+Esempio:
+
+```text
+/skills:done --check
+```
+
+La risposta segue un formato fisso: il verdetto, ogni criterio con indicatore di stato (superato, non superato, non verificabile o non applicabile) e prove, ogni azione di pulizia con l'esito (`OK`, `FAILED`, `SKIPPED`, `DECLINED`, `PENDING`) e al massimo una domanda per eventuali conferme rimaste.
+
+## Input e output
+
+Il file `DoD.md` è facoltativo, si trova nella root del repository e contiene due sezioni: `## Requirements` raccoglie la checklist (un criterio per voce, con eventuali sottovoci raggruppate sotto una condizione di attivazione comune, come "Al rilascio:") e `## On Done` elenca le azioni di pulizia che il file autorizza o disabilita. Per il formato consulta [references/init.md](references/init.md).
+
+L'output è un breve resoconto nella conversazione. `done` non scrive alcun file, tranne quando esegui `init`, che salva `DoD.md` solo dopo una tua conferma.
+
+## Requisiti
+
+Un modello di classe Sonnet o superiore: un modello di fascia inferiore non svolge questo compito in modo adeguato. Serve un harness degli agenti dotato di shell. `done` usa git quando lavori in un repository e la CLI di GitHub (`gh`) quando è installata. Se non sono disponibili, i controlli corrispondenti vengono segnalati come non verificabili.
+
+## Limiti
+
+- `done` non esegue mai commit, stash, reset o force-push, né riscrive la cronologia. Il lavoro senza commit produce un verdetto `NOT DONE`.
+- Valuta solo il lavoro della sessione corrente. Altri branch obsoleti vengono segnalati a parte e non influiscono sul verdetto.
+- Un criterio non verificabile (senza `gh`, su un'altra forge o senza rete) non fa fallire il verdetto, ma esclude `DONE, closable`.

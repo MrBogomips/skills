@@ -71,3 +71,8 @@ test("reports AI attribution", () => {
   const problems = problemsOf({ "src/content/docs/index.mdx": "## <a id=\"why\" />Why\n\nGenerated with Claude.\n" });
   assert.ok(problems.some((p) => p.startsWith("src/content/docs/index.mdx: forbidden text")), problems.join("\n"));
 });
+
+test("reports AI attribution in a translation", () => {
+  const problems = problemsOf({ "i18n/it/plugins/skills/done.md": "---\nsource: x\n---\n\nCo-Authored-By: someone\n" });
+  assert.deepEqual(problems, ["i18n/it/plugins/skills/done.md: forbidden text /co-authored-by/i"]);
+});
