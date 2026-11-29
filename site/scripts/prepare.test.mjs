@@ -202,6 +202,8 @@ test("builds one sidebar group per plugin, overview first", () =>
     assert.equal(group.label, "Standalone skills");
     assert.deepEqual(group.translations, { it: "Skill autonome" });
     assert.deepEqual(group.items.map((i) => i.slug), ["plugins/skills", "plugins/skills/done", "plugins/skills/pause"]);
+    assert.equal(group.items[0].label, "skills plugin", "not a bare Overview, which the pagination would repeat");
+    assert.deepEqual(group.items[0].translations, { it: "plugin skills" });
   }));
 
 test("writes a skill page with its front matter, plugin line and rewritten links", () =>

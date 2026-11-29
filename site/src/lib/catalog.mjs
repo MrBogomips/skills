@@ -114,7 +114,8 @@ export function sidebar(plugins) {
     translations: { it: plugin.label.it },
     collapsed: false,
     items: [
-      { label: "Overview", translations: { it: "Panoramica" }, slug: pluginSlug(plugin) },
+      // Named after the plugin, not "Overview": the previous and next links show only this label.
+      { label: `${plugin.id} plugin`, translations: { it: `plugin ${plugin.id}` }, slug: pluginSlug(plugin) },
       ...plugin.skills.map((skill) => ({ label: skill.name, slug: skillSlug(plugin, skill) })),
     ],
   }));

@@ -20,7 +20,7 @@ export default defineSiteConfig("skills", {
     social: [{ icon: "github", label: "GitHub", href: REPO_URL }],
     editLink: { baseUrl: `${REPO_URL}/edit/main/site/` },
     sidebar: [
-      { label: "Overview", translations: { it: "Panoramica" }, slug: "" },
+      { label: "Home", translations: { it: "Home" }, slug: "" },
       { label: "Install and use", translations: { it: "Installazione e uso" }, slug: "install" },
       ...sidebar(catalog(repository)),
     ],
