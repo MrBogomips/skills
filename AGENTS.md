@@ -99,7 +99,7 @@ skill-maker's rulebook rests on official sources (the official plugins and docum
 ## Codex interop
 
 - `AGENTS.md` is the shared instruction file: edit it here. `CLAUDE.md` is a relative symlink to it, so Claude Code reads the same rules. On Windows, `core.symlinks` must be on before cloning.
-- There is no `.claude/` or `.mcp.json` to convert, so nothing is generated for Codex and nothing needs regenerating.
+- The only `.claude/` content is `.claude/settings.json`, which declares the `site-kit` plugin for the documentation site (see `site/README.md`); there is no `.mcp.json`, so nothing is generated for Codex and nothing needs regenerating.
 
 ## Git / PR Working Policy
 - Worktree usage: disabled
