@@ -163,7 +163,7 @@ Always this format, in the conversation's language. The marks and outcomes never
   line: `None: the gate stopped the treatments (<n> failed)`.
 - **Residual**: only when there is some (deferred goals, undelivered commits, assumptions the agent made).
 - **Banner**: always, also with `--check` (same suffix as the verdict), translated; the verdict
-  stays the first line. `DONE, closable`: `✅ WORK FINISHED 🎉`. `DONE`: `🟡 WORK FINISHED — pending: <what
+  stays the first line. `DONE, closable`: `✅ WORK FINISHED`. `DONE`: `🟡 WORK FINISHED — pending: <what
   keeps the work open, briefly>` (what can still come back, residual work or what is not verifiable).
   `NOT DONE`: `⛔ WORK NOT FINISHED — <n> blockers`, where `<n>` counts the blocking ❌ lines, singular for 1.
 - **Question**: at most one, at the end, grouping every confirmation (files to delete, other branches, the
@@ -189,7 +189,7 @@ Project commands: OK — scripts/sync.sh exit 0
 Session title: PENDING — DONE-ACME-API-Fixing-Login, applied at your next message
 Handoff: SKIPPED — no residual work
 
-✅ WORK FINISHED 🎉
+✅ WORK FINISHED
 
 Delete the merged branch feature/old, which is not from this session? (yes/no)
 ```
