@@ -1,5 +1,11 @@
 # Rules for SKILL.md
 
+Contents: S1 The description says what, when and what not · S2 Triggers use the user's words · S3 Language ·
+S4 Load only what a run needs · S5 Explain why, and match the form to the failure · S6 One good example ·
+S7 Repeated, deterministic work goes in a script · S8 No skill for what a tool can enforce · S9 Describe
+choices, not flags · S10 Diagrams only for decisions that are not obvious · S11 Least surprise · S12
+Frontmatter keys fit the channel.
+
 ### S1. The description says what, when and what not
 
 Say what the skill does, when to use it (concrete situations and the words a user would use) and what it
@@ -14,7 +20,7 @@ Differs from skill-creator, whose description tuner writes in the imperative ("U
 leans towards insistent wording and has no "not for" clause. After a tuning run, put the result back in
 the third person, restore the "not for" clause and run the trigger tests once more.
 
-Official source: docs-skills, skill-creator · Checked by: both
+Official source: docs-skills, skill-creator, docs-skill-best-practices · Checked by: both
 
 ### S2. Triggers use the user's words
 
@@ -40,10 +46,10 @@ Checked by: both (the validator warns on likely foreign phrases; the reviewer co
 
 Keep the body under 500 lines. Move detail into reference files one level below the skill, each loaded by
 the step that needs it. Material that applies to one variant only (a backend, a provider, a language) gets
-a file of its own, so a run loads one variant. A reference longer than 300 lines starts with a list of
-its contents.
+a file of its own, so a run loads one variant. A reference longer than 100 lines starts with a list of
+its contents: an agent may preview a file with a partial read (`head -100`) and miss what lies below.
 
-Official source: docs-skills · Checked by: both (the validator checks the line count)
+Official source: docs-skills, docs-skill-best-practices · Checked by: both (the validator checks the line count)
 
 ### S5. Explain why, and match the form to the failure
 
@@ -57,14 +63,19 @@ foresee. Choose the form from the failure you are preventing:
 
 Prohibitions are for the last case only. No capitals for emphasis.
 
-Checked by: reviewer
+Differs from docs-skill-best-practices, which suggests stronger wording ("MUST filter") for a rule the
+agent missed. Current models follow instructions literally and overreact to emphasis; a missed rule gets
+a required slot in the output, or a prohibition with its excuses answered, as above.
+
+Official source: docs-skill-best-practices · Checked by: reviewer
 
 ### S6. One good example
 
 One excellent example teaches more than several average ones. Take it from a different domain than the
-test cases, so the skill is not tuned to its own tests.
+test cases, so the skill is not tuned to its own tests. For an output format, two or three short
+input/output pairs count as one example: together they show the range the format must cover.
 
-Checked by: reviewer
+Official source: docs-skill-best-practices · Checked by: reviewer
 
 ### S7. Repeated, deterministic work goes in a script
 
@@ -79,15 +90,18 @@ costs code, tests and one case per platform, and it fixes a single way of doing 
 fit to the user's request, the context and its memory. Script what must come out the same on every run,
 or what the baseline run (T1) shows the model getting wrong; state the rest in a sentence.
 
-Checked by: both (the validator warns on a bundled script run without an interpreter; the reviewer judges
+Official source: docs-skill-best-practices · Checked by: both (the validator warns on a bundled script run without an interpreter; the reviewer judges
 whether a script earns its place)
 
 ### S8. No skill for what a tool can enforce
 
 What a validator, a linter or a hook can enforce belongs there, not in a skill. Conventions of a single
-project belong in that project's instruction file, not in a skill.
+project that hold in every session belong in that project's instruction file, not in a skill. Knowledge
+of a project that only one task needs (table schemas, an internal API) is the opposite case: the
+instruction file is loaded in every session, so it goes in the references of the skill for that task,
+loaded by the step that needs it (S4).
 
-Checked by: reviewer
+Official source: docs-skill-best-practices · Checked by: reviewer
 
 ### S9. Describe choices, not flags
 

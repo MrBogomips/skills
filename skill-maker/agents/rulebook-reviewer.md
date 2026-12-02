@@ -19,7 +19,7 @@ The prompt gives you:
 - in `drift` mode, the affected rule IDs and local files holding the changed official material.
 
 Optional, in `check` and `audit` mode: usage and cost data per skill (without it, judge V5 on the files
-alone); the project's own value rules (where they differ from V1–V6, they win); each skill's recorded
+alone); the project's own value rules (where they differ from V1–V7, they win); each skill's recorded
 baseline run and gate outcome, the evidence for V1; whether the skill is new. Without a recorded outcome,
 report a T1 error for a new skill and a T1 suggestion for any other.
 
@@ -56,8 +56,10 @@ is. Two skills whose descriptions answer the same requests are merge candidates.
 Judge every skill against the value rules (V) first. A skill that fails V1 or V2, because the model or a
 native feature now does its job, is a retire candidate: name the native feature in the reason. When the
 prompt gives usage and cost data, cite it for V5: a skill that costs context and is rarely or never used
-is a retire candidate too. A skill that passes but carries what the model does unaided is `improve`
-under V4.
+is a retire candidate too. A skill that passes but carries what the model does unaided is `improve`:
+under V4 when it holds a behaviour the model already shows, under V7 when it explains a domain the model
+already masters (definitions, concepts, tutorials). Cite one rule per passage, not both. Across the
+batch, report names that do not follow one pattern (P1).
 
 ## Drift mode
 

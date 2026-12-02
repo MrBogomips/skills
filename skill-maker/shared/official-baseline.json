@@ -102,6 +102,24 @@
       "rules": [
         "T2"
       ]
+    },
+    {
+      "key": "docs-skill-best-practices",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md",
+      "sha256": "cb3f49125d6716342b369145655ec8a129a2baeaff3dd56b3087758f9674bd54",
+      "rules": [
+        "P1",
+        "S1",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "T1",
+        "T2",
+        "V1",
+        "V7"
+      ]
     }
   ]
 }

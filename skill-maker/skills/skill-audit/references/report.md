@@ -21,7 +21,7 @@ Write the report in the user's language. Leave out a section with nothing in it.
 
 Review: independent (rulebook-reviewer, <n> batches) | by the same agent (no subagent tool)
 Usage data: /skill-doctor, <date> | not available (<why>)
-Value gate: <path of the project's gate> | rulebook V1–V6
+Value gate: <path of the project's gate> | rulebook V1–V7
 
 ## Next steps
 

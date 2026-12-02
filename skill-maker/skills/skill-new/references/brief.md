@@ -7,8 +7,10 @@ result; do not tell a tool which of its own files or scripts to use.
 Give, in this order:
 
 1. **The task and who starts it**, in two sentences (step 1).
-2. **What the skill holds**: the list of step 5, one line per failure seen in the baseline, and the
-   sentence "everything else the model already does: leave it out" (V4).
+2. **What the skill holds**: the list of step 5, one line per failure seen in the baseline, each with
+   how tightly it constrains (V7), and the sentences "everything else the model already does: leave it
+   out" (V4) and, when the model masters the domain, "steer and stabilize; do not explain the domain:
+   no definitions, concepts or tutorials" (V7).
 3. **The baseline requests and the criterion**, as the test cases to reuse (step 2).
 4. **The constraints**:
    - Frontmatter: `name` equal to the folder name, in lowercase with hyphens, and `description`; other

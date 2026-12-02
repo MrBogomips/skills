@@ -29,6 +29,7 @@ MAX_SKILL_LINES = 500
 MAX_NAME = 64
 MAX_DESCRIPTION = 1024
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+RESERVED_WORDS = frozenset(["anthropic", "claude"])
 DEV_DIRS = frozenset(["tests", "evals", "scenarios"])
 IGNORED_DIRS = frozenset(["__pycache__", ".git"])
 SCRIPT_EXTENSIONS = (".py", ".sh", ".js", ".mjs", ".rb", ".pl")
@@ -176,6 +177,16 @@ def check_frontmatter(skill_dir: str) -> List[Finding]:
     return found
 
 
+def _reserved_name(path: str, text: str, portable: bool) -> List[Finding]:
+    """Rule P1: `anthropic` and `claude` are reserved words on the Claude platform; Claude Code accepts them."""
+    front = mdparse.split_frontmatter(text)[0] or {}
+    words = set(str(front.get("name", "")).split("-")) & RESERVED_WORDS
+    if not words:
+        return []
+    return [finding("error" if portable else "warning", path, 1, "P1",
+                    "`name` uses the reserved word %s" % ", ".join("`%s`" % w for w in sorted(words)))]
+
+
 def _markdown_files(skill_dir: str) -> List[str]:
     """The skill's README.md and every Markdown file under references/, nested folders included."""
     files = [os.path.join(skill_dir, "README.md")] if os.path.isfile(os.path.join(skill_dir, "README.md")) else []
@@ -192,6 +203,7 @@ def lint_skill(skill_dir: str, portable: bool, public: bool) -> List[Finding]:
     if text is None:
         return [finding("error", skill_file, 1, "P1", "SKILL.md is missing or unreadable")]
     found = _check_keys(skill_file, text, portable)
+    found += _reserved_name(skill_file, text, portable)
     if len(text.splitlines()) > MAX_SKILL_LINES:
         found.append(finding("warning", skill_file, MAX_SKILL_LINES + 1, "S4",
                              "SKILL.md is longer than %d lines: move detail to references" % MAX_SKILL_LINES))
