@@ -53,6 +53,24 @@ class SkillLintTest(unittest.TestCase):
         self.skill(extra="effort: high\n")
         self.assertEqual(self.found(portable=False), [])
 
+    # P1 reserved words in the name
+    def named(self, name):
+        os.rename(self.dir, os.path.join(os.path.dirname(self.dir), name))
+        self.dir = os.path.join(os.path.dirname(self.dir), name)
+        self.write("SKILL.md", "---\nname: %s\ndescription: %s\n---\n\n# X\n\nRun the check.\n" % (name, DESCRIPTION))
+
+    def test_reserved_word_error_in_portable(self):
+        self.named("claude-helper")
+        self.assertEqual(self.found(portable=True), [("error", "P1")])
+
+    def test_reserved_word_warning_in_plugin(self):
+        self.named("tools-for-anthropic")
+        self.assertEqual(self.found(portable=False), [("warning", "P1")])
+
+    def test_reserved_word_only_as_a_whole_word(self):
+        self.named("claudette-notes")
+        self.assertEqual(self.found(portable=True), [])
+
     # S4 size
     def test_long_skill_warns(self):
         self.skill(body="Line.\n" * 501)

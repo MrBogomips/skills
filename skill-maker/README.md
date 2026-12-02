@@ -69,7 +69,7 @@ The rules live in [`shared/rules/`](shared/rules/README.md), grouped by ID: the 
 native features (V), `SKILL.md` and descriptions (S), testing (T), structure and manifests (P), and
 Claude Code agents, hooks and commands (C). Your project's own `AGENTS.md` or `CLAUDE.md` wins over
 the official documentation, and both win over the rulebook. The guidance of the official authoring tools
-is advice: a rule that departs from it says so and why.
+and of the authoring best-practices page is advice: a rule that departs from it says so and why.
 
 ## Recommended tools
 

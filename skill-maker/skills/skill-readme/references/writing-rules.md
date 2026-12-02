@@ -1,5 +1,9 @@
 # Writing a README draft
 
+Contents: Sources, in order of trust · Condense, do not replicate · Plugin README: point to the skills,
+do not document them · Keep what is valid · Why · Use cases · First command · Installation · Voice ·
+Summary and introduction.
+
 Read this before drafting. The structure is in `contract.md`; this file is about the content.
 
 ## Sources, in order of trust

@@ -36,7 +36,7 @@ plugin: say so and stop.
    user's Claude Code, ask the user once to run `/skill-doctor` and share the output (see
    `official-references.md`, Built-in commands); without it, say so in the report. When the project
    keeps its own value rules (a `DESIGN.md` or a section of its instruction files), pass its path to the
-   reviewer: it wins over rules V1–V6.
+   reviewer: it wins over rules V1–V7.
 5. **Review in batches.** Split the skills into batches of about 20 and dispatch the `rulebook-reviewer`
    agent in `audit` mode for each batch, in parallel when the harness allows, with the batch's paths,
    the rulebook path, the path of `official-references.md`, the validator findings and, when they exist,

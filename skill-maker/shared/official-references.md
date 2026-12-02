@@ -15,6 +15,13 @@ facts the scripts rely on. Last checked: 2026-11-26.
 | Audit of instruction files and skills (`/doctor prompt-audit`) | https://code.claude.com/docs/en/memory#audit-your-instruction-files |
 | Portable skill format (any harness) | https://agentskills.io/specification |
 
+The page below is authoring guidance, not a reference: like the official tools, it is advice against
+the rulebook, and a rule that departs from it says so and why.
+
+| Topic | Page |
+|---|---|
+| Skill authoring best practices: conciseness, degrees of freedom, evaluations | https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices |
+
 ## Facts the scripts rely on
 
 **Plugin manifest** (`.claude-plugin/plugin.json`)
@@ -49,8 +56,8 @@ facts the scripts rely on. Last checked: 2026-11-26.
 ## Official tools
 
 Skills and plugins published by Anthropic, or built into Claude Code, are the official tier. Their
-guidance wins over any third-party source. Against the rulebook it is advice: the documentation pages
-above outrank the rules, the tools' own prose and templates do not, and a rule that departs from a tool
+guidance wins over any third-party source. Against the rulebook it is advice: the reference pages above (not the
+authoring guidance page) outrank the rules, the tools' own prose and templates do not, and a rule that departs from a tool
 says so and why (see the precedence in [`rules/README.md`](rules/README.md)). Where one of them already
 does a job, skill-maker hands off to it, with a brief that carries the rules it would otherwise miss,
 and covers only what it leaves out. The skills built into Claude Code are covered through the documentation pages above.

@@ -17,14 +17,19 @@ when the project's instruction files describe the gate or the skill's subject.
 Manual method: fresh agents with the task alone, then with the task and the skill; record the outputs
 side by side.
 
-Differs from skill-creator, whose baseline is an optional comparison made after the draft.
+Differs from skill-creator, whose baseline is an optional comparison made after the draft. Differs from
+docs-skill-best-practices, which asks for at least three distinct evaluations: the baseline repeats the
+same request instead, because a repeated run is what shows instability (V1). Distinct scenarios belong in
+the runs with the skill (T2).
 
-Official source: skill-creator · Checked by: reviewer
+Official source: skill-creator, docs-skill-best-practices · Checked by: reviewer
 
 ### T2. Compare with a baseline
 
 Judge a skill by comparing runs with it against runs without it: no skill for a new skill, the previous
-version for a change. A skill that does not beat its baseline is not finished.
+version for a change. A skill that does not beat its baseline is not finished. Run the comparison on each
+model class the skill is meant for, from its declared minimum (V6) up: on the weakest, check that it
+still steers enough; on the strongest, that it does not over-explain (V7).
 
 When the output is a matter of taste (style, tone, the quality of prose), the comparison is a person's
 judgement of paired outputs, with and without the skill, and not a set of assertions. Whatever can still
@@ -33,7 +38,7 @@ be measured is measured: the structure and the format of the output (rule V1).
 In Claude Code (v2.1.269 or later), `claude plugin eval <plugin> --ablation with-without` runs a plugin's
 eval cases with and without it and reports the difference.
 
-Official source: skill-creator, docs-plugin-evals · Checked by: reviewer
+Official source: skill-creator, docs-plugin-evals, docs-skill-best-practices · Checked by: reviewer
 
 ### T3. Assertions that discriminate
 

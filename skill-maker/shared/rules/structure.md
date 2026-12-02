@@ -3,9 +3,14 @@
 ### P1. The name is the directory
 
 A skill's `name` equals its directory name: lowercase words joined by hyphens, at most 64 characters.
-Tools install a skill under its `name`, so a mismatch gives it two identities.
+Tools install a skill under its `name`, so a mismatch gives it two identities. The words `anthropic`
+and `claude` are reserved on the Claude platform: a portable skill does not use them in its `name`.
+Claude Code accepts them, so a plugin-only skill only gets a warning. Within a collection, names follow
+one pattern (all noun phrases, or all verb forms); the gerund form the official guidance suggests is not
+required.
 
-Official source: agentskills-spec · Checked by: validator
+Official source: agentskills-spec, docs-skill-best-practices · Checked by: both (the validator checks the
+name; the reviewer, in audit mode, the pattern across a collection)
 
 ### P2. Paths stay inside the component
 

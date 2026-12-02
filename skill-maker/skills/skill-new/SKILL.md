@@ -21,7 +21,7 @@ The idea: `$ARGUMENTS`
 ## Files of this plugin
 
 - The rulebook: `${CLAUDE_PLUGIN_ROOT}/shared/rules/` (its `README.md` lists the files by rule ID). The
-  gate is `value.md` (V1–V6); baseline and tests are `testing.md`.
+  gate is `value.md` (V1–V7); baseline and tests are `testing.md`.
 - The official tools and what is lost without them: `${CLAUDE_PLUGIN_ROOT}/shared/official-references.md`.
 
 If `${CLAUDE_PLUGIN_ROOT}` is empty or these files are missing, the skill was installed without its
@@ -58,7 +58,9 @@ plugin: say so and stop.
    Show the runs as a table, then record the outcome where `value.md` says: go and reshape at the top of
    the skill's baseline file, a drop as one line in the register of dropped ideas. After a drop, stop.
 5. **Shape, from the failures only.** List what the skill will hold, one line per failure seen;
-   whatever the runs did well is left out. For a format that drifted, a template in `assets/` comes
+   whatever the runs did well is left out. When no run failed as wrong for lack of knowledge, the model
+   masters the domain: each line steers or stabilizes, and none explains the domain (V7). Set how tightly
+   each line constrains from the failure it answers, as V7 maps them. For a format that drifted, a template in `assets/` comes
    first. A script is added only for what must come out the same on every run and a template does not
    hold, or for deterministic code the runs kept rewriting or got wrong (S7); never for what one
    sentence lets the model do with the harness's tools. Decide who invokes the skill, and its minimum
@@ -75,8 +77,9 @@ plugin: say so and stop.
    When the tool a route needs is not installed, take `references/direct.md`, use the manual methods of
    the T and C rules, and tell the user what is lost (the Recommended tools table).
 7. **Runs with the skill.** Repeat the baseline requests with the skill, against the same criterion,
-   and add the results to the baseline file. A skill that does not beat its baseline is not finished
-   (T2). A discipline skill, one whose rules an agent tends to dodge, is also run under combined
+   and add the results to the baseline file, on each model class the skill is meant for, from its
+   minimum (V6) up: the most capable must not get explanations it does not need (V7). A skill that does
+   not beat its baseline is not finished (T2). A discipline skill, one whose rules an agent tends to dodge, is also run under combined
    pressures (time, work already done, an authority asking to skip the rule): record the agent's
    excuses word for word and answer each one in the skill (T5).
 8. **Close.** Run `skill-maker:skill-check` on the result and apply what the user approves. Then the

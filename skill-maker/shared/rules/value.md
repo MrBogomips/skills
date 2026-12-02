@@ -1,5 +1,8 @@
 # Rules for the value of a skill
 
+Contents: V1 Not native · V2 Durable value · V3 On top of native, not beside it · V4 Thin · V5 Revisited ·
+V6 Minimum model and effort are declared · V7 Steer, don't teach.
+
 Whether a skill should exist at all. A skill competes with frontier models and harnesses that improve on
 their own: one that copies a capability they already have costs context and maintenance and is quietly
 overtaken. A skill therefore distils a method, a process, a discipline or an integration of tools the
@@ -44,7 +47,7 @@ after reading the results bends to the verdict one hoped for. The default outcom
 Differs from skill-creator, which drafts first, compares with a baseline afterwards and makes testing
 optional: it helps write a skill and never asks whether the skill should exist.
 
-Official source: skill-creator · Checked by: reviewer
+Official source: skill-creator, docs-skill-best-practices · Checked by: reviewer
 
 ### V2. Durable value
 
@@ -65,6 +68,8 @@ Checked by: reviewer
 
 The skill holds only what the baseline lacks; whatever the model does unaided is cut. A difference that
 a request of five to seven meaningful words already conveys needs no skill.
+
+V4 is about which behaviour belongs in the skill; V7 is about what kind of text carries it.
 
 A longer request is the exception: a **shortcut skill** stands for the ten or twenty words a user would
 otherwise type every time (a report format, a structure of questions, labels, limits). It is invoked by
@@ -96,3 +101,31 @@ below the minimum. Claude Code's `model` key does not declare a minimum: it swit
 invocation, and other harnesses ignore it.
 
 Checked by: reviewer
+
+### V7. Steer, don't teach
+
+When the model already masters the skill's domain, the skill steers and stabilizes its behaviour; it
+does not teach the domain. Definitions, explanations of concepts, tutorials and the general good
+practice of the field are what the model would write itself if asked: they cost context on every run and
+change nothing. The skill holds what makes runs agree: the decisions and the criteria for them, the
+order of the steps, the constraints and limits, the format of the output, the checks before the end,
+and the triggers. The reasons rule S5 asks for stay: they explain an instruction, not the domain.
+
+The domain is mastered when the baseline (rule V1) fails only as unstable, unstable format or costly,
+never as wrong for lack of knowledge. Without a baseline, ask of each passage: would a frontier model
+write this, unprompted, if asked to explain the subject? If so, cut it. Knowledge the model lacks (the
+user's own tools, a project's schemas, an API newer than its training) may stay, in a reference loaded
+by the step that needs it (S4, S8).
+
+How tightly to steer follows the failure the baseline showed, and the form of each instruction follows
+rule S5:
+
+- unstable outcome, or a wrong choice among valid ones: decision rules and one default with its
+  exception (high or medium freedom);
+- unstable format: a template, or a few short input/output pairs (medium freedom);
+- costly or fragile sequence: a script, or exact steps in a fixed order (low freedom).
+
+On the most capable model the skill runs on, the test is whether it over-explains; on the least capable
+(V6), whether it still steers enough.
+
+Official source: docs-skill-best-practices · Checked by: reviewer

@@ -1,5 +1,8 @@
 # README contract
 
+Contents: Every README · Why · Plugin profile · Skill profile · Size · Use cases · Words and facts ·
+Extraction.
+
 One `README.md` at the root of every plugin and one next to every distributed `SKILL.md`. When the
 plugin root is a repository that also hosts other plugins, its root README is the repository's page
 and the plugin README is `skills/README.md`. The README
