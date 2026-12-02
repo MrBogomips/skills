@@ -1,5 +1,9 @@
 # Rules for testing a skill
 
+Contents: T1 Baseline first · T2 Compare with a baseline · T3 Assertions that discriminate · T4 Trigger
+tests · T5 Pressure for discipline skills · T6 Small wording tests · T7 Test material stays outside the
+skill · T8 Findings cite their evidence · T9 Watch how real runs use the skill.
+
 When skill-creator is installed, use it to run evals and tune descriptions (T2, T4). Without it, follow
 the manual method each rule gives.
 
@@ -91,3 +95,20 @@ Official source: skill-creator · Checked by: validator (see P6)
 Every finding about a skill cites `path:line`. A finding without a citation is dropped.
 
 Checked by: reviewer
+
+### T9. Watch how real runs use the skill
+
+Tests show what a skill does with the requests you wrote; real use shows how agents move through its
+files. After a release, read the transcripts of a few real runs and look at which files the agent opens
+and in what order:
+
+- a bundled file no run opens: its pointer is missing or unclear, or the file is not needed;
+- a reference every run opens: it may belong in `SKILL.md`;
+- files opened in an unexpected order, or a pointer the agent does not follow: the structure or the
+  pointer needs work.
+
+Change the skill on what the runs show, not on guesses. A file that no step points to is already an S4
+finding, without any run. In Claude Code, `/skill-doctor` gives how often each skill is used (V5).
+
+Official source: docs-skill-best-practices · Checked by: reviewer (only from transcripts or usage data
+given in the prompt)

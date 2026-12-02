@@ -19,7 +19,7 @@ The prompt gives you:
 - in `drift` mode, the affected rule IDs and local files holding the changed official material.
 
 Optional, in `check` and `audit` mode: usage and cost data per skill (without it, judge V5 on the files
-alone); the project's own value rules (where they differ from V1–V7, they win); each skill's recorded
+alone); transcripts of real runs, or which files they opened (without them, T9 is out of scope); the project's own value rules (where they differ from V1–V7, they win); each skill's recorded
 baseline run and gate outcome, the evidence for V1; whether the skill is new. Without a recorded outcome,
 report a T1 error for a new skill and a T1 suggestion for any other.
 

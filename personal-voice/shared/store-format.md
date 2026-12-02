@@ -1,5 +1,8 @@
 # Voice store format
 
+Contents: Stores · Layout · Naming and language · Files · Rule entries · Observation entries ·
+Routing · Limits.
+
 The single definition of where the voice profile lives, what each file holds,
 how entries are written, and where each observation or rule goes. The voice-write,
 voice-learn and voice-maintain skills all follow this file.

@@ -7,8 +7,8 @@ cite, a reason, and a line that says who checks it: the validator (`scripts/vali
 | File | IDs | Covers |
 |---|---|---|
 | [value.md](value.md) | V1–V7 | Whether a skill should exist: value over native features, thinness, retirement, minimum model, steering instead of teaching |
-| [skill-md.md](skill-md.md) | S1–S12 | `SKILL.md`, descriptions, language, wording, scripts, frontmatter |
-| [testing.md](testing.md) | T1–T8 | Testing a skill before and after writing it |
+| [skill-md.md](skill-md.md) | S1–S15 | `SKILL.md`, descriptions, language, wording, terminology, dates, check loops, scripts, frontmatter |
+| [testing.md](testing.md) | T1–T9 | Testing a skill before and after writing it, and watching real runs |
 | [structure.md](structure.md) | P1–P6 | Names, paths, placeholders, manifests, files that must not ship |
 | [claude-code.md](claude-code.md) | C1–C8 | Agents, hooks and commands (Claude Code only) |
 

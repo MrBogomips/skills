@@ -22,7 +22,9 @@ Give, in this order:
    - Language: English for a public skill; for a custom one, the language of the project's instruction
      file (S3).
    - Body: under 500 lines, and as short as the list in point 2 allows; reasons instead of capitals;
-     one worked example at most, from a different domain than the test cases (S4, S5, S6).
+     one worked example at most, from a different domain than the test cases (S4, S5, S6). One term
+     for each thing (S14); the current way of doing the task, never a branch on a date (S13); a check,
+     fix and re-check loop for output that is costly to get wrong (S15).
    - Scripts: none, unless step 5 named one. A script is called through its interpreter with a path
      relative to the skill folder (S7).
    - Test material: outside the skill folder (T7).

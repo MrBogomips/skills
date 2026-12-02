@@ -63,8 +63,9 @@ plugin: say so and stop.
    each line constrains from the failure it answers, as V7 maps them. For a format that drifted, a template in `assets/` comes
    first. A script is added only for what must come out the same on every run and a template does not
    hold, or for deterministic code the runs kept rewriting or got wrong (S7); never for what one
-   sentence lets the model do with the harness's tools. Decide who invokes the skill, and its minimum
-   model when the runs differ by model (V6).
+   sentence lets the model do with the harness's tools. When a mistake in the output is costly or hard
+   to undo, the steps check it, fix and check again before going on (S15). Decide who invokes the skill,
+   and its minimum model when the runs differ by model (V6).
 6. **Route.** Write the brief (`references/brief.md`), then read the file of each route taken, and no
    other.
 
@@ -83,7 +84,8 @@ plugin: say so and stop.
    pressures (time, work already done, an authority asking to skip the rule): record the agent's
    excuses word for word and answer each one in the skill (T5).
 8. **Close.** Run `skill-maker:skill-check` on the result and apply what the user approves. Then the
-   README (`skill-maker:skill-readme`) and the project's own steps for a new skill.
+   README (`skill-maker:skill-readme`) and the project's own steps for a new skill. Tell the user to read
+   a few real runs after release and see which files the agent opens (T9).
 
 ## The gate is not skipped
 

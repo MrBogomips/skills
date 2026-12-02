@@ -27,7 +27,7 @@ prose or an ImageMagick drawing, and `codex exec` cannot write to a chosen path.
   Google/Gemini key.
 - If codex is missing, not logged in or out of quota, report the error and **ask** whether to use the `api`
   backend, saying it bills their key. Run it only on a yes. Never use the OpenAI SDK or `OPENAI_API_KEY`.
-- Do not loop or ask for extra variants "to be safe", on either backend.
+- Do not loop or ask for extra takes "to be safe", on either backend.
 
 ## Usage
 

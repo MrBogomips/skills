@@ -1,5 +1,7 @@
 # Editorial review guide
 
+Contents: Core rules · LLM tells · Workflow · Profiles · Profile inference · House rules.
+
 This file is the system instruction that the script in `scripts/` sends to Gemini. The script sends
 `## Core rules`, `## LLM tells` and `## Workflow`, then either the single `### <profile>` that was asked for or,
 with the profile left to inference, every profile plus `## Profile inference`. It then adds the notes for the

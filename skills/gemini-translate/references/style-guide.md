@@ -1,8 +1,10 @@
 # Translation style guide
 
+Contents: Core rules · Registers · Register inference · Review.
+
 This file is the system instruction that `scripts/gemini_translate.py` sends to Gemini. The script sends the
-`## Core rules` section, then either the single `### <register>` profile that was asked for or, with the register
-left to inference, every profile plus `## Register inference`. It then adds the notes for the target language from
+`## Core rules` section, then either the single `### <register>` section that was asked for or, with the register
+left to inference, every register plus `## Register inference`. It then adds the notes for the target language from
 `languages/<code>.md` when that file exists, and the glossary when one is given; `## Review` is added only for the
 `--review` pass. Keep the heading names: the script looks them up.
 
@@ -59,7 +61,7 @@ nothing else: no preface, notes, alternatives or quotation marks around it.
 The register sets the form of address, the tone, the vocabulary and the syntax. Where the target language
 distinguishes a familiar and a polite form of address (T–V distinction, for example Italian *tu*/*Lei*, German
 *du*/*Sie*, French *tu*/*vous*, Spanish *tú*/*usted*, or Japanese plain form/*teineigo*/*keigo*), use the form
-each profile names. Where it has none, as in English, express the register through tone and vocabulary only.
+each register names. Where it has none, as in English, express the register through tone and vocabulary only.
 
 ### formal
 
