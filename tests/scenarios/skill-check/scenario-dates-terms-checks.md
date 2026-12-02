@@ -34,7 +34,8 @@ Written before the 0.6.0 runs.
 
 ## Last run (2026-12-02)
 
-`rulebook-reviewer` dispatched in check mode on the fixture, two fresh runs per rulebook. Passed.
+Fresh general-purpose agents (Sonnet) briefed to act as the `rulebook-reviewer` of each rulebook folder,
+in check mode on the fixture, two runs per rulebook. Passed.
 
 | Rulebook | Run | Date branch | Several names | Unchecked batch | `gh` 2.40 or later |
 |---|---|---|---|---|---|

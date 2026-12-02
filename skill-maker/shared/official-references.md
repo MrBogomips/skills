@@ -1,5 +1,8 @@
 # Official references
 
+Contents: the reference pages and the authoring guidance page · Facts the scripts rely on · Official
+tools · Where this plugin is stricter.
+
 The rules this plugin checks come from the pages below. Read the page, not this summary, before
 writing or changing a manifest or a frontmatter: the pages change, this file is a pointer with the
 facts the scripts rely on. Last checked: 2026-11-26.
