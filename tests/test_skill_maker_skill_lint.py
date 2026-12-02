@@ -71,6 +71,23 @@ class SkillLintTest(unittest.TestCase):
         self.named("claudette-notes")
         self.assertEqual(self.found(portable=True), [])
 
+    # S4 contents list in long references
+    def test_long_reference_without_contents_warns(self):
+        self.write("references/guide.md", "# Guide\n\n" + "A line.\n" * 101)
+        self.assertEqual(self.found(), [("warning", "S4")])
+
+    def test_long_reference_with_contents_line(self):
+        self.write("references/guide.md", "# Guide\n\nContents: One \u00b7 Two.\n\n" + "A line.\n" * 101)
+        self.assertEqual(self.found(), [])
+
+    def test_long_reference_with_contents_heading(self):
+        self.write("references/guide.md", "# Guide\n\n## Contents\n\n- One\n\n" + "A line.\n" * 101)
+        self.assertEqual(self.found(), [])
+
+    def test_short_reference_needs_no_contents(self):
+        self.write("references/guide.md", "# Guide\n\n" + "A line.\n" * 90)
+        self.assertEqual(self.found(), [])
+
     # S4 size
     def test_long_skill_warns(self):
         self.skill(body="Line.\n" * 501)

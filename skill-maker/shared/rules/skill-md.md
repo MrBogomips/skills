@@ -4,7 +4,8 @@ Contents: S1 The description says what, when and what not · S2 Triggers use the
 S4 Load only what a run needs · S5 Explain why, and match the form to the failure · S6 One good example ·
 S7 Repeated, deterministic work goes in a script · S8 No skill for what a tool can enforce · S9 Describe
 choices, not flags · S10 Diagrams only for decisions that are not obvious · S11 Least surprise · S12
-Frontmatter keys fit the channel.
+Frontmatter keys fit the channel · S13 No instructions that expire on a date · S14 One term for each thing ·
+S15 Quality-critical output goes through a check loop.
 
 ### S1. The description says what, when and what not
 
@@ -49,7 +50,7 @@ the step that needs it. Material that applies to one variant only (a backend, a 
 a file of its own, so a run loads one variant. A reference longer than 100 lines starts with a list of
 its contents: an agent may preview a file with a partial read (`head -100`) and miss what lies below.
 
-Official source: docs-skills, docs-skill-best-practices · Checked by: both (the validator checks the line count)
+Official source: docs-skills, docs-skill-best-practices · Checked by: both (the validator checks the line count and the contents list)
 
 ### S5. Explain why, and match the form to the failure
 
@@ -134,3 +135,34 @@ Differs from plugin-dev, whose skill template carries a `version` key and a titl
 skill-creator, whose `quick_validate.py` rejects the Claude Code keys: neither is the check here.
 
 Official source: docs-skills, agentskills-spec, plugin-dev, skill-creator · Checked by: validator
+
+### S13. No instructions that expire on a date
+
+Write the current way of doing the task, not a branch on today's date ("before March 2026, use the old
+labels"): the date passes, the branch stays, and every run pays for it. When the skill must still handle
+an older state, say how to recognise it (what the tool or the files show) and put it in an "Old patterns"
+section at the end, or in a reference loaded only when that state is found (S4). A minimum version the
+skill needs ("`gh` 2.40 or later") is not a date: it stays true.
+
+Official source: docs-skill-best-practices · Checked by: reviewer
+
+### S14. One term for each thing
+
+Call each thing by one name across the description, `SKILL.md` and its references: "ticket" everywhere,
+not "ticket", "item", "record" and "entry" in turn. A model reads a new word as a new thing, and a rule
+stated for one name may not be applied to the others. When the user's world has two names for it (a
+ticket is a GitHub issue), say so once and keep one.
+
+Official source: docs-skill-best-practices · Checked by: reviewer
+
+### S15. Quality-critical output goes through a check loop
+
+When a mistake in the output is costly or hard to undo (a batch of edits, a destructive change, a file
+another tool must parse, text that goes out under the user's name), the steps run a check, fix what it
+reports and check again, and go on only when it passes. The check is a script when the result can be
+checked mechanically (S7) and a checklist in a reference when it cannot. For a batch or a destructive
+change, check the plan before applying it: write the planned changes to a file, check that file, then
+apply. A check script prints what is wrong and where, so the next fix is obvious. A check with no
+loop, or a script no step runs, prevents nothing.
+
+Official source: docs-skill-best-practices · Checked by: reviewer

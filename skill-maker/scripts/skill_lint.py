@@ -26,6 +26,8 @@ CLAUDE_CODE_KEYS: FrozenSet[str] = frozenset(
     ["when_to_use", "argument-hint", "arguments", "disable-model-invocation", "user-invocable",
      "disallowed-tools", "model", "effort", "context", "agent", "background", "hooks", "paths", "shell"])
 MAX_SKILL_LINES = 500
+CONTENTS_FROM_LINES = 100
+CONTENTS_WITHIN = 15
 MAX_NAME = 64
 MAX_DESCRIPTION = 1024
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -37,6 +39,7 @@ RUN_VERBS = r"(?:run|re-run|rerun|execute|call|invoke)"
 _PLACEHOLDER = re.compile(r"\b(?:TODO|TBD|FIXME)\b|\{\{[^}]*\}\}|<(?:placeholder|insert[^>]*)>")
 _INLINE_CODE = re.compile(r"`+[^`]*`+")
 _KEY_LINE = re.compile(r"^([A-Za-z_][A-Za-z0-9_.-]*):")
+_CONTENTS = re.compile(r"^(?:#+\s*|\*\*)?(?:table of )?contents\b", re.IGNORECASE)
 
 
 def _read(path: str) -> Optional[str]:
@@ -196,6 +199,18 @@ def _markdown_files(skill_dir: str) -> List[str]:
     return files
 
 
+def _reference_contents(path: str, text: str) -> List[Finding]:
+    """Rule S4: a reference longer than 100 lines lists its contents near the top (partial reads see only the start)."""
+    lines = text.splitlines()
+    if len(lines) <= CONTENTS_FROM_LINES:
+        return []
+    if any(_CONTENTS.match(line.strip()) for line in lines[:CONTENTS_WITHIN]):
+        return []
+    return [finding("warning", path, 1, "S4",
+                    "has %d lines and no contents list at the top: an agent that reads only the first %d lines "
+                    "misses the rest" % (len(lines), CONTENTS_FROM_LINES))]
+
+
 def lint_skill(skill_dir: str, portable: bool, public: bool) -> List[Finding]:
     """Return the rulebook findings for the skill directory (its SKILL.md and references)."""
     skill_file = os.path.join(skill_dir, "SKILL.md")
@@ -211,7 +226,10 @@ def lint_skill(skill_dir: str, portable: bool, public: bool) -> List[Finding]:
     patterns = _script_patterns(_bundled_scripts(skill_dir))
     found += _check_markdown(skill_file, text, patterns, public)
     for path in _markdown_files(skill_dir):
-        found += _check_markdown(path, _read(path) or "", patterns, public)
+        reference = _read(path) or ""
+        found += _check_markdown(path, reference, patterns, public)
+        if os.path.basename(path) != "README.md":
+            found += _reference_contents(path, reference)
     return found
 
 

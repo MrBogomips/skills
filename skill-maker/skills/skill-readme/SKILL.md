@@ -123,7 +123,8 @@ Only when the user asks, after they have read the draft and the notes.
    nothing and the README has no version scheme, ask the user how they want existing documents updated
    before touching one.
 2. Show the difference between the existing README and the draft, then copy the draft in place.
-3. Run the final validation from the plugin root and report its output as it is:
+3. Run the final validation from the plugin root. When it reports an error in the README, fix it (or
+   put the previous README back) and run it again; then report its output as it is:
 
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate.py" <plugin root>

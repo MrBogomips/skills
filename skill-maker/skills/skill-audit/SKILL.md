@@ -40,7 +40,7 @@ plugin: say so and stop.
 5. **Review in batches.** Split the skills into batches of about 20 and dispatch the `rulebook-reviewer`
    agent in `audit` mode for each batch, in parallel when the harness allows, with the batch's paths,
    the rulebook path, the path of `official-references.md`, the validator findings and, when they exist,
-   the usage data, the project's value gate and each skill's recorded baseline run. Without a subagent tool, judge the batches yourself and say so in the report.
+   the usage data, the project's own value rules and each skill's recorded baseline run. Without a subagent tool, judge the batches yourself and say so in the report.
 6. **Overlaps.** Compare the descriptions across batches: two skills that answer the same requests are
    merge candidates, even when they sit in different batches.
 7. **Report**, in the format of `references/report.md`. When skill-creator or plugin-dev is missing

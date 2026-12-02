@@ -35,7 +35,7 @@ work; never change a rule.
   Never create a store in a subdirectory of the repository.
 - **Format and routing**: `${CLAUDE_PLUGIN_ROOT}/shared/store-format.md`.
   Read it before your first recording in the session.
-- **Project-store setup**: `${CLAUDE_PLUGIN_ROOT}/shared/project-store-init.md`.
+- **Project store initialization**: `${CLAUDE_PLUGIN_ROOT}/shared/project-store-init.md`.
   Read it only when a project store has to be created.
 
 If the global store path above is empty or still contains the text
@@ -45,7 +45,7 @@ If the global store path above is empty or still contains the text
 Use the Glob, Read, Write and Edit tools on store files, not shell commands:
 the allow rules the plugin documents cover those tools, so recording raises
 no permission prompt. The one command this skill runs is `git rev-parse`
-(the project root, and the exclude file at project-store setup), which it
+(the project root, and the exclude file at project store initialization), which it
 pre-approves.
 
 ## Workflow

@@ -33,7 +33,7 @@ current — changing only what the author approves, item by item.
   same root.
 - **Format and routing**: `${CLAUDE_PLUGIN_ROOT}/shared/store-format.md`. Read
   it first.
-- **Project-store setup**: `${CLAUDE_PLUGIN_ROOT}/shared/project-store-init.md`.
+- **Project store initialization**: `${CLAUDE_PLUGIN_ROOT}/shared/project-store-init.md`.
   Read it only when a project store has to be created or switched between
   personal and versioned.
 

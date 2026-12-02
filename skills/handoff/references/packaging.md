@@ -1,5 +1,7 @@
 # Packaging
 
+Contents: Remote and base · Patch · Zip · Clipboard.
+
 These commands leave the user's staged content, working tree and branches unchanged. `git fetch` updates only
 remote-tracking refs, and `GIT_OPTIONAL_LOCKS=0` keeps `git status` from taking the index lock while another
 session or an IDE uses the repository.

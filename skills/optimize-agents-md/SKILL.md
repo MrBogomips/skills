@@ -92,6 +92,9 @@ optimize-agents-md [--check] [--threshold N] [path]
    - Re-run `bash scripts/inventory.sh`: the "after" numbers match the projection, no new `warn:` line.
    - Classify the new files again as in step 3: nothing new to propose.
 
+   When a check fails, fix the change it points to (or put the lost line back) and run step 7 again;
+   report only when every check passes.
+
 ## Red flags
 
 | Thought | Instead |
