@@ -45,6 +45,7 @@ A skill in `skills/` has to work in every harness the `skills` CLI targets, not 
 - **Baseline first** (rules V1 and T1): before writing a skill, its task is run on fresh agents without it, and the outcome and the failures are recorded in `tests/scenarios/<skill>/baseline.md`. Required for every new skill: `tests/validate.sh` fails without a recorded outcome. A dropped idea gets one line in `tests/scenarios/dropped.md`.
 - **Version**: every pull request that changes what a skill does bumps `version` in `.claude-plugin/plugin.json`, once per pull request: patch for a fix, minor for a new skill or a compatible extension, major when a skill is renamed or removed or its behavior changes incompatibly. Claude Code updates installed plugins only when the version changes.
 - **Backends, not copies**: two skills that would differ only in how they reach a model or tool (an API, a local CLI) are one skill with backends and a setting, not copies: a skill cannot share files with another.
+- **Harness backends**: a skill that drives agy, Claude Code or codex follows [`DESIGN.md`](DESIGN.md), *Skills that drive an agent harness* (persona prompt, isolation, persona marker, recursion guard).
 - **Rename or remove**: change the directory and the frontmatter `name` together. In Claude Code the invocation changes with it (`/skills:<old>` stops working); `skills` CLI installs keep the old name until removed.
 
 ## Plugins
