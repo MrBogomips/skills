@@ -6,7 +6,7 @@ summary: Keeps a profile of how you write, learns it from your revisions and you
 
 `personal-voice` keeps a profile of how you write, builds it from your draft revisions and your
 own texts, and applies it when Claude writes documents, emails and messages for you. It works in
-any language, and the profile changes only with your approval.
+any language, and its rules change only with your approval.
 
 ## Why
 
@@ -14,8 +14,9 @@ Assistant-written text often sounds impersonal next to your own writing: it carr
 misses your tone, vocabulary and recurring expressions. You end up fixing drafts by hand every
 time, and nothing learns from those revisions.
 
-- The plugin records your revisions while you work, without asking questions.
-- An observation becomes a rule only after it appears in two independent texts and you approve it.
+- The plugin records your revisions while you work, without asking before each recording.
+- An observation becomes a rule only with your approval: it is proposed once it appears in two
+  independent texts, or earlier if you ask.
 - The profile is stored as Markdown files in a directory you choose, so you can read and edit them
   yourself.
 - Client and project terms stay in a project store, separate from your personal profile.
@@ -37,8 +38,8 @@ claude plugin marketplace add MrBogomips/claude-plugins
 claude plugin install personal-voice@mrbogomips
 ```
 
-The skills do not work standalone; install the plugin as a whole. They share the store format in
-`shared/store-format.md` and read the global store location from the plugin's `store_dir` setting.
+**Standalone skills: no, plugin only.** Install the plugin as a whole. The skills share the
+store format in `shared/store-format.md` and read the global store location from the plugin's `store_dir` setting.
 If you install them individually (for example, with `npx skills add`), they find neither, and
 `voice-learn` and `voice-maintain` write nothing.
 
@@ -48,20 +49,22 @@ installations cannot move between marketplaces. Your voice store remains untouch
 
 ## Quick start
 
-Set the voice store directory when Claude Code prompts you for it, then give Claude a few texts
-you wrote yourself:
+Set the voice store directory when Claude Code prompts you for it, and add the allow rules in
+[Permissions](#permissions), or every write to the global store asks for permission. Then give
+Claude a few texts you wrote yourself:
 
 ```text
 Here are three emails I wrote to clients myself, no AI involved. Learn my style from them.
 ```
 
-`voice-learn` replies with a single line reporting how many observations it recorded and where.
+`voice-learn` replies with a single line reporting the observations and excerpts it recorded and
+where.
 
 ## Configuration
 
 `store_dir` (**Voice store directory**, required, no default): the directory that holds your global
-profile. Claude Code prompts you for it when you enable the plugin, and you can change it later in
-`/config`. Pick a location you back up; uninstalling the plugin never deletes it.
+profile. Claude Code prompts you for it when you enable the plugin, keeps it in your user settings,
+and you can change it later in `/config`. Pick a location you back up; uninstalling the plugin never deletes it.
 
 Until `store_dir` is set, the skills explain how to configure it and write nothing to the profile.
 

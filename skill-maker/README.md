@@ -6,8 +6,8 @@ summary: Claude Code plugin that decides by trial whether a new skill should exi
 
 A Claude Code plugin for creating and publishing skills and plugins that hold up. It decides by trial
 whether a new skill should exist, checks a skill or plugin against an authoring rulebook, audits a
-collection, and checks or drafts public READMEs. Every verdict comes with its evidence, and your files
-change only when you approve.
+collection, and checks or drafts public READMEs. Every verdict comes with its evidence, and no existing
+skill or README changes until you approve.
 
 ## Why
 

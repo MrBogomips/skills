@@ -30,7 +30,7 @@ The edits you make to a draft show your voice better than any description, yet t
 
 **Action:** Reply: "Don't write 'moreover', I never use it."
 
-**Result:** The corrected text, followed by a single line naming the new observation and its target profile file.
+**Result:** A single line naming the new observation and its target profile file, followed by the corrected text.
 
 ### Learn from a file you edited
 
@@ -50,20 +50,20 @@ After recording, you see a single line:
 Voice profile: recorded 2 observations — global › languages/en.md (new), project › glossary.md (+1 evidence).
 ```
 
-When enough observations are pending, a second line suggests running [`voice-maintain`](../voice-maintain/README.md). When you close the session, `voice-learn` records any revision it missed and prints a recap of at most two lines.
+When enough observations are pending, or the last maintenance is old, a second line suggests running [`voice-maintain`](../voice-maintain/README.md). When you say you are done for the session, and a personal-voice skill was used in it, `voice-learn` records any revision it missed, prints a recap of at most two lines, and offers maintenance when it is due.
 
 The first time a project-specific term comes up, the skill offers to create a project store and explains what keeping it personal or versioning it entails.
 
 ## Inputs and outputs
 
 - **Needs:** For a revision, both the draft and your version (with the draft from this session, or both versions provided by you). For your own texts, material you wrote without AI.
-- **Leaves:** Observations in `observations.md` (in the global store or in the project's `.personal-voice/`), excerpts of your own texts under `exemplars/` in the global store, and a new `.personal-voice/` folder created only after you confirm.
+- **Leaves:** Observations in `observations.md` (in the global store or in the project's `.personal-voice/`), excerpts of your own texts under `exemplars/` in the global store, and a new `.personal-voice/` folder created only after you confirm. A personal project store in a git repository also adds a `.personal-voice/` line to the repository's exclude file, an edit that asks for permission.
 
 These files are described in [the store format](../../shared/store-format.md).
 
 ## Requirements
 
-The `personal-voice` plugin with `store_dir` configured. Until `store_dir` is set, `voice-learn` explains how to configure it and writes nothing.
+The `personal-voice` plugin with [`store_dir`](../../README.md#configuration) configured. Until `store_dir` is set, `voice-learn` explains how to configure it and writes nothing.
 
 ## Limitations
 

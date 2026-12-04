@@ -8,7 +8,7 @@ summary: Prints the live status of several pull requests at once, one line each 
 
 ## Why
 
-Work that spans several pull requests, often in several repositories, needs a status list you can read at a glance. An agent asked in a few words answers with a different table each time and reports what it remembers or what one field suggests: it shows raw merge states and leaves you to work out which pull request needs you. The rules are easy to get wrong: a bot's review is not a review, and a re-run check leaves its old failure behind. `pr-status` always reads GitHub again, applies the same rules through a tested script and prints the same list.
+Work that spans several pull requests, often in several repositories, needs a status list you can read at a glance. An agent asked in a few words can read every pull request correctly and still answer with a different table each time: it shows raw merge states and leaves you to work out which pull request needs you. The rules are easy to get wrong: a bot's review is not a review, and a re-run check leaves its old failure behind. `pr-status` always reads GitHub again, applies the same rules through a tested script and prints the same list.
 
 ## Installation
 
@@ -20,7 +20,7 @@ This installs the same skill included in the `skills` plugin, under the name `pr
 
 ## Usage
 
-Invoke `/pr-status` (`/skills:pr-status` with the plugin in Claude Code), with or without references:
+Invoke `/pr-status` or `$pr-status` (`/skills:pr-status` with the plugin in Claude Code), with or without references:
 
 ```
 /pr-status acme/design#78 acme/app#421 https://github.com/acme/app/pull/430

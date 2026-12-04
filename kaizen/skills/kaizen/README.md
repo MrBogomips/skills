@@ -13,8 +13,8 @@ them, and proposes small edits to the project's own files. It applies only the i
 When a `CLAUDE.md` line names the wrong command, a skill points to a missing folder, or two rules
 conflict, the session pays for it in errors and rework. `kaizen` examines only what happened in the
 current session, so every proposal cites an incident; if there is nothing to fix, it stops with
-"nothing to review". A separate read-only reviewer checks proposed instruction text before you see
-it. For assets the project does not own, such as a plugin or your user configuration, it gives
+"nothing to review". With the plugin, a separate read-only reviewer checks proposed instruction text
+before you see it. For assets the project does not own, such as a plugin or your user configuration, it gives
 advice and identifies the owner. No files change until you name the items to apply.
 
 ## Installation

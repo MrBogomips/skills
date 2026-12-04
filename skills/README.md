@@ -26,7 +26,7 @@ They follow the [Agent Skills](https://agentskills.io) format and do not depend 
 | [`gemini-web-research`](gemini-web-research/README.md) | Delegates web research to parallel Gemini workers and checks every claim against the pages they read. |
 | [`image-gen`](image-gen/README.md) | Generates or edits images through the `codex` CLI (Codex login quota) or, on request, the Google Gemini API with your own key. |
 | [`gemini-translate`](gemini-translate/README.md) | Translates text and files into any language and register with Google Gemini, keeping code and placeholders intact. |
-| [`editorial-review`](editorial-review/README.md) | Has a text revised by a second editor, another model started as an editor through agy, Claude Code or codex, fitted to purpose, domain, audience and language and to your project's writing rules. |
+| [`editorial-review`](editorial-review/README.md) | Has a text revised by a second editor, another model started as an editor through agy, Claude Code or codex, following your project's writing rules. |
 
 ## Installation
 

@@ -29,7 +29,7 @@ python3 scripts/image_gen.py -p "a lone red bicycle against a wet stone wall at 
 python3 scripts/image_gen.py --backend api -p "a lone red bicycle at dusk" -o bike.png
 ```
 
-Each command saves `bike.png` and prints the path. Pass `--print-prompt` to see what would be sent without spending anything. See [SKILL.md](SKILL.md) for aspect ratio, reference images, edits, multiple takes, exact pixel size and model selection.
+Each command saves `bike.png` and prints the path. Pass `--print-prompt` to see what would be sent without spending anything. Aspect ratio, reference images, edits, multiple takes, exact pixel size and every other option are in [Options](#options).
 
 ## Inputs and outputs
 
@@ -40,8 +40,17 @@ Each command saves `bike.png` and prints the path. Pass `--print-prompt` to see 
 ## Requirements
 
 - Python 3.9 or later, standard library only. Pillow is required only for `--fit`.
-- Codex backend (default): the `codex` CLI on `PATH`, logged in via `codex login`. Set `CODEX_BIN` to use a different binary.
-- API backend: network access and a Gemini API key in `GEMINI_API_KEY` or `GOOGLE_API_KEY`, usually on a Google project with billing enabled. The default model is `gemini-nano-banana-2.1`; pass `--model <id>` or set `GOOGLE_IMAGE_MODEL` to choose another.
+- Codex backend (default): the `codex` CLI on `PATH`, logged in via `codex login`.
+- API backend: network access and a Gemini API key in `GEMINI_API_KEY` or `GOOGLE_API_KEY` (read in that order), usually on a Google project with billing enabled.
+
+## Configuration
+
+Two environment variables persist between runs:
+
+| Variable | Default | What it changes |
+|---|---|---|
+| `CODEX_BIN` | `codex` | The codex binary the Codex backend runs. |
+| `GOOGLE_IMAGE_MODEL` | `gemini-nano-banana-2.1` | The Gemini image model of the API backend; `--model <id>` overrides it for one run. |
 
 ## Limitations
 
@@ -50,3 +59,22 @@ Each command saves `bike.png` and prints the path. Pass `--print-prompt` to see 
 - With Codex, `--aspect` is only a hint; the API rejects ratios its model lacks. Only `--fit` guarantees the exact size, by padding or cropping.
 - With the API, every take is a separate billed call (`-n 3` is three calls, at most 8). With Codex, the model may return fewer takes than requested.
 - Models sometimes get text, counts or requested details wrong. Check the result.
+
+## Options
+
+Options of `scripts/image_gen.py`:
+
+| Option | Default | What it does |
+|---|---|---|
+| `-p <prompt>`, `--prompt-file <file>` | required, one of the two | What to generate, or the change to make with `--edit`. |
+| `-o <file>` | required | Where to write the image. |
+| `--backend codex\|api` | `codex` | The Codex login's quota, or the Gemini API billed to your key. |
+| `--edit <image>` | none | The image to change; everything else is kept. |
+| `-r <image>` | none | A reference image to attach; repeatable. |
+| `--aspect <ratio>` | none | Aspect ratio such as `16:9`, `9:16`, `1:1`: a hint with codex, the API's own setting with api. |
+| `-n <count>` | `1` | Number of images, extras saved as `<name>-2.png` and so on; with api, one billed call each, at most 8. |
+| `--fit <W>x<H>` | none | Force the saved file to exactly that size, as PNG; needs Pillow. |
+| `--fit-mode pad\|crop` | `pad` | How `--fit` reconciles the aspect: black bars or a center crop. |
+| `--model <id>` | `GOOGLE_IMAGE_MODEL`, else `gemini-nano-banana-2.1` | api only: the Gemini model. |
+| `--timeout <seconds>` | `900` for codex, `300` per API call | Seconds to wait. |
+| `--print-prompt` | off | Print the prompt (codex) or the request without the key (api) and spend nothing. |
