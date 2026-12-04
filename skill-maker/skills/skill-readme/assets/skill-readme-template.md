@@ -25,6 +25,11 @@ scenarios, one sentence for each part.>
 
 **Result:** <What they get, as something they can check: a file, a message, a state.>
 
+## How
+
+<Only if the design deserves a mention; otherwise delete this section. The choice that sets the skill
+apart, why it was made, and what it means for the reader. No steps, rules, tools or models.>
+
 ## Installation
 
 <Only if the skill installs alone and this was verified; otherwise delete this section. The command,
@@ -32,8 +37,8 @@ and what differs from installing the plugin.>
 
 ## Usage
 
-<How to invoke the skill as the reader types it, the arguments, and one example with its result. Not
-the steps the skill follows.>
+<How to invoke the skill as the reader types it, the arguments and options, and one example with its
+result. Not the steps the skill follows.>
 
 ## Inputs and outputs
 
@@ -43,6 +48,12 @@ section. What it needs and what it leaves.>
 ## Requirements
 
 <Only if there are any; otherwise delete this section. Tools, versions, accounts, keys.>
+
+## Configuration
+
+<Only if the skill has settings that persist between runs; otherwise delete this section. Where the
+settings live, the order they resolve in, each setting with its default. Invocation options stay in
+Usage.>
 
 ## Limitations
 

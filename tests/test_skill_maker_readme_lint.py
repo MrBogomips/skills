@@ -49,9 +49,24 @@ class SkillProfileTest(unittest.TestCase):
         self.assertEqual(self.lint(skill_readme()), [])
 
     def test_all_conditional_sections_in_order_pass(self):
-        text = skill_readme("Why", "Use cases", "Installation", "Usage", "Inputs and outputs",
-                            "Requirements", "Limitations")
+        text = skill_readme("Why", "Use cases", "How", "Installation", "Usage", "Inputs and outputs",
+                            "Requirements", "Configuration", "Limitations")
         self.assertEqual(self.lint(text), [])
+
+    def test_how_comes_before_installation_and_configuration_before_limitations(self):
+        found = errors(self.lint(skill_readme("Why", "Usage", "How")))
+        self.assertTrue(any(s == "How" for s, _ in found))
+        found = errors(self.lint(skill_readme("Why", "Usage", "Limitations", "Configuration")))
+        self.assertTrue(any(s == "Configuration" for s, _ in found))
+
+    def test_how_has_a_budget_and_configuration_has_none(self):
+        long_body = "word " * 200 + "\n"
+        how = HEAD + section("Why") + section("How", long_body) + section("Usage")
+        warnings = [f["message"] for f in self.lint(how) if f["severity"] == "warning"]
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("150", warnings[0])
+        config = HEAD + section("Why") + section("Usage") + section("Configuration", long_body)
+        self.assertEqual(self.lint(config), [])
 
     def test_headings_in_fenced_examples_are_ignored(self):
         text = skill_readme() + "```markdown\n# other\n## Why\n## Zeta\n```\n"
@@ -156,6 +171,16 @@ class PluginProfileTest(unittest.TestCase):
 
     def test_minimal_plugin_readme_passes(self):
         self.assertEqual(self.lint(plugin_readme()), [])
+
+    def test_how_follows_use_cases_in_a_plugin_readme(self):
+        text = plugin_readme().replace("## Included components", "## How\n\nText.\n\n## Included components")
+        self.assertEqual(self.lint(text), [])
+        late = plugin_readme().replace("## Quick start", "## How\n\nText.\n\n## Quick start")
+        self.assertTrue(any(s == "How" for s, _ in errors(self.lint(late))))
+
+    def test_configuration_has_no_budget_in_a_plugin_readme(self):
+        text = plugin_readme("Configuration").replace("## Configuration\n\nText.", "## Configuration\n\n" + "word " * 200)
+        self.assertEqual(self.lint(text), [])
 
     def test_license_is_required_and_last(self):
         text = skill_readme("Why", "Use cases", "Included components", "Installation", "Quick start")

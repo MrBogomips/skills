@@ -37,13 +37,20 @@ You have not seen how the README was written. Trust only what you read in the co
 7. **Kept content.** When the prompt gives the previous README, list any still-valid information the
    new text dropped that a reader needs to choose the component or to start. Mechanism and history
    are cut on purpose: do not ask for them back.
-8. **Detail.** The README says what the component does and why it exists; the sources say how. Report
-   every passage that retells a source: the steps or rules of a skill, the tools, permissions, model
+8. **Detail.** The README says what the component does and why it exists; the sources say how. A
+   `How` section may explain one design choice, its reason and its consequence for the reader: that
+   is not detail, but steps, rules or internals inside it are. Report every passage that retells a
+   source: the steps or rules of a skill, the tools, permissions, model
    or effort of an agent, thresholds, the logic of a hook or script. Report a component described in
    more than a line or two. Do not ask for more detail than a reader needs to decide and to start.
    In a plugin README, report as `detail` everything said about a single skill beyond its line in
    `Included components` and the first command in `Quick start`: it belongs to the skill README.
-9. **Audience.** The text addresses the people who evaluate or use the component. Report maintainer
+9. **How and Configuration.** Report as `design` a choice in the sources that changes how a reader
+   chooses or uses the component (what leaves their machine, a trust boundary, a cost) and that no
+   section states. Report as `configuration` a persistent setting, default or resolution order the
+   sources define and `Configuration` leaves out or gets wrong, and invocation options placed there
+   instead of in `Usage`.
+10. **Audience.** The text addresses the people who evaluate or use the component. Report maintainer
    notes, history, internal process and attribution lines.
 
 Missing data is a finding: say what you looked for and where.

@@ -27,15 +27,16 @@ Finding = Dict[str, Any]
 # (title, required) in contract order; "last" is a required closing section.
 PROFILES = {
     "plugin": {
-        "sections": [("Why", True), ("Use cases", False), ("Included components", True),
+        "sections": [("Why", True), ("Use cases", False), ("How", False), ("Included components", True),
                      ("Agents", False), ("Commands", False), ("Hooks", False),
                      ("Installation", True), ("Quick start", True), ("Requirements", False),
                      ("Configuration", False), ("Limitations", False)],
         "last": "License",
     },
     "skill": {
-        "sections": [("Why", True), ("Use cases", False), ("Installation", False), ("Usage", True),
-                     ("Inputs and outputs", False), ("Requirements", False), ("Limitations", False)],
+        "sections": [("Why", True), ("Use cases", False), ("How", False), ("Installation", False),
+                     ("Usage", True), ("Inputs and outputs", False), ("Requirements", False),
+                     ("Configuration", False), ("Limitations", False)],
         "last": None,
     },
 }
@@ -43,10 +44,12 @@ ALIASES = {"install": "Installation", "licence": "License", "gettingstarted": "Q
            "usecase": "Use cases", "inputsoutputs": "Inputs and outputs"}
 SCENARIO_LABELS = ("**Context:**", "**Action:**", "**Result:**")
 MAX_SUMMARY = 200
-# Word budgets of the text a README adds to the sources; fenced blocks and custom sections do not count.
+# Word budgets of the text a README adds to the sources; fenced blocks, custom sections and the
+# sections in UNBUDGETED (a list of settings is as long as the settings) do not count.
 MAX_INTRO_WORDS = 60
 MAX_SECTION_WORDS = 150
-SECTION_WORDS = {"Why": 120, "Use cases": 240}
+SECTION_WORDS = {"Why": 120, "Use cases": 240, "How": 150}
+UNBUDGETED = ("Configuration",)
 MAX_COMPONENT_WORDS = 40
 MAX_SKILL_WORDS = 30
 MAX_SCENARIOS = 3
@@ -179,7 +182,7 @@ def _check_bodies(sections: List[Dict[str, Any]], lines: List[str], path: str,
         body = lines[section["line"]: section["end"] - 1]
         if not any(line.strip() for line in body):
             found.append(finding("error", path, section["line"], section["title"], "section is empty"))
-        if section["contract"]:
+        if section["contract"] and section["contract"] not in UNBUDGETED:
             words, limit = _words(body), _word_limit(section["contract"], inv)
             if words > limit:
                 found.append(finding("warning", path, section["line"], section["title"],

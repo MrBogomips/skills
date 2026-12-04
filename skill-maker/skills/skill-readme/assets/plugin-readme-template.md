@@ -25,6 +25,11 @@ scenarios, one sentence for each part.>
 
 **Result:** <What they get, as something they can check: a file, a message, a state.>
 
+## How
+
+<Only if the design deserves a mention; otherwise delete this section. The choice that sets the plugin
+apart, why it was made, and what it means for the reader. No steps, rules, tools or models.>
+
 ## Included components
 
 | Skill | What it does |
@@ -67,7 +72,8 @@ see. The rest is in the skill's README.>
 
 ## Configuration
 
-<Only if there is any; otherwise delete this section. Each setting with its default.>
+<Only if the plugin has settings; otherwise delete this section. Where they live, the order they
+resolve in, each setting with its default.>
 
 ## Limitations
 

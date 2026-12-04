@@ -21,10 +21,11 @@ Arguments: `$ARGUMENTS`
    the missing data.
 4. **Keep what the reader needs.** Still-true content that tells the reader what the component is
    for or how to start survives in the draft. Mechanism and history are cut and listed in the notes.
-5. **Condense, never replicate.** A README says what the component does and why it exists, in few
-   lines. How it works stays in `SKILL.md` and the agent files: no steps, rules, tools, permissions or
-   models. A plugin README does not document its skills: one line and a link each. A lint warning
-   about size means cut.
+5. **Condense, never replicate.** A README says what the component does and why it exists, how to
+   start and how to manage it, in few lines. How it works stays in `SKILL.md` and the agent files: no
+   steps, rules, tools, permissions or models. Only a design choice that changes how a reader chooses
+   or uses the component goes in `How`, and persistent settings in `Configuration`. A plugin README
+   does not document its skills: one line and a link each. A lint warning about size means cut.
 6. **No attribution**: no generator lines, session links or tool credits in a README or in the notes.
 
 ## Files of this plugin
