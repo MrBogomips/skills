@@ -43,15 +43,18 @@ You have not seen how the README was written. Trust only what you read in the co
    is not detail, but steps, rules or internals inside it are. Report every passage that retells a
    source: the steps or rules of a skill, the tools, permissions, model
    or effort of an agent, thresholds, the logic of a hook or script. Report a component described in
-   more than a line or two. Do not ask for more detail than a reader needs to decide and to start.
+   more than a line or two. Settings and their defaults in `Configuration` are not detail, even when a
+   default is a model, an effort level or a threshold. Do not ask for more detail than a reader needs
+   to decide, to start and to configure.
    In a plugin README, report as `detail` everything said about a single skill beyond its line in
    `Included components` and the first command in `Quick start`: it belongs to the skill README.
 9. **How and Configuration.** Report as `design` a choice in the sources that changes how a reader
    chooses or uses the component (what leaves their machine, a trust boundary, a cost) and that `How`
    does not state. Report as `configuration` a persistent setting, default or resolution order the
    sources define and `Configuration` leaves out or gets wrong, and invocation options placed there
-   instead of in `Usage` or `Options`. Report as `missing data` an option the sources accept that
-   neither `Usage` nor `Options` lists.
+   instead of in `Usage` or `Options`. In a skill README, report as `configuration` an option the
+   sources accept that neither `Usage` nor `Options` lists. In a plugin README only the plugin's own
+   settings (`userConfig`) belong in `Configuration`; options of a single skill stay out (item 8).
 10. **Audience.** The text addresses the people who evaluate or use the component. Report maintainer
    notes, history, internal process and attribution lines.
 

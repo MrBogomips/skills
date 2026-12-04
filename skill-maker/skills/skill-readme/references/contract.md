@@ -103,7 +103,8 @@ budget: a list of settings is as long as the settings.
 What stays out, because the source file says it better: the steps a skill follows, its rules and
 checks, the tools and permissions of an agent, the model and effort it runs with, the logic of a hook
 or a script. An agent is one line of intent, such as "`reviewer`: rereads each draft in a fresh
-context, read-only". The exception is the design choice that `How` explains.
+context, read-only". Two exceptions: the design choice that `How` explains, and the settings and
+defaults in `Configuration`, even when a default is a model or a threshold.
 
 ## How
 
@@ -159,8 +160,8 @@ the component. The README is written for people who decide whether to use it. Th
 differently and are never copied into each other. They must agree on facts: names, versions,
 components, commands, requirements.
 
-`SKILL.md` and the agent files keep how the component behaves. The README says what it is for and how
-to start, and leaves the rest to them.
+`SKILL.md` and the agent files keep how the component behaves. The README says what it is for, how to
+start and how to manage it, with the one design choice in `How`, and leaves the rest to them.
 
 ## Extraction
 

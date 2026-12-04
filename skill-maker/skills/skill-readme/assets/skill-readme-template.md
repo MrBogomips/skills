@@ -28,7 +28,8 @@ scenarios, one sentence for each part.>
 ## How
 
 <Only if the design deserves a mention; otherwise delete this section. The choice that sets the skill
-apart, why it was made, and what it means for the reader. No steps, rules, tools or models.>
+apart, why it was made, and what it means for the reader. No steps, rules, tools,
+models, thresholds or file names.>
 
 ## Installation
 

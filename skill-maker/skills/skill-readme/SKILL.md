@@ -20,7 +20,8 @@ Arguments: `$ARGUMENTS`
 3. **Every statement has a source** in the component's own files. No source: leave it out and record
    the missing data.
 4. **Keep what the reader needs.** Still-true content that tells the reader what the component is
-   for or how to start survives in the draft. Mechanism and history are cut and listed in the notes.
+   for, how to start or how to configure it survives in the draft. A design choice moves to `How`;
+   the rest of the mechanism, and the history, are cut and listed in the notes.
 5. **Condense, never replicate.** A README says what the component does and why it exists, how to
    start and how to manage it, in few lines. How it works stays in `SKILL.md` and the agent files: no
    steps, rules, tools, permissions or models. Only a design choice that changes how a reader chooses

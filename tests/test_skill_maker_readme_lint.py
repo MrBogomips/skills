@@ -72,6 +72,7 @@ class SkillProfileTest(unittest.TestCase):
         warnings = [f["message"] for f in self.lint(how) if f["severity"] == "warning"]
         self.assertEqual(len(warnings), 1)
         self.assertIn("150", warnings[0])
+        self.assertEqual(readme_lint.SECTION_WORDS.get("How"), 150)
         config = HEAD + section("Why") + section("Usage") + section("Configuration", long_body)
         self.assertEqual(self.lint(config), [])
 

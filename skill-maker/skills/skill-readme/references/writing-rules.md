@@ -52,9 +52,11 @@ which are a click away. The one exception is the design choice that `How` explai
 ## Keep what is valid
 
 - Read the whole existing README first. Every statement that is still true and that a reader needs
-  to choose or to start has a place in the draft.
+  to choose, to start or to configure has a place in the draft.
 - An existing section that is a contract section under another title (`Install`, `Getting started`)
-  becomes that contract section, with its text.
+  becomes that contract section, with its text. An existing section of invocation options under
+  another title (`Flags`, `Arguments`) becomes the custom section `Options`, with its text. Record
+  each retitling in the review notes.
 - **Cut mechanism and history.** A design choice that changes how a reader chooses or uses the
   component moves to `How` (see [How](#how)); everything else that explains how the
   component works inside (when a hook fires and on which thresholds, what a script analyses, the
@@ -135,7 +137,9 @@ A reader must find the first command to run and predict what happens.
 - Every setting with its default and what it changes, as a list or a short table. Take the names and
   defaults from the scripts or the manifest, never from memory.
 - An existing custom section that holds settings becomes `Configuration`; one that holds invocation
-  options stays a custom section, under the title `Options`.
+  options becomes the custom section `Options` (see [Keep what is valid](#keep-what-is-valid)).
+- Settings and their defaults are not mechanism, even when a default is a model, an effort level or a
+  threshold: name them here.
 
 ## Installation
 
