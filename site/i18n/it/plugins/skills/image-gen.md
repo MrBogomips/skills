@@ -1,6 +1,6 @@
 ---
 source: "skills/image-gen/README.md"
-sourceHash: "ba93d433213091f1"
+sourceHash: "8f83046788d93f1b"
 summary: "Genera o modifica immagini raster e le salva nel percorso indicato, usando la CLI codex con la tua quota Codex oppure, quando lo chiedi, l'API Google Gemini con la tua chiave."
 ---
 
@@ -47,6 +47,7 @@ Entrambi i comandi salvano `bike.png` e ne stampano il percorso. Passa `--print-
 
 ## Limiti
 
+- Con Codex, il turno gira in una cartella vuota, senza l'`AGENTS.md` del progetto, i plugin, le app, gli hook e il comando notify, dove codex lo consente (un avviso segnala quando `codex features list` non è leggibile e plugin, app e hook restano attivi). Il tuo `~/.codex/config.toml` continua ad applicarsi, quindi l'instradamento verso il provider resta valido, e `~/.codex/AGENTS.md` e le skill in `~/.agents/skills` raggiungono comunque il modello.
 - Ogni modifica genera una nuova immagine anziché intervenire sui singoli pixel, quindi inquadratura e dettagli cambiano a ogni passaggio.
 - Con Codex, `--aspect` è un semplice suggerimento; l'API rifiuta invece le proporzioni non ammesse dal modello. Solo `--fit` garantisce dimensioni esatte, tramite padding o ritaglio.
 - Con l'API ogni variante è una chiamata separata a pagamento (`-n 3` corrisponde a tre chiamate, massimo 8). Con Codex il modello può restituire meno varianti di quelle richieste.

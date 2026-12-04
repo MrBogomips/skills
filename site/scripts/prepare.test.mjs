@@ -123,7 +123,7 @@ test("keeps a description that fits and shortens a long one at a word boundary",
 
 test("names a skill page within the title limits", () => {
   assert.equal(skillTitle("done", "skills"), "done skill (skills plugin)");
-  for (const [s, p] of [["tldr", "skills"], ["gemini-editorial-review", "skills"], ["voice-maintain", "personal-voice"]]) {
+  for (const [s, p] of [["tldr", "skills"], ["editorial-review", "skills"], ["voice-maintain", "personal-voice"]]) {
     for (const lang of ["en", "it"]) {
       const full = `${skillTitle(s, p, lang)} · skills`;
       assert.ok(full.length >= 30 && full.length <= 60, full);

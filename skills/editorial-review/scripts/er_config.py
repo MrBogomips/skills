@@ -2,8 +2,8 @@
 
 Precedence, lowest first: built-in default < user file < project file < environment < command-line flag.
 
-- User file: $GEMINI_EDITORIAL_REVIEW_CONFIG, else ${XDG_CONFIG_HOME:-~/.config}/gemini-editorial-review/config.json
-- Project file: the nearest `.gemini-editorial-review.json` from the working directory up to the root of its
+- User file: $EDITORIAL_REVIEW_CONFIG, else ${XDG_CONFIG_HOME:-~/.config}/editorial-review/config.json
+- Project file: the nearest `.editorial-review.json` from the working directory up to the root of its
   git repository (written at that root, or in the working directory outside a repository).
 
 Both files are flat JSON objects with the keys in KEYS. Only `config set` and `config unset` write them.
@@ -13,24 +13,36 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Dict, Optional, Tuple
 
 from er_text import ReviewError
 
-PROJECT_FILE = ".gemini-editorial-review.json"
-USER_ENV = "GEMINI_EDITORIAL_REVIEW_CONFIG"
-BACKENDS = ("auto", "api", "agy")
-THINKING = ("low", "medium", "high")
+PROJECT_FILE = ".editorial-review.json"
+USER_ENV = "EDITORIAL_REVIEW_CONFIG"
+HARNESSES = ("agy", "claude", "codex")
+# Effort values each harness accepts: `agy --help`, `claude --help`, codex's model catalog (agy 1.5.24,
+# Claude Code 2.1.336, codex-cli 0.171.0).
+HARNESS_EFFORTS = {"agy": ("low", "medium", "high", "xhigh", "max"),
+                   "claude": ("low", "medium", "high", "xhigh", "max"),
+                   "codex": ("low", "medium", "high", "xhigh", "max", "ultra")}
+EFFORTS = ("low", "medium", "high", "xhigh", "max", "ultra")   # union, for the --effort flag
+DEFAULT_MODEL = "default"            # codex: no -m, the harness's own default model
 
 # key: (default, allowed values or None, description)
-KEYS: dict[str, tuple[object, tuple | None, str]] = {
-    "backend": ("auto", BACKENDS, "how to reach the model: agy, api, or auto (agy when installed, else api)"),
-    "api_model": ("gemini-4-neon", None, "model id for the api backend"),
-    "api_thinking": ("high", THINKING, "thinking level for the api backend"),
-    "agy_model": ("gemini-4-neon-high", None, "model id for the agy backend (see `agy models`)"),
+KEYS: Dict[str, Tuple[object, Optional[tuple], str]] = {
+    "harness": ("agy", HARNESSES, "the agent CLI that runs the second editor; never switched automatically"),
+    "agy_model": ("gemini-4-neon-high", None, "agy model id (see `agy models`; a -low..-max suffix sets the effort)"),
+    "agy_effort": ("high", HARNESS_EFFORTS["agy"], "agy effort, used when the model id has no effort suffix"),
+    "claude_model": ("opus", None, "Claude Code model alias or id"),
+    "claude_effort": ("high", HARNESS_EFFORTS["claude"], "Claude Code effort"),
+    "codex_model": (DEFAULT_MODEL, None, "codex model id, or `default` for codex's own default"),
+    "codex_effort": ("high", HARNESS_EFFORTS["codex"], "codex reasoning effort"),
+    "codex_user_config": ("ignore", ("ignore", "keep"),
+                          "keep loads your codex config.toml (provider routing, but also its MCP servers and hooks)"),
     "timeout": (900, None, "seconds allowed for one review"),
 }
 # Environment variables that override the files (flags override them in turn).
-ENV = {"backend": "GEMINI_EDITORIAL_BACKEND"}
+ENV = {"harness": "EDITORIAL_REVIEW_HARNESS"}
 
 
 def user_path() -> Path:
@@ -38,7 +50,7 @@ def user_path() -> Path:
     if explicit:
         return Path(explicit).expanduser()
     base = os.environ.get("XDG_CONFIG_HOME", "").strip() or str(Path.home() / ".config")
-    return Path(base).expanduser() / "gemini-editorial-review" / "config.json"
+    return Path(base).expanduser() / "editorial-review" / "config.json"
 
 
 def _ancestors(cwd: Path) -> list[Path]:
@@ -94,7 +106,7 @@ def read_file(path: Path | None) -> dict:
     return {key: validate(key, value, str(path)) for key, value in data.items()}
 
 
-def effective(cwd: Path) -> dict[str, tuple[object, str]]:
+def effective(cwd: Path) -> Dict[str, Tuple[object, str]]:
     """Each setting's value and where it came from, before command-line flags."""
     layers = [("user " + str(user_path()), read_file(user_path()))]
     project = project_path(cwd)

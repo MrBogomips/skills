@@ -21,7 +21,11 @@ prose or an ImageMagick drawing, and `codex exec` cannot write to a chosen path.
 
 ## Choose the backend
 
-- **`codex`** (default): the codex CLI's image tool, on the user's Codex login quota, no API key.
+- **`codex`** (default): the codex CLI's image tool, on the user's Codex login quota, no API key. The turn runs
+  in an empty directory with the project's `AGENTS.md`, plugins, apps, hooks and notify command left out, where
+  codex allows it (if `codex features list` cannot be read, plugins, apps and hooks stay on and a warning says
+  so); the user's `config.toml` still applies (provider routing, login), so `~/.codex/AGENTS.md` and the skills in
+  `~/.agents/skills` still reach the model.
 - **`api`** (`--backend api`): the Gemini API with `GEMINI_API_KEY` (or `GOOGLE_API_KEY`). **Every call costs
   money on the user's key.** Use it only when the user asks for Google, Gemini, Nano Banana, Imagen or their
   Google/Gemini key.

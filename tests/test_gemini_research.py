@@ -131,6 +131,42 @@ class ParseReport(unittest.TestCase):
                 gr.parse_report(response)
 
 
+    def test_fenced_reply_with_or_without_language_tag(self):
+        body = json.dumps(GOOD_REPORT, indent=2)
+        for response in (f"```json\n{body}\n```", f"```\n{body}\n```", f"  ```JSON\n{body}\n```\n", body):
+            with self.subTest(response=response[:12]):
+                self.assertEqual(gr.parse_report(response), GOOD_REPORT)
+
+    def test_repeated_identical_blocks(self):
+        block = f"```json\n{json.dumps(GOOD_REPORT, indent=2)}\n```\n"
+        self.assertEqual(gr.parse_report(block * 4), GOOD_REPORT)
+
+    def test_differing_blocks_take_the_last_valid_one(self):
+        first = dict(GOOD_REPORT, answer="first")
+        last = dict(GOOD_REPORT, answer="last")
+        fence = lambda obj: f"```json\n{json.dumps(obj)}\n```\n"
+        self.assertEqual(gr.parse_report(fence(first) + fence(last))["answer"], "last")
+        # the last block is invalid: the last VALID block wins, not the last block and not a failure
+        broken = fence(first) + fence(last) + "```json\n{\"answer\": 1}\n```\n"
+        self.assertEqual(gr.parse_report(broken)["answer"], "last")
+        self.assertEqual(gr.parse_report("Done.\n" + fence(first) + "Again:\n" + fence(last))["answer"], "last")
+
+    def test_no_valid_block_is_rejected_with_the_last_blocks_problem(self):
+        body = json.dumps(GOOD_REPORT)
+        bad_claim = json.dumps(dict(GOOD_REPORT, claims=[{"claim": "a"}]))
+        cases = {
+            f"```json\n{body}": "not the required JSON",  # unclosed fence
+            "```json\nnot json\n```": "not the required JSON",
+            "```\n```": "not the required JSON",
+            f"```json\n{body.replace('answer', 'x')}\n```\n```json\n{bad_claim}\n```": "claim 1",
+            "no json here": "not the required JSON",
+        }
+        for response, message in cases.items():
+            with self.subTest(response=response[:30]), self.assertRaises(ValueError) as ctx:
+                gr.parse_report(response)
+            self.assertIn(message, str(ctx.exception))
+
+
 class RunJob(unittest.TestCase):
     def run_job(self, trace_text=None, returncode=0, side_effect=None):
         run_dir = make_tmpdir(self)
@@ -253,6 +289,59 @@ class Stall(unittest.TestCase):
         self.assertIn("python3 read_page.py '<url>'", prompt)
         self.assertNotIn(str(gr.READER.parent), prompt)
 
+
+
+class Isolation(unittest.TestCase):
+    """The workers' own agent: what it cuts, what it keeps, and when it is left out."""
+
+    def install(self, version):
+        run_dir = make_tmpdir(self)
+        with mock.patch.object(gr, "agy_version", return_value=version):
+            line = gr.install_agent(run_dir)
+        return run_dir, line
+
+    def test_agent_keeps_search_and_terminal_and_cuts_the_user_setup(self):
+        run_dir, line = self.install((1, 5, 24))
+        text = (run_dir / gr.AGENT_FILE).read_text()
+        front = text.split("---")[1]
+        self.assertIn("name: research-worker", front)
+        self.assertIn("tools: [search_web, run_command, command_status]", front)  # no terminal without a tools list
+        for key in ("skills: []", "plugins: []", "rules: []", "inheritMcp: false"):
+            self.assertIn(key, front)
+        self.assertNotIn("excludeDefaultComponents", text)  # agy's own prompt stays
+        self.assertIn("Isolation: custom agent", line)
+
+    def test_old_or_unreadable_agy_runs_as_before_and_says_so(self):
+        for version in ((1, 3, 3), (0, 9, 0), None):
+            run_dir, line = self.install(version)
+            self.assertFalse((run_dir / gr.AGENT_FILE).exists())
+            self.assertIn("Isolation: off", line)
+            self.assertIn("agy update", line)
+
+    def test_agy_version_is_parsed_from_the_output(self):
+        for out, want in (("1.5.24\n", (1, 5, 24)), ("agy version 1.3.4 (abc)\n", (1, 3, 4)), ("dev\n", None)):
+            with mock.patch.object(gr.subprocess, "run", return_value=mock.Mock(stdout=out)):
+                self.assertEqual(gr.agy_version(), want)
+        with mock.patch.object(gr.subprocess, "run", side_effect=OSError):
+            self.assertIsNone(gr.agy_version())
+
+    def test_job_selects_the_agent_only_when_the_workspace_has_it(self):
+        run_dir = make_tmpdir(self)
+        trace = run_dir / "job-1.jsonl"
+        with mock.patch.object(gr, "call_agy", return_value=0) as call:
+            gr.run_agy("q?", trace, run_dir)
+            self.assertNotIn("--agent", call.call_args.args[4])
+            (run_dir / gr.AGENT_FILE).parent.mkdir(parents=True)
+            (run_dir / gr.AGENT_FILE).write_text("x")
+            gr.run_agy("q?", trace, run_dir)
+        extra = call.call_args.args[4]
+        self.assertEqual(extra[extra.index("--agent") + 1], "research-worker")
+        self.assertIn("--json-schema", extra)
+
+    def test_unknown_agent_error_reaches_the_failure_text(self):
+        trace = make_tmpdir(self) / "job-1.jsonl"
+        trace.write_text('error: unknown agent "research-worker" (available: x)\n')
+        self.assertIn('agy said: error: unknown agent "research-worker"', gr.diagnose(trace))
 
 
 class Watchdog(unittest.TestCase):
@@ -379,10 +468,14 @@ class SetupFailure(unittest.TestCase):
 
 
 class Main(unittest.TestCase):
+    def setUp(self):
+        self.run_dir = make_tmpdir(self)
+
     def main(self, results):
         with mock.patch.object(sys, "argv", ["x"] + [f"q{i}" for i in range(len(results))]), \
                 mock.patch.object(gr.shutil, "which", return_value="/bin/agy"), \
-                mock.patch.object(gr.tempfile, "mkdtemp", return_value=str(make_tmpdir(self))), \
+                mock.patch.object(gr, "agy_version", return_value=(1, 5, 24)), \
+                mock.patch.object(gr.tempfile, "mkdtemp", return_value=str(self.run_dir)), \
                 mock.patch.object(gr, "STOPPING", gr.threading.Event()), \
                 mock.patch.object(gr, "run_job", side_effect=results) as run_job, \
                 mock.patch.object(gr.subprocess, "run") as run, \
@@ -408,6 +501,11 @@ class Main(unittest.TestCase):
         code, out, _ = self.main([(gr.OK, "report 1"), (gr.OK, "report 2")])
         self.assertEqual(code, 0)
         self.assertIn("report 2", out)
+
+    def test_round_installs_the_agent_and_says_so(self):
+        _, out, _ = self.main([(gr.OK, "report 1")])
+        self.assertTrue((self.run_dir / gr.AGENT_FILE).is_file())
+        self.assertIn("Isolation: custom agent research-worker", out)
 
     def test_some_failed_exits_1(self):
         code, out, _ = self.main([(gr.OK, "report 1"), (gr.FAILED, "FAILED: x")])

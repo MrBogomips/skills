@@ -1,0 +1,3 @@
+### Purpose: to be identified
+
+No purpose was given for this text. Identify it from the text itself (its form, its addressee, its subject) and revise it by the one module below that fits best: `technical-doc`, `marketing`, `email`, `business`, `essay`, `blog` or `creative`. Code documentation, READMEs, procedures and references are `technical-doc`; landing and product pages and pitches are `marketing`; messages to a person are `email`; reports, memos and proposals are `business`; essays, articles and non-fiction chapters are `essay`; first-person reflections and opinion posts are `blog`; fiction, dialogue and screenplays are `creative`. Name your choice on the first line of the notes, as the form of the reply says.

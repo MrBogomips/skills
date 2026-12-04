@@ -42,8 +42,12 @@ reports that itself:
   the message to the user: repairing `agy` or removing that server is their decision.
 
 Workers run with a minimal `agy` configuration, whatever the user's own settings are: an empty workspace that
-holds only the page reader, no slash commands or skills, no MCP tools, no file writes, and no `curl`, `wget`,
-`rm`, `sudo`, `ssh` or `git`. `agy --sandbox` is not used, because its terminal has no network.
+holds only the page reader, a custom agent that has only the search and terminal tools and loads none of the
+user's skills, plugins, rules or MCP servers, no slash commands, no file writes, and no `curl`, `wget`, `rm`,
+`sudo`, `ssh` or `git`. `agy --sandbox` is not used, because its terminal has no network. The round's first
+lines say `Isolation: custom agent` or, on an `agy` older than 1.3.4 (no custom agents), `Isolation: off`: the
+workers then load the user's `agy` setup, and `agy update` fixes it. What stays: `agy`'s own system prompt, its
+settings notice, and the conversation in `agy`'s history.
 
 Each worker must search the web, read the pages it cites and back every claim with a verbatim quote. The script
 checks every job against its trace and prints one report per question:
@@ -54,7 +58,7 @@ checks every job against its trace and prints one report per question:
 - **[FLAG] claim**: the URL was never read or the quote is not on the page. Not a fact.
 - **Unconfirmed**: things the worker could not find on any page it read.
 
-The model defaults to `gemini-3.8-flash-high`; set `GEMINI_RESEARCH_MODEL` to use another id from `agy models`.
+The model defaults to `gemini-4-hydrogen-high`; set `GEMINI_RESEARCH_MODEL` to use another id from `agy models`.
 
 ## Pick the tier
 

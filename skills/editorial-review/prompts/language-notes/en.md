@@ -1,11 +1,10 @@
 # English (en)
 
-Notes added to the system instruction when the text is in English. The `Stopwords:` line is used by the script
-to detect the language (lowercase, space separated).
+Language notes sent to the second editor when the text, or the language it is delivered in, is English. The script sends everything below the `## Notes` heading, and detects the language of a text with the `Stopwords:` line (lowercase, space separated). Files are named after the ISO 639-1 code.
 
 Stopwords: the and of to is in that it for with as on are this be by not or from but have which you can will
 
-## Language notes: English
+## Notes
 
 - Keep one spelling convention (American or British) throughout, the one the source uses most.
 - Cut the stock vocabulary of machine-written English: *delve*, *leverage*, *robust*, *seamless*, *crucial*,
@@ -15,5 +14,5 @@ Stopwords: the and of to is in that it for with as on are this be by not or from
 - Dashes: an occasional em dash is natural; one in every paragraph is a tell. Prefer commas, parentheses,
   colons or a new sentence.
 - Headings: keep the case style the source uses consistently; do not switch to Title Case midway.
-- Contractions follow the profile: natural in `blog`, `marketing` and `creative`, sparing in `technical` and
-  `professional`.
+- Contractions follow the purpose: natural in a blog post, marketing and creative writing, sparing in
+  technical documentation, business documents and formal e-mail.

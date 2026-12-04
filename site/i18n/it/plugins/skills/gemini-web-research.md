@@ -1,6 +1,6 @@
 ---
 source: "skills/gemini-web-research/README.md"
-sourceHash: "e9a454438b472be9"
+sourceHash: "3abb23505565b0fc"
 summary: "Delega la ricerca web a worker Gemini in parallelo tramite la CLI agy e restituisce una risposta con ogni fatto verificato sulle pagine lette dai worker."
 ---
 
@@ -36,9 +36,10 @@ L'agente suddivide la richiesta in domande (una per worker) e adatta l'ampiezza 
 - La CLI `agy` (Google Antigravity), installata e autenticata.
 - Python 3.9 o successivo (solo libreria standard).
 - Accesso alla rete.
-- Per impostazione predefinita i worker usano `gemini-3.8-flash-high`; per usare un modello diverso, imposta `GEMINI_RESEARCH_MODEL` su uno degli ID di `agy models`.
+- Per impostazione predefinita i worker usano `gemini-4-hydrogen-high`; per usare un modello diverso, imposta `GEMINI_RESEARCH_MODEL` su uno degli ID di `agy models`.
 
 ## Limiti
 
 - La skill non è pensata per ricerche rapide o di tutti i giorni e si attiva solo quando nomini Gemini o `agy`.
+- I worker girano come agente `agy` personalizzato che non carica nessuna delle tue skill, plugin, regole o server MCP. Serve `agy` 1.3.4 o successivo; con una versione precedente il ciclo stampa `Isolation: off` e i worker caricano la tua configurazione di `agy`. Il prompt di sistema di `agy` e la cronologia della conversazione restano comunque.
 - Se un server MCP configurato in `agy` non riesce a connettersi, blocca tutti i worker. La skill lo segnala e si interrompe, così puoi decidere se sistemare `agy` o rimuovere quel server.

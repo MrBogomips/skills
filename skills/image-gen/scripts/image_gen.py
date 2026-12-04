@@ -4,7 +4,10 @@
   codex  (default) the codex CLI's built-in image tool, on the Codex login's quota.
          `codex exec` has no "write the image here" flag: it saves under
          `$CODEX_HOME/generated_images/<session id>/`, so this script runs one
-         non-interactive turn and collects only that session's images.
+         non-interactive turn and collects only that session's images. The turn runs
+         in an empty directory, without the project's instruction files, plugins, apps,
+         hooks or notify command (see CODEX_ISOLATION); the user's own config.toml still
+         applies, so the provider routing and login keep working.
   api    the Gemini API ("Nano Banana" models) with GEMINI_API_KEY (or
          GOOGLE_API_KEY), sent in the x-goog-api-key header only. Every call is
          billed to that key. Never chosen automatically.
@@ -28,6 +31,7 @@ import socket
 import ssl
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -194,6 +198,14 @@ ASPECT_NOTE = "Generate the image at a {aspect} aspect ratio, at the largest siz
 VARIANTS_NOTE = """Produce {count} distinct variants of this image in this same turn, each from its own image-tool call. Vary the interpretation between them; do not return near-duplicates."""
 
 CODEX_TIMEOUT = 900
+# What the turn does not load from the user's setup. --ignore-user-config is not used: it also drops the provider
+# settings in ~/.codex/config.toml (a custom base URL, model catalog or default model), and an image run could
+# fail or go elsewhere without them. Not removable without it or without a private CODEX_HOME (which would lose
+# the login): ~/.codex/AGENTS.md, and the skills in ~/.agents/skills, which stay in the prompt.
+CODEX_ISOLATION = ["-c", "project_doc_max_bytes=0",   # no AGENTS.md from the working directory or its parents
+                   "-c", "notify=[]"]                  # no turn-end command from the user's config
+CODEX_CUT_FEATURES = ("plugins", "apps", "hooks")     # plugin skills and tools, connectors, the user's hooks
+# Kept on purpose: the image tool and its imagegen skill (a system skill, not a plugin), and the shell.
 IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".webp")
 SESSION_ID_RE = re.compile(r"session id:\s*([0-9a-fA-F-]{36})")
 TAIL_LINES = 12
@@ -241,24 +253,52 @@ def check_codex(binary: str) -> None:
         die(f"codex is not logged in. Run `codex login`, then retry. {API_HINT}")
 
 
+def known_features(binary: str) -> set[str] | None:
+    """Feature names this codex knows, or None if the list cannot be read. An unknown name in --disable is
+    fatal, so only names confirmed here are passed."""
+    try:
+        listing = subprocess.run([binary, "features", "list"], capture_output=True,
+                                 text=True, timeout=30, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if listing.returncode != 0:
+        return None
+    return {line.split()[0] for line in listing.stdout.splitlines() if line.strip()}
+
+
+def codex_command(binary: str, prompt: str, images: list[Path], features: set[str]) -> list[str]:
+    """The `codex exec` command line: one read-only turn, with the user's extras left out."""
+    cmd = [binary, "exec", "--skip-git-repo-check", "-s", "read-only",
+           "-c", "model_reasoning_effort=high", *CODEX_ISOLATION]
+    for name in CODEX_CUT_FEATURES:
+        if name in features:
+            cmd += ["--disable", name]
+    cmd.append(prompt)                                         # prompt before the variadic -i
+    for image in images:
+        cmd += ["-i", str(image.resolve())]                    # absolute: the turn runs in another directory
+    return cmd
+
+
 def run_codex(prompt: str, images: list[Path], timeout: int) -> tuple[float, str, str]:
     """Run one `codex exec` turn. Returns (start time, session id, transcript)."""
     binary = codex_bin()
-    cmd = [binary, "exec", "--skip-git-repo-check", "-s", "read-only",
-           "-c", "model_reasoning_effort=high", prompt]        # prompt before the variadic -i
-    for image in images:
-        cmd += ["-i", str(image)]
+    features = known_features(binary)
+    if features is None:
+        print("warning: could not read `codex features list`; codex isolation is partial "
+              "(plugins, apps and hooks stay on).", file=sys.stderr)
+    cmd = codex_command(binary, prompt, images, features or set())
     start = time.time()
     print("codex: generating (usually 30-60 s)...", file=sys.stderr)
-    proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, text=True)
-    try:
-        # codex prints its banner, session id included, on stderr: merged above.
-        transcript, _ = proc.communicate(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        proc.kill()
-        proc.communicate()
-        die(f"codex exec timed out after {timeout}s; nothing was written.")
+    with tempfile.TemporaryDirectory(prefix="image-gen-") as workdir:  # empty: no project files to find
+        proc = subprocess.Popen(cmd, cwd=workdir, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, text=True)
+        try:
+            # codex prints its banner, session id included, on stderr: merged above.
+            transcript, _ = proc.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.communicate()
+            die(f"codex exec timed out after {timeout}s; nothing was written.")
     if proc.returncode != 0:
         lowered = transcript.lower()
         if "usage limit" in lowered:
