@@ -77,7 +77,7 @@ a single skill are never repeated at plugin level.
 | 2 | `Use cases` | the uses are not obvious from the introduction | Scenarios, one H3 each, at most three. |
 | 3 | `How` | the design behind the skill deserves a mention | The choice that sets it apart, why, and what it means for the reader. See [How](#how). |
 | 4 | `Installation` | the skill installs alone, and this was verified | The command, and what differs from the plugin install. |
-| 5 | `Usage` | always | How to invoke it, the arguments and options, one example the reader can run. |
+| 5 | `Usage` | always | How to invoke it, the arguments, one example the reader can run. When the options do not fit, every one goes in a custom `Options` section that `Usage` links to. |
 | 6 | `Inputs and outputs` | the reader must know a file, a path or a format to use it | What it needs and what it leaves, with paths and formats. |
 | 7 | `Requirements` | there are any | Tools, versions, accounts, keys. |
 | 8 | `Configuration` | the skill has settings | Where they live, the order they resolve in, each with its default. See [Configuration](#configuration). |
@@ -128,8 +128,9 @@ Write it when the component has settings that persist between runs: a settings f
 - The resolution order when several sources set the same value (for example: argument, project file,
   user file, default).
 - Every setting with its default and what it changes.
-- Options of a single invocation (arguments, flags) are not settings: they stay in `Usage`, and the
-  files they name in `Inputs and outputs`.
+- Options of a single invocation (arguments, flags) are not settings: they go in `Usage`, or in a
+  custom `Options` section when the list does not fit there, and the files they name in
+  `Inputs and outputs`.
 
 ## Use cases
 

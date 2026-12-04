@@ -55,10 +55,11 @@ which are a click away. The one exception is the design choice that `How` explai
   to choose or to start has a place in the draft.
 - An existing section that is a contract section under another title (`Install`, `Getting started`)
   becomes that contract section, with its text.
-- **Cut mechanism and history.** An existing section, or a paragraph of one, that explains how the
+- **Cut mechanism and history.** A design choice that changes how a reader chooses or uses the
+  component moves to `How` (see [How](#how)); everything else that explains how the
   component works inside (when a hook fires and on which thresholds, what a script analyses, the
-  phases of a run) or tells its past (earlier versions, old marketplaces, what was replaced) is left
-  out. Keep from it only the line a reader acts on, such as the switch that turns a hook off or the
+  phases of a run), and every passage that tells its past (earlier versions, old marketplaces, what
+  was replaced), is left out. Keep from it only the line a reader acts on, such as the switch that turns a hook off or the
   command to move from an old install. List every cut in the review notes with its line range, so
   the owner can restore it.
 - **Every other existing H2 is a custom section and stays**: same title, same text, after the contract
@@ -121,6 +122,9 @@ A reader must find the first command to run and predict what happens.
   the skill triggers on its own), the arguments, one example with its result. Not the steps the skill
   then follows.
 - Copy commands from the sources. Never write a command you have not found there.
+- Document every option a reader can pass. When they fit in `Usage`, list them there; when they would
+  push it over its budget, `Usage` keeps the ones needed to start and links to a custom `Options`
+  section that lists them all, each with its default.
 
 ## Configuration
 
@@ -131,7 +135,7 @@ A reader must find the first command to run and predict what happens.
 - Every setting with its default and what it changes, as a list or a short table. Take the names and
   defaults from the scripts or the manifest, never from memory.
 - An existing custom section that holds settings becomes `Configuration`; one that holds invocation
-  options stays custom or joins `Usage` as the contract says.
+  options stays a custom section, under the title `Options`.
 
 ## Installation
 

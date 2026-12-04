@@ -59,6 +59,13 @@ class SkillProfileTest(unittest.TestCase):
         found = errors(self.lint(skill_readme("Why", "Usage", "Limitations", "Configuration")))
         self.assertTrue(any(s == "Configuration" for s, _ in found))
 
+    def test_long_option_list_goes_in_a_custom_options_section(self):
+        options = "- `--flag`: what it does, default none.\n" * 40
+        text = HEAD + section("Why") + section("Usage", "Run it. See [Options](#options).\n") + section("Options", options)
+        self.assertEqual([f for f in self.lint(text) if f["severity"] != "info"], [])
+        crowded = HEAD + section("Why") + section("Usage", options)
+        self.assertIn("Usage", [f["section"] for f in self.lint(crowded) if f["severity"] == "warning"])
+
     def test_how_has_a_budget_and_configuration_has_none(self):
         long_body = "word " * 200 + "\n"
         how = HEAD + section("Why") + section("How", long_body) + section("Usage")
