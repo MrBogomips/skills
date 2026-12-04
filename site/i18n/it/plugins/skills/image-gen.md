@@ -1,6 +1,6 @@
 ---
 source: "skills/image-gen/README.md"
-sourceHash: "8f83046788d93f1b"
+sourceHash: "59bb2a4f495de60b"
 summary: "Genera o modifica immagini raster e le salva nel percorso indicato, usando la CLI codex con la tua quota Codex oppure, quando lo chiedi, l'API Google Gemini con la tua chiave."
 ---
 
@@ -31,7 +31,7 @@ python3 scripts/image_gen.py -p "a lone red bicycle against a wet stone wall at 
 python3 scripts/image_gen.py --backend api -p "a lone red bicycle at dusk" -o bike.png
 ```
 
-Entrambi i comandi salvano `bike.png` e ne stampano il percorso. Passa `--print-prompt` per vedere cosa verrebbe inviato, senza spendere nulla. Consulta [SKILL.md](SKILL.md) per proporzioni, immagini di riferimento, modifiche, più varianti, dimensioni esatte in pixel e selezione del modello.
+Entrambi i comandi salvano `bike.png` e ne stampano il percorso. Passa `--print-prompt` per vedere cosa verrebbe inviato, senza spendere nulla. Proporzioni, immagini di riferimento, modifiche, più varianti, dimensioni esatte in pixel e tutte le altre opzioni sono descritte in [Opzioni](#options).
 
 ## Input e output
 
@@ -42,8 +42,17 @@ Entrambi i comandi salvano `bike.png` e ne stampano il percorso. Passa `--print-
 ## Requisiti
 
 - Python 3.9 o superiore: basta la libreria standard, mentre Pillow serve solo per `--fit`.
-- Backend Codex (predefinito): la CLI `codex` nel `PATH`, autenticata tramite `codex login`. Imposta `CODEX_BIN` per usare un binario diverso.
-- Backend API: accesso alla rete e una chiave API Gemini in `GEMINI_API_KEY` o `GOOGLE_API_KEY`, di solito su un progetto Google con fatturazione abilitata. Il modello predefinito è `gemini-nano-banana-2.1`; passa `--model <id>` o imposta `GOOGLE_IMAGE_MODEL` per sceglierne un altro.
+- Backend Codex (predefinito): la CLI `codex` nel `PATH`, autenticata tramite `codex login`.
+- Backend API: accesso alla rete e una chiave API Gemini in `GEMINI_API_KEY` o `GOOGLE_API_KEY` (lette in quest'ordine), di solito su un progetto Google con fatturazione abilitata.
+
+## Configurazione
+
+Due variabili d'ambiente restano valide da un'esecuzione all'altra:
+
+| Variabile | Predefinito | Cosa cambia |
+|---|---|---|
+| `CODEX_BIN` | `codex` | Il binario codex eseguito dal backend Codex. |
+| `GOOGLE_IMAGE_MODEL` | `gemini-nano-banana-2.1` | Il modello Gemini per immagini del backend API; `--model <id>` lo sostituisce per una singola esecuzione. |
 
 ## Limiti
 
@@ -52,3 +61,22 @@ Entrambi i comandi salvano `bike.png` e ne stampano il percorso. Passa `--print-
 - Con Codex, `--aspect` è un semplice suggerimento; l'API rifiuta invece le proporzioni non ammesse dal modello. Solo `--fit` garantisce dimensioni esatte, tramite padding o ritaglio.
 - Con l'API ogni variante è una chiamata separata a pagamento (`-n 3` corrisponde a tre chiamate, massimo 8). Con Codex il modello può restituire meno varianti di quelle richieste.
 - I modelli a volte sbagliano il testo, il numero di elementi o i dettagli richiesti. Controlla il risultato.
+
+## Opzioni
+
+Opzioni di `scripts/image_gen.py`:
+
+| Opzione | Predefinito | Cosa fa |
+|---|---|---|
+| `-p <prompt>`, `--prompt-file <file>` | obbligatoria, una delle due | Cosa generare, oppure la modifica da apportare con `--edit`. |
+| `-o <file>` | obbligatoria | Dove salvare l'immagine. |
+| `--backend codex\|api` | `codex` | La quota del tuo accesso a Codex, oppure l'API Gemini addebitata sulla tua chiave. |
+| `--edit <image>` | nessuno | L'immagine da modificare; tutto il resto viene mantenuto. |
+| `-r <image>` | nessuno | Un'immagine di riferimento da allegare; ripetibile. |
+| `--aspect <ratio>` | nessuno | Proporzioni come `16:9`, `9:16`, `1:1`: un suggerimento con codex, l'impostazione nativa dell'API con api. |
+| `-n <count>` | `1` | Numero di immagini; quelle in più vengono salvate come `<name>-2.png` e così via; con api, una chiamata a pagamento ciascuna, massimo 8. |
+| `--fit <W>x<H>` | nessuno | Forza il file salvato esattamente a quella dimensione, in PNG; richiede Pillow. |
+| `--fit-mode pad\|crop` | `pad` | Come `--fit` adatta le proporzioni: bande nere o ritaglio centrale. |
+| `--model <id>` | `GOOGLE_IMAGE_MODEL`, altrimenti `gemini-nano-banana-2.1` | Solo api: il modello Gemini. |
+| `--timeout <seconds>` | `900` per codex, `300` per ogni chiamata API | Secondi di attesa. |
+| `--print-prompt` | disattivato | Stampa il prompt (codex) o la richiesta senza la chiave (api) e non spende nulla. |

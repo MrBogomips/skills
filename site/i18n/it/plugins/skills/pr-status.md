@@ -1,6 +1,6 @@
 ---
 source: "skills/pr-status/README.md"
-sourceHash: "db43eec8c4f6aafb"
+sourceHash: "1e29d7abc2b95ab9"
 summary: "Stampa lo stato in tempo reale di più pull request alla volta, una per riga con un'emoji, leggendolo da GitHub quando lo chiedi."
 ---
 
@@ -10,7 +10,7 @@ summary: "Stampa lo stato in tempo reale di più pull request alla volta, una pe
 
 ## Perché
 
-Quando lavori su più pull request, spesso in repository diversi, ti serve un elenco degli stati leggibile a colpo d'occhio. Se lo chiedi a un agente in poche parole, ogni volta risponde con una tabella diversa e riporta quel che ricorda o quel che indica un singolo campo: mostra gli stati di merge grezzi e lascia a te capire su quale pull request intervenire. È facile applicare male le regole: la revisione di un bot non conta come revisione e un controllo rieseguito lascia ancora presente il vecchio fallimento. `pr-status` rilegge sempre i dati da GitHub, applica le stesse regole con uno script collaudato e stampa l'elenco sempre nello stesso modo.
+Quando lavori su più pull request, spesso in repository diversi, ti serve un elenco degli stati leggibile a colpo d'occhio. Se lo chiedi a un agente in poche parole, può leggere correttamente ogni pull request e rispondere comunque ogni volta con una tabella diversa: mostra gli stati di merge grezzi e lascia a te capire su quale pull request intervenire. È facile applicare male le regole: la revisione di un bot non conta come revisione e un controllo rieseguito lascia ancora presente il vecchio fallimento. `pr-status` rilegge sempre i dati da GitHub, applica le stesse regole con uno script collaudato e stampa l'elenco sempre nello stesso modo.
 
 ## Installazione
 
@@ -22,7 +22,7 @@ Questo comando installa la stessa skill inclusa nel plugin `skills`, con il nome
 
 ## Uso
 
-Esegui `/pr-status` (`/skills:pr-status` con il plugin in Claude Code), con o senza riferimenti:
+Esegui `/pr-status` o `$pr-status` (`/skills:pr-status` con il plugin in Claude Code), con o senza riferimenti:
 
 ```
 /pr-status acme/design#78 acme/app#421 https://github.com/acme/app/pull/430

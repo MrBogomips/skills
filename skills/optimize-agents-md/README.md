@@ -12,6 +12,10 @@ Over time, instruction files accumulate history, rules already covered by a skil
 
 This skill measures how many lines and bytes each harness loads at startup, before and after. It proposes every change as a diff for you to approve, then checks that no line was dropped without approval. If the file is already lean, it says so and proposes no changes.
 
+## How
+
+For a project that more than one harness reads, the skill aims at one source of instructions, not two copies kept in step: one real `AGENTS.md`, `CLAUDE.md` as a relative symlink to it, and the lines only Claude Code needs in `.claude/CLAUDE.md`. A symlink works from every launch folder, while a `CLAUDE.md` that imports `@AGENTS.md` is skipped by headless runs and sessions started in a subfolder, so the import is proposed only for Windows clones without symlinks. Expect a proposal to change the repository's layout, as diffs you approve; if you decline, it lists the drift between the two files and asks which side is right.
+
 ## Installation
 
 ```bash

@@ -1,6 +1,6 @@
 ---
 source: "skills/handoff/README.md"
-sourceHash: "366df83871ab28e8"
+sourceHash: "ea221418205203f9"
 summary: "Scrive un prompt per il passaggio di consegne che permette a un'altra sessione dell'agente o a un collega di proseguire un lavoro, con una patch o uno zip per il materiale a cui non ha accesso."
 ---
 
@@ -54,7 +54,7 @@ Questo comando installa la stessa skill inclusa nel plugin `skills`, con il nome
 /skills:handoff [--file] [--zip | --no-zip] [--patch | --no-patch] [free text]
 ```
 
-Il testo libero facoltativo circoscrive l'argomento e può indicare il destinatario; se lo ometti, l'argomento predefinito è l'attività corrente. Puoi anche esprimere le opzioni in linguaggio naturale: "salvalo su file" equivale a `--file` e "crea uno zip" equivale a `--zip`.
+Il testo libero facoltativo circoscrive l'argomento e può indicare il destinatario; se lo ometti, l'argomento predefinito è l'attività corrente. Senza flag, la skill sceglie la modalità di consegna in base al destinatario e a ciò a cui non ha accesso. `--zip` crea sempre uno zip, con copie complete dei file a meno che tu non aggiunga `--patch`; `--no-zip` non ne crea mai. `--patch` consegna le tue modifiche ai file del repository come diff rispetto all'ultimo commit di cui è stato fatto il push; `--no-patch` consegna copie complete in uno zip e, in un prompt, si limita a indicare i file che mancano al destinatario. Puoi anche esprimere le opzioni in linguaggio naturale: "salvalo su file" equivale a `--file` e "crea uno zip" equivale a `--zip`.
 
 Per esempio:
 

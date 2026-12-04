@@ -48,3 +48,4 @@ recommended: see the [plugin README](../../README.md#recommended-tools).
 - Read-only: merges and retirements are yours to carry out.
 - It does not fix a skill (use `skill-check`) or review READMEs (use `skill-readme`).
 - Without a subagent tool, the review is done by the same agent, and the report says so.
+- Folders that version control ignores are skipped.

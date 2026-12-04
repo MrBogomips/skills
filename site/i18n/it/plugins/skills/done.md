@@ -1,6 +1,6 @@
 ---
 source: "skills/done/README.md"
-sourceHash: "d1f2fead6abb0022"
+sourceHash: "73fe178526c575ba"
 summary: "Verifica in base a prove se una sessione di lavoro soddisfa la Definition of Done, poi sistema i file temporanei, i branch già uniti, il branch di integrazione locale e il titolo della sessione."
 ---
 
@@ -43,13 +43,13 @@ Esempio:
 /skills:done --check
 ```
 
-La risposta segue un formato fisso: il verdetto, ogni criterio con indicatore di stato (superato, non superato, non verificabile o non applicabile) e prove, ogni azione di pulizia con l'esito (`OK`, `FAILED`, `SKIPPED`, `DECLINED`, `PENDING`) e al massimo una domanda per eventuali conferme rimaste.
+La risposta segue un formato fisso: il verdetto, ogni criterio con indicatore di stato (superato, non superato, non verificabile o non applicabile) e prove, ogni azione di pulizia con l'esito (`OK`, `FAILED`, `SKIPPED`, `DECLINED`, `PENDING` o, con `--check`, `WOULD RUN`) e al massimo una domanda per eventuali conferme rimaste.
 
 ## Input e output
 
 Il file `DoD.md` è facoltativo, si trova nella root del repository e contiene due sezioni: `## Requirements` raccoglie la checklist (un criterio per voce, con eventuali sottovoci raggruppate sotto una condizione di attivazione comune, come "Al rilascio:") e `## On Done` elenca le azioni di pulizia che il file autorizza o disabilita. Per il formato consulta [references/init.md](references/init.md).
 
-L'output è un breve resoconto nella conversazione. `done` non scrive alcun file, tranne quando esegui `init`, che salva `DoD.md` solo dopo una tua conferma.
+L'output è un breve resoconto nella conversazione. `done` non scrive alcun file, tranne quando esegui `init` o accetti il `DoD.md` che ti propone al termine di un'esecuzione in cui mancava: in entrambi i casi salva `DoD.md` solo dopo una tua conferma.
 
 ## Requisiti
 

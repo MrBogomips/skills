@@ -29,7 +29,7 @@ Start a session in your own words (such as "grill me about `drafts/plan.md`" or 
 ```
 
 - Answer by question ID ("yes to all but 3", "4 B", "5 no, because …"), or say "stop" to end the session.
-- Ask for hard mode ("devil's advocate", "poke holes", "no mercy") to add the strongest case against each recommendation and a closing pre-mortem.
+- Ask for hard mode (`--hard`, "devil's advocate", "poke holes", "no mercy") to add the strongest case against each recommendation and a closing pre-mortem.
 
 Nothing in the plan changes until you confirm the shared understanding.
 

@@ -41,13 +41,13 @@ Example:
 /skills:done --check
 ```
 
-The response follows a fixed format: the verdict, each condition with its status mark (passed, failed, not verifiable, or not applicable) and evidence, each cleanup action with its outcome (`OK`, `FAILED`, `SKIPPED`, `DECLINED`, `PENDING`), and at most one question covering any remaining confirmations.
+The response follows a fixed format: the verdict, each condition with its status mark (passed, failed, not verifiable, or not applicable) and evidence, each cleanup action with its outcome (`OK`, `FAILED`, `SKIPPED`, `DECLINED`, `PENDING`, or `WOULD RUN` with `--check`), and at most one question covering any remaining confirmations.
 
 ## Inputs and outputs
 
 `DoD.md` is optional, lives at the repository root and contains two sections: `## Requirements` holds your checklist (one condition per item, with sub-items grouped under a shared trigger such as "At a release:"), and `## On Done` lists the cleanup actions the file authorizes or disables. See [references/init.md](references/init.md) for the format.
 
-The output is a short report in the conversation. `done` writes no files unless you run `init`, which writes `DoD.md` only after you confirm.
+The output is a short report in the conversation. `done` writes no files unless you run `init`, or accept its offer of a `DoD.md` after a run without one; either writes `DoD.md` only after you confirm.
 
 ## Requirements
 

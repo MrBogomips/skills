@@ -6,7 +6,7 @@ summary: Retrospective of a Claude Code session that links its errors, reworks a
 
 `kaizen` runs a retrospective on your current Claude Code session. It links errors, rework, and
 ambiguities from the session to the `CLAUDE.md` line, skill, or rule behind each one, then proposes
-small fixes to your project files and applies only the items you approve.
+small fixes to your project files and applies only the items you name.
 
 ## Why
 
@@ -14,13 +14,14 @@ Session errors, rework, and ambiguities often trace back to your project setup: 
 naming the wrong command, a skill pointing the agent to the wrong folder, or two conflicting rules.
 With this plugin, a hook can offer a retrospective after a session with friction, and a reviewer
 checks proposed edits to instruction files, skills, and agents before you see them. The
-retrospective never starts on its own; it runs only when you invoke `/kaizen` or accept the offer.
+retrospective never starts on its own; it runs only when you invoke `/kaizen`, accept the offer, or
+ask for it.
 
 ## Included components
 
 | Skill | What it does |
 |---|---|
-| [`kaizen`](skills/kaizen/README.md) | Runs a retrospective on the current session and applies the fixes you approve. |
+| [`kaizen`](skills/kaizen/README.md) | Runs a retrospective on the current session and applies the fixes you name. |
 
 ## Agents
 
@@ -29,8 +30,8 @@ retrospective never starts on its own; it runs only when you invoke `/kaizen` or
 
 ## Hooks
 
-- `Stop`: offers a one-line retrospective prompt at most once per session after broad changes or
-  friction. It never blocks, and you can disable it with `KAIZEN_STOP_HOOK=0`.
+- `Stop`: offers a one-line retrospective prompt at most once per session after broad changes, an
+  edit to agent configuration, a lockfile or a migration, or friction. It never blocks, and you can disable it with `KAIZEN_STOP_HOOK=0`.
 
 ## Installation
 
@@ -59,6 +60,14 @@ At the end of a working session in your project, run:
 You get a recap in the chat listing each proposed fix with its related incident and before-and-after
 text, or a single line stating there is nothing to review. No files change until you reply with the
 item IDs.
+
+## Configuration
+
+The Stop hook has one setting, an environment variable set in the environment Claude Code starts in:
+
+| Variable | Default | Effect |
+|---|---|---|
+| `KAIZEN_STOP_HOOK` | unset: the hook is on | `0` turns off the retrospective offer; the `/kaizen` skill still runs when you invoke it. |
 
 ## License
 

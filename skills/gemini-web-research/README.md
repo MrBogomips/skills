@@ -10,6 +10,10 @@ summary: Delegates web research to parallel Gemini workers through the agy CLI a
 
 When asked to do research, a model can cite a page it never opened or a quote that is not there. With this skill, a claim counts as a fact only when its quote is found on a page the worker read. Everything else is flagged as a lead or reported as unconfirmed, and the answer states plainly what remains open.
 
+## How
+
+The research does not run in your agent's own context or on its own usage. Each request starts several independent `agy` jobs in parallel, more for a harder question, and the verification is a script rather than the model's judgement. Your questions go to Gemini through your agy account and spend its quota, not your host agent's. A round usually takes 3 to 6 minutes and can take up to 20, so your agent runs it in the background where the harness allows.
+
 ## Installation
 
 ```bash
@@ -34,7 +38,10 @@ Your agent splits the request into questions (one per worker) and scales the res
 - The `agy` CLI (Google Antigravity), installed and logged in.
 - Python 3.9 or later (standard library only).
 - Network access.
-- Workers use `gemini-4-hydrogen-high` by default; set `GEMINI_RESEARCH_MODEL` to another ID from `agy models` to change it.
+
+## Configuration
+
+One setting persists between runs: the environment variable `GEMINI_RESEARCH_MODEL` sets the workers' model, by default `gemini-4-hydrogen-high`. Use an ID from `agy models`.
 
 ## Limitations
 

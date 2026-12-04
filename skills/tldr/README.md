@@ -8,7 +8,7 @@ summary: Summarizes a reply in one fixed format, attention first, and can keep i
 
 ## Why
 
-Any model can summarize when asked, but a bare "TLDR" gets a different shape each time: two to four times too long, in chronological order, sometimes in another language, and a footer that drifts from a prose line to a list. Getting the same format every time takes a long instruction. `tldr` stands for that instruction: a few labelled bullets, what needs your attention first, proposed, done and verified kept apart, in the language of the conversation. The work and the full reply stay unchanged.
+Any model can summarize when asked, but a bare "TLDR" gets a different shape each time: three to four times too long, in chronological order, sometimes in another language, and a footer that drifts from a prose line to a list. Getting the same format every time takes a long instruction. `tldr` stands for that instruction: a few labelled bullets, what needs your attention first, proposed, done and verified kept apart, in the language of the conversation. The work and the full reply stay unchanged.
 
 ## Installation
 

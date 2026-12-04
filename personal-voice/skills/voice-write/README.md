@@ -41,9 +41,9 @@ Claude loads `personal-voice:voice-write` automatically when you ask for text me
 Draft an email to our client explaining that the delivery moves to next Tuesday.
 ```
 
-Claude returns the email in the tone your profile defines for clients. If the topic or audience is unclear, it asks one short question first.
+Claude returns the email in the tone your profile defines for clients; with an empty profile, it writes normally. If the topic or audience is unclear, it asks one short question first.
 
-After Claude produces a draft, revising the text or closing the session starts [`voice-learn`](../voice-learn/README.md).
+After Claude produces a draft, revising the text or saying you are done for the day starts [`voice-learn`](../voice-learn/README.md).
 
 ## Inputs and outputs
 
@@ -51,11 +51,11 @@ After Claude produces a draft, revising the text or closing the session starts [
 
 ## Requirements
 
-The `personal-voice` plugin with `store_dir` configured. Until you set `store_dir`, `voice-write` tells you once how to configure it and writes the text normally.
+The `personal-voice` plugin with [`store_dir`](../../README.md#configuration) configured. Until you set `store_dir`, `voice-write` tells you once how to configure it and writes the text normally.
 
 ## Limitations
 
 - `voice-write` does not apply to code, code comments, commit messages, or configuration files unless you ask for your voice on that specific text.
 - When another skill, a template, or project conventions define the structure, register, or terminology of a text, they take precedence; your profile applies only where they leave room, such as word choice within a sentence.
-- A habit appears in drafts only after [`voice-maintain`](../voice-maintain/README.md) has turned it into a rule.
+- A habit becomes a rule in drafts only after [`voice-maintain`](../voice-maintain/README.md) has promoted it; until then, only the excerpts of your own texts that `voice-learn` recorded shape the wording.
 - Claude's own replies to you in chat are not written in your voice.

@@ -26,7 +26,13 @@ Text drafted by an agent carries the habits of its model: stock openers, bullet 
 
 **Action:** Ask for an editorial review that delivers it in English (United Kingdom).
 
-**Result:** The e-mail rewritten as a native English message, with every date and figure checked against the source.
+**Result:** The e-mail rewritten as a native English message, with a warning for any figure of the source missing from it.
+
+## How
+
+The editor is not a subagent of your session and not your agent in another role. The skill starts a separate agent CLI installed on your machine, in an empty workspace with its tools denied, and replaces that CLI's coding prompt with an editor's prompt. A model briefed as an editor, outside your project's instructions and tools, reads the text as a reader would rather than as the writer did.
+
+For you, the isolation is only as tight as each CLI allows: what still gets through is reported as a warning on every run (see [Limitations](#limitations)). The run spends the quota of the account behind the CLI you pick.
 
 ## Installation
 
@@ -44,7 +50,7 @@ Ask your agent for an editorial review or a second editor, or run `/skills:edito
 python3 <skill-dir>/scripts/editorial_review.py -i README.md -o README.reviewed.md --purpose technical-doc --rules docs/style-guide.md
 ```
 
-Add `--print-prompt` to read the command and the whole editor prompt without running anything.
+Add `--print-prompt` to read the command and the whole editor prompt without running anything. Every option of a run is in [Options](#options).
 
 ## Inputs and outputs
 
@@ -61,19 +67,56 @@ Add `--print-prompt` to read the command and the whole editor prompt without run
 
 ## Configuration
 
-Settings live in a user file and an optional project file (`.editorial-review.json`), changed only through the script:
+Settings persist in two JSON files, changed only through the script, never by hand:
+
+- User file: `~/.config/editorial-review/config.json` (under `$XDG_CONFIG_HOME` when set, or the path in `EDITORIAL_REVIEW_CONFIG`).
+- Project file: the nearest `.editorial-review.json` from the working directory up to the git root. It is written at the git root, or in the working directory outside a repository: commit it or not, as you prefer.
 
 ```bash
-python3 <skill-dir>/scripts/editorial_review.py config set harness claude
-python3 <skill-dir>/scripts/editorial_review.py config
+python3 <skill-dir>/scripts/editorial_review.py config                                   # values, origins, file paths
+python3 <skill-dir>/scripts/editorial_review.py config set harness claude                 # user file
+python3 <skill-dir>/scripts/editorial_review.py config set agy_model gemini-4-argon-high --project
+python3 <skill-dir>/scripts/editorial_review.py config unset harness --project
 ```
 
-The default harness is `agy` with `gemini-4-neon-high`; Claude Code uses `opus` and codex its own default model, all at `high` effort. The timeout is 900 seconds.
+Resolution order, highest first: a flag of the run, `EDITORIAL_REVIEW_HARNESS` (harness only), the project file, the user file, the default.
+
+| Setting | Default | What it changes |
+|---|---|---|
+| `harness` | `agy` | The CLI that runs the editor: `agy`, `claude` or `codex`. Never switched automatically. |
+| `agy_model`, `agy_effort` | `gemini-4-neon-high`, `high` | agy model id (from `agy models`; a `-low` to `-max` suffix sets the effort) and effort. |
+| `claude_model`, `claude_effort` | `opus`, `high` | Claude Code model alias or id, and effort. |
+| `codex_model`, `codex_effort` | `default`, `high` | `default` leaves the model to codex; effort. |
+| `codex_user_config` | `ignore` | `keep` loads your codex configuration: provider routing, but also its MCP servers and hooks. |
+| `timeout` | `900` | Seconds allowed for one review. |
 
 ## Limitations
 
 - Isolation is partial and reported as warnings: codex loads your user `AGENTS.md`, Claude Code passes your account e-mail, agy keeps the conversation in its history.
 - The harness is never switched automatically, and a failed run is not retried with another one.
-- Texts over 150,000 characters are refused: split them by section.
+- Texts over 150,000 characters are refused: split them by section. With agy, the editor's prompt and the text together must also stay under 120,000 bytes; Claude Code and codex have no such limit.
 - Language notes ship for Italian and English; language detection covers only those two.
 - The checks catch changed code, links and placeholders, not a dropped sentence: read the editor's notes and your diff.
+
+## Options
+
+Options of a single run of `scripts/editorial_review.py`. Without a flag, the run uses the setting or the default shown.
+
+| Option | Default | What it does |
+|---|---|---|
+| `-t <text>`, `-i <file>` | stdin | The text, or the file, to revise. |
+| `-o <file>` | in the JSON result | Where to write the revision; never the source. |
+| `--notes <file>` | none | Also write the editor's notes to this Markdown file. |
+| `--purpose <purpose>` | `auto` (the editor identifies it) | `technical-doc`, `marketing`, `email`, `business`, `essay`, `blog`, `creative`, or free text. |
+| `--domain <field>`, `--domain-notes <file>` | none | The subject of the text, and a short file of its fixed terms and conventions. |
+| `--audience <readers>` | none | Who reads the text, in a few words. |
+| `--language <language>` | detected (Italian and English only) | The language of the text. |
+| `--target-language <language>` | the source language | Deliver the revision in another language: a revision, not a faithful translation. |
+| `--brief <instruction>` | none | A special instruction for this run; repeatable. |
+| `--allow-cuts` | off | Lets a special instruction remove content. |
+| `--rules <file>` | none | House rules (style guide, writing rules); repeatable, later files win. |
+| `--glossary <file>` | none | Terms the editor must keep. |
+| `--writer claude\|gemini\|gpt\|human\|unknown` | `unknown` | The model family that wrote the text, for the same-family warning. |
+| `--harness`, `--model`, `--effort`, `--timeout` | the settings | Override the harness, model, effort or timeout for this run. |
+| `--allow-degraded` | off | agy below 1.3.4: send the editor prompt in the user message, with weaker isolation. |
+| `--print-prompt` | off | Print the command and the prompt; run nothing. |

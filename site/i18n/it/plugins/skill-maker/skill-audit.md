@@ -1,12 +1,12 @@
 ---
 source: "skill-maker/skills/skill-audit/README.md"
-sourceHash: "94c9de930deca910"
+sourceHash: "dbfca75434e83063"
 summary: "Esamina una cartella di skill o plugin e assegna a ogni skill un verdetto (mantenere, migliorare, unire o ritirare), senza modificare nulla."
 ---
 
 # skill-audit
 
-Esamina ogni skill in una cartella (un repository, quella di un marketplace o la tua cartella di skill) in base al regolamento di scrittura. Produce un unico report con un verdetto per ciascuna (mantenere, migliorare, unire a un'altra o ritirare), la motivazione, i rilievi principali e il conteggio per verdetto. Non modifica nulla.
+Esamina ogni skill in una cartella (un repository, quella di un marketplace o la tua cartella di skill) in base al regolamento di creazione. Produce un unico report con un verdetto per ciascuna (mantenere, migliorare, unire a un'altra o ritirare), la motivazione, i rilievi principali e il conteggio per verdetto. Non modifica nulla.
 
 ## Perché
 
@@ -38,3 +38,4 @@ Il plugin `skill-maker` e Python 3.9 o successivo come `python3`. Si consigliano
 - Sola lettura: spetta a te unire e ritirare le skill.
 - Non corregge le skill (usa `skill-check`) né revisiona i README (usa `skill-readme`).
 - Senza uno strumento per subagenti, è lo stesso agente a svolgere la revisione e il report lo segnala.
+- Le cartelle ignorate dal controllo di versione vengono saltate.

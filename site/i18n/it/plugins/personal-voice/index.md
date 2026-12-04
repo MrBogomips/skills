@@ -1,19 +1,19 @@
 ---
 source: "personal-voice/README.md"
-sourceHash: "30f943826f55572e"
+sourceHash: "65b0de1d1887d970"
 summary: "Mantiene un profilo di come scrivi, lo costruisce dalle tue revisioni e dai tuoi testi e lo applica quando Claude scrive documenti, email e messaggi per te."
 ---
 
 # personal-voice
 
-`personal-voice` mantiene un profilo di come scrivi, lo costruisce a partire dalle modifiche che apporti alle bozze e dai testi che scrivi tu e lo applica quando Claude scrive documenti, email e messaggi per te. Funziona in qualsiasi lingua e il profilo cambia solo con la tua approvazione.
+`personal-voice` mantiene un profilo di come scrivi, lo costruisce a partire dalle modifiche che apporti alle bozze e dai testi che scrivi tu e lo applica quando Claude scrive documenti, email e messaggi per te. Funziona in qualsiasi lingua e le sue regole cambiano solo con la tua approvazione.
 
 ## Perché
 
 I testi scritti da un assistente suonano spesso impersonali rispetto ai tuoi: riflettono le abitudini degli LLM e non hanno il tuo tono, il tuo lessico né le tue espressioni ricorrenti. Finisci per correggere le bozze a mano ogni volta, e da quelle revisioni non si impara nulla.
 
-- Il plugin registra le tue revisioni mentre lavori, senza fare domande.
-- Un'osservazione diventa una regola solo quando compare in due testi indipendenti e la approvi.
+- Il plugin registra le tue revisioni mentre lavori, senza chiederti conferma prima di ogni registrazione.
+- Un'osservazione diventa una regola solo con la tua approvazione: ti viene proposta quando compare in due testi indipendenti, o prima se lo chiedi.
 - Il profilo è composto da file Markdown salvati in una directory a tua scelta, così puoi leggerli e modificarli direttamente.
 - I termini legati a clienti e progetti restano in un archivio di progetto, separato dal profilo personale.
 
@@ -34,23 +34,23 @@ claude plugin marketplace add MrBogomips/claude-plugins
 claude plugin install personal-voice@mrbogomips
 ```
 
-Le skill non funzionano come skill autonome: installa l'intero plugin. Condividono il formato dell'archivio definito in `shared/store-format.md` e leggono il percorso dell'archivio globale dall'impostazione `store_dir` del plugin. Se le installi singolarmente (ad esempio con `npx skills add`), non trovano nessuno dei due e `voice-learn` e `voice-maintain` non scrivono nulla.
+**Skill autonome: no, solo con il plugin.** Installa l'intero plugin. Le skill condividono il formato dell'archivio definito in `shared/store-format.md` e leggono il percorso dell'archivio globale dall'impostazione `store_dir` del plugin. Se le installi singolarmente (ad esempio con `npx skills add`), non trovano nessuno dei due e `voice-learn` e `voice-maintain` non scrivono nulla.
 
 Se avevi già installato `personal-voice@mrbogomips-tools` (dove le skill si chiamavano `write`, `learn` e `maintain`), disinstallalo e installa `personal-voice@mrbogomips`, perché non si può spostare un'installazione da un marketplace all'altro. Il tuo archivio della voce rimane intatto.
 
 ## Avvio rapido
 
-Imposta la directory dell'archivio della voce quando Claude Code te la chiede, poi passa a Claude alcuni testi scritti da te:
+Imposta la directory dell'archivio della voce quando Claude Code te la chiede e aggiungi le regole `allow` descritte in [Permessi](#permissions), altrimenti ogni scrittura nell'archivio globale richiede il permesso. Poi passa a Claude alcuni testi scritti da te:
 
 ```text
 Ecco tre email che ho scritto personalmente a dei clienti, senza IA. Impara il mio stile da queste.
 ```
 
-`voice-learn` risponde con una sola riga che indica quante osservazioni ha registrato e dove.
+`voice-learn` risponde con una sola riga che indica le osservazioni e gli estratti che ha registrato e dove.
 
 ## Configurazione
 
-`store_dir` (**Directory dell'archivio della voce**, obbligatorio, nessun valore predefinito): la directory che contiene il tuo profilo globale. Claude Code te la chiede quando abiliti il plugin e puoi modificarla in seguito da `/config`. Scegli una directory inclusa nei backup: disinstallare il plugin non la elimina mai.
+`store_dir` (**Directory dell'archivio della voce**, obbligatorio, nessun valore predefinito): la directory che contiene il tuo profilo globale. Claude Code te la chiede quando abiliti il plugin, la conserva nelle impostazioni utente e puoi modificarla in seguito da `/config`. Scegli una directory inclusa nei backup: disinstallare il plugin non la elimina mai.
 
 Finché `store_dir` non è impostato, le skill spiegano come configurarlo e non scrivono nulla nel profilo.
 

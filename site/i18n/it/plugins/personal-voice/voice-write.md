@@ -1,6 +1,6 @@
 ---
 source: "personal-voice/skills/voice-write/README.md"
-sourceHash: "81698fae19ce43cc"
+sourceHash: "6100405db0f86e9d"
 summary: "Applica le regole di tono e lessico approvate nel tuo profilo di voce quando Claude scrive documenti, email, messaggi e post che invierai a tuo nome."
 ---
 
@@ -43,9 +43,9 @@ Claude carica automaticamente `personal-voice:voice-write` quando chiedi un test
 Scrivi una bozza di email per il nostro cliente per spiegare che la consegna slitta a martedì prossimo.
 ```
 
-Claude restituisce l'email con il tono definito nel tuo profilo per i clienti. Se il tema o i destinatari non sono chiari, fa prima una breve domanda.
+Claude restituisce l'email con il tono definito nel tuo profilo per i clienti; con un profilo vuoto scrive normalmente. Se il tema o i destinatari non sono chiari, fa prima una breve domanda.
 
-Dopo che Claude ha scritto una bozza, se modifichi il testo o chiudi la sessione si avvia [`voice-learn`](../voice-learn/README.md).
+Dopo che Claude ha scritto una bozza, se modifichi il testo o dici che per oggi hai finito si avvia [`voice-learn`](../voice-learn/README.md).
 
 ## Input e output
 
@@ -53,11 +53,11 @@ Dopo che Claude ha scritto una bozza, se modifichi il testo o chiudi la sessione
 
 ## Requisiti
 
-Il plugin `personal-voice` con `store_dir` configurato. Finché non imposti `store_dir`, `voice-write` ti spiega una sola volta come farlo e scrive il testo normalmente.
+Il plugin `personal-voice` con [`store_dir`](../../README.md#configuration) configurato. Finché non imposti `store_dir`, `voice-write` ti spiega una sola volta come farlo e scrive il testo normalmente.
 
 ## Limiti
 
 - `voice-write` non si applica al codice, ai commenti nel codice, ai messaggi di commit o ai file di configurazione, a meno che tu non chieda di usare la tua voce per quel testo specifico.
 - Quando un'altra skill, un template o le convenzioni del progetto definiscono la struttura, il registro o la terminologia di un testo, hanno la precedenza; il profilo interviene solo dove lasciano margine, come nella scelta delle parole in una frase.
-- Un'abitudine si riflette nelle bozze solo dopo che [`voice-maintain`](../voice-maintain/README.md) l'ha trasformata in una regola.
+- Un'abitudine diventa una regola nelle bozze solo dopo che [`voice-maintain`](../voice-maintain/README.md) l'ha promossa; fino ad allora, a influire sulla formulazione sono solo gli estratti dei tuoi testi registrati da `voice-learn`.
 - Le risposte che Claude ti dà in chat non sono scritte con la tua voce.

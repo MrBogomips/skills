@@ -24,11 +24,19 @@ runs, with drop as the default outcome, and then uses those tools for what they 
 ```
 
 - You approve the test requests and what counts as a failure before anything runs.
-- A go needs the same failure in at least two runs: a wrong result, results that differ between runs, a
-  costly detour, or a format that does not hold.
-- After a go, a thin skill is written directly; a skill with a workflow goes to skill-creator, and
-  hooks, agents and commands go to plugin-dev, each with a brief that carries the rulebook.
+- A go needs the same failure in at least two runs.
+- After a go, the skill is written thin, directly or through skill-creator or plugin-dev, with a brief
+  that carries the rulebook.
+- In a hurry, ask for the one-request gate. If you say to skip the gate, the skill is written thin with
+  no recorded outcome, and `skill-check` reports the missing gate.
 - A drop comes with what to do instead, and is recorded in one line so it can be reopened.
+
+## Inputs and outputs
+
+The outcome is recorded with your project's test material, where its instruction files say or where you
+agree: by default a go or reshape at the top of `tests/scenarios/<skill>/baseline.md`, and a drop as one
+line in `tests/scenarios/dropped.md`. After a go, the new skill is written where your project keeps its
+skills.
 
 ## Requirements
 
@@ -39,5 +47,6 @@ recommended: see the [plugin README](../../README.md#recommended-tools).
 
 - The baseline costs model usage: three runs of each test request, two for a shortcut skill.
 - Three runs do not catch a failure that happens once in ten.
+- The routes through skill-creator and plugin-dev have not been tested yet.
 - Without skill-creator or plugin-dev the skill is written directly, with the manual tests of the
   rulebook.

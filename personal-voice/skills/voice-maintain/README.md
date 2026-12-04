@@ -1,13 +1,13 @@
 ---
-summary: Reviews your voice profile when you ask, proposes which observations become rules and what to merge, settle or remove, and changes only the items you name.
+summary: Reviews your voice profile on request, proposes which observations become rules and what to merge or remove, and switches a project store between personal and versioned.
 ---
 
 # voice-maintain
 
 `voice-maintain` reviews your voice profile when you ask and lists numbered proposals backed by
 evidence: observations ready to become rules, overlapping or contradictory rules, and rules that
-are stale or add nothing. It changes only the items you name, and it can also switch a project's
-voice store between personal and versioned.
+are stale or add nothing. Apart from the date of each run, it changes only the items you name, and
+it can also switch a project's voice store between personal and versioned.
 
 ## Why
 
@@ -58,14 +58,16 @@ that requires no decision. For a promotion, you can also write `1 edit: <new tex
 ## Inputs and outputs
 
 `voice-maintain` reads the global store and the current project's `.personal-voice/` folder. For
-the items you name, it writes rules to the profile files and removes the observations they came
-from. Switching a project store between personal and versioned edits the repository's
+the items you name, it writes rules to the profile files, removes the observations they came
+from, and deletes or trims entries and exemplars. Every run records its date (`last_maintenance`)
+in the global `observations.md`, and a move or promotion into a project store that does not exist
+yet creates that store first. Switching a project store between personal and versioned edits the repository's
 `.git/info/exclude`, never `.gitignore`. See [the store format](../../shared/store-format.md) for
 details on the files.
 
 ## Requirements
 
-The `personal-voice` plugin with its `store_dir` setting configured. If `store_dir` is not set,
+The `personal-voice` plugin with its [`store_dir`](../../README.md#configuration) setting configured. If `store_dir` is not set,
 `voice-maintain` explains how to configure it and stops.
 
 ## Limitations

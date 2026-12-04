@@ -52,7 +52,7 @@ This installs the same skill included in the `skills` plugin, under the name `ha
 /skills:handoff [--file] [--zip | --no-zip] [--patch | --no-patch] [free text]
 ```
 
-The optional free text narrows the topic and can name the recipient; if you omit it, the topic defaults to the current task. You can also state options in plain language: "save it to a file" acts like `--file`, and "make a zip" acts like `--zip`.
+The optional free text narrows the topic and can name the recipient; if you omit it, the topic defaults to the current task. Without flags, the skill picks the delivery from the recipient and from what they cannot reach. `--zip` always makes a zip, with full copies of the files unless you add `--patch`; `--no-zip` never makes one. `--patch` ships your changes to repository files as a diff against the last pushed commit; `--no-patch` ships full copies in a zip, and in a prompt only names the files the recipient lacks. You can also state options in plain language: "save it to a file" acts like `--file`, and "make a zip" acts like `--zip`.
 
 For example:
 
