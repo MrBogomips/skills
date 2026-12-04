@@ -1,6 +1,6 @@
 ---
 source: "kaizen/skills/kaizen/README.md"
-sourceHash: "d27ccd7b1ea3eb2f"
+sourceHash: "d2fa1bb0abb82fbf"
 summary: "Esamina la sessione corrente di Claude Code e trasforma errori, rilavorazioni e ambiguità in piccole correzioni ai file del progetto, ma applica solo gli elementi che indichi."
 ---
 
@@ -10,7 +10,7 @@ summary: "Esamina la sessione corrente di Claude Code e trasforma errori, rilavo
 
 ## Perché
 
-Quando una riga di `CLAUDE.md` indica il comando sbagliato, una skill punta a una cartella mancante o due regole entrano in conflitto, la sessione ne paga il prezzo in errori e rilavorazioni. `kaizen` esamina solo ciò che è successo nella sessione corrente, quindi ogni proposta cita un episodio concreto; se non c'è nulla da correggere, si ferma con "nulla da rivedere". Un revisore separato in sola lettura controlla il testo delle istruzioni proposte prima che tu lo veda. Per le risorse che non appartengono al progetto, come un plugin o la configurazione utente, fornisce suggerimenti e ne indica il proprietario. Non modifica alcun file finché non indichi gli elementi da applicare.
+Quando una riga di `CLAUDE.md` indica il comando sbagliato, una skill punta a una cartella mancante o due regole entrano in conflitto, la sessione ne paga il prezzo in errori e rilavorazioni. `kaizen` esamina solo ciò che è successo nella sessione corrente, quindi ogni proposta cita un episodio concreto; se non c'è nulla da correggere, si ferma con "nulla da rivedere". Con il plugin, un revisore separato in sola lettura controlla il testo delle istruzioni proposte prima che tu lo veda. Per le risorse che non appartengono al progetto, come un plugin o la configurazione utente, fornisce suggerimenti e ne indica il proprietario. Non modifica alcun file finché non indichi gli elementi da applicare.
 
 ## Installazione
 

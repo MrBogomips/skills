@@ -1,6 +1,6 @@
 ---
 source: "skill-maker/skills/skill-readme/README.md"
-sourceHash: "ae4f2727054fbc05"
+sourceHash: "97cae90c9acce793"
 summary: "Verifica e prepara la bozza del README pubblico di un plugin di Claude Code e di ogni skill che include, secondo un contratto fisso per le sezioni."
 ---
 
@@ -10,7 +10,7 @@ Verifica e prepara la bozza del file `README.md` pubblico di un plugin e di ogni
 
 ## Perché
 
-Un README scritto a mano finisce per disallinearsi dal codice, mentre una bozza generata da un modello senza controlli inventa comandi o ripete l'intero `SKILL.md`. Questa skill mantiene ogni README conciso e accurato, preservandone i contenuti esistenti: uno script controlla struttura e dimensioni; un revisore separato verifica ogni affermazione rispetto ai file del componente.
+Un README scritto a mano finisce per disallinearsi dal codice, mentre una bozza generata da un modello senza controlli inventa comandi o ripete l'intero `SKILL.md`. Questa skill mantiene ogni README conciso e accurato: uno script controlla struttura e dimensioni; un revisore separato verifica ogni affermazione rispetto ai file del componente. Conserva i contenuti esistenti che servono a chi legge ed elenca nelle note ciò che taglia.
 
 ## Casi d'uso
 
@@ -22,7 +22,7 @@ Un README scritto a mano finisce per disallinearsi dal codice, mentre una bozza 
 
 **Risultato:** Note di revisione nella risposta, con ogni rilievo organizzato per sezione e riga.
 
-### Ristrutturare un README senza perderne il contenuto
+### Ristrutturare un README che hai già
 
 **Contesto:** Il README di una skill ha sezioni proprie, tra cui una generata da uno strumento.
 
@@ -36,7 +36,7 @@ Un README scritto a mano finisce per disallinearsi dal codice, mentre una bozza 
 /skill-maker:skill-readme check|draft <plugin or skill folder> [output folder]
 ```
 
-`check` è in sola lettura. `draft` scrive nella cartella di output e non sovrascrive mai un README esistente; la skill applica una bozza solo quando glielo chiedi. Se ometti la cartella, la skill usa il plugin nella directory di lavoro.
+`check` è in sola lettura. `draft` scrive nella cartella di output e non sovrascrive mai un README esistente; la skill applica una bozza solo quando glielo chiedi. Se ometti la cartella del plugin o della skill, la skill usa il plugin nella directory di lavoro. Se ometti la cartella di output, le bozze vanno in `readme-drafts/<plugin name>/` nella directory temporanea della sessione, ciascun README nel suo percorso all'interno del plugin, con `review-notes.md` accanto. La modalità check non scrive nulla e fornisce le note nella risposta.
 
 Consulta [references/contract.md](references/contract.md) per le sezioni obbligatorie del README.
 

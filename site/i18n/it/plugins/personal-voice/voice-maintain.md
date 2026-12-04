@@ -1,12 +1,12 @@
 ---
 source: "personal-voice/skills/voice-maintain/README.md"
-sourceHash: "ef0d915e347aad21"
-summary: "Rivede il profilo di voce quando lo chiedi, propone quali osservazioni trasformare in regole e cosa unire, risolvere o rimuovere; modifica solo le voci che indichi."
+sourceHash: "c1e79497ac4fc03a"
+summary: "Rivede il profilo di voce quando lo chiedi, propone quali osservazioni trasformare in regole e cosa unire o rimuovere, e fa passare l'archivio di un progetto da personale a versionato e viceversa."
 ---
 
 # voice-maintain
 
-`voice-maintain` rivede il profilo di voce quando lo chiedi ed elenca proposte numerate con i relativi riscontri: osservazioni pronte a diventare regole, regole che si sovrappongono o si contraddicono e altre superate o che non aggiungono nulla. Modifica solo le voci che indichi e può anche far passare l'archivio del profilo di un progetto da personale a versionato e viceversa.
+`voice-maintain` rivede il profilo di voce quando lo chiedi ed elenca proposte numerate con i relativi riscontri: osservazioni pronte a diventare regole, regole che si sovrappongono o si contraddicono e altre superate o che non aggiungono nulla. A parte la data di ogni esecuzione, modifica solo le voci che indichi e può anche far passare l'archivio del profilo di un progetto da personale a versionato e viceversa.
 
 ## Perché
 
@@ -49,11 +49,11 @@ Rispondi con le voci da applicare (per esempio `1, 3 remove, 2 keep A`), oppure 
 
 ## Input e output
 
-`voice-maintain` legge l'archivio globale e la cartella `.personal-voice/` del progetto corrente. Per le voci che indichi, scrive le regole nei file del profilo e rimuove le osservazioni da cui provengono. Quando fai passare l'archivio di un progetto da personale a versionato o viceversa, modifica il file `.git/info/exclude` del repository, mai `.gitignore`. Consulta [il formato dell'archivio](../../shared/store-format.md) per i dettagli sui file.
+`voice-maintain` legge l'archivio globale e la cartella `.personal-voice/` del progetto corrente. Per le voci che indichi, scrive le regole nei file del profilo, rimuove le osservazioni da cui provengono ed elimina o accorcia le voci del profilo e gli estratti. Ogni esecuzione registra la propria data (`last_maintenance`) nel file `observations.md` globale e, se una voce va spostata o promossa in un archivio di progetto che non esiste ancora, `voice-maintain` lo crea prima. Quando fai passare l'archivio di un progetto da personale a versionato o viceversa, modifica il file `.git/info/exclude` del repository, mai `.gitignore`. Consulta [il formato dell'archivio](../../shared/store-format.md) per i dettagli sui file.
 
 ## Requisiti
 
-Il plugin `personal-voice` con l'impostazione `store_dir` configurata. Se `store_dir` non è definita, `voice-maintain` spiega come configurarla e si interrompe.
+Il plugin `personal-voice` con l'impostazione [`store_dir`](../../README.md#configuration) configurata. Se `store_dir` non è definita, `voice-maintain` spiega come configurarla e si interrompe.
 
 ## Limiti
 

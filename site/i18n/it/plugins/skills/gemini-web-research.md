@@ -1,6 +1,6 @@
 ---
 source: "skills/gemini-web-research/README.md"
-sourceHash: "3abb23505565b0fc"
+sourceHash: "35dc40a699fe6bc5"
 summary: "Delega la ricerca web a worker Gemini in parallelo tramite la CLI agy e restituisce una risposta con ogni fatto verificato sulle pagine lette dai worker."
 ---
 
@@ -11,6 +11,10 @@ summary: "Delega la ricerca web a worker Gemini in parallelo tramite la CLI agy 
 ## Perché
 
 Quando gli chiedi di fare una ricerca, un modello può citare una pagina che non ha mai aperto o riportare un passaggio che non c'è. Con questa skill, un'affermazione vale come fatto solo se la citazione corrispondente compare in una pagina letta dal worker. Tutto il resto viene segnalato come pista o riportato come non confermato, e la risposta chiarisce che cosa resta aperto.
+
+## Come funziona
+
+La ricerca non gira nel contesto del tuo agente né pesa sul suo consumo. Ogni richiesta avvia in parallelo diversi job `agy` indipendenti, di più per una domanda più difficile, e la verifica è affidata a uno script anziché al giudizio del modello. Le tue domande arrivano a Gemini tramite il tuo account agy e ne consumano la quota, non quella del tuo agente. Un ciclo richiede di solito dai 3 ai 6 minuti e può arrivare a 20, quindi l'agente lo esegue in background quando l'harness lo consente.
 
 ## Installazione
 
@@ -36,7 +40,10 @@ L'agente suddivide la richiesta in domande (una per worker) e adatta l'ampiezza 
 - La CLI `agy` (Google Antigravity), installata e autenticata.
 - Python 3.9 o successivo (solo libreria standard).
 - Accesso alla rete.
-- Per impostazione predefinita i worker usano `gemini-4-hydrogen-high`; per usare un modello diverso, imposta `GEMINI_RESEARCH_MODEL` su uno degli ID di `agy models`.
+
+## Configurazione
+
+Una sola impostazione resta valida tra un'esecuzione e l'altra: la variabile d'ambiente `GEMINI_RESEARCH_MODEL` imposta il modello dei worker, per impostazione predefinita `gemini-4-hydrogen-high`. Usa uno degli ID di `agy models`.
 
 ## Limiti
 

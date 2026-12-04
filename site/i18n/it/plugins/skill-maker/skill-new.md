@@ -1,6 +1,6 @@
 ---
 source: "skill-maker/skills/skill-new/README.md"
-sourceHash: "c0826cd833648e3f"
+sourceHash: "28cda092463151ac"
 summary: "Verifica alla prova dei fatti se una nuova skill debba esistere, poi la fa scrivere ridotta all'essenziale con gli strumenti ufficiali di creazione."
 ---
 
@@ -19,9 +19,14 @@ Alla richiesta di creare una skill, un agente l'ha scritta subito in nove esecuz
 ```
 
 - Prima di qualsiasi esecuzione approvi le richieste di test e ciò che conta come fallimento.
-- Per il via libera, lo stesso fallimento deve verificarsi in almeno due esecuzioni: un risultato errato, esiti che variano da un'esecuzione all'altra, una deviazione costosa o un formato che non regge.
-- Dopo il via libera, una skill essenziale viene scritta direttamente; una skill con flusso di lavoro passa a skill-creator, mentre hook, agenti e comandi passano a plugin-dev, ciascuno con un brief che include il regolamento.
+- Per il via libera, lo stesso fallimento deve verificarsi in almeno due esecuzioni.
+- Dopo il via libera, la skill viene scritta ridotta all'essenziale, direttamente oppure tramite skill-creator o plugin-dev, con un brief che include il regolamento.
+- Se hai fretta, chiedi la verifica con una sola richiesta. Se chiedi di saltare la verifica, la skill viene scritta ridotta all'essenziale senza un esito registrato e `skill-check` segnala la verifica mancante.
 - Uno scarto indica cosa fare in alternativa e viene registrato su una riga, così da poterlo riaprire.
+
+## Input e output
+
+L'esito viene registrato insieme al materiale di test del progetto, dove indicano i suoi file di istruzioni o dove concordi: per impostazione predefinita, un via libera o una riformulazione in cima a `tests/scenarios/<skill>/baseline.md` e uno scarto come una riga in `tests/scenarios/dropped.md`. Dopo il via libera, la nuova skill viene scritta dove il progetto tiene le sue skill.
 
 ## Requisiti
 
@@ -31,4 +36,5 @@ Il plugin `skill-maker`, su un modello di classe Sonnet o superiore. Si consigli
 
 - La baseline comporta un costo d'uso del modello: tre esecuzioni per ogni richiesta di test, due per una skill scorciatoia.
 - Tre esecuzioni non intercettano un fallimento che si verifica una volta su dieci.
+- I percorsi che passano da skill-creator e plugin-dev non sono ancora stati testati.
 - Senza skill-creator o plugin-dev la skill viene scritta direttamente, con i test manuali del regolamento.

@@ -1,7 +1,7 @@
 ---
 source: "personal-voice/skills/voice-learn/README.md"
-sourceHash: "8b7e2546fedfed5c"
-summary: "Registra come scrivi, a partire dalle revisioni delle bozze di Claude e dai testi scritti in autonomia, salvando nel profilo di voce osservazioni in attesa che tu le riveda di voce."
+sourceHash: "53bcd223bfa16ef4"
+summary: "Registra come scrivi, a partire dalle revisioni delle bozze di Claude e dai testi scritti in autonomia, salvando nel profilo di voce osservazioni in attesa che tu le riveda."
 ---
 
 # voice-learn
@@ -32,7 +32,7 @@ Le modifiche che fai a una bozza rivelano la tua voce meglio di qualsiasi descri
 
 **Azione:** Rispondi: "Non scrivere 'inoltre', non lo uso mai."
 
-**Risultato:** Il testo corretto, seguito da una sola riga che indica la nuova osservazione e il file di destinazione nel profilo.
+**Risultato:** Una sola riga che indica la nuova osservazione e il file di destinazione nel profilo, seguita dal testo corretto.
 
 ### Imparare da un file che hai modificato
 
@@ -52,20 +52,20 @@ Dopo la registrazione vedi una sola riga:
 Voice profile: recorded 2 observations — global › languages/en.md (new), project › glossary.md (+1 evidence).
 ```
 
-Quando ci sono abbastanza osservazioni in attesa di verifica, una seconda riga suggerisce di eseguire [`voice-maintain`](../voice-maintain/README.md). Alla chiusura della sessione, `voice-learn` registra eventuali revisioni tralasciate e mostra un riepilogo di al massimo due righe.
+Quando ci sono abbastanza osservazioni in attesa di verifica, o l'ultima manutenzione risale a tempo fa, una seconda riga suggerisce di eseguire [`voice-maintain`](../voice-maintain/README.md). Quando dici di aver finito con la sessione, se in quella sessione è stata usata una skill di personal-voice, `voice-learn` registra eventuali revisioni tralasciate, mostra un riepilogo di al massimo due righe e propone la manutenzione quando è il momento.
 
 La prima volta che compare un termine specifico del progetto, la skill propone di creare un archivio di progetto e spiega cosa comporta tenerlo personale o versionarlo.
 
 ## Input e output
 
 - **Richiede:** Per una revisione, sia la bozza sia la tua versione (puoi partire dalla bozza generata nella sessione corrente oppure fornire entrambe le versioni). Per i tuoi testi, materiale scritto da te senza IA.
-- **Produce:** Osservazioni in `observations.md` (nell'archivio globale o nella cartella `.personal-voice/` del progetto), estratti dei tuoi testi in `exemplars/` nell'archivio globale e una nuova cartella `.personal-voice/` creata solo dopo la tua conferma.
+- **Produce:** Osservazioni in `observations.md` (nell'archivio globale o nella cartella `.personal-voice/` del progetto), estratti dei tuoi testi in `exemplars/` nell'archivio globale e una nuova cartella `.personal-voice/` creata solo dopo la tua conferma. Un archivio di progetto personale in un repository git aggiunge anche una riga `.personal-voice/` al file di esclusione del repository, una modifica che richiede il permesso.
 
 Questi file sono descritti nella pagina sul [formato dell'archivio](../../shared/store-format.md).
 
 ## Requisiti
 
-Il plugin `personal-voice` con `store_dir` configurato. Finché `store_dir` non è impostato, `voice-learn` spiega come configurarlo e non scrive nulla.
+Il plugin `personal-voice` con [`store_dir`](../../README.md#configuration) configurato. Finché `store_dir` non è impostato, `voice-learn` spiega come configurarlo e non scrive nulla.
 
 ## Limiti
 

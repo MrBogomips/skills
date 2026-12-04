@@ -1,6 +1,6 @@
 ---
 source: "skills/optimize-agents-md/README.md"
-sourceHash: "e2c9a46a45605f15"
+sourceHash: "adac6be632278084"
 summary: "Snellisce e ristruttura i file AGENTS.md e CLAUDE.md di un progetto senza alterare le indicazioni per gli agenti; propone ogni modifica come diff da approvare."
 ---
 
@@ -13,6 +13,10 @@ summary: "Snellisce e ristruttura i file AGENTS.md e CLAUDE.md di un progetto se
 Nel tempo i file di istruzioni accumulano storico, regole già coperte da una skill e dettagli legati a una singola cartella ma caricati comunque a ogni esecuzione. A snellirli a mano si rischia di perdere qualche regola.
 
 La skill misura righe e byte caricati all'avvio da ciascun harness, prima e dopo. Presenta ogni intervento come diff da approvare e poi verifica che nessuna riga sia stata rimossa senza conferma. Se il file è già snello, lo segnala e non propone modifiche.
+
+## Come funziona
+
+Per un progetto letto da più di un harness, la skill punta a un'unica fonte di istruzioni anziché a due copie da tenere allineate: un solo `AGENTS.md` reale, `CLAUDE.md` come link simbolico relativo a quel file e le righe che servono solo a Claude Code in `.claude/CLAUDE.md`. Un link simbolico funziona da qualsiasi cartella di avvio, mentre un `CLAUDE.md` che importa `@AGENTS.md` viene ignorato dalle esecuzioni headless e dalle sessioni avviate in una sottocartella; per questo l'import viene proposto solo per i clone su Windows senza link simbolici. Aspettati che la proposta cambi la struttura del repository, sotto forma di diff da approvare; se rifiuti, la skill elenca le divergenze tra i due file e ti chiede quale versione sia corretta.
 
 ## Installazione
 

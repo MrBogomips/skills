@@ -1,6 +1,6 @@
 ---
 source: "skills/tldr/README.md"
-sourceHash: "d216da07e2da5962"
+sourceHash: "0cc0c551852d4132"
 summary: "Riassume una risposta in un formato fisso, dando priorità a ciò che richiede attenzione, e può mantenerlo attivo come footer nelle risposte lunghe successive."
 ---
 
@@ -10,7 +10,7 @@ summary: "Riassume una risposta in un formato fisso, dando priorità a ciò che 
 
 ## Perché
 
-Qualsiasi modello sa riassumere su richiesta, ma un semplice "TLDR" produce ogni volta un risultato diverso: da due a quattro volte più lungo del necessario, in ordine cronologico, a volte in un'altra lingua e con un footer che oscilla tra una riga di prosa e un elenco. Per ottenere sempre lo stesso formato serve un'istruzione lunga. `tldr` la incapsula: pochi punti elenco con etichetta, prima ciò che richiede attenzione, una distinzione netta tra ciò che è proposto, fatto e verificato, sempre nella lingua della conversazione. Il lavoro svolto e la risposta completa restano invariati.
+Qualsiasi modello sa riassumere su richiesta, ma un semplice "TLDR" produce ogni volta un risultato diverso: da tre a quattro volte più lungo del necessario, in ordine cronologico, a volte in un'altra lingua e con un footer che oscilla tra una riga di prosa e un elenco. Per ottenere sempre lo stesso formato serve un'istruzione lunga. `tldr` la incapsula: pochi punti elenco con etichetta, prima ciò che richiede attenzione, una distinzione netta tra ciò che è proposto, fatto e verificato, sempre nella lingua della conversazione. Il lavoro svolto e la risposta completa restano invariati.
 
 ## Installazione
 

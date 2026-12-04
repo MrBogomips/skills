@@ -1,6 +1,6 @@
 ---
 source: "skills/README.md"
-sourceHash: "4ce598f8cdf24a4a"
+sourceHash: "bb54bcf19e033a9e"
 summary: "Skill di uso generale per agenti di coding: passaggio di consegne, pausa e chiusura della sessione, stress test dei piani, file AGENTS.md condivisi, ricerca web, traduzione, revisione editoriale e immagini."
 ---
 
@@ -28,7 +28,7 @@ Queste skill seguono il formato [Agent Skills](https://agentskills.io) e non dip
 | [`gemini-web-research`](gemini-web-research/README.md) | Delega la ricerca web a worker Gemini in parallelo e verifica ogni affermazione rispetto alle pagine che hanno letto. |
 | [`image-gen`](image-gen/README.md) | Genera o modifica immagini con la CLI `codex` (quota di login di Codex) oppure, su richiesta, tramite l'API Google Gemini usando la tua chiave. |
 | [`gemini-translate`](gemini-translate/README.md) | Traduce testi e file in qualsiasi lingua e registro con Google Gemini, mantenendo intatti codice e segnaposto. |
-| [`editorial-review`](editorial-review/README.md) | Fa rivedere un testo a un secondo revisore, un altro modello avviato come editor tramite agy, Claude Code o codex, adattando la revisione a scopo, ambito, pubblico e lingua e alle regole di scrittura del progetto. |
+| [`editorial-review`](editorial-review/README.md) | Fa rivedere un testo a un secondo revisore, un altro modello avviato come editor tramite agy, Claude Code o codex, secondo le regole di scrittura del tuo progetto. |
 
 ## Installazione
 

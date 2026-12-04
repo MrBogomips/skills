@@ -1,6 +1,6 @@
 ---
 source: "skills/maieutic/README.md"
-sourceHash: "2e2e67c988a8cb2f"
+sourceHash: "c240b1ab865b17d3"
 summary: "Ti intervista su un piano o una decisione in brevi cicli di domande con risposta consigliata e registra cosa hai deciso e cosa hai scartato."
 ---
 
@@ -31,7 +31,7 @@ Avvia una sessione con parole tue (per esempio "mettimi sotto torchio su `drafts
 ```
 
 - Rispondi indicando l'ID della domanda ("sì a tutte tranne la 3", "4 B", "5 no, perché…") oppure scrivi "stop" per terminare la sessione.
-- Chiedi la modalità difficile ("avvocato del diavolo", "trova i punti deboli", "senza pietà") per aggiungere a ogni risposta consigliata la controargomentazione più forte, oltre a un pre-mortem conclusivo.
+- Chiedi la modalità difficile (`--hard`, "avvocato del diavolo", "trova i punti deboli", "senza pietà") per aggiungere a ogni risposta consigliata la controargomentazione più forte, oltre a un pre-mortem conclusivo.
 
 Nel piano non cambia nulla finché non confermi che il quadro è condiviso.
 
