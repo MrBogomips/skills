@@ -427,9 +427,12 @@ class CodexFakeBinaryTest(unittest.TestCase):
         self.out = Path(self.tmp.name) / "o.jpg"
         self.fake = Path(self.tmp.name) / "codex"
 
-    def install(self, exec_body, login_rc=0):
+    FEATURES = "plugins    stable    true\napps       stable    true\nhooks      stable    true\nimage_generation  stable  true\n"
+
+    def install(self, exec_body, login_rc=0, features=FEATURES):
         script = f"""#!/bin/sh
 if [ "$1" = login ]; then exit {login_rc}; fi
+if [ "$1" = features ]; then printf '%s' '{features}'; exit 0; fi
 {exec_body}
 """
         self.fake.write_text(script)
@@ -448,6 +451,72 @@ if [ "$1" = login ]; then exit {login_rc}; fi
         self.assertTrue(self.out.with_suffix(".png").exists())
         self.assertFalse(self.out.exists())
         self.assertIn("Wrote", out)
+
+    def record_run(self, features=FEATURES, extra=()):
+        """Run a stand-in codex that records its arguments and working directory, then makes an image."""
+        d = self.home / "generated_images" / self.SESSION
+        record = Path(self.tmp.name) / "record"
+        env = self.install(f"echo 'session id: {self.SESSION}' >&2\npwd -P > {record}.cwd\n"
+                           f"ls -A >> {record}.cwd\nprintf '%s\\n' \"$@\" > {record}.args\n"
+                           f"mkdir -p {d}\nprintf '\\211PNG\\r\\n\\032\\n0000' > {d}/a.png", features=features)
+        code, _, _ = self.run_it(env, extra)
+        self.assertIsNone(code)
+        args = Path(f"{record}.args").read_text().splitlines()
+        cwd_lines = Path(f"{record}.cwd").read_text().splitlines()
+        return args, cwd_lines
+
+    def test_turn_runs_in_an_empty_directory_without_the_users_extras(self):
+        args, cwd_lines = self.record_run()
+        self.assertEqual(cwd_lines[1:], [])                                   # empty working directory
+        self.assertNotEqual(Path(cwd_lines[0]).resolve(), Path.cwd().resolve())
+        self.assertFalse(Path(cwd_lines[0]).exists())                         # removed afterwards
+        for pair in (("-c", "project_doc_max_bytes=0"), ("-c", "notify=[]"),
+                     ("--disable", "plugins"), ("--disable", "apps"), ("--disable", "hooks")):
+            self.assertIn(pair, list(zip(args, args[1:])))
+        self.assertNotIn("--ignore-user-config", args)                        # keeps the user's provider routing
+        self.assertNotIn("skills.include_instructions=false", args)           # the imagegen skill must stay listed
+        self.assertNotIn("image_generation", args)                            # the image tool stays on
+
+    def test_unknown_features_are_not_passed(self):
+        args, _ = self.record_run(features="plugins  stable  true\n")
+        self.assertIn("plugins", args)
+        self.assertNotIn("apps", args)
+        self.assertNotIn("hooks", args)
+
+    def test_unreadable_feature_list_passes_no_disable_and_warns(self):
+        d = self.home / "generated_images" / self.SESSION
+        record = Path(self.tmp.name) / "args"
+        env = self.install(f"echo 'session id: {self.SESSION}' >&2\nprintf '%s\\n' \"$@\" > {record}\n"
+                           f"mkdir -p {d}\nprintf '\\211PNG\\r\\n\\032\\n0000' > {d}/a.png")
+        for broken in ("exit 1", "printf 'x  stable  true\\n'; exit 3"):
+            script = self.fake.read_text().replace("if [ \"$1\" = features ]; then",
+                                                   f"if [ \"$1\" = features ]; then {broken};")
+            self.fake.write_text(script)
+            code, _, err = self.run_it(env)
+            self.assertIsNone(code)
+            self.assertIn("codex isolation is partial", err)
+            args = record.read_text().splitlines()
+            self.assertNotIn("--disable", args)
+            self.assertIn("project_doc_max_bytes=0", args)  # the config switches do not need the list
+            self.install(f"echo 'session id: {self.SESSION}' >&2\nprintf '%s\\n' \"$@\" > {record}\n"
+                         f"mkdir -p {d}\nprintf '\\211PNG\\r\\n\\032\\n0000' > {d}/a.png")
+            self.out.with_suffix(".png").unlink()
+
+    def test_readable_feature_list_does_not_warn(self):
+        _, _ = self.record_run()
+        # record_run asserts success; the stderr is checked through a direct run
+        env = self.install("echo hello")
+        _, _, err = self.run_it(env)
+        self.assertNotIn("isolation is partial", err)
+
+    def test_images_are_passed_as_absolute_paths(self):
+        ref = Path(self.tmp.name) / "ref.png"
+        ref.write_bytes(PNG)
+        before = os.getcwd()
+        os.chdir(self.tmp.name)
+        self.addCleanup(os.chdir, before)
+        args, _ = self.record_run(extra=["-r", "ref.png"])
+        self.assertEqual(args[args.index("-i") + 1], str(ref.resolve()))
 
     def test_no_image_writes_nothing(self):
         env = self.install(f"echo 'session id: {self.SESSION}' >&2\necho 'here is a drawing in words'")

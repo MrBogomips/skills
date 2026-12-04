@@ -3,7 +3,7 @@
 
 Usage: gemini_research.py '<question 1>' '<question 2>' ...
 
-Each job runs a Gemini model (default gemini-3.8-flash-high, override with the environment
+Each job runs a Gemini model (default gemini-4-hydrogen-high, override with the environment
 variable GEMINI_RESEARCH_MODEL) in agy print mode. The worker must search,
 read the pages it cites with read_page.py, and back every claim with a verbatim quote. The script reads
 the job's trace and checks that:
@@ -14,6 +14,10 @@ the job's trace and checks that:
   - every URL in the answer was read.
 Prints one checked report per question. Traces are kept in the run directory printed
 at the top.
+
+Isolation: the workers' workspace holds a custom agent (research-worker) that keeps agy's own prompt and tools but
+loads none of the user's skills, plugins, rules or MCP servers. agy older than AGENT_MIN_VERSION has no custom
+agents, so there the workers run as before and the round says so.
 
 There is no separate test call to agy: each job watches its own turn. A turn that has not
 started within START_TIMEOUT_SECONDS (most often an MCP server configured in agy that never
@@ -37,7 +41,7 @@ import threading
 import time
 from pathlib import Path
 
-MODEL = os.environ.get("GEMINI_RESEARCH_MODEL") or "gemini-3.8-flash-high"
+MODEL = os.environ.get("GEMINI_RESEARCH_MODEL") or "gemini-4-hydrogen-high"
 JOB_TIMEOUT_SECONDS = 900
 START_TIMEOUT_SECONDS = 90
 BACKSTOP_SECONDS = 60
@@ -57,6 +61,30 @@ AGY_SETTINGS = {
         "command(curl)", "command(wget)", "command(rm)", "command(sudo)", "command(ssh)", "command(git)",
     ]},
 }
+
+# The workers' own agent, written into the workspace: it keeps agy's default prompt, lists the only tools the job
+# needs (search and the terminal that runs the page reader; a custom agent with no `tools:` list gets no terminal)
+# and cuts what the user's setup would add (skills, plugins, rules, MCP servers), which agy otherwise loads from
+# ~/.gemini. Measured on agy 1.5.24: a one-word turn cost 15,915 input tokens without it and 7,806 with it.
+# --agent needs agy 1.3.4: an older agy ignores the project agent, so there the job runs as before.
+AGENT_NAME = "research-worker"
+AGENT_FILE = Path(".agents") / "agents" / f"{AGENT_NAME}.md"
+AGENT_MIN_VERSION = (1, 3, 4)
+AGENT_DEFINITION = f"""---
+name: {AGENT_NAME}
+description: Web research worker. Follows the task in the user message.
+tools: [search_web, run_command, command_status]
+skills: []
+plugins: []
+rules: []
+inheritMcp: false
+---
+
+# Web research worker
+
+Do the task in the user message with the tools you have.
+"""
+VERSION_RE = re.compile(r"(\d+)\.(\d+)\.(\d+)")
 
 SCHEMA = {
     "type": "object",
@@ -118,6 +146,8 @@ class RoundStopped(Exception):
 URL_RE = re.compile(r"https?://[^\s)\]>\"'`]+")
 STALL_RE = re.compile(r"MCP: \d+ server\(s\) still connecting after \S+: (.+)")
 SAVED_OUTPUT_RE = re.compile(r"file://(\S+?output\.txt)")
+AGY_ERROR_RE = re.compile(r"^error:.*", re.MULTILINE)
+FENCED_BLOCK_RE = re.compile(r"^[ \t]*```[\w-]*[ \t]*\n(.*?)\n[ \t]*```[ \t]*$", re.DOTALL | re.MULTILINE)
 
 
 def normalize_text(text):
@@ -258,26 +288,53 @@ def on_signal(signum, frame):
 def run_agy(question, trace_path, cwd):
     """Run one research job. Return the exit code."""
     prompt = PROMPT.format(question=question, max_pages=MAX_PAGES, max_searches=MAX_SEARCHES, reader=READER.name)
-    return call_agy(prompt, trace_path, cwd, JOB_TIMEOUT_SECONDS, ["--json-schema", json.dumps(SCHEMA)])
+    extra = ["--json-schema", json.dumps(SCHEMA)]
+    if (Path(cwd) / AGENT_FILE).is_file():  # written by main() only for an agy that supports custom agents
+        extra += ["--agent", AGENT_NAME]
+    return call_agy(prompt, trace_path, cwd, JOB_TIMEOUT_SECONDS, extra)
+
+
+def agy_version():
+    """Return agy's version as a tuple of ints, or None if it cannot be read."""
+    try:
+        out = subprocess.run(["agy", "--version"], capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    match = VERSION_RE.search(out.stdout)
+    return tuple(int(part) for part in match.groups()) if match else None
+
+
+def install_agent(run_dir):
+    """Write the workers' agent into the workspace. Return the isolation line for the round's header."""
+    version = agy_version()
+    if version is None or version < AGENT_MIN_VERSION:
+        found = ".".join(map(str, version)) if version else "an unreadable version"
+        need = ".".join(map(str, AGENT_MIN_VERSION))
+        return (f"Isolation: off, agy is {found} and custom agents need {need} (`agy update`): the workers "
+                "load your agy skills, plugins, rules and MCP servers.")
+    path = run_dir / AGENT_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(AGENT_DEFINITION)
+    return (f"Isolation: custom agent {AGENT_NAME}, without your agy skills, plugins, rules and MCP servers. "
+            "agy's own prompt and its settings notice stay.")
 
 
 def diagnose(trace_path):
-    """Return a hint from agy's log about why the turn stalled, or an empty string."""
+    """Return a hint from agy's log or the trace's own error line about why the turn stalled, or an empty string."""
     log_path = trace_path.with_suffix(".log")
-    if not log_path.is_file():
-        return ""
-    stalled = STALL_RE.findall(log_path.read_text(errors="replace"))
-    if not stalled:
-        return ""
-    return (f" agy was still waiting for MCP server(s) to connect: {stalled[-1].strip()}."
-            " A print-mode turn does not start until they do: repair them or run `agy mcp remove <name>`"
-            " (`agy mcp disable` is not enough).")
+    stalled = STALL_RE.findall(log_path.read_text(errors="replace")) if log_path.is_file() else []
+    if stalled:
+        return (f" agy was still waiting for MCP server(s) to connect: {stalled[-1].strip()}."
+                " A print-mode turn does not start until they do: repair them or run `agy mcp remove <name>`"
+                " (`agy mcp disable` is not enough).")
+    errors = AGY_ERROR_RE.findall(trace_path.read_text(errors="replace")) if trace_path.is_file() else []
+    return f" agy said: {errors[-1].strip()}." if errors else ""  # e.g. "error: unknown agent ..."
 
 
-def parse_report(response):
-    """Parse and shape-check the worker's final JSON. Raise ValueError if it is malformed."""
+def check_report(text):
+    """Parse one JSON text and shape-check it as the worker's report. Raise ValueError if it is malformed."""
     try:
-        report = json.loads(response)
+        report = json.loads(text)
     except (json.JSONDecodeError, TypeError):
         raise ValueError("final response is not the required JSON")
     if not isinstance(report, dict):
@@ -295,6 +352,22 @@ def parse_report(response):
         if not ok:
             raise ValueError(f"claim {number} lacks string fields claim, url, quote")
     return report
+
+
+def parse_report(response):
+    """Return the worker's report: the whole reply if it is bare JSON, else the last Markdown-fenced block that is
+    a valid report (agy repeats the final answer when it is forced to answer again, and some models fence it).
+    Raise ValueError if none is valid."""
+    if not isinstance(response, str):
+        raise ValueError("final response is not the required JSON")
+    blocks = FENCED_BLOCK_RE.findall(response)[::-1]  # last first
+    errors = []
+    for text in [response] + blocks:
+        try:
+            return check_report(text)
+        except ValueError as exc:
+            errors.append(exc)
+    raise errors[1] if blocks else errors[0]  # a fenced reply is judged by its last block
 
 
 def check_claim(claim, opened, fetched):
@@ -389,7 +462,8 @@ def main():
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = Path(tempfile.mkdtemp(prefix=f"gemini-research-{stamp}-"))
     shutil.copy(READER, run_dir / READER.name)  # the workers' workspace holds the page reader and nothing else
-    print(f"# Gemini research round: {len(questions)} jobs, {MODEL}\nRun directory: {run_dir}\n", flush=True)
+    isolation = install_agent(run_dir)
+    print(f"# Gemini research round: {len(questions)} jobs, {MODEL}\nRun directory: {run_dir}\n{isolation}\n", flush=True)
 
     for signum in (signal.SIGTERM, signal.SIGHUP):  # the jobs no longer get these from the terminal
         signal.signal(signum, on_signal)

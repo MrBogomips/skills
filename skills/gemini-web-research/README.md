@@ -34,9 +34,10 @@ Your agent splits the request into questions (one per worker) and scales the res
 - The `agy` CLI (Google Antigravity), installed and logged in.
 - Python 3.9 or later (standard library only).
 - Network access.
-- Workers use `gemini-3.8-flash-high` by default; set `GEMINI_RESEARCH_MODEL` to another ID from `agy models` to change it.
+- Workers use `gemini-4-hydrogen-high` by default; set `GEMINI_RESEARCH_MODEL` to another ID from `agy models` to change it.
 
 ## Limitations
 
 - The skill is not meant for quick searches or everyday research, and it runs only when you name Gemini or `agy`.
+- Workers run as a custom `agy` agent that loads none of your skills, plugins, rules or MCP servers. That needs `agy` 1.3.4 or later; on an older one the round prints `Isolation: off` and the workers load your `agy` setup. `agy`'s own system prompt and its history of the conversation stay either way.
 - If an MCP server configured in `agy` cannot connect, it blocks every worker. The skill reports the server and stops, so you can decide whether to repair `agy` or remove that server.

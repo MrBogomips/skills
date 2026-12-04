@@ -45,6 +45,7 @@ Each command saves `bike.png` and prints the path. Pass `--print-prompt` to see 
 
 ## Limitations
 
+- With Codex, the turn runs in an empty directory with the project's `AGENTS.md`, plugins, apps, hooks and notify command left out, where codex allows it (a warning says when `codex features list` cannot be read and plugins, apps and hooks stay on). Your `~/.codex/config.toml` still applies, so provider routing keeps working, and `~/.codex/AGENTS.md` and the skills in `~/.agents/skills` still reach the model.
 - Each edit generates a new image rather than patching pixels, so framing and detail drift with each pass.
 - With Codex, `--aspect` is only a hint; the API rejects ratios its model lacks. Only `--fit` guarantees the exact size, by padding or cropping.
 - With the API, every take is a separate billed call (`-n 3` is three calls, at most 8). With Codex, the model may return fewer takes than requested.

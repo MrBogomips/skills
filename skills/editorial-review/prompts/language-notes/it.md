@@ -1,12 +1,10 @@
 # Italian (it)
 
-Notes added to the system instruction when the text is in Italian. Each `languages/<code>.md` file is named after
-the ISO 639-1 code of its language; the script sends everything from its first `##` heading on, and detects the
-language with the `Stopwords:` line below (lowercase, space separated).
+Language notes sent to the second editor when the text, or the language it is delivered in, is Italian. The script sends everything below the `## Notes` heading, and detects the language of a text with the `Stopwords:` line (lowercase, space separated). Files are named after the ISO 639-1 code.
 
 Stopwords: il lo la gli le di del della dei delle che non per con una uno sono è anche come questo questa più ma nel nella degli alla al ai essere viene può
 
-## Language notes: Italian
+## Notes
 
 Calques and translationese to remove:
 
