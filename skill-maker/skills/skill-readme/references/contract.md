@@ -1,7 +1,7 @@
 # README contract
 
-Contents: Every README · Why · Plugin profile · Skill profile · Size · Use cases · Words and facts ·
-Extraction.
+Contents: Every README · Why · Plugin profile · Skill profile · Size · How · Configuration · Use cases ·
+Words and facts · Extraction.
 
 One `README.md` at the root of every plugin and one next to every distributed `SKILL.md`. When the
 plugin root is a repository that also hosts other plugins, its root README is the repository's page
@@ -9,9 +9,11 @@ and the plugin README is `skills/README.md`. The README
 is written in English for the people who evaluate or use the component. It also feeds a catalog, so
 its blocks are found by heading level and exact title.
 
-The README is short. It says what the component does and why it exists, and how to start. It does
-not describe how the component works inside: the reader who wants that opens `SKILL.md` or the agent
-file. See [Size](#size).
+The README is short. It says what the component does and why it exists, how to start, and how to
+manage it. It is not a transcript of `SKILL.md`: the steps, rules and internals stay there, and the
+reader who wants them opens it or the agent file. The one design choice that sets the component apart
+has its place in `How`; settings in `Configuration`. See [Size](#size), [How](#how) and
+[Configuration](#configuration).
 
 `${CLAUDE_PLUGIN_ROOT}/scripts/readme_lint.py` checks everything in this file that a script can check.
 
@@ -40,8 +42,8 @@ Introductory paragraph.
   one with "None" or "N/A".
 - **Custom sections**: any other H2 is allowed after the last contract section (in a plugin README,
   before `License`). They hold what a reader uses and the contract has no place for: options, a
-  format, an example, measurements, a block a tool generates. A section that explains how the
-  component works inside, or its history, does not belong in a README.
+  format, an example, measurements, a block a tool generates. A section that retells the steps or
+  internals of the component, or its history, does not belong in a README.
 - A heading inside a fenced code block is an example, not a section.
 
 ## Plugin profile
@@ -50,15 +52,16 @@ Introductory paragraph.
 |---|---|---|---|
 | 1 | `Why` | always | The problem and the value: what the reader gains, and what sets this plugin apart. |
 | 2 | `Use cases` | the uses are not obvious from the introduction | Scenarios, one H3 each, at most three. |
-| 3 | `Included components` | always | Every distributed skill, by name, with one short line and a relative link to its README. Nothing else about the skill. |
-| 4 | `Agents` | the plugin ships agents | Each agent in one line: what it is for. |
-| 5 | `Commands` | the plugin ships commands | Each command in one line: how to call it and what for. |
-| 6 | `Hooks` | the plugin ships hooks | Each hook in one line: when it fires, what for, how to switch it off. |
-| 7 | `Installation` | always | The install commands, and whether the skills also install alone and what is lost that way. |
-| 8 | `Quick start` | always | The first command to run and, in one sentence, what the reader should see. |
-| 9 | `Requirements` | there are any for the whole plugin | Tools, versions, accounts, keys. |
-| 10 | `Configuration` | there is any | Settings, with defaults. |
-| 11 | `Limitations` | there are any for the whole plugin | What it does not do, known gaps. |
+| 3 | `How` | the design behind the plugin deserves a mention | The choice that sets it apart, why, and what it means for the reader. See [How](#how). |
+| 4 | `Included components` | always | Every distributed skill, by name, with one short line and a relative link to its README. Nothing else about the skill. |
+| 5 | `Agents` | the plugin ships agents | Each agent in one line: what it is for. |
+| 6 | `Commands` | the plugin ships commands | Each command in one line: how to call it and what for. |
+| 7 | `Hooks` | the plugin ships hooks | Each hook in one line: when it fires, what for, how to switch it off. |
+| 8 | `Installation` | always | The install commands, and whether the skills also install alone and what is lost that way. |
+| 9 | `Quick start` | always | The first command to run and, in one sentence, what the reader should see. |
+| 10 | `Requirements` | there are any for the whole plugin | Tools, versions, accounts, keys. |
+| 11 | `Configuration` | the plugin has settings | Where they live, the order they resolve in, each with its default. See [Configuration](#configuration). |
+| 12 | `Limitations` | there are any for the whole plugin | What it does not do, known gaps. |
 | – | custom sections | – | Kept as they are. |
 | last | `License` | always | The license in the manifest. |
 
@@ -72,17 +75,20 @@ a single skill are never repeated at plugin level.
 |---|---|---|---|
 | 1 | `Why` | always | The problem and the value of this skill. |
 | 2 | `Use cases` | the uses are not obvious from the introduction | Scenarios, one H3 each, at most three. |
-| 3 | `Installation` | the skill installs alone, and this was verified | The command, and what differs from the plugin install. |
-| 4 | `Usage` | always | How to invoke it, the arguments, one example the reader can run. |
-| 5 | `Inputs and outputs` | the reader must know a file, a path or a format to use it | What it needs and what it leaves, with paths and formats. |
-| 6 | `Requirements` | there are any | Tools, versions, accounts, keys. |
-| 7 | `Limitations` | there are any | What it does not do, known gaps. |
+| 3 | `How` | the design behind the skill deserves a mention | The choice that sets it apart, why, and what it means for the reader. See [How](#how). |
+| 4 | `Installation` | the skill installs alone, and this was verified | The command, and what differs from the plugin install. |
+| 5 | `Usage` | always | How to invoke it, the arguments, one example the reader can run. When the options do not fit, every one goes in a custom `Options` section that `Usage` links to. |
+| 6 | `Inputs and outputs` | the reader must know a file, a path or a format to use it | What it needs and what it leaves, with paths and formats. |
+| 7 | `Requirements` | there are any | Tools, versions, accounts, keys. |
+| 8 | `Configuration` | the skill has settings | Where they live, the order they resolve in, each with its default. See [Configuration](#configuration). |
+| 9 | `Limitations` | there are any | What it does not do, known gaps. |
 | – | custom sections | – | Kept as they are. |
 
 ## Size
 
 A README condenses the sources; it never repeats them. The script warns when the text of a contract
-section, fenced code excluded, goes over its budget. Custom sections have no budget.
+section, fenced code excluded, goes over its budget. Custom sections and `Configuration` have no
+budget: a list of settings is as long as the settings.
 
 | Block | Budget |
 |---|---|
@@ -91,12 +97,41 @@ section, fenced code excluded, goes over its budget. Custom sections have no bud
 | `Use cases` | 240 words, three scenarios |
 | `Included components` | 30 words for each skill |
 | `Agents`, `Commands`, `Hooks` | 40 words for each component; aim for one line |
+| `How` | 150 words |
 | Any other contract section | 150 words |
 
 What stays out, because the source file says it better: the steps a skill follows, its rules and
 checks, the tools and permissions of an agent, the model and effort it runs with, the logic of a hook
 or a script. An agent is one line of intent, such as "`reviewer`: rereads each draft in a fresh
-context, read-only".
+context, read-only". Two exceptions: the design choice that `How` explains, and the settings and
+defaults in `Configuration`, even when a default is a model or a threshold.
+
+## How
+
+Leave the section out when nothing in the design deserves a mention, which is the common case. Write
+it when the component reaches its goal in a way a reader would not assume, and knowing it changes how
+they choose or use it. For example, a skill that has a text revised by a second model started through
+a local harness, isolated and with an editor's prompt in place of the harness's coding prompt: the
+reader learns why the revision escapes the writer's habits, and that the text goes to that harness's
+provider.
+
+- It holds the choice, the reason for it, and its consequence for the reader (a cost, a trust boundary,
+  a limit). The `Why` keeps the value in one sentence; `How` does not repeat it.
+- It never holds the steps of a run, rules, tools, permissions, models, thresholds or file names.
+- The test: would the reader choose or use the component differently knowing this? If not, cut it.
+
+## Configuration
+
+Write it when the component has settings that persist between runs: a settings file, plugin options
+(`userConfig`), environment variables.
+
+- Where each settings file lives, user and project level, and how it is changed.
+- The resolution order when several sources set the same value (for example: argument, project file,
+  user file, default).
+- Every setting with its default and what it changes.
+- Options of a single invocation (arguments, flags) are not settings: they go in `Usage`, or in a
+  custom `Options` section when the list does not fit there, and the files they name in
+  `Inputs and outputs`.
 
 ## Use cases
 
@@ -125,8 +160,8 @@ the component. The README is written for people who decide whether to use it. Th
 differently and are never copied into each other. They must agree on facts: names, versions,
 components, commands, requirements.
 
-`SKILL.md` and the agent files keep how the component behaves. The README says what it is for and how
-to start, and leaves the rest to them.
+`SKILL.md` and the agent files keep how the component behaves. The README says what it is for, how to
+start and how to manage it, with the one design choice in `How`, and leaves the rest to them.
 
 ## Extraction
 

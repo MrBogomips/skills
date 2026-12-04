@@ -1,8 +1,8 @@
 # Writing a README draft
 
 Contents: Sources, in order of trust · Condense, do not replicate · Plugin README: point to the skills,
-do not document them · Keep what is valid · Why · Use cases · First command · Installation · Voice ·
-Summary and introduction.
+do not document them · Keep what is valid · Why · How · Use cases · First command · Configuration ·
+Installation · Voice · Summary and introduction.
 
 Read this before drafting. The structure is in `contract.md`; this file is about the content.
 
@@ -19,21 +19,23 @@ with a guess: leave the statement out and record the missing data.
 
 ## Condense, do not replicate
 
-The README says what the component does and why it was made. It does not explain how it works. The
-reader who wants the mechanism reads `SKILL.md` or the agent file, which are a click away.
+The README says what the component does and why it was made, how to start and how to manage it. It
+does not retell how it works. The reader who wants the mechanism reads `SKILL.md` or the agent file,
+which are a click away. The one exception is the design choice that `How` explains.
 
 - Read the sources to understand the component and to check facts, not to retell them.
 - Leave out: the steps and phases of a skill, its rules and checks, the tools and permissions of an
   agent, the model and effort, thresholds and internal file names, the logic of a hook or script.
   Keep one of these only when the reader must act on it (a switch to turn a hook off, a file they
-  have to provide).
+  have to provide, a setting in `Configuration`).
 - One line per component. "`reviewer`: rereads each draft in a fresh context, read-only" is the level.
   Three lines for one agent are too many.
 - Prefer one sentence to a list, and a list to a table. Add a conditional section only when it tells
   the reader something they need before using the component.
 - Stay within the budgets in `contract.md`. A warning from the script means cut, not reword.
 - When in doubt whether a sentence describes intent or mechanism, ask: would it change if the
-  implementation were rewritten with the same purpose? If yes, it is mechanism: leave it out.
+  implementation were rewritten with the same purpose? If yes, it is mechanism: leave it out, unless
+  it is the design choice that belongs in `How`.
 
 ## Plugin README: point to the skills, do not document them
 
@@ -50,13 +52,16 @@ reader who wants the mechanism reads `SKILL.md` or the agent file, which are a c
 ## Keep what is valid
 
 - Read the whole existing README first. Every statement that is still true and that a reader needs
-  to choose or to start has a place in the draft.
+  to choose, to start or to configure has a place in the draft.
 - An existing section that is a contract section under another title (`Install`, `Getting started`)
-  becomes that contract section, with its text.
-- **Cut mechanism and history.** An existing section, or a paragraph of one, that explains how the
+  becomes that contract section, with its text. An existing section of invocation options under
+  another title (`Flags`, `Arguments`) becomes the custom section `Options`, with its text. Record
+  each retitling in the review notes.
+- **Cut mechanism and history.** A design choice that changes how a reader chooses or uses the
+  component moves to `How` (see [How](#how)); everything else that explains how the
   component works inside (when a hook fires and on which thresholds, what a script analyses, the
-  phases of a run) or tells its past (earlier versions, old marketplaces, what was replaced) is left
-  out. Keep from it only the line a reader acts on, such as the switch that turns a hook off or the
+  phases of a run), and every passage that tells its past (earlier versions, old marketplaces, what
+  was replaced), is left out. Keep from it only the line a reader acts on, such as the switch that turns a hook off or the
   command to move from an old install. List every cut in the review notes with its line range, so
   the owner can restore it.
 - **Every other existing H2 is a custom section and stays**: same title, same text, after the contract
@@ -84,6 +89,20 @@ this component do about it that the alternatives do not.
 - Two to four sentences, or up to four short bullets of concrete gains. It is the reason the component
   exists, not a list of its features.
 
+## How
+
+- Optional, and usually absent. Write it only when the component reaches its goal in a way a reader
+  would not assume, and knowing it changes how they choose or use it: a second model isolated from
+  the harness's coding prompt, a hook that blocks rather than warns, data that never leaves the
+  machine.
+- Name the choice, give the reason, and say what follows for the reader: a cost, what leaves their
+  machine, a limit. Look for it in the `SKILL.md` rationale, the design notes, the tests and the
+  Limitations of the sources.
+- One or two short paragraphs. The `Why` says the value in a sentence; `How` explains it without
+  repeating it.
+- Not a tour of the internals: no steps, rules, tools, models, thresholds or file names. Ask: would
+  the reader choose or use the component differently knowing this? If not, cut it.
+
 ## Use cases
 
 - Optional. Write the section only when the component serves tasks a reader would not guess from the
@@ -105,6 +124,22 @@ A reader must find the first command to run and predict what happens.
   the skill triggers on its own), the arguments, one example with its result. Not the steps the skill
   then follows.
 - Copy commands from the sources. Never write a command you have not found there.
+- Document every option a reader can pass. When they fit in `Usage`, list them there; when they would
+  push it over its budget, `Usage` keeps the ones needed to start and links to a custom `Options`
+  section that lists them all, each with its default.
+
+## Configuration
+
+- Only for settings that persist between runs: settings files, plugin options (`userConfig`),
+  environment variables. Arguments and flags of one invocation stay in `Usage`.
+- Say where each file lives (user, project) and how it is changed: a command, or editing the file.
+- When several sources can set the same value, give the resolution order in one line, highest first.
+- Every setting with its default and what it changes, as a list or a short table. Take the names and
+  defaults from the scripts or the manifest, never from memory.
+- An existing custom section that holds settings becomes `Configuration`; one that holds invocation
+  options becomes the custom section `Options` (see [Keep what is valid](#keep-what-is-valid)).
+- Settings and their defaults are not mechanism, even when a default is a model, an effort level or a
+  threshold: name them here.
 
 ## Installation
 

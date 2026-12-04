@@ -49,7 +49,9 @@ Excluded: <SKILL.md files found but not distributed, each with the reason>.
 | `unverified` | The README states something no source confirms. |
 | `missing data` | A section needs information no source gives. |
 | `value` | Value found in the sources that the Why does not state. |
-| `detail` | The README retells the mechanism of a source (steps, rules, tools, permissions, model, internal logic) or goes over a size budget. |
+| `detail` | The README retells the mechanism of a source (steps, rules, tools, permissions, model, internal logic) or goes over a size budget. The design choice in `How` is not detail; steps inside `How` are. |
+| `design` | A design choice that changes how a reader chooses or uses the component (what leaves the machine, a trust boundary, a cost) is in the sources but not in `How`. |
+| `configuration` | A persistent setting, its default or the order its sources resolve in is in the sources but not in `Configuration`; `Configuration` holds options of a single invocation; or, in a skill README, an option the sources accept is in neither `Usage` nor `Options`. |
 | `audience` | Text not addressed to the people who evaluate or use the component. |
 | `summary` | `summary:` and the introduction say different things. |
 

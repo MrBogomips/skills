@@ -59,14 +59,6 @@ Add `--print-prompt` to read the command and the whole editor prompt without run
 - Python 3.9 or later (standard library only).
 - One of agy 1.3.4 or later, Claude Code, or codex, installed and signed in; each run uses that account's quota.
 
-## Limitations
-
-- Isolation is partial and reported as warnings: codex loads your user `AGENTS.md`, Claude Code passes your account e-mail, agy keeps the conversation in its history.
-- The harness is never switched automatically, and a failed run is not retried with another one.
-- Texts over 150,000 characters are refused: split them by section.
-- Language notes ship for Italian and English; language detection covers only those two.
-- The checks catch changed code, links and placeholders, not a dropped sentence: read the editor's notes and your diff.
-
 ## Configuration
 
 Settings live in a user file and an optional project file (`.editorial-review.json`), changed only through the script:
@@ -77,3 +69,11 @@ python3 <skill-dir>/scripts/editorial_review.py config
 ```
 
 The default harness is `agy` with `gemini-4-neon-high`; Claude Code uses `opus` and codex its own default model, all at `high` effort. The timeout is 900 seconds.
+
+## Limitations
+
+- Isolation is partial and reported as warnings: codex loads your user `AGENTS.md`, Claude Code passes your account e-mail, agy keeps the conversation in its history.
+- The harness is never switched automatically, and a failed run is not retried with another one.
+- Texts over 150,000 characters are refused: split them by section.
+- Language notes ship for Italian and English; language detection covers only those two.
+- The checks catch changed code, links and placeholders, not a dropped sentence: read the editor's notes and your diff.
