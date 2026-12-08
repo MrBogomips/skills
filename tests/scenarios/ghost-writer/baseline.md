@@ -73,6 +73,10 @@ Same setup as the runs above, all on Opus. F9: the baseline requests with the me
 
 Verdict: the short request covers the setup but not the curation or the stop on the draft, and it needs to be typed every time; the skill stays as a shortcut skill. The fixes after skill-check hold: the reader test stopped at three runs and reported the untested fixes.
 
+## Description and context review (skill-creator, 2026-12-08)
+
+Description and context use reviewed against skill-creator's guidance, with no behaviour change and no evals. The description is deliberately not "pushy": the skill is started only by the human, so it names the exact triggers and what it is not for, and lists no steps. Context: one SKILL.md of about 85 lines, no references or scripts, every instruction with its reason; nothing to move out. No change made.
+
 ## Follow-ups
 
 - T4: trigger tests (about ten invocations and ten near misses) on a harness that ignores `disable-model-invocation`.
