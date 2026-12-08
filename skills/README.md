@@ -1,10 +1,10 @@
 ---
-summary: General-purpose skills for coding agents: session handoff, pause and close, plan stress-testing, shared AGENTS.md files, web research, translation, editorial review and images.
+summary: General-purpose skills for coding agents: session handoff, pause and close, plan stress-testing, shared AGENTS.md files, ghost-writing, web research, translation, editorial review and images.
 ---
 
 # skills
 
-Small skills for daily work with coding agents. They let you pause and close a session, hand off a task to another session or a colleague, stress-test a plan, keep one short instruction file for every agent, and delegate web research, translation, editorial review and image generation to other tools. Each skill works on its own.
+Small skills for daily work with coding agents. They let you pause and close a session, hand off a task to another session or a colleague, stress-test a plan, keep one short instruction file for every agent, ghost-write a piece, and delegate web research, translation, editorial review and image generation to other tools. Each skill works on its own.
 
 ## Why
 
@@ -22,6 +22,7 @@ They follow the [Agent Skills](https://agentskills.io) format and do not depend 
 | [`tldr`](tldr/README.md) | Summarizes a reply in a fixed format and optionally keeps the same footer on later long replies. |
 | [`pr-status`](pr-status/README.md) | Prints the live status of several pull requests, one line each with a status emoji, read from GitHub when you invoke it. |
 | [`maieutic`](maieutic/README.md) | Interviews you about a plan or decision in short rounds of questions with recommended answers, and logs what was decided and discarded. |
+| [`ghost-writer`](ghost-writer/README.md) | Sets up a blog post, article or short story with you (brief, honest keep-or-cut advice, approved outline) before drafting it, then tests it on a fresh reader. |
 | [`optimize-agents-md`](optimize-agents-md/README.md) | Slims down and restructures `AGENTS.md` and `CLAUDE.md` without changing what they tell agents. |
 | [`gemini-web-research`](gemini-web-research/README.md) | Delegates web research to parallel Gemini workers and checks every claim against the pages they read. |
 | [`image-gen`](image-gen/README.md) | Generates or edits images through the `codex` CLI (Codex login quota) or, on request, the Google Gemini API with your own key. |
