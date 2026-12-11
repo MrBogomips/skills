@@ -10,6 +10,7 @@ import { catalog, REPO_URL, sidebar } from "./src/lib/catalog.mjs";
 const repository = fileURLToPath(new URL("..", import.meta.url));
 
 export default defineSiteConfig("skills", {
+  zoomImages: true,
   valueProposition: {
     en: "general-purpose skills for coding agents",
     it: "skill di uso generale per agenti di coding",
