@@ -45,6 +45,7 @@ on:
 permissions:
   contents: read
   packages: read
+  actions: read # to find the pull request's Pages run (step "Already checked in its pull request?")
 
 concurrency:
   # Deploys queue one after the other; a pull request's run replaces its own earlier run.
@@ -93,12 +94,48 @@ jobs:
       - name: Check the sources again, generated pages included
         run: node check.mjs
 
-      - run: pnpm exec playwright install --with-deps chromium
+      # A merge commit whose content equals the head of its pull request, where this workflow
+      # passed, was already checked in full there: the browser and link-preview checks are not run
+      # again, so a flaky check cannot hold back a deploy. Squash merges, pull requests not up to date
+      # with main and direct pushes still run every check.
+      - name: Already checked in its pull request?
+        id: verified
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git rev-parse -q --verify 'HEAD^2' >/dev/null \
+            && [ "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse 'HEAD^2^{tree}')" ]; then
+            passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?event=pull_request&status=success&head_sha=$(git rev-parse 'HEAD^2')" --jq '.total_count')
+            if [ "$passed" -gt 0 ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "Same content as $(git rev-parse --short 'HEAD^2'), checked in its pull request: browser checks skipped."
+              exit 0
+            fi
+          fi
+          echo "Content not checked in a pull request: every check runs."
+
+      - name: Playwright version
+        id: playwright
+        if: steps.verified.outputs.skip != 'true'
+        run: echo "version=$(pnpm exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.verified.outputs.skip != 'true'
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      # With the browser restored from the cache, this installs only the system libraries.
+      - if: steps.verified.outputs.skip != 'true'
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Browser checks (parity, keyboard, axe in the four themes)
+        if: steps.verified.outputs.skip != 'true'
         run: pnpm exec mrbogomips-seo check:browser dist --site skills
 
       - name: Link-preview checks
+        if: steps.verified.outputs.skip != 'true'
         run: pnpm exec mrbogomips-seo check:previews dist --site skills
 
       - if: github.event_name != 'pull_request'
