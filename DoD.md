@@ -18,6 +18,10 @@
   - [ ] a new skill, or a change of its scope, passed the value gate in `DESIGN.md`, with its outcome recorded
 - [ ] When a skill or plugin is added, renamed or removed: the `README.md` skill and plugin lists are updated
 - [ ] Each plugin README says correctly whether its skills install alone
+- [ ] Every generated page of the site has a fresh Italian translation: `cd site && node scripts/i18n.mjs status --strict`
+- [ ] When a README or an Italian translation of the site changed:
+  - [ ] the translation was made with the `gemini-translate` skill and imported with `node scripts/i18n.mjs import`
+  - [ ] the Italian text passed an editorial review with the `editorial-review` skill
 - [ ] Skills in `skills/` follow the portability rules of `AGENTS.md`
 - [ ] Plugin folders follow the Plugins section of `AGENTS.md`
 - [ ] The pull request is merged into `main`

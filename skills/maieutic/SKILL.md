@@ -5,7 +5,7 @@ description: >-
   and logs what was decided and discarded. Use when the user asks to be grilled or interviewed about a plan, to
   stress-test, challenge or poke holes in it, to play devil's advocate, or to settle decisions before acting
   ("grill me", "ask me the hard questions", "put me through the wringer", "play devil's advocate"). Not for ideation
-  from scratch, code review, or checking finished work.
+  from scratch, writing a design together level by level (solution-shaping), code review, or checking finished work.
 license: MIT
 compatibility: >-
   Any agent harness. Uses subagents for fact lookups and the harness's question tool when they exist, and falls
