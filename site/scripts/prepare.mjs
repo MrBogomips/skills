@@ -4,7 +4,9 @@
 // - src/content/docs/plugins/<plugin>/index.md, one overview page per plugin, from its README;
 // - src/content/docs/plugins/<plugin>/<skill>.md, one page per skill, from its README;
 // - src/content/docs/install.md, from the "Skills and plugins", "Install" and "Plugins" sections of
-//   the repository README.
+//   the repository README;
+// - src/content/docs/workflows.md, from its "Workflows" section, when it has one. A README's link to
+//   a workflow of the repository README (README.md#<workflow>) becomes a link to that page.
 // Each page is also written in Italian, under it/, from its translation in site/i18n/it/ while that
 // translation is fresh (see scripts/i18n.mjs); otherwise the Italian site shows the English page as an
 // untranslated page and the build warns. Links between READMEs become relative links between the
@@ -14,6 +16,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { slug as headingSlug } from "github-slugger";
 import { catalog, PLUGINS, pluginSlug, REPO_URL, skillSlug } from "../src/lib/catalog.mjs";
 import { anchorHeadings, translationStatus } from "./i18n.mjs";
 
@@ -21,6 +24,7 @@ const SITE_NAME = "skills";
 const TITLE_MAX = 60 - ` · ${SITE_NAME}`.length;
 const DESCRIPTION = { min: 70, max: 160 };
 export const INSTALL_SECTIONS = ["Skills and plugins", "Install", "Plugins"];
+export const WORKFLOW_SECTIONS = ["Workflows"];
 
 /** The `summary:`, the H1 and the body of a README (front matter and H1 removed). */
 export function parseReadme(text, path) {
@@ -59,12 +63,16 @@ const TEXT = {
     pluginLead: (plugin, dir) => `Version ${plugin.version}. Source: [\`${dir}/\`](${REPO_URL}/tree/main/${dir}).`,
     installTitle: "Install and use the skills",
     installDescription: "Install the skills in any coding agent with the skills CLI, or in Claude Code as plugins from the mrbogomips marketplace.",
+    workflowsTitle: "Workflows: skills that work in sequence",
+    workflowsDescription: "Sequences of skills that work well together across plugins: writing an article, shaping a design, creating a skill, closing a session.",
   },
   it: {
     skillLead: (plugin, link, dir) => `Fa parte del plugin [\`${plugin.id}\`](${link}), versione ${plugin.version}. Sorgente: [\`${dir}/\`](${REPO_URL}/tree/main/${dir}).`,
     pluginLead: (plugin, dir) => `Versione ${plugin.version}. Sorgente: [\`${dir}/\`](${REPO_URL}/tree/main/${dir}).`,
     installTitle: "Installare e usare le skill",
     installDescription: "Installa le skill in qualsiasi agente di coding con la CLI skills, o in Claude Code come plugin dal marketplace mrbogomips.",
+    workflowsTitle: "Workflow: skill da usare in sequenza",
+    workflowsDescription: "Sequenze di skill che funzionano bene insieme tra plugin diversi: scrivere un articolo, progettare, creare una skill, chiudere una sessione.",
   },
 };
 
@@ -108,12 +116,14 @@ export function relativeLink(here, there) {
  * has a page becomes a relative link to that page from `here`, any other file or folder a link to
  * it on GitHub. Absolute links, anchors and other schemes are kept.
  */
-function resolveLink(target, from, { root, pages, here = "" }) {
+function resolveLink(target, from, { root, pages, anchors, here = "" }) {
   if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(target)) return target;
   const [beforeHash, anchor] = target.split("#");
   const [path, query] = beforeHash.split("?");
   const repoPath = posix.normalize(posix.join(posix.dirname(from), path));
   const hash = anchor ? `#${anchor}` : "";
+  const section = anchors?.get(`${repoPath}#${anchor}`);
+  if (section && !query) return `${relativeLink(here, section)}${hash}`;
   if (pages.has(repoPath) && !query) return `${relativeLink(here, pages.get(repoPath))}${hash}`;
   const stat = statSync(join(root, repoPath), { throwIfNoEntry: false });
   if (!stat) throw new Error(`${from}: link to a missing file ${repoPath}`);
@@ -226,15 +236,40 @@ export function installSections(text, path, sections = INSTALL_SECTIONS) {
     .join("\n\n");
 }
 
-/** The install page: the named H2 sections of the repository README, or their translation. */
-export function installPage(context, sections = INSTALL_SECTIONS, { lang = "en", translation } = {}) {
+/** Whether the repository README has a `## <name>` section outside code. */
+export function hasSection(text, name) {
+  const lines = text.replace(/\r\n/g, "\n").split("\n");
+  const kinds = scanFences(lines);
+  return lines.some((l, i) => kinds[i].kind === "text" && l.trim() === `## ${name}`);
+}
+
+/** The ids of the H3 headings of a README's `## Workflows` section: the anchors other READMEs link to. */
+export function workflowAnchors(text) {
+  if (!hasSection(text, WORKFLOW_SECTIONS[0])) return [];
+  const body = installSections(text, "README.md", WORKFLOW_SECTIONS).split("\n");
+  const kinds = scanFences(body);
+  return body.filter((l, i) => kinds[i].kind === "text" && /^### /.test(l)).map((l) => headingSlug(l.slice(4).replace(/`/g, "").trim()));
+}
+
+/** A page made of named H2 sections of the repository README, or of their translation. */
+function sectionsPage(context, sections, slug, { lang = "en", translation } = {}) {
   const path = "README.md";
   const english = installSections(readFileSync(join(context.root, path), "utf8"), path, sections);
   const body = translation ? anchorHeadings(english, translation.body) : english;
-  const text = fenceLanguages(rewriteLinks(body, path, { ...context, here: "install/" }));
+  const text = fenceLanguages(rewriteLinks(body, path, { ...context, here: `${slug}/` }));
   const dates = translation ? translationDates(context, path, translation.file, []) : context.dates(path);
-  const head = frontMatter({ title: TEXT[lang].installTitle, description: TEXT[lang].installDescription, dates, editPath: path });
+  const head = frontMatter({ title: TEXT[lang][`${slug}Title`], description: TEXT[lang][`${slug}Description`], dates, editPath: path });
   return `${head}\n${text}\n`;
+}
+
+/** The install page: the named H2 sections of the repository README, or their translation. */
+export function installPage(context, sections = INSTALL_SECTIONS, options = {}) {
+  return sectionsPage(context, sections, "install", options);
+}
+
+/** The workflows page: the `## Workflows` section of the repository README, or its translation. */
+export function workflowsPage(context, options = {}) {
+  return sectionsPage(context, WORKFLOW_SECTIONS, "workflows", options);
 }
 
 /**
@@ -250,8 +285,12 @@ export function writePages(root, docs, { plugins: list = PLUGINS, i18n, dates = 
     pages.set(plugin.readme, `${pluginSlug(plugin)}/`);
     for (const skill of plugin.skills) pages.set(skill.readme, `${skillSlug(plugin, skill)}/`);
   }
-  const context = { root, pages, dates };
-  for (const dir of [join(docs, "plugins"), join(docs, "it/plugins"), join(docs, "install.md"), join(docs, "it/install.md")]) rmSync(dir, { recursive: true, force: true });
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  const workflows = hasSection(readme, WORKFLOW_SECTIONS[0]);
+  const anchors = new Map(workflowAnchors(readme).map((id) => [`README.md#${id}`, "workflows/"]));
+  const context = { root, pages, anchors, dates };
+  const generated = ["plugins", "it/plugins", "install.md", "it/install.md", "workflows.md", "it/workflows.md"];
+  for (const dir of generated.map((p) => join(docs, p))) rmSync(dir, { recursive: true, force: true });
   const written = [];
   const write = (file, text) => {
     mkdirSync(dirname(file), { recursive: true });
@@ -287,6 +326,10 @@ export function writePages(root, docs, { plugins: list = PLUGINS, i18n, dates = 
   }
   write(join(docs, "install.md"), installPage(context));
   translated("install", (translation) => installPage(context, INSTALL_SECTIONS, { lang: "it", translation }));
+  if (workflows) {
+    write(join(docs, "workflows.md"), workflowsPage(context));
+    translated("workflows", (translation) => workflowsPage(context, { lang: "it", translation }));
+  }
   for (const s of status.values()) if (s.state === "orphan") warn(`prepare: ${relative(root, join(i18n, `${s.slug}.md`))}: a translation of no page; remove it`);
   return { written, italian };
 }

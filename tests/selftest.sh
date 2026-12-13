@@ -158,6 +158,67 @@ printf '**Value gate: go.**\n' > "$d/tests/scenarios/alpha/baseline.md"
 printf 'alpha\n' > "$d/tests/scenarios/gate-pending.txt"
 expect_fail "exempt skill that now has an outcome" "$d" "STALE EXEMPTION alpha"
 
+# --- Related skills and workflows -----------------------------------------------
+
+# write_related <skill-dir> <line>...: a README whose Related skills section holds the lines.
+write_related() {
+    local dir="$1"; shift
+    { printf -- '---\nsummary: s\n---\n\n# x\n\n## Usage\n\nRun it.\n\n## Related skills\n\n'
+      printf '%s\n' "$@"; } > "$dir/README.md"
+}
+
+related_repo() {
+    local d; d="$(new_repo "$1")"; write_plugin "$d"; write_skill "$d" alpha; write_skill "$d" beta
+    printf '%s\n' "$d"
+}
+
+d="$(related_repo relok)"
+write_related "$d/skills/alpha" '- **Alternative**: [`beta`](../beta/README.md): when you need beta.'
+write_related "$d/skills/beta" '- **Alternative**: [`alpha`](../alpha/README.md): when you need alpha.'
+expect_pass "reciprocal Alternative" "$d"
+
+d="$(related_repo reloneway)"
+write_related "$d/skills/alpha" '- **Pairs with**: [`beta`](../beta/README.md): then beta.'
+write_related "$d/skills/beta"
+expect_fail "Pairs with without the reverse line" "$d" "ONE-WAY RELATION alpha -> beta"
+
+d="$(related_repo relmixed)"
+write_related "$d/skills/alpha" '- **Pairs with**: [`beta`](../beta/README.md): then beta.'
+write_related "$d/skills/beta" '- **Alternative**: [`alpha`](../alpha/README.md): or alpha.'
+expect_fail "reverse line with another relation type" "$d" "ONE-WAY RELATION alpha -> beta \(Pairs with\)"
+
+d="$(related_repo relbroken)"
+write_related "$d/skills/alpha" '- **Alternative**: [`gamma`](../gamma/README.md): gone.'
+expect_fail "relation to a missing README" "$d" "BROKEN RELATION alpha"
+
+d="$(related_repo rellabel)"
+write_related "$d/skills/alpha" '- **Similar to**: [`beta`](../beta/README.md): like beta.'
+expect_fail "unknown relation type" "$d" "UNKNOWN RELATION alpha: 'Similar to'"
+
+d="$(related_repo relcross)"; write_subplugin "$d" extra; write_skill "$d/extra" gamma
+write_related "$d/skills/alpha" '- **Pairs with**: [`gamma`](../../extra/skills/gamma/README.md): then gamma.'
+write_related "$d/extra/skills/gamma" '- **Pairs with**: [`alpha`](../../../skills/alpha/README.md): before alpha.'
+expect_pass "reciprocal relation across plugin folders" "$d"
+
+workflow_readme() {
+    printf '# repo\n\n## Workflows\n\n### Ship a thing\n\n1. [`alpha`](skills/alpha/README.md)\n2. [`beta`](skills/beta/README.md)\n\n## License\n' > "$1/README.md"
+}
+
+d="$(related_repo wfok)"; workflow_readme "$d"
+write_related "$d/skills/alpha" '- **Workflow**: [Ship a thing](../../README.md#ship-a-thing): step 1.'
+write_related "$d/skills/beta" '- **Workflow**: [Ship a thing](../../README.md#ship-a-thing): step 2.'
+expect_pass "workflow and its skills point at each other" "$d"
+
+d="$(related_repo wfmissing)"; workflow_readme "$d"
+write_related "$d/skills/alpha" '- **Workflow**: [Ship a thing](../../README.md#ship-a-thing): step 1.'
+expect_fail "skill of a workflow without a Workflow line" "$d" "WORKFLOW NOT LINKED beta"
+
+d="$(related_repo wfunknown)"; workflow_readme "$d"
+write_related "$d/skills/alpha" '- **Workflow**: [Ship a thing](../../README.md#ship-a-thing): step 1.' \
+    '- **Workflow**: [Other](../../README.md#other): nowhere.'
+write_related "$d/skills/beta" '- **Workflow**: [Ship a thing](../../README.md#ship-a-thing): step 2.'
+expect_fail "Workflow line to a workflow that does not list the skill" "$d" "UNKNOWN WORKFLOW alpha: '#other'"
+
 echo ""
 if [[ $FAILURES -gt 0 ]]; then
     echo "selftest: $FAILURES case(s) failed"

@@ -25,7 +25,7 @@ const BASE = "/skills/";
  * Pages that need no hand-written twin: the 404, which is English only (GitHub Pages serves only the
  * root 404.html), and the pages scripts/prepare.mjs writes from the READMEs and their translations.
  */
-export const untwinned = (page) => page === "404" || page === "install" || page === "plugins" || page.startsWith("plugins/");
+export const untwinned = (page) => page === "404" || page === "install" || page === "workflows" || page === "plugins" || page.startsWith("plugins/");
 
 function walk(dir) {
   if (!existsSync(dir)) return [];

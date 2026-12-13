@@ -262,3 +262,13 @@ test("refuses to import a translation whose source changed since the export", ()
     writeFileSync(join(root, "skills/done/README.md"), README.replace("is finished", "is done"));
     assert.throws(() => importUnits(root, i18nOf(root), dir, { plugins: PLUGINS }), /plugins\/skills\/done: skills\/done\/README\.md changed since the export/);
   }));
+
+test("adds a unit for the workflows page when the repository README has the section", () =>
+  withRepo({}, (root) => {
+    const readme = join(root, "README.md");
+    writeFileSync(readme, `${readFileSync(readme, "utf8")}\n## Workflows\n\n### Ship\n\n1. Do it.\n`);
+    const workflows = units(root, PLUGINS).find((u) => u.slug === "workflows");
+    assert.equal(workflows.source, "README.md");
+    assert.match(workflows.text, /^## Workflows\n\n### Ship\n\n1\. Do it\.$/);
+  }));
+

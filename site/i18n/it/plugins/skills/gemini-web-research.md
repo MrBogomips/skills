@@ -1,6 +1,6 @@
 ---
 source: "skills/gemini-web-research/README.md"
-sourceHash: "35dc40a699fe6bc5"
+sourceHash: "e9e62749f27fff87"
 summary: "Delega la ricerca web a worker Gemini in parallelo tramite la CLI agy e restituisce una risposta con ogni fatto verificato sulle pagine lette dai worker."
 ---
 
@@ -50,3 +50,9 @@ Una sola impostazione resta valida tra un'esecuzione e l'altra: la variabile d'a
 - La skill non è pensata per ricerche rapide o di tutti i giorni e si attiva solo quando nomini Gemini o `agy`.
 - I worker girano come agente `agy` personalizzato che non carica nessuna delle tue skill, plugin, regole o server MCP. Serve `agy` 1.3.4 o successivo; con una versione precedente il ciclo stampa `Isolation: off` e i worker caricano la tua configurazione di `agy`. Il prompt di sistema di `agy` e la cronologia della conversazione restano comunque.
 - Se un server MCP configurato in `agy` non riesce a connettersi, blocca tutti i worker. La skill lo segnala e si interrompe, così puoi decidere se sistemare `agy` o rimuovere quel server.
+
+## Skill correlate
+
+- **Si combina con**: [`ghost-writer`](../ghost-writer/README.md): trasforma i fatti raccolti in un articolo o saggio da pubblicare a tuo nome.
+- **Si combina con**: [`solution-shaping`](../solution-shaping/README.md): usa i fatti raccolti in un progetto elaborato livello per livello.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../README.md#write-and-publish-an-article): raccogliere e verificare i fatti prima del brief.

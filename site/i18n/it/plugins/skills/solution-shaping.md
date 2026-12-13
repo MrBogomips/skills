@@ -1,6 +1,6 @@
 ---
 source: "skills/solution-shaping/README.md"
-sourceHash: "60b2391ae3150198"
+sourceHash: "af5aa284ed639c5b"
 summary: "Progetta con te una soluzione a partire da un'idea o da una bozza, un livello alla volta, salvandola in un dossier su disco; il perimetro e le decisioni restano tuoi."
 ---
 
@@ -68,3 +68,9 @@ Il dossier è composto da `frame.md` e da un file `part-<name>.md` per ogni part
 ## Limiti
 
 Non è pensato per mettere alla prova un piano già scritto (per quello usa `maieutic`), per generare idee a ruota libera o per stendere un piano di implementazione. Propone un passo successivo senza eseguirlo. Se si contano le sottodomande, il limite di cinque domande per turno non viene sempre rispettato. Il testo attuale, modificato dopo una revisione, non è stato testato di nuovo sugli scenari di prova.
+
+## Skill correlate
+
+- **Alternativa**: [`maieutic`](../maieutic/README.md): quando il piano esiste già e vuoi chiudere le decisioni aperte con cicli di domande.
+- **Si combina con**: [`gemini-web-research`](../gemini-web-research/README.md): quando una parte del progetto richiede dati dal web, ciascuno verificato sulla pagina di origine.
+- **Workflow**: [Progettare, mettere alla prova, passare le consegne](../../README.md#design-stress-test-hand-over): definire il progetto, poi metterlo alla prova e passare le consegne.

@@ -120,3 +120,10 @@ Options of a single run of `scripts/editorial_review.py`. Without a flag, the ru
 | `--harness`, `--model`, `--effort`, `--timeout` | the settings | Override the harness, model, effort or timeout for this run. |
 | `--allow-degraded` | off | agy below 1.3.4: send the editor prompt in the user message, with weaker isolation. |
 | `--print-prompt` | off | Print the command and the prompt; run nothing. |
+
+## Related skills
+
+- **Alternative**: [`gemini-translate`](../gemini-translate/README.md): when you want a faithful translation of the same text, not a revision.
+- **Pairs with**: [`ghost-writer`](../ghost-writer/README.md): has the piece a ghost-writer session drafted revised by a second model.
+- **Pairs with**: [`voice-write`](../../personal-voice/skills/voice-write/README.md): has a text written in your voice revised by a model with other habits.
+- **Workflow**: [Write and publish an article](../../README.md#write-and-publish-an-article): revise the draft, and later the translation.

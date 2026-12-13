@@ -1,6 +1,6 @@
 ---
 source: "skills/pr-status/README.md"
-sourceHash: "1e29d7abc2b95ab9"
+sourceHash: "fff661dac1703892"
 summary: "Stampa lo stato in tempo reale di più pull request alla volta, una per riga con un'emoji, leggendolo da GitHub quando lo chiedi."
 ---
 
@@ -53,3 +53,7 @@ Pull requests
 - Sola lettura: non aggiunge mai commenti o etichette, né approva, unisce o chiude.
 - GitHub non indica quali controlli siano richiesti: `pr-status` segnala un controllo fallito come "non richiesto" solo quando la pull request si può ancora unire.
 - Negli harness diversi da Claude Code, solo la descrizione impedisce all'agente di avviarla di propria iniziativa.
+
+## Skill correlate
+
+- **Si combina con**: [`done`](../done/README.md): verifica se il lavoro è stato unito (merged) e completato, poi riordina.

@@ -1,6 +1,6 @@
 ---
 source: "skill-maker/README.md"
-sourceHash: "64fc7fc1e4a32dd7"
+sourceHash: "f5c624a169614d46"
 summary: "Plugin per Claude Code che stabilisce con una prova pratica se una nuova skill debba esistere, verifica skill e plugin secondo un unico regolamento, esamina le raccolte e controlla i loro README o ne prepara una bozza."
 ---
 
@@ -19,7 +19,7 @@ Se chiedi a un agente di creare una skill, la scrive subito, che il modello sapp
 | [`skill-new`](skills/skill-new/README.md) | Stabilisce con una prova pratica se una nuova skill debba esistere, poi la fa scrivere ridotta all'essenziale. |
 | [`skill-check`](skills/skill-check/README.md) | Verifica una skill o un plugin secondo il regolamento e risolve solo i rilievi che approvi tramite ID. |
 | [`skill-audit`](skills/skill-audit/README.md) | Esamina in sola lettura una raccolta e assegna a ogni skill un verdetto: mantenere, migliorare, unire o ritirare. |
-| [`skill-readme`](skills/skill-readme/README.md) | Controlla il README di un plugin e di ogni skill che include, o ne prepara una bozza. |
+| [`skill-readme`](skills/skill-readme/README.md) | Verifica e stende la bozza del README di un plugin e di ciascuna skill che include, con le relative skill correlate. |
 
 ## Agenti
 

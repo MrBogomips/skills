@@ -1,6 +1,6 @@
 ---
 source: "personal-voice/skills/voice-write/README.md"
-sourceHash: "6100405db0f86e9d"
+sourceHash: "5bae75668e2d6bd7"
 summary: "Applica le regole di tono e lessico approvate nel tuo profilo di voce quando Claude scrive documenti, email, messaggi e post che invierai a tuo nome."
 ---
 
@@ -61,3 +61,10 @@ Il plugin `personal-voice` con [`store_dir`](../../README.md#configuration) conf
 - Quando un'altra skill, un template o le convenzioni del progetto definiscono la struttura, il registro o la terminologia di un testo, hanno la precedenza; il profilo interviene solo dove lasciano margine, come nella scelta delle parole in una frase.
 - Un'abitudine diventa una regola nelle bozze solo dopo che [`voice-maintain`](../voice-maintain/README.md) l'ha promossa; fino ad allora, a influire sulla formulazione sono solo gli estratti dei tuoi testi registrati da `voice-learn`.
 - Le risposte che Claude ti dà in chat non sono scritte con la tua voce.
+
+## Skill correlate
+
+- **Si combina con**: [`ghost-writer`](../../../skills/ghost-writer/README.md): gestisce la stesura del pezzo (brief, scaletta, test del lettore) mentre `voice-write` mantiene la tua voce.
+- **Si combina con**: [`editorial-review`](../../../skills/editorial-review/README.md): fa rivedere da un secondo modello ciò che hai scritto con la tua voce.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../../README.md#write-and-publish-an-article): mantenere la tua voce nella bozza.
+- **Workflow**: [Scrivere con la propria voce e mantenerla aggiornata](../../../README.md#write-in-your-voice-and-keep-it-current): scrivere con la tua voce, poi imparare dalle tue revisioni.

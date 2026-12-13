@@ -55,7 +55,12 @@ You have not seen how the README was written. Trust only what you read in the co
    instead of in `Usage` or `Options`. In a skill README, report as `configuration` an option the
    sources accept that neither `Usage` nor `Options` lists. In a plugin README only the plugin's own
    settings (`userConfig`) belong in `Configuration`; options of a single skill stay out (item 8).
-10. **Audience.** The text addresses the people who evaluate or use the component. Report maintainer
+10. **Related skills.** In a skill README, check every `Related skills` line against both skills'
+   sources (the inventory's `repository` part lists them): its type fits (`Alternative` instead,
+   `Pairs with` together, `Workflow` a named sequence), it has a source on both sides, and the other
+   README carries its mirror. Report as `relation` a missing mirror, a line with no source, and a
+   related skill of the repository the sources point to that the section leaves out.
+11. **Audience.** The text addresses the people who evaluate or use the component. Report maintainer
    notes, history, internal process and attribution lines.
 
 Missing data is a finding: say what you looked for and where.

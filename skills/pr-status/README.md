@@ -51,3 +51,7 @@ Pull requests
 - Read-only: it never comments, labels, approves, merges or closes.
 - GitHub does not say which checks are required: a failed check is reported as "not required" only when the pull request is still mergeable.
 - In harnesses other than Claude Code nothing but the description stops the agent from starting it on its own.
+
+## Related skills
+
+- **Pairs with**: [`done`](../done/README.md): checks whether the work is merged and finished, then tidies up.

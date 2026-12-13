@@ -44,3 +44,8 @@ Nothing in the plan changes until you confirm the shared understanding.
 ## Limitations
 
 `maieutic` does not generate ideas from scratch, review code, or check whether work is done. It changes nothing on its own. At the end of a session, it offers a next step, such as a revised plan or an ADR, and waits for you.
+
+## Related skills
+
+- **Alternative**: [`solution-shaping`](../solution-shaping/README.md): when you start from an idea or a draft and want the design worked out with you, level by level.
+- **Workflow**: [Design, stress-test, hand over](../../README.md#design-stress-test-hand-over): stress-test a shaped design in hard mode before anyone builds it.

@@ -66,3 +66,9 @@ The dossier is `frame.md` and one `part-<name>.md` per part, or a single file fo
 ## Limitations
 
 It is not for challenging a plan already written (use `maieutic`), open-ended idea generation, or an implementation plan, and it offers a next step without taking it. The limit of five questions a round is not always held when sub-questions are counted. The current text, revised after a review, has not been rerun against the trial scenarios.
+
+## Related skills
+
+- **Alternative**: [`maieutic`](../maieutic/README.md): when the plan already exists and you want its open decisions settled in rounds of questions.
+- **Pairs with**: [`gemini-web-research`](../gemini-web-research/README.md): when a part of the design needs facts from the web, each checked against the page it came from.
+- **Workflow**: [Design, stress-test, hand over](../../README.md#design-stress-test-hand-over): shape the design, then stress-test it and hand it over.

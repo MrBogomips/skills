@@ -77,3 +77,8 @@ The `personal-voice` plugin with its [`store_dir`](../../README.md#configuration
   that project.
 - It does not commit changes. After switching a store to versioned, commit the files yourself;
   files already committed remain in Git history when you switch back to personal.
+
+## Related skills
+
+- **Pairs with**: [`voice-learn`](../voice-learn/README.md): records the observations it reviews.
+- **Workflow**: [Write in your voice and keep it current](../../../README.md#write-in-your-voice-and-keep-it-current): promote the observations to rules and prune the profile.

@@ -45,3 +45,11 @@ The brief names the file the piece is written to, in the place your project's in
 ## Limitations
 
 It handles one short piece in a session. It is not for books or other work that spans several sessions, emails and chat messages, code documentation, or revising a text that already exists. It verifies the facts and sources it uses and marks what it could not verify, but the last read and the check of facts and links before publishing are yours. It runs only when you invoke it.
+
+## Related skills
+
+- **Pairs with**: [`voice-write`](../../personal-voice/skills/voice-write/README.md): keeps the piece in your tone and lexicon, from your approved voice profile.
+- **Pairs with**: [`editorial-review`](../editorial-review/README.md): has the finished draft revised by a second model.
+- **Pairs with**: [`image-gen`](../image-gen/README.md): draws the cover or the illustrations of the piece.
+- **Pairs with**: [`gemini-web-research`](../gemini-web-research/README.md): researches the facts the piece cites, each checked against the page it came from.
+- **Workflow**: [Write and publish an article](../../README.md#write-and-publish-an-article): from the research to the translated piece.

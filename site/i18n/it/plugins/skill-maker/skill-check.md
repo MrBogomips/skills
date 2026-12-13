@@ -1,6 +1,6 @@
 ---
 source: "skill-maker/skills/skill-check/README.md"
-sourceHash: "d599cd4600961af9"
+sourceHash: "52ba36aa0cfc7063"
 summary: "Controlla una skill o un plugin in base al regolamento di scrittura di skill-maker e risolve solo i rilievi che approvi per ID."
 ---
 
@@ -33,3 +33,9 @@ Il plugin `skill-maker` e Python 3.9 o superiore come `python3`. Si consigliano 
 - Una skill o un plugin per esecuzione. Per una raccolta, usa `skill-audit`; per i README, `skill-readme`.
 - Legge i file, ma non esegue eval né ottimizza i trigger: per queste operazioni rimanda a skill-creator, oltre che a `claude plugin eval` e `/doctor prompt-audit` in Claude Code.
 - Senza uno strumento per subagenti, è lo stesso agente a svolgere la revisione e il report lo segnala.
+
+## Skill correlate
+
+- **Alternativa**: [`skill-audit`](../skill-audit/README.md): per un'intera cartella di skill, con un verdetto per ciascuna (mantenere, migliorare, unire o ritirare).
+- **Si combina con**: [`skill-new`](../skill-new/README.md): valuta se una skill debba esistere e la fa scrivere; `skill-check` poi la verifica.
+- **Workflow**: [Creare una nuova skill](../../../README.md#create-a-new-skill): verificare la nuova skill rispetto alle regole.

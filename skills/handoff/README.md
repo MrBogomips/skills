@@ -73,3 +73,10 @@ This command writes the prompt to `<topic>-handoff.md` instead of copying it to 
 ## Requirements
 
 Requires an agent harness with a shell. When available, `handoff` also uses git, the system clipboard, and a zip tool.
+
+## Related skills
+
+- **Alternative**: [`pause`](../pause/README.md): when you resume the work yourself, later, in the same session.
+- **Pairs with**: [`done`](../done/README.md): when `done` finds work missing that someone else will finish.
+- **Workflow**: [Design, stress-test, hand over](../../README.md#design-stress-test-hand-over): hands a stress-tested design to whoever builds it.
+- **Workflow**: [Close a work session](../../README.md#close-a-work-session): when the session ends with work left for someone else.

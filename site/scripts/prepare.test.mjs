@@ -17,6 +17,9 @@ import {
   scanFences,
   skillPage,
   skillTitle,
+  workflowAnchors,
+  workflowsPage,
+  writePages,
 } from "./prepare.mjs";
 
 const README = `---
@@ -238,3 +241,39 @@ test("writes the install page from the named sections of the repository README",
     assert.doesNotMatch(page, /Not this|Intro/);
     assert.throws(() => installPage({ root, pages: new Map(), dates: () => ({}) }, ["Missing"]), /README\.md: no "## Missing" section/);
   }));
+
+const WORKFLOWS_README = "# skills\n\n## Install\n\nRun it.\n\n## Workflows\n\nIn sequence.\n\n### Close a session, then `hand` over\n\n1. [`done`](skills/done/README.md): check it.\n\n```md\n### Not a workflow\n```\n\n## License\n\nMIT.\n";
+
+test("finds the workflows of the repository README by their heading ids", () => {
+  assert.deepEqual(workflowAnchors(WORKFLOWS_README), ["close-a-session-then-hand-over"]);
+  assert.deepEqual(workflowAnchors("# skills\n\n## Install\n\nRun it.\n"), []);
+});
+
+test("writes the workflows page and points a README's workflow link to it", () =>
+  withRepo({ "README.md": WORKFLOWS_README }, (root) => {
+    const pages = new Map([["skills/done/README.md", "plugins/skills/done/"]]);
+    const anchors = new Map([["README.md#close-a-session-then-hand-over", "workflows/"]]);
+    const context = { root, pages, anchors, dates: () => ({ published: "2026-11-01", updated: "2026-11-20" }) };
+    const page = workflowsPage(context);
+    assert.match(page, /^---\ntitle: "Workflows: skills that work in sequence"/);
+    assert.match(page, /\[`done`\]\(\.\.\/plugins\/skills\/done\/\)/);
+    assert.doesNotMatch(page, /Run it|MIT/);
+    const link = rewriteLinks("[Close](../../README.md#close-a-session-then-hand-over)", "skills/done/README.md", { ...context, here: "plugins/skills/done/" });
+    assert.equal(link, "[Close](../../../workflows/#close-a-session-then-hand-over)");
+    const other = rewriteLinks("[Install](../../README.md#install)", "skills/done/README.md", { ...context, here: "plugins/skills/done/" });
+    assert.equal(other, "[Install](https://github.com/MrBogomips/skills/blob/main/README.md#install)");
+  }));
+
+test("writes the workflows page only when the repository README has the section", () => {
+  const dates = () => ({ published: "2026-11-01", updated: "2026-11-20" });
+  const base = "# skills\n\n## Skills and plugins\n\nL.\n\n## Install\n\nR.\n\n## Plugins\n\nP.\n";
+  const withWorkflows = `${base}\n## Workflows\n\n### Ship\n\n1. [\`done\`](skills/done/README.md): check it.\n`;
+  for (const [readme, expected] of [[withWorkflows, true], [base, false]]) {
+    withRepo({ "README.md": readme, "skills/pause/references/init.md": "# init\n" }, (root) => {
+      const docs = join(root, "docs");
+      mkdirSync(docs);
+      const { written } = writePages(root, docs, { plugins: PLUGINS, dates });
+      assert.equal(written.some((f) => f.endsWith("workflows.md")), expected);
+    });
+  }
+});

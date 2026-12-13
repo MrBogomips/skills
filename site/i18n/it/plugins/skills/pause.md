@@ -1,6 +1,6 @@
 ---
 source: "skills/pause/README.md"
-sourceHash: "931d376b2754b5ad"
+sourceHash: "1aa358fc8a51dd52"
 summary: "Mette in pausa il lavoro dell'agente perché nulla resti in esecuzione o consumi token mentre non ci sei, scrive un checkpoint e riprende più tardi nella stessa sessione."
 ---
 
@@ -45,3 +45,8 @@ L'agente scrive il checkpoint in `pause-checkpoint.md`, nello scratchpad della s
 - Puoi riprendere il lavoro solo nella stessa sessione. Per spostarlo in un'altra sessione o passarlo a un'altra persona, usa `handoff`.
 - Un agente non può lanciare `/compact` da solo: devi eseguire tu il comando che ti dà.
 - Alla ripresa, l'agente ricrea loop, cron e altre attività pianificate solo dopo una tua conferma.
+
+## Skill correlate
+
+- **Alternativa**: [`handoff`](../handoff/README.md): quando a proseguire il lavoro sarà un'altra sessione o un collega, non tu in questa sessione.
+- **Workflow**: [Chiudere una sessione di lavoro](../../README.md#close-a-work-session): quando la sessione deve interrompersi prima che il lavoro sia finito.

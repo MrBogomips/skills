@@ -1,6 +1,6 @@
 ---
 source: "skills/handoff/README.md"
-sourceHash: "ea221418205203f9"
+sourceHash: "d402cb333c801ceb"
 summary: "Scrive un prompt per il passaggio di consegne che permette a un'altra sessione dell'agente o a un collega di proseguire un lavoro, con una patch o uno zip per il materiale a cui non ha accesso."
 ---
 
@@ -75,3 +75,10 @@ Questo comando scrive il prompt in `<topic>-handoff.md` invece di copiarlo negli
 ## Requisiti
 
 Richiede un harness degli agenti con una shell. Se disponibili, `handoff` usa anche git, gli appunti di sistema e uno strumento zip.
+
+## Skill correlate
+
+- **Alternativa**: [`pause`](../pause/README.md): quando riprenderai il lavoro in autonomia più tardi nella stessa sessione.
+- **Si combina con**: [`done`](../done/README.md): quando `done` rileva lavoro mancante che qualcun altro porterà a termine.
+- **Workflow**: [Progettare, mettere alla prova, passare le consegne](../../README.md#design-stress-test-hand-over): passare un progetto messo alla prova a chi lo realizzerà.
+- **Workflow**: [Chiudere una sessione di lavoro](../../README.md#close-a-work-session): quando la sessione si conclude con lavoro lasciato a qualcun altro.

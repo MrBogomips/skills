@@ -3,7 +3,7 @@
 ## Requirements
 
 - [ ] Validator self-tests pass: `bash tests/selftest.sh`
-- [ ] Every `plugin.json` and its `skills/` agree: `bash tests/validate.sh`
+- [ ] Every `plugin.json` and its `skills/` agree, and every `Related skills` relation and workflow is reciprocal: `bash tests/validate.sh`
 - [ ] The kaizen Stop hook test passes: `bash tests/test-kaizen-stop-gate.sh`
 - [ ] Bundled-script tests pass: `python3 -m unittest discover -s tests -p 'test_*.py'`
 - [ ] Every manifest schema is valid: `for m in .claude-plugin/plugin.json */.claude-plugin/plugin.json; do claude plugin validate "$(dirname "$(dirname "$m")")" --strict || exit 1; done`
@@ -16,6 +16,7 @@
   - [ ] the pull request description says what was reviewed and what changed
   - [ ] a new skill that enforces a discipline has its baseline run recorded in `tests/scenarios/<skill>/baseline.md`
   - [ ] a new skill, or a change of its scope, passed the value gate in `DESIGN.md`, with its outcome recorded
+  - [ ] a new skill, a change of its scope, a rename or a removal: its `Related skills` section and the workflows in the `README.md` `Workflows` section were reviewed with `/skill-maker:skill-readme check` on every plugin the relations touch, and each new, changed or removed relation was approved by the owner
 - [ ] When a skill or plugin is added, renamed or removed: the `README.md` skill and plugin lists are updated
 - [ ] Each plugin README says correctly whether its skills install alone
 - [ ] Every generated page of the site has a fresh Italian translation: `cd site && node scripts/i18n.mjs status --strict`

@@ -78,3 +78,8 @@ Options of `scripts/image_gen.py`:
 | `--model <id>` | `GOOGLE_IMAGE_MODEL`, else `gemini-nano-banana-2.1` | api only: the Gemini model. |
 | `--timeout <seconds>` | `900` for codex, `300` per API call | Seconds to wait. |
 | `--print-prompt` | off | Print the prompt (codex) or the request without the key (api) and spend nothing. |
+
+## Related skills
+
+- **Pairs with**: [`ghost-writer`](../ghost-writer/README.md): runs the writing of the piece you illustrate.
+- **Workflow**: [Write and publish an article](../../README.md#write-and-publish-an-article): draw the cover or the illustrations of the piece.

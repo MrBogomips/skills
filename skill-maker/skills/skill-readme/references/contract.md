@@ -1,7 +1,7 @@
 # README contract
 
 Contents: Every README · Why · Plugin profile · Skill profile · Size · How · Configuration · Use cases ·
-Words and facts · Extraction.
+Related skills · Words and facts · Extraction.
 
 One `README.md` at the root of every plugin and one next to every distributed `SKILL.md`. When the
 plugin root is a repository that also hosts other plugins, its root README is the repository's page
@@ -83,6 +83,7 @@ a single skill are never repeated at plugin level.
 | 8 | `Configuration` | the skill has settings | Where they live, the order they resolve in, each with its default. See [Configuration](#configuration). |
 | 9 | `Limitations` | there are any | What it does not do, known gaps. |
 | – | custom sections | – | Kept as they are. |
+| last | `Related skills` | other skills of the same repository are alternatives to it, pair with it, or share a workflow with it | One line per related skill or workflow, closest first. See [Related skills](#related-skills). |
 
 ## Size
 
@@ -153,6 +154,31 @@ labeled parts in this order:
 
 The result is concrete: a file, a message, a state the reader can check.
 
+## Related skills
+
+The skills of one repository, whatever plugin ships them, that a reader of this skill should know
+about. Leave the section out when there are none; never list a skill only because it exists.
+
+```markdown
+## Related skills
+
+- **Alternative**: [`other-skill`](../other-skill/README.md): when the reader should use it instead.
+- **Pairs with**: [`partner`](../../plugin/skills/partner/README.md): what it adds when used together.
+- **Workflow**: [Ship a release](../../README.md#ship-a-release): this skill's step in it.
+```
+
+- **Three types**, by what the reader does. `Alternative`: the other skill instead of this one, with
+  the line that tells them apart. `Pairs with`: both together, in either order. `Workflow`: a named
+  sequence of several skills, described once where the repository keeps its workflows (its root
+  README, a `Workflows` section with one H3 each), not in every skill.
+- **One line each**: the type, a relative link to the other skill's README or to the workflow, and
+  one clause on when or why. At most five lines: keep the closest.
+- **Reciprocal**: an `Alternative` or `Pairs with` line has its mirror in the other skill's README,
+  and every skill a workflow lists has a `Workflow` line to it.
+- **Every relation has a source**: a boundary in a description ("not for…, use…"), a hand-off in
+  `SKILL.md`, an output of one skill that is the input of the other. Never a guess.
+- Skills outside the repository are not listed here: a hand-off to them stays in `SKILL.md`.
+
 ## Words and facts
 
 The descriptions in `plugin.json` and in `SKILL.md` are written for agents that decide when to load
@@ -178,6 +204,7 @@ For the catalog, a reader of these files takes:
 | Value | the `Why` section |
 | Scenarios | each H3 under `Use cases`, with its three labeled parts; may be absent |
 | Components (plugin) | the `Included components` section |
+| Related skills | each line of `Related skills`: its type and its link; may be absent |
 
 A block starts at its heading and ends at the next heading of the same or a higher level. Headings
 inside fenced code blocks are skipped. A missing conditional section is an empty field, not an error.

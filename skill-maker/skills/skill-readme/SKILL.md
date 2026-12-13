@@ -1,6 +1,6 @@
 ---
 name: skill-readme
-description: Inventories, checks and drafts the public README.md of a Claude Code plugin and of each skill it ships, against a fixed section contract (Why, Use cases, Usage, Installation and so on) that a catalog can extract. Use when asked to write, draft, review, check, audit or restructure the README of a plugin or a skill, to document a plugin for its users or for a marketplace or showcase site, or to list what a plugin distributes. Check mode is read-only; draft mode writes drafts beside the work, never over an existing README. Not for writing SKILL.md, AGENTS.md or API documentation.
+description: Inventories, checks and drafts the public README.md of a Claude Code plugin and of each skill it ships, against a fixed section contract (Why, Use cases, Usage, Installation and so on) that a catalog can extract. Use when asked to write, draft, review, check, audit or restructure the README of a plugin or a skill, to document a plugin for its users or for a marketplace or showcase site, to list what a plugin distributes, or to link a skill to the related skills of its repository. Check mode is read-only; draft mode writes drafts beside the work, never over an existing README. Not for writing SKILL.md, AGENTS.md or API documentation.
 license: MIT
 argument-hint: "check|draft <plugin or skill folder> [output folder]"
 effort: high
@@ -63,7 +63,9 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/inventory.py" <plugin root>
 root is a repository that also hosts other plugins (its root README is then the repository's page:
 leave it alone). The JSON lists the plugin, its skills, agents, commands and hooks, whether each README exists, and
 under `excluded` the `SKILL.md` files that are not distributed (internal skills, fixtures, other
-plugins) with the reason. Work only on what is distributed. Show the user the list before going on
+plugins) with the reason. Under `repository` it lists every skill of every plugin in the same
+repository, with its README and description: the candidates for `Related skills`. Work only on what is
+distributed. Show the user the list before going on
 when it has more than one component.
 
 ## 3. Check the structure
@@ -81,9 +83,11 @@ line goes into the notes unchanged.
 ## 4. Check mode
 
 1. Dispatch the fact review (below) on the existing READMEs.
-2. Write the review notes in the reply, in the format of `references/review-notes.md`: inventory,
+2. In a skill README, check `Related skills` against the `repository` part of the inventory:
+   missing, one-way or unsupported relations are findings.
+3. Write the review notes in the reply, in the format of `references/review-notes.md`: inventory,
    script findings, reviewer findings, scenarios, open questions. A missing README is one finding.
-3. Write nothing to disk unless the user asks for the notes as a file.
+4. Write nothing to disk unless the user asks for the notes as a file.
 
 ## 5. Draft mode
 
@@ -94,6 +98,8 @@ line goes into the notes unchanged.
 2. **Read the sources** of each component: manifest, `SKILL.md`, its references, scripts, tests, and
    the existing README in full.
 3. **Write the draft** from the template of its profile, following `references/writing-rules.md`.
+   In a skill README this includes `Related skills`, from the `repository` part of the inventory; a
+   new line also needs a draft of the mirror line in the other skill's README.
    Delete the conditional sections that do not apply (`Use cases` included, when the uses are obvious)
    and every placeholder in angle brackets.
 4. **Lint the drafts** with the commands of step 3, adding `--base-dir <folder the README is meant

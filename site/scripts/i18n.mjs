@@ -4,7 +4,7 @@
 // A translation is a committed file under site/i18n/it/, at the path of its page (install.md,
 // plugins/<plugin>/index.md, plugins/<plugin>/<skill>.md). Its front matter names the English
 // source and the hash of the text it was translated from; its body is the translated README (H1 and
-// body) or, for the install page, the translated sections. prepare.mjs writes the Italian page only
+// body) or, for the install and workflows pages, the translated sections. prepare.mjs writes the Italian page only
 // while the hash matches the source: when the README changes, the Italian site falls back to the
 // English page (Starlight's notice and noindex) and the build warns, so a README edit never blocks a
 // deploy.
@@ -23,7 +23,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import GithubSlugger from "github-slugger";
 import { catalog, PLUGINS, pluginSlug, skillSlug } from "../src/lib/catalog.mjs";
-import { installSections, parseReadme, scanFences } from "./prepare.mjs";
+import { hasSection, installSections, parseReadme, scanFences, WORKFLOW_SECTIONS } from "./prepare.mjs";
 
 const SUMMARY_MARK = "<!-- summary -->";
 const BODY_MARK = "<!-- body -->";
@@ -44,7 +44,11 @@ export function units(root, plugins = PLUGINS) {
     list.push({ slug: `${pluginSlug(plugin)}/index`, source: plugin.readme, kind: "readme", text: read(plugin.readme) });
     for (const skill of plugin.skills) list.push({ slug: skillSlug(plugin, skill), source: skill.readme, kind: "readme", text: read(skill.readme) });
   }
-  list.push({ slug: "install", source: "README.md", kind: "install", text: installSections(read("README.md"), "README.md") });
+  const readme = read("README.md");
+  list.push({ slug: "install", source: "README.md", kind: "sections", text: installSections(readme, "README.md") });
+  if (hasSection(readme, WORKFLOW_SECTIONS[0])) {
+    list.push({ slug: "workflows", source: "README.md", kind: "sections", text: installSections(readme, "README.md", WORKFLOW_SECTIONS) });
+  }
   return list;
 }
 
@@ -131,7 +135,7 @@ export function translationStatus(root, i18n, plugins = PLUGINS) {
 
 /** The text of a unit to translate: for a README, its summary and its H1 and body between markers. */
 export function exportText(unit) {
-  if (unit.kind === "install") return `${unit.text}\n`;
+  if (unit.kind === "sections") return `${unit.text}\n`;
   const { summary } = parseReadme(unit.text, unit.source);
   const rest = unit.text.replace(/^---\n[\s\S]*?\n---\n/, "").trim();
   return `${SUMMARY_MARK}\n\n${summary}\n\n${BODY_MARK}\n\n${rest}\n`;
@@ -141,7 +145,7 @@ export function exportText(unit) {
 export function formatTranslation(unit, translated) {
   const text = translated.replace(/\r\n/g, "\n").trim();
   const head = ["---", `source: ${JSON.stringify(unit.source)}`, `sourceHash: ${JSON.stringify(sourceHash(unit.text))}`];
-  if (unit.kind === "install") return `${[...head, "---"].join("\n")}\n\n${text}\n`;
+  if (unit.kind === "sections") return `${[...head, "---"].join("\n")}\n\n${text}\n`;
   const at = { summary: text.indexOf(SUMMARY_MARK), body: text.indexOf(BODY_MARK) };
   if (at.summary < 0 || at.body < at.summary) throw new Error(`${unit.slug}: the translation lost the ${SUMMARY_MARK} and ${BODY_MARK} markers`);
   const summary = text.slice(at.summary + SUMMARY_MARK.length, at.body).trim().replace(/\s+/g, " ");

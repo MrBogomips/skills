@@ -121,6 +121,30 @@ class InventoryTest(unittest.TestCase):
         self.assertEqual([s["name"] for s in result["skills"]], ["voice-write"])
         self.assertEqual(result["excluded"], [])
 
+    def test_repository_lists_the_skills_of_every_plugin_beside_this_one(self):
+        os.makedirs(os.path.join(self.root, ".git"))
+        manifest(self.root, name="root-plugin")
+        skill(self.root, "skills/root-skill")
+        write(self.root, "skills/root-skill/README.md", "# root-skill\n")
+        sub = os.path.join(self.root, "voice")
+        manifest(sub, name="voice")
+        skill(sub, "skills/voice-write")
+        skill(self.root, "tests/fixtures/skills/fake")
+        repository = inventory.build_inventory(sub)["repository"]
+        self.assertEqual(repository["root"], os.path.abspath(self.root))
+        self.assertEqual(
+            [(s["plugin"], s["name"], s["readme"], s["readme_exists"]) for s in repository["skills"]],
+            [("root-plugin", "root-skill", "skills/root-skill/README.md", True),
+             ("voice", "voice-write", "voice/skills/voice-write/README.md", False)])
+        self.assertEqual(repository["skills"][0]["description"], "d")
+
+    def test_repository_is_the_plugin_root_outside_git(self):
+        manifest(self.root)
+        skill(self.root, "skills/alpha")
+        repository = inventory.build_inventory(self.root)["repository"]
+        self.assertEqual(repository["root"], os.path.abspath(self.root))
+        self.assertEqual([s["name"] for s in repository["skills"]], ["alpha"])
+
     def test_manifest_skills_field_adds_to_the_default_folder(self):
         manifest(self.root, skills=["./custom", "./single", "./skills"])
         skill(self.root, "custom/one")

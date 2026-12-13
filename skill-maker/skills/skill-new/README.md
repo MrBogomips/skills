@@ -50,3 +50,9 @@ recommended: see the [plugin README](../../README.md#recommended-tools).
 - The routes through skill-creator and plugin-dev have not been tested yet.
 - Without skill-creator or plugin-dev the skill is written directly, with the manual tests of the
   rulebook.
+
+## Related skills
+
+- **Pairs with**: [`skill-check`](../skill-check/README.md): checks the new skill against the rulebook once it is written.
+- **Pairs with**: [`skill-readme`](../skill-readme/README.md): drafts the public README of the new skill.
+- **Workflow**: [Create a new skill](../../../README.md#create-a-new-skill): decide by trial whether the skill should exist, then get it written.

@@ -1,6 +1,6 @@
 ---
 source: "skills/maieutic/README.md"
-sourceHash: "c240b1ab865b17d3"
+sourceHash: "e8f2fa951ef32d4f"
 summary: "Ti intervista su un piano o una decisione in brevi cicli di domande con risposta consigliata e registra cosa hai deciso e cosa hai scartato."
 ---
 
@@ -46,3 +46,8 @@ Nel piano non cambia nulla finché non confermi che il quadro è condiviso.
 ## Limiti
 
 `maieutic` non genera idee da zero, non revisiona il codice e non verifica se il lavoro è stato completato. Non modifica nulla di propria iniziativa. A fine sessione propone un passo successivo, come una versione rivista del piano o un ADR, e resta in attesa.
+
+## Skill correlate
+
+- **Alternativa**: [`solution-shaping`](../solution-shaping/README.md): quando parti da un'idea o da una bozza e vuoi elaborare il progetto insieme, livello per livello.
+- **Workflow**: [Progettare, mettere alla prova, passare le consegne](../../README.md#design-stress-test-hand-over): mettere alla prova in modalità hard un progetto già definito prima che qualcuno lo realizzi.

@@ -24,7 +24,8 @@ import mdparse  # noqa: E402
 
 Finding = Dict[str, Any]
 
-# (title, required) in contract order; "last" is a required closing section.
+# (title, required) in contract order; "last" is a required closing section, "closing" an
+# optional one that, when present, ends the README after any custom section.
 PROFILES = {
     "plugin": {
         "sections": [("Why", True), ("Use cases", False), ("How", False), ("Included components", True),
@@ -32,12 +33,14 @@ PROFILES = {
                      ("Installation", True), ("Quick start", True), ("Requirements", False),
                      ("Configuration", False), ("Limitations", False)],
         "last": "License",
+        "closing": None,
     },
     "skill": {
         "sections": [("Why", True), ("Use cases", False), ("How", False), ("Installation", False),
                      ("Usage", True), ("Inputs and outputs", False), ("Requirements", False),
                      ("Configuration", False), ("Limitations", False)],
         "last": None,
+        "closing": "Related skills",
     },
 }
 ALIASES = {"install": "Installation", "licence": "License", "gettingstarted": "Quick start",
@@ -53,6 +56,9 @@ UNBUDGETED = ("Configuration",)
 MAX_COMPONENT_WORDS = 40
 MAX_SKILL_WORDS = 30
 MAX_SCENARIOS = 3
+RELATED = "Related skills"
+RELATION_LINE = re.compile(r"^- \*\*(Alternative|Pairs with|Workflow)\*\*: \[[^\]]+\]\([^)\s]+\)")
+MAX_RELATED = 5
 COMPONENT_SECTIONS = (("Agents", "agents"), ("Commands", "commands"), ("Hooks", "hooks"))
 _SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 _SQUASH = re.compile(r"[^a-z0-9]")
@@ -64,7 +70,8 @@ def finding(severity: str, path: str, line: int, section: str, message: str) -> 
 
 def _contract_titles(profile: str) -> List[str]:
     spec = PROFILES[profile]
-    return [title for title, _ in spec["sections"]] + ([spec["last"]] if spec["last"] else [])
+    closing = [title for title in (spec["last"], spec["closing"]) if title]
+    return [title for title, _ in spec["sections"]] + closing
 
 
 def _canonical(title: str, profile: str) -> Optional[str]:
@@ -149,9 +156,10 @@ def _check_order(sections: List[Dict[str, Any]], profile: str, path: str) -> Lis
         else:
             found.append(finding("info", path, section["line"], section["title"],
                                  "custom section: kept, ignored by extraction"))
-    if spec["last"] and sections and spec["last"] in present and sections[-1]["contract"] != spec["last"]:
-        found.append(finding("error", path, sections[-1]["line"], spec["last"],
-                             "`%s` must be the last section" % spec["last"]))
+    for closing in (spec["last"], spec["closing"]):
+        if closing and sections and closing in present and sections[-1]["contract"] != closing:
+            line = next(s["line"] for s in sections if s["contract"] == closing)
+            found.append(finding("error", path, line, closing, "`%s` must be the last section" % closing))
     return found
 
 
@@ -190,6 +198,32 @@ def _check_bodies(sections: List[Dict[str, Any]], lines: List[str], path: str,
                                      % (words, limit)))
         if section["contract"] == "Use cases":
             found += _check_scenarios(section, lines, path)
+        if section["contract"] == RELATED:
+            found += _check_related(section, body, path)
+    return found
+
+
+def _check_related(section: Dict[str, Any], body: List[str], path: str) -> List[Finding]:
+    """One list item per related skill or workflow: a relation type, then a link to it."""
+    found = []
+    entries, placeholder = [], False
+    for i, line in enumerate(body):
+        text = line.strip()
+        if text.startswith("<") and not placeholder:
+            placeholder = True  # a template's guidance in angle brackets, deleted in a draft
+        if placeholder:
+            placeholder = not text.endswith(">")
+            continue
+        if text:
+            entries.append((section["line"] + 1 + i, line))
+    for line_no, line in entries:
+        if not RELATION_LINE.match(line):
+            found.append(finding("error", path, line_no, RELATED,
+                                 "each entry is `- **Alternative**:`, `- **Pairs with**:` or "
+                                 "`- **Workflow**:` followed by a link: %s" % line.strip()))
+    if len(entries) > MAX_RELATED:
+        found.append(finding("warning", path, section["line"], RELATED,
+                             "%d entries; keep at most %d, the closest ones" % (len(entries), MAX_RELATED)))
     return found
 
 
