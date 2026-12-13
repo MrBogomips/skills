@@ -209,6 +209,11 @@ write_related "$d/skills/alpha" '- **Workflow**: [Ship a thing](../../README.md#
 write_related "$d/skills/beta" '- **Workflow**: [Ship a thing](../../README.md#ship-a-thing): step 2.'
 expect_pass "workflow and its skills point at each other" "$d"
 
+d="$(related_repo wfslash)"; workflow_readme "$d"
+write_related "$d/skills/alpha" '- **Workflow**: [Ship a thing](../../README.md#ship-a-thing): step 1.'
+write_related "$d/skills/beta" '- **Workflow**: [Ship a thing](../../README.md#ship-a-thing): step 2.'
+expect_pass "workflow check with a root given with a trailing slash and a dot segment" "$d/./"
+
 d="$(related_repo wfmissing)"; workflow_readme "$d"
 write_related "$d/skills/alpha" '- **Workflow**: [Ship a thing](../../README.md#ship-a-thing): step 1.'
 expect_fail "skill of a workflow without a Workflow line" "$d" "WORKFLOW NOT LINKED beta"

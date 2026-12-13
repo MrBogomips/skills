@@ -126,6 +126,10 @@ check_skills() {
 }
 
 command -v jq >/dev/null 2>&1 || fatal "jq is required (brew install jq / apt-get install jq)"
+ROOT="$(cd "$ROOT" 2>/dev/null && pwd)" || fatal "not a directory: ${1:-}"
+MANIFEST="$ROOT/.claude-plugin/plugin.json"
+SCENARIOS="$ROOT/tests/scenarios"
+GATE_PENDING="$SCENARIOS/gate-pending.txt"
 [[ -f "$MANIFEST" ]] || fatal "missing $MANIFEST"
 jq empty "$MANIFEST" 2>/dev/null || fatal "plugin.json is not valid JSON"
 
