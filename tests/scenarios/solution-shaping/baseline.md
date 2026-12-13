@@ -218,3 +218,13 @@ unchecked risk was marked *decided*. The session hit the turn limit before step 
 Owner's choice after this run (2026-12-13): step 5 now says to replace the **Now** line and never add a second
 one. The line was added after the run and has not been rerun; the risk marked *decided* without a check is left
 to step 7, which the run did not reach.
+
+## Trial on a real brief, two live sessions (2026-12-13)
+
+The final text, step 5 line included, was run once more outside the scenarios. A designer session (Opus, the
+skill installed) and a simulated product owner (Sonnet, no skills, a real product brief and the owner's private
+preferences) talked in two separate Claude Code sessions, 27 turns each. The designer kept at most 5 question marks
+per turn, kept a single **Now** line, reopened the frame when the owner rejected a proposal (rule 6), closed every
+part on a confirmed restatement and ran step 7 (three inconsistencies fixed, no *assumed* item left). Weak point of
+the trial, not of the skill: the simulated owner accepted almost every recommendation, so it says little about
+rules 7 and the early close. Judged by the skill's author, not blind.
