@@ -1,6 +1,6 @@
 ---
 source: "skills/optimize-agents-md/README.md"
-sourceHash: "adac6be632278084"
+sourceHash: "007377d26ed26399"
 summary: "Snellisce e ristruttura i file AGENTS.md e CLAUDE.md di un progetto senza alterare le indicazioni per gli agenti; propone ogni modifica come diff da approvare."
 ---
 
@@ -56,3 +56,8 @@ Richiede bash, gli strumenti standard BSD o GNU e un harness degli agenti con ac
 
 - Non crea un `AGENTS.md` iniziale (usa `/init` del tuo harness) e non migra una configurazione di Claude Code su Codex (a questo pensa `/import` di Codex).
 - Modifica direttamente i file esistenti perché devono mantenere il loro nome per essere caricati. Se presente, git conserva la versione precedente; altrimenti la skill salva una copia di ogni file prima di modificarlo.
+
+## Skill correlate
+
+- **Alternativa**: [`kaizen`](../../kaizen/skills/kaizen/README.md): quando le correzioni devono nascere da ciò che è andato storto in una sessione, non dalle dimensioni e dalla struttura dei file.
+- **Workflow**: [Mantenere snelle le istruzioni per gli agenti](../../README.md#keep-agent-instructions-lean): snellire i file di istruzioni dopo averli corretti.

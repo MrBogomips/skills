@@ -24,6 +24,7 @@ There is no build step. The repository is Markdown skills plus one JSON manifest
 - `DoD.md`: the Definition of Done that the `done` skill checks a session against.
 - `README.md` keeps the public skill and plugin lists and install instructions; update it whenever a skill or plugin is added, renamed or removed.
 - **Component READMEs**: every plugin and every distributed skill has a short `README.md` that follows the `skill-maker` contract (`skill-maker/skills/skill-readme/references/contract.md`): what it does and why, never a retelling of `SKILL.md`. The `skills` plugin's README is `skills/README.md`, because the root `README.md` is the repository page. Write or revise them with `/skill-maker:skill-readme`.
+- **Related skills and workflows**: a skill README ends with `Related skills` when other skills of this repository, in any plugin, are an `Alternative` to it, `Pairs with` it, or share a `Workflow` with it. Workflows are written once, in the `Workflows` section of the root `README.md` (one H3 each), which the site publishes as its own page. `Alternative` and `Pairs with` are reciprocal, and a workflow and its skills point at each other: `tests/validate.sh` fails otherwise. Skills outside the repository are not listed.
 
 ## Portability rules
 
@@ -46,6 +47,7 @@ A skill in `skills/` has to work in every harness the `skills` CLI targets, not 
 - **Version**: every pull request that changes what a skill does bumps `version` in `.claude-plugin/plugin.json`, once per pull request: patch for a fix, minor for a new skill or a compatible extension, major when a skill is renamed or removed or its behavior changes incompatibly. Claude Code updates installed plugins only when the version changes.
 - **Backends, not copies**: two skills that would differ only in how they reach a model or tool (an API, a local CLI) are one skill with backends and a setting, not copies: a skill cannot share files with another.
 - **Harness backends**: a skill that drives agy, Claude Code or codex follows [`DESIGN.md`](DESIGN.md), *Skills that drive an agent harness* (persona prompt, isolation, persona marker, recursion guard).
+- **Related skills**: a new skill, a change of scope, a rename or a removal also updates the `Related skills` of the skills it relates to and the workflows in `README.md`, through `/skill-maker:skill-readme`; the owner approves each relation.
 - **Rename or remove**: change the directory and the frontmatter `name` together. In Claude Code the invocation changes with it (`/skills:<old>` stops working); `skills` CLI installs keep the old name until removed.
 
 ## Plugins
@@ -77,7 +79,7 @@ DISABLE_TELEMETRY=1 npx -y skills add ./ --list    # what the skills CLI discove
 DISABLE_TELEMETRY=1 npx -y skills add ./kaizen --list  # a plugin's skills, reached by its folder
 ```
 
-`tests/validate.sh` exists because the other two commands don't report a skill directory with no `SKILL.md` or a frontmatter `name` that differs from its directory. It also requires a recorded value-gate outcome for every skill not listed in `tests/scenarios/gate-pending.txt`, and enforces the frontmatter limits, each plugin's name (equal to its folder for plugin folders) and semver version, the absence of a `skills` field (which would stop the default scan of `skills/`) and of a `marketplace.json`.
+`tests/validate.sh` exists because the other two commands don't report a skill directory with no `SKILL.md` or a frontmatter `name` that differs from its directory. It also checks the `Related skills` sections and the workflows of `README.md` (links resolve, relations are reciprocal), requires a recorded value-gate outcome for every skill not listed in `tests/scenarios/gate-pending.txt`, and enforces the frontmatter limits, each plugin's name (equal to its folder for plugin folders) and semver version, the absence of a `skills` field (which would stop the default scan of `skills/`) and of a `marketplace.json`.
 
 When you change `tests/validate.sh`, add or adjust a case in `tests/selftest.sh` and run `bash tests/selftest.sh`; CI runs it before the validator. Both scripts must stay bash 3.2 compatible: run them with `/bin/bash` on macOS to check.
 

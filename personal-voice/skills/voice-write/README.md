@@ -59,3 +59,10 @@ The `personal-voice` plugin with [`store_dir`](../../README.md#configuration) co
 - When another skill, a template, or project conventions define the structure, register, or terminology of a text, they take precedence; your profile applies only where they leave room, such as word choice within a sentence.
 - A habit becomes a rule in drafts only after [`voice-maintain`](../voice-maintain/README.md) has promoted it; until then, only the excerpts of your own texts that `voice-learn` recorded shape the wording.
 - Claude's own replies to you in chat are not written in your voice.
+
+## Related skills
+
+- **Pairs with**: [`ghost-writer`](../../../skills/ghost-writer/README.md): runs the piece (brief, outline, reader test) while `voice-write` keeps it in your voice.
+- **Pairs with**: [`editorial-review`](../../../skills/editorial-review/README.md): has what you wrote in your voice revised by a second model.
+- **Workflow**: [Write and publish an article](../../../README.md#write-and-publish-an-article): keep the draft in your voice.
+- **Workflow**: [Write in your voice and keep it current](../../../README.md#write-in-your-voice-and-keep-it-current): write in your voice, then learn from your revisions.

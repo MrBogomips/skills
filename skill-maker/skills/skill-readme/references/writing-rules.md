@@ -2,7 +2,7 @@
 
 Contents: Sources, in order of trust · Condense, do not replicate · Plugin README: point to the skills,
 do not document them · Keep what is valid · Why · How · Use cases · First command · Configuration ·
-Installation · Voice · Summary and introduction.
+Installation · Related skills · Voice · Summary and introduction.
 
 Read this before drafting. The structure is in `contract.md`; this file is about the content.
 
@@ -149,6 +149,19 @@ A reader must find the first command to run and predict what happens.
   plugin only.
 - Skill: only when a standalone install was verified, for example by a listing command in the
   repository's own instructions.
+
+## Related skills
+
+- Start from the `repository` part of the inventory: every skill of every plugin in the same
+  repository, with its description. Read the description, `SKILL.md` and README of each candidate.
+- A relation needs a source on both sides: a "not for" clause that names the other skill or its job,
+  a hand-off, an output of one that the other consumes. Shared subject matter is not enough.
+- Write the line from the reader's side: when to pick the other skill instead, or what it adds.
+- When a line is new, the other skill's README needs its mirror: draft that change too, as a
+  separate draft, and list it in the review notes. A workflow is drafted where the repository keeps
+  its workflows; never in the plugin README.
+- Propose every new, changed or removed relation in the review notes: the owner approves them before
+  a draft is applied.
 
 ## Voice
 

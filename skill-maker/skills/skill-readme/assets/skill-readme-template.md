@@ -59,3 +59,10 @@ Usage.>
 ## Limitations
 
 <Only if there are any; otherwise delete this section. What the skill does not do, known gaps.>
+
+## Related skills
+
+<Only if other skills of the same repository are alternatives to this one, pair with it or share a
+workflow with it; otherwise delete this section. One line each, closest first, at most five:
+`- **Alternative**:`, `- **Pairs with**:` or `- **Workflow**:`, a relative link, one clause on when
+or why.>

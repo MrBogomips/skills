@@ -67,3 +67,8 @@ Options of `scripts/gemini_translate.py`:
 | `--chunk-chars <n>` | `24000` | Longer input is split at headings into parts of about this size, one call each. |
 | `--timeout <seconds>` | `600` | Seconds allowed for each API call. |
 | `--print-prompt` | off | Print the first request that would be sent, without the key, and make no call. |
+
+## Related skills
+
+- **Alternative**: [`editorial-review`](../editorial-review/README.md): when the text should also be revised for its readers, or rewritten in the target language by a second editor.
+- **Workflow**: [Write and publish an article](../../README.md#write-and-publish-an-article): translate the revised piece for readers of another language.

@@ -1,6 +1,6 @@
 ---
 source: "skills/image-gen/README.md"
-sourceHash: "59bb2a4f495de60b"
+sourceHash: "caf8c839027b85bf"
 summary: "Genera o modifica immagini raster e le salva nel percorso indicato, usando la CLI codex con la tua quota Codex oppure, quando lo chiedi, l'API Google Gemini con la tua chiave."
 ---
 
@@ -80,3 +80,8 @@ Opzioni di `scripts/image_gen.py`:
 | `--model <id>` | `GOOGLE_IMAGE_MODEL`, altrimenti `gemini-nano-banana-2.1` | Solo api: il modello Gemini. |
 | `--timeout <seconds>` | `900` per codex, `300` per ogni chiamata API | Secondi di attesa. |
 | `--print-prompt` | disattivato | Stampa il prompt (codex) o la richiesta senza la chiave (api) e non spende nulla. |
+
+## Skill correlate
+
+- **Si combina con**: [`ghost-writer`](../ghost-writer/README.md): guida la stesura del pezzo che illustri.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../README.md#write-and-publish-an-article): generare la copertina o le illustrazioni del pezzo.

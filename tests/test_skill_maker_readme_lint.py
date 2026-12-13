@@ -53,6 +53,32 @@ class SkillProfileTest(unittest.TestCase):
                             "Requirements", "Configuration", "Limitations")
         self.assertEqual(self.lint(text), [])
 
+    def related(self, *lines):
+        return "## Related skills\n\n%s\n" % "\n".join(lines or (
+            "- **Alternative**: [`other`](#usage): when you need the other one.",))
+
+    def test_related_skills_closes_the_readme_after_custom_sections(self):
+        text = skill_readme("Why", "Usage", "Limitations", "Options") + self.related(
+            "- **Alternative**: [`a`](#usage): instead.", "- **Pairs with**: [`b`](#usage): together.",
+            "- **Workflow**: [Ship](#usage): a step of it.")
+        self.assertEqual(errors(self.lint(text)), [])
+
+    def test_related_skills_must_be_the_last_section(self):
+        text = skill_readme("Why", "Usage") + self.related() + section("Options")
+        self.assertIn(("Related skills", "`Related skills` must be the last section"), errors(self.lint(text)))
+
+    def test_related_skills_entries_have_a_type_and_a_link(self):
+        text = skill_readme("Why", "Usage") + self.related(
+            "- **Similar to**: [`a`](#usage): like it.", "- **Pairs with**: b, with no link.", "Loose text.")
+        found = [m for s, m in errors(self.lint(text)) if s == "Related skills"]
+        self.assertEqual(len(found), 3, found)
+
+    def test_more_than_five_related_entries_is_a_warning(self):
+        text = skill_readme("Why", "Usage") + self.related(
+            *["- **Pairs with**: [`s%d`](#usage): together." % i for i in range(6)])
+        warnings = [f for f in self.lint(text) if f["severity"] == "warning" and f["section"] == "Related skills"]
+        self.assertEqual(len(warnings), 1)
+
     def test_how_comes_before_installation_and_configuration_before_limitations(self):
         found = errors(self.lint(skill_readme("Why", "Usage", "How")))
         self.assertTrue(any(s == "How" for s, _ in found))

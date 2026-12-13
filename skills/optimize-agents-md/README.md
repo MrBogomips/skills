@@ -54,3 +54,8 @@ Requires an agent harness with shell and file access, bash, and the standard BSD
 
 - Does not create an initial `AGENTS.md` (use your harness's `/init`) or port a Claude Code setup to Codex (Codex's `/import` does that).
 - Edits files in place because they must keep their names to load. When present, git keeps the previous version; without git, the skill saves a copy of each file before editing it.
+
+## Related skills
+
+- **Alternative**: [`kaizen`](../../kaizen/skills/kaizen/README.md): when the fixes should come from what went wrong in a session, not from the size and structure of the files.
+- **Workflow**: [Keep agent instructions lean](../../README.md#keep-agent-instructions-lean): slim down the instruction files after their fixes.

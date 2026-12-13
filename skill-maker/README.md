@@ -26,7 +26,7 @@ the plugin means adopting them.
 | [`skill-new`](skills/skill-new/README.md) | Decides by trial whether a new skill should exist, then gets it written thin. |
 | [`skill-check`](skills/skill-check/README.md) | Checks one skill or plugin against the rulebook and fixes only the findings you approve by ID. |
 | [`skill-audit`](skills/skill-audit/README.md) | Gives every skill in a collection a keep, improve, merge or retire verdict, read-only. |
-| [`skill-readme`](skills/skill-readme/README.md) | Checks and drafts the README of a plugin and of each skill it ships. |
+| [`skill-readme`](skills/skill-readme/README.md) | Checks and drafts the README of a plugin and of each skill it ships, with its related skills. |
 
 ## Agents
 

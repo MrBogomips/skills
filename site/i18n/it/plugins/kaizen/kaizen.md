@@ -1,6 +1,6 @@
 ---
 source: "kaizen/skills/kaizen/README.md"
-sourceHash: "d2fa1bb0abb82fbf"
+sourceHash: "a2c519b6bd251558"
 summary: "Esamina la sessione corrente di Claude Code e trasforma errori, rilavorazioni e ambiguità in piccole correzioni ai file del progetto, ma applica solo gli elementi che indichi."
 ---
 
@@ -45,3 +45,10 @@ Per applicare le modifiche, rispondi indicando gli ID degli elementi e le letter
 - Non crea mai skill o agenti e non esegue mai il commit delle modifiche.
 - Esamina solo la sessione in cui la esegui e non scrive alcun file di report; sia il riepilogo sia il resoconto restano in chat.
 - Per ciascun rilievo rimanda allo strumento competente, come `/doctor` o `/insights`, anziché svolgerne il compito.
+
+## Skill correlate
+
+- **Alternativa**: [`optimize-agents-md`](../../../skills/optimize-agents-md/README.md): quando i file di istruzioni sono troppo lunghi o si sovrappongono, a prescindere da ciò che è successo nella sessione.
+- **Si combina con**: [`done`](../../../skills/done/README.md): verifica la sessione rispetto alla Definition of Done e riordina dopo la retrospettiva.
+- **Workflow**: [Chiudere una sessione di lavoro](../../../README.md#close-a-work-session): trasformare gli intoppi della sessione in correzioni prima di chiuderla.
+- **Workflow**: [Mantenere snelle le istruzioni per gli agenti](../../../README.md#keep-agent-instructions-lean): correggere le istruzioni in base a ciò che è andato storto, poi snellirle.

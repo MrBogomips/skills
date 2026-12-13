@@ -43,3 +43,8 @@ The checkpoint is written to `pause-checkpoint.md` in the session scratchpad or 
 - Work can resume only in the same session. To move it to another session or person, use `handoff`.
 - An agent cannot run `/compact` itself; you run the command it gives you.
 - When you resume, loops, crons, and other scheduled tasks are re-created only after you confirm.
+
+## Related skills
+
+- **Alternative**: [`handoff`](../handoff/README.md): when another session or a colleague continues the work, not you in this session.
+- **Workflow**: [Close a work session](../../README.md#close-a-work-session): when the session must stop before the work is done.

@@ -1,6 +1,6 @@
 ---
 source: "personal-voice/skills/voice-learn/README.md"
-sourceHash: "53bcd223bfa16ef4"
+sourceHash: "d00e30adb1dc99c8"
 summary: "Registra come scrivi, a partire dalle revisioni delle bozze di Claude e dai testi scritti in autonomia, salvando nel profilo di voce osservazioni in attesa che tu le riveda."
 ---
 
@@ -74,3 +74,8 @@ Il plugin `personal-voice` con [`store_dir`](../../README.md#configuration) conf
 - Un testo nato come bozza dell'IA conta come revisione, non come testo scritto da te.
 - `voice-learn` ignora ogni modifica per cui non è chiaro se riguardi lo stile o il contenuto.
 - Gli estratti non includono mai nomi di clienti o di progetti. Se un testo non contiene passaggi privi di questi nomi, `voice-learn` registra le osservazioni ma non salva nessun estratto.
+
+## Skill correlate
+
+- **Si combina con**: [`voice-maintain`](../voice-maintain/README.md): trasforma le osservazioni registrate in regole approvate.
+- **Workflow**: [Scrivere con la propria voce e mantenerla aggiornata](../../../README.md#write-in-your-voice-and-keep-it-current): registrare come hai rivisto un testo scritto per te.

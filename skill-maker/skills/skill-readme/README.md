@@ -13,7 +13,9 @@ component in draft mode.
 A handwritten README drifts from the code, while an unchecked draft from a model invents commands or
 repeats the entire `SKILL.md`. This skill keeps each README concise and accurate: a script checks
 structure and size, and a separate reviewer verifies each statement against the component's files.
-It keeps the existing content a reader needs and lists what it cuts in the notes.
+It keeps the existing content a reader needs and lists what it cuts in the notes. Each skill README
+also points to the related skills of its repository, across plugins, and the check finds the
+relations that are missing or one-way.
 
 ## Use cases
 
@@ -33,6 +35,15 @@ It keeps the existing content a reader needs and lists what it cuts in the notes
 
 **Result:** A draft with the contract sections first and existing sections kept after them, plus a
 `review-notes.md` file with the remaining questions for you.
+
+### Link a skill to the rest of the repository
+
+**Context:** You added a skill next to others in a repository that hosts several plugins.
+
+**Action:** Run `/skill-maker:skill-readme draft <skill folder>`.
+
+**Result:** A `Related skills` section naming its alternatives, partners and workflows, plus the
+mirror lines to add to the other skills' READMEs, listed in the notes for your approval.
 
 ## Usage
 
@@ -57,3 +68,8 @@ The `skill-maker` plugin and Python 3.9 or later as `python3`.
 - Works on one plugin at a time.
 - Verifies statements against files without running the component.
 - The contract is fixed, and only English READMEs are supported.
+
+## Related skills
+
+- **Pairs with**: [`skill-new`](../skill-new/README.md): gets the skill written whose README you then draft.
+- **Workflow**: [Create a new skill](../../../README.md#create-a-new-skill): draft the README of the new skill.

@@ -1,6 +1,6 @@
 ---
 source: "skills/done/README.md"
-sourceHash: "73fe178526c575ba"
+sourceHash: "9e3f55668aa1125b"
 summary: "Verifica in base a prove se una sessione di lavoro soddisfa la Definition of Done, poi sistema i file temporanei, i branch già uniti, il branch di integrazione locale e il titolo della sessione."
 ---
 
@@ -60,3 +60,11 @@ Un modello di classe Sonnet o superiore: un modello di fascia inferiore non svol
 - `done` non esegue mai commit, stash, reset o force-push, né riscrive la cronologia. Il lavoro senza commit produce un verdetto `NOT DONE`.
 - Valuta solo il lavoro della sessione corrente. Altri branch obsoleti vengono segnalati a parte e non influiscono sul verdetto.
 - Un criterio non verificabile (senza `gh`, su un'altra forge o senza rete) non fa fallire il verdetto, ma esclude `DONE, closable`.
+
+## Skill correlate
+
+- **Si combina con**: [`kaizen`](../../kaizen/skills/kaizen/README.md): prima di chiudere, trasforma gli errori e le rilavorazioni della sessione in correzioni ai file del progetto.
+- **Si combina con**: [`pr-status`](../pr-status/README.md): mostra a colpo d'occhio lo stato delle varie pull request aperte durante il lavoro.
+- **Si combina con**: [`handoff`](../handoff/README.md): passa il lavoro che `done` ha rilevato come incompleto a chi lo porterà a termine.
+- **Workflow**: [Creare una nuova skill](../../README.md#create-a-new-skill): chiudere la sessione una volta che la nuova skill è stata verificata e documentata.
+- **Workflow**: [Chiudere una sessione di lavoro](../../README.md#close-a-work-session): verificare la sessione rispetto alla Definition of Done, poi riordinare.

@@ -58,3 +58,11 @@ A model of Sonnet class or above; a less capable model does not do this job well
 - `done` never commits, stashes, resets, force-pushes, or rewrites history. Uncommitted work results in a `NOT DONE` verdict.
 - It evaluates only the work of the current session. Other stale branches are reported separately and do not affect the verdict.
 - A criterion that cannot be verified (no `gh`, another forge, or no network) does not fail the verdict but rules out `DONE, closable`.
+
+## Related skills
+
+- **Pairs with**: [`kaizen`](../../kaizen/skills/kaizen/README.md): before closing, turns the session's errors and rework into fixes to the project's files.
+- **Pairs with**: [`pr-status`](../pr-status/README.md): shows at a glance the state of several pull requests the work opened.
+- **Pairs with**: [`handoff`](../handoff/README.md): passes the work `done` found missing to whoever will finish it.
+- **Workflow**: [Create a new skill](../../README.md#create-a-new-skill): close the session once the new skill is checked and documented.
+- **Workflow**: [Close a work session](../../README.md#close-a-work-session): check the session against its Definition of Done, then tidy up.

@@ -1,6 +1,6 @@
 ---
 source: "skill-maker/skills/skill-new/README.md"
-sourceHash: "28cda092463151ac"
+sourceHash: "6da982b8da1e78b1"
 summary: "Verifica alla prova dei fatti se una nuova skill debba esistere, poi la fa scrivere ridotta all'essenziale con gli strumenti ufficiali di creazione."
 ---
 
@@ -38,3 +38,9 @@ Il plugin `skill-maker`, su un modello di classe Sonnet o superiore. Si consigli
 - Tre esecuzioni non intercettano un fallimento che si verifica una volta su dieci.
 - I percorsi che passano da skill-creator e plugin-dev non sono ancora stati testati.
 - Senza skill-creator o plugin-dev la skill viene scritta direttamente, con i test manuali del regolamento.
+
+## Skill correlate
+
+- **Si combina con**: [`skill-check`](../skill-check/README.md): verifica la nuova skill rispetto alle regole una volta scritta.
+- **Si combina con**: [`skill-readme`](../skill-readme/README.md): stende la bozza del README pubblico della nuova skill.
+- **Workflow**: [Creare una nuova skill](../../../README.md#create-a-new-skill): valutare con una prova pratica se la skill debba esistere, poi farla scrivere.

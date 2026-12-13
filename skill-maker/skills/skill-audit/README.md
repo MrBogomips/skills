@@ -49,3 +49,7 @@ recommended: see the [plugin README](../../README.md#recommended-tools).
 - It does not fix a skill (use `skill-check`) or review READMEs (use `skill-readme`).
 - Without a subagent tool, the review is done by the same agent, and the report says so.
 - Folders that version control ignores are skipped.
+
+## Related skills
+
+- **Alternative**: [`skill-check`](../skill-check/README.md): for one skill or plugin, with findings you approve by ID and then fixes.

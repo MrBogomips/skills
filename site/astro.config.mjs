@@ -23,6 +23,7 @@ export default defineSiteConfig("skills", {
     sidebar: [
       { label: "Home", translations: { it: "Home" }, slug: "" },
       { label: "Install and use", translations: { it: "Installazione e uso" }, slug: "install" },
+      { label: "Workflows", translations: { it: "Workflow" }, slug: "workflows" },
       ...sidebar(catalog(repository)),
     ],
   },

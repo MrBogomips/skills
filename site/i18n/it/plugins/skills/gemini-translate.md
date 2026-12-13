@@ -1,6 +1,6 @@
 ---
 source: "skills/gemini-translate/README.md"
-sourceHash: "a68ffb57cd5672ab"
+sourceHash: "3cd4f8399dc1192a"
 summary: "Traduce testo e file Markdown con Google Gemini in qualsiasi lingua e nel registro scelto, lasciando intatti codice, link e segnaposto."
 ---
 
@@ -69,3 +69,8 @@ Opzioni di `scripts/gemini_translate.py`:
 | `--chunk-chars <n>` | `24000` | Un input più lungo viene diviso in corrispondenza delle intestazioni in parti di circa questa dimensione, una chiamata ciascuna. |
 | `--timeout <seconds>` | `600` | Secondi concessi a ogni chiamata API. |
 | `--print-prompt` | disattivata | Stampa la prima richiesta che verrebbe inviata, senza la chiave, e non fa alcuna chiamata. |
+
+## Skill correlate
+
+- **Alternativa**: [`editorial-review`](../editorial-review/README.md): quando il testo va anche rivisto per i lettori o riscritto nella lingua di arrivo da un secondo revisore.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../README.md#write-and-publish-an-article): tradurre il pezzo rivisto per i lettori di un'altra lingua.

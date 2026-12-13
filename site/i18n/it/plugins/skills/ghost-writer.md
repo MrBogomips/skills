@@ -1,6 +1,6 @@
 ---
 source: "skills/ghost-writer/README.md"
-sourceHash: "4ff78995a512d9f7"
+sourceHash: "46668d4afcf26adc"
 summary: "Collabora con te come un ghostwriter alla stesura di un post per il blog, un articolo, un saggio o un racconto da pubblicare a tuo nome, definendone lo scopo prima di scrivere la bozza."
 ---
 
@@ -47,3 +47,11 @@ Il brief indica il file in cui viene scritto il testo, nella posizione che le is
 ## Limiti
 
 Gestisce un solo testo breve per sessione. Non è pensato per libri o altri lavori distribuiti su più sessioni, email e messaggi in chat, documentazione del codice o revisione di testi esistenti. Verifica i fatti e le fonti che usa e segnala ciò che non ha potuto verificare, ma la rilettura finale e il controllo di fatti e link prima della pubblicazione spettano a te. Si attiva solo quando lo richiami.
+
+## Skill correlate
+
+- **Si combina con**: [`voice-write`](../../personal-voice/skills/voice-write/README.md): mantiene nel pezzo il tuo tono e il tuo lessico, basandosi sul profilo di voce approvato.
+- **Si combina con**: [`editorial-review`](../editorial-review/README.md): fa rivedere la bozza finita da un secondo modello.
+- **Si combina con**: [`image-gen`](../image-gen/README.md): genera la copertina o le illustrazioni del pezzo.
+- **Si combina con**: [`gemini-web-research`](../gemini-web-research/README.md): ricerca i fatti citati nel pezzo, ciascuno verificato sulla pagina di origine.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../README.md#write-and-publish-an-article): dalla ricerca al pezzo tradotto.

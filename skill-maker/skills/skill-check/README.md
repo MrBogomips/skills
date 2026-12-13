@@ -42,3 +42,9 @@ recommended: see the [plugin README](../../README.md#recommended-tools).
 - It reads files and does not run evals or tune triggers: it points you to skill-creator, and to
   `claude plugin eval` and `/doctor prompt-audit` in Claude Code, for those.
 - Without a subagent tool, the review is done by the same agent, and the report says so.
+
+## Related skills
+
+- **Alternative**: [`skill-audit`](../skill-audit/README.md): for a whole folder of skills, with a keep, improve, merge or retire verdict for each.
+- **Pairs with**: [`skill-new`](../skill-new/README.md): decides whether a skill should exist and gets it written; `skill-check` then checks it.
+- **Workflow**: [Create a new skill](../../../README.md#create-a-new-skill): check the new skill against the rulebook.

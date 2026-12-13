@@ -61,3 +61,10 @@ to undo it with git.
   in the chat.
 - Points to the tool that owns a finding, such as `/doctor` or `/insights`, instead of doing that
   tool's job.
+
+## Related skills
+
+- **Alternative**: [`optimize-agents-md`](../../../skills/optimize-agents-md/README.md): when the instruction files are too long or overlap, whatever happened in the session.
+- **Pairs with**: [`done`](../../../skills/done/README.md): checks the session against its Definition of Done and tidies up after the retrospective.
+- **Workflow**: [Close a work session](../../../README.md#close-a-work-session): turn the session's friction into fixes before closing it.
+- **Workflow**: [Keep agent instructions lean](../../../README.md#keep-agent-instructions-lean): fix the instructions from what went wrong, then slim them down.

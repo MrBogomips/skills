@@ -1,6 +1,6 @@
 ---
 source: "personal-voice/skills/voice-maintain/README.md"
-sourceHash: "c1e79497ac4fc03a"
+sourceHash: "e71ef3d73aed8e86"
 summary: "Rivede il profilo di voce quando lo chiedi, propone quali osservazioni trasformare in regole e cosa unire o rimuovere, e fa passare l'archivio di un progetto da personale a versionato e viceversa."
 ---
 
@@ -60,3 +60,8 @@ Il plugin `personal-voice` con l'impostazione [`store_dir`](../../README.md#conf
 - `voice-maintain` non si avvia mai di sua iniziativa.
 - Agisce solo sull'archivio del progetto corrente. Per limitare una regola a un altro progetto, esegui `voice-maintain` in quel progetto.
 - Non fa il commit delle modifiche. Dopo aver impostato un archivio come versionato, fai tu il commit dei file; quelli già inclusi in un commit restano nella cronologia di Git quando torni alla modalità personale.
+
+## Skill correlate
+
+- **Si combina con**: [`voice-learn`](../voice-learn/README.md): registra le osservazioni da esaminare.
+- **Workflow**: [Scrivere con la propria voce e mantenerla aggiornata](../../../README.md#write-in-your-voice-and-keep-it-current): promuovere le osservazioni a regole e ripulire il profilo.

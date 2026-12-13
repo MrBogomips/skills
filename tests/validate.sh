@@ -6,7 +6,9 @@
 # without a SKILL.md, frontmatter names that differ from their directory, a `skills` field
 # that would stop Claude Code from loading all of a plugin's skills/, a plugin folder whose
 # name differs from its plugin, a stray marketplace.json. In a repository that keeps
-# tests/scenarios/, also a skill with no recorded value-gate outcome (rule V1).
+# tests/scenarios/, also a skill with no recorded value-gate outcome (rule V1). Also the
+# "Related skills" sections of the skill READMEs: links resolve, Alternative and Pairs with are
+# reciprocal, and workflows of the repository README and their skills point at each other.
 #
 # Usage: bash tests/validate.sh [repo-root]    (requires jq; bash 3.2 compatible)
 set -euo pipefail
@@ -22,6 +24,7 @@ SCENARIOS="$ROOT/tests/scenarios"
 GATE_PENDING="$SCENARIOS/gate-pending.txt"
 GATE_OUTCOME_RE='(outcome|value gate): *(go|reshape)'
 ERRORS=0
+TAB="$(printf '\t')"
 
 error() { echo "ERROR: $*"; ERRORS=$((ERRORS + 1)); }
 fatal() { echo "ERROR: $*"; exit 1; }
@@ -123,6 +126,10 @@ check_skills() {
 }
 
 command -v jq >/dev/null 2>&1 || fatal "jq is required (brew install jq / apt-get install jq)"
+ROOT="$(cd "$ROOT" 2>/dev/null && pwd)" || fatal "not a directory: ${1:-}"
+MANIFEST="$ROOT/.claude-plugin/plugin.json"
+SCENARIOS="$ROOT/tests/scenarios"
+GATE_PENDING="$SCENARIOS/gate-pending.txt"
 [[ -f "$MANIFEST" ]] || fatal "missing $MANIFEST"
 jq empty "$MANIFEST" 2>/dev/null || fatal "plugin.json is not valid JSON"
 
@@ -140,6 +147,96 @@ for m in "$ROOT"/*/.claude-plugin/plugin.json; do
     check_skills "$dir" "./$folder"
     SUMMARY="$SUMMARY; plugin $LAST_PLUGIN with $COUNT skill(s)"
 done
+
+# --- Related skills and workflows ---------------------------------------------
+# A skill README may end with a "## Related skills" list whose lines start with
+# "- **Alternative**:", "- **Pairs with**:" or "- **Workflow**:" and whose first link is the target:
+# another skill's README, or a workflow (an H3 under "## Workflows" of the repository README).
+# Alternative and Pairs with are reciprocal; a workflow and the skills it lists point at each other.
+
+# Prints "label<TAB>target" for each line of the Related skills section of a README.
+related_lines() {
+    awk '
+        /^## / { inside = ($0 ~ /^## Related skills[ \t]*$/); next }
+        inside && /^- \*\*[^*]+\*\*:/ {
+            label = $0; sub(/^- \*\*/, "", label); sub(/\*\*:.*$/, "", label)
+            target = ""
+            if (match($0, /\]\([^) ]+\)/)) target = substr($0, RSTART + 2, RLENGTH - 3)
+            print label "\t" target
+        }
+    ' "$1"
+}
+
+# GitHub anchor of a heading: lowercase, punctuation dropped, spaces to hyphens.
+anchor_of() {
+    printf '%s' "$1" | tr 'A-Z' 'a-z' | sed -e 's/`//g' -e 's/[^a-z0-9 _-]//g' -e 's/ /-/g'
+}
+
+# Prints "anchor<TAB>skill" for every skill README linked in a workflow of the repository README.
+workflow_members() {
+    awk '
+        /^## / { inside = ($0 ~ /^## Workflows[ \t]*$/); title = ""; next }
+        inside && /^### / { title = substr($0, 5); next }
+        inside && title != "" {
+            line = $0
+            while (match(line, /\]\([^) ]+\/README\.md\)/)) {
+                path = substr(line, RSTART + 2, RLENGTH - 3)
+                n = split(path, parts, "/")
+                print title "\t" parts[n - 1]
+                line = substr(line, RSTART + RLENGTH)
+            }
+        }
+    ' "$1" | while IFS="$TAB" read -r title skill; do
+        printf '%s\t%s\n' "$(anchor_of "$title")" "$skill"
+    done
+}
+
+check_relations() {
+    local rels members readme skill dir label target path resolved other anchor
+    rels="$(mktemp)"; members="$(mktemp)"
+    [[ -f "$ROOT/README.md" ]] && workflow_members "$ROOT/README.md" | sort -u > "$members"
+    for readme in "$ROOT"/skills/*/README.md "$ROOT"/*/skills/*/README.md; do
+        [[ -f "$readme" ]] || continue
+        dir="$(dirname "$readme")"; skill="$(basename "$dir")"
+        while IFS="$TAB" read -r label target; do
+            [[ -n "$label" ]] || continue
+            path="${target%%#*}"; anchor=""
+            [[ "$target" == *"#"* ]] && anchor="${target#*#}"
+            case "$label" in
+                Alternative|"Pairs with")
+                    resolved="$(cd "$dir/$(dirname "$path")" 2>/dev/null && pwd)/$(basename "$path")"
+                    if [[ -z "$path" || "$(basename "$path")" != README.md || ! -f "$resolved" ]]; then
+                        error "BROKEN RELATION $skill: $label link '$target' is not another skill's README"
+                        continue
+                    fi
+                    other="$(basename "$(dirname "$resolved")")"
+                    printf '%s\t%s\t%s\n' "$label" "$skill" "$other" >> "$rels" ;;
+                Workflow)
+                    resolved="$(cd "$dir/$(dirname "$path")" 2>/dev/null && pwd)/$(basename "$path")"
+                    if [[ "$resolved" != "$ROOT/README.md" || -z "$anchor" ]]; then
+                        error "BROKEN RELATION $skill: Workflow link '$target' does not point to a workflow of the repository README"
+                    elif ! grep -Fqx "$anchor$TAB$skill" "$members"; then
+                        error "UNKNOWN WORKFLOW $skill: '#$anchor' is not a workflow of README.md that lists $skill"
+                    else
+                        printf 'Workflow\t%s\t%s\n' "$skill" "$anchor" >> "$rels"
+                    fi ;;
+                *) error "UNKNOWN RELATION $skill: '$label' (use Alternative, Pairs with or Workflow)" ;;
+            esac
+        done < <(related_lines "$readme")
+    done
+    while IFS="$TAB" read -r label skill other; do
+        [[ "$label" == Workflow ]] && continue
+        grep -Fqx "$label$TAB$other$TAB$skill" "$rels" ||
+            error "ONE-WAY RELATION $skill -> $other ($label): add the reverse line to $other's README"
+    done < "$rels"
+    while IFS="$TAB" read -r anchor skill; do
+        grep -Fqx "Workflow$TAB$skill$TAB$anchor" "$rels" ||
+            error "WORKFLOW NOT LINKED $skill: README.md workflow '#$anchor' lists it, its README has no Workflow line to it"
+    done < "$members"
+    rm -f "$rels" "$members"
+}
+
+check_relations
 
 if [[ $ERRORS -gt 0 ]]; then
     echo "FAILED: $ERRORS error(s)"

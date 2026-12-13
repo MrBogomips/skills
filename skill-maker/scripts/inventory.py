@@ -5,7 +5,9 @@ Usage: inventory.py <plugin-root>
 
 The plugin manifest and the real folder structure decide what is distributed.
 SKILL.md files found elsewhere under the root (internal skills, fixtures, other
-plugins) are reported under "excluded" with the reason.
+plugins) are reported under "excluded" with the reason. Under "repository" it
+lists the skills of every plugin in the same git repository, this one included,
+so that a README can name the skills related to its own.
 """
 
 import json
@@ -177,6 +179,42 @@ def _plugin_readme(root: str) -> str:
     return "README.md"
 
 
+def _repository_root(root: str) -> str:
+    """The nearest folder at or above `root` holding `.git`; `root` itself outside git."""
+    current = os.path.abspath(root)
+    while True:
+        if os.path.exists(os.path.join(current, ".git")):
+            return current
+        parent = os.path.dirname(current)
+        if parent == current:
+            return os.path.abspath(root)
+        current = parent
+
+
+def _repository(root: str) -> Dict[str, Any]:
+    """Every distributed skill of every plugin in the repository that holds `root`."""
+    top = _repository_root(root)
+    skills = []  # type: List[Dict[str, Any]]
+    for folder, dirs, names in os.walk(top):
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and d not in FIXTURE_PARTS)
+        relative = _rel(top, folder)
+        if any(relative == p.replace(os.sep, "/") or relative.startswith(p.replace(os.sep, "/") + "/")
+               for p in INTERNAL_DIRS):
+            continue
+        if not os.path.isfile(os.path.join(folder, MANIFEST)):
+            continue
+        try:
+            manifest = read_manifest(folder)
+        except InventoryError:
+            continue
+        for skill_dir in _skill_dirs(folder, manifest):
+            entry = _skill_entry(top, skill_dir)
+            front = _frontmatter(os.path.join(skill_dir, "SKILL.md")) or {}
+            skills.append({"plugin": manifest.get("name"), "name": entry["name"], "readme": entry["readme"],
+                           "readme_exists": entry["readme_exists"], "description": front.get("description", "")})
+    return {"root": top, "skills": skills}
+
+
 def build_inventory(root: str) -> Dict[str, Any]:
     """Return the inventory of the plugin rooted at `root`."""
     if not os.path.isdir(root):
@@ -201,6 +239,7 @@ def build_inventory(root: str) -> Dict[str, Any]:
         "commands": _markdown_components(root, manifest, "commands", "COMMAND"),
         "hooks": _hooks(root, manifest),
         "excluded": _excluded(root, skill_dirs),
+        "repository": _repository(root),
     }
 
 

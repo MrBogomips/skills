@@ -72,3 +72,8 @@ The `personal-voice` plugin with [`store_dir`](../../README.md#configuration) co
 - A text that started as an AI draft counts as a revision, not as text you wrote yourself.
 - Any edit that could be either style or content is skipped.
 - Exemplars never include client or project names. If a text has no passage free of them, `voice-learn` records observations but saves no exemplar.
+
+## Related skills
+
+- **Pairs with**: [`voice-maintain`](../voice-maintain/README.md): turns the observations it recorded into approved rules.
+- **Workflow**: [Write in your voice and keep it current](../../../README.md#write-in-your-voice-and-keep-it-current): record how you revised a text written for you.

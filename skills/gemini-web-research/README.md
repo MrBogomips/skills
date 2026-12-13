@@ -48,3 +48,9 @@ One setting persists between runs: the environment variable `GEMINI_RESEARCH_MOD
 - The skill is not meant for quick searches or everyday research, and it runs only when you name Gemini or `agy`.
 - Workers run as a custom `agy` agent that loads none of your skills, plugins, rules or MCP servers. That needs `agy` 1.3.4 or later; on an older one the round prints `Isolation: off` and the workers load your `agy` setup. `agy`'s own system prompt and its history of the conversation stay either way.
 - If an MCP server configured in `agy` cannot connect, it blocks every worker. The skill reports the server and stops, so you can decide whether to repair `agy` or remove that server.
+
+## Related skills
+
+- **Pairs with**: [`ghost-writer`](../ghost-writer/README.md): turns the researched facts into an article or essay you publish as your own.
+- **Pairs with**: [`solution-shaping`](../solution-shaping/README.md): uses the facts in a design worked out level by level.
+- **Workflow**: [Write and publish an article](../../README.md#write-and-publish-an-article): gather and check the facts before the brief.

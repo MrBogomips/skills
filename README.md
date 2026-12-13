@@ -77,6 +77,48 @@ Install a plugin from the `mrbogomips` marketplace:
 
 Invoke a plugin's skills as `/<plugin>:<skill>` (for example, `/personal-voice:voice-write`).
 
+## Workflows
+
+Skills that work well in sequence, across plugins. Every step is optional: skip the ones you do not need. Each skill's README lists its alternatives and the skills it pairs with under **Related skills**.
+
+### Write and publish an article
+
+1. [`gemini-web-research`](skills/gemini-web-research/README.md): gather the facts, each checked against the page it came from.
+2. [`ghost-writer`](skills/ghost-writer/README.md): brief, outline and draft, with a reader test; [`voice-write`](personal-voice/skills/voice-write/README.md) keeps it in your voice.
+3. [`image-gen`](skills/image-gen/README.md): the cover or the illustrations.
+4. [`editorial-review`](skills/editorial-review/README.md): a second model revises the draft.
+5. [`gemini-translate`](skills/gemini-translate/README.md): the piece in another language, then another pass of `editorial-review` on the translation.
+
+### Design, stress-test, hand over
+
+1. [`solution-shaping`](skills/solution-shaping/README.md): the design, worked out with you level by level.
+2. [`maieutic`](skills/maieutic/README.md) in hard mode: its decisions challenged, ending with a pre-mortem.
+3. [`handoff`](skills/handoff/README.md): the design passed to whoever builds it.
+
+### Create a new skill
+
+1. [`skill-new`](skill-maker/skills/skill-new/README.md): decide by trial whether the skill should exist, then get it written.
+2. [`skill-check`](skill-maker/skills/skill-check/README.md): check it against the authoring rulebook.
+3. [`skill-readme`](skill-maker/skills/skill-readme/README.md): draft its public README, related skills included.
+4. [`done`](skills/done/README.md): check the work against the Definition of Done and tidy up.
+
+### Close a work session
+
+1. [`kaizen`](kaizen/skills/kaizen/README.md): turn the session's errors and rework into fixes to the project's files.
+2. [`done`](skills/done/README.md): check the session against its Definition of Done, then tidy up.
+3. When the work must stop before it is done: [`pause`](skills/pause/README.md) to resume it yourself later, or [`handoff`](skills/handoff/README.md) to pass it on.
+
+### Write in your voice and keep it current
+
+1. [`voice-write`](personal-voice/skills/voice-write/README.md): texts you send as your own, in your tone and lexicon.
+2. [`voice-learn`](personal-voice/skills/voice-learn/README.md): records how you revised them, as observations.
+3. [`voice-maintain`](personal-voice/skills/voice-maintain/README.md): turns observations into rules and prunes the profile.
+
+### Keep agent instructions lean
+
+1. [`kaizen`](kaizen/skills/kaizen/README.md): fix the instructions from what went wrong in a session.
+2. [`optimize-agents-md`](skills/optimize-agents-md/README.md): slim down and restructure `AGENTS.md` and `CLAUDE.md` without changing what they say.
+
 ## Repository layout
 
 - `skills/<name>/SKILL.md`: one directory per skill, with any supporting files alongside it.

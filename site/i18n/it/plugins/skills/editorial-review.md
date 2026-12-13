@@ -1,6 +1,6 @@
 ---
 source: "skills/editorial-review/README.md"
-sourceHash: "b011e8812bcb4bb1"
+sourceHash: "b713a6033c5e7c9a"
 summary: "Fa rivedere il tuo testo o file a un secondo modello nel ruolo di editor, tramite agy, Claude Code o codex sulla tua macchina, adattando la revisione a scopo, pubblico e lingua e applicando le tue regole di scrittura."
 ---
 
@@ -122,3 +122,10 @@ Opzioni di una singola esecuzione di `scripts/editorial_review.py`. Senza flag, 
 | `--harness`, `--model`, `--effort`, `--timeout` | le impostazioni | Sostituiscono harness, modello, effort o timeout per questa esecuzione. |
 | `--allow-degraded` | disattivata | agy precedente a 1.3.4: invia il prompt dell'editor nel messaggio dell'utente, con un isolamento più debole. |
 | `--print-prompt` | disattivata | Stampa il comando e il prompt; non esegue nulla. |
+
+## Skill correlate
+
+- **Alternativa**: [`gemini-translate`](../gemini-translate/README.md): quando serve una traduzione fedele dello stesso testo, non una revisione.
+- **Si combina con**: [`ghost-writer`](../ghost-writer/README.md): per far rivedere da un secondo modello la bozza prodotta in una sessione di ghost-writer.
+- **Si combina con**: [`voice-write`](../../personal-voice/skills/voice-write/README.md): per far rivedere un testo scritto con la tua voce da un modello con abitudini diverse.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../README.md#write-and-publish-an-article): rivedere la bozza e, in seguito, la traduzione.
