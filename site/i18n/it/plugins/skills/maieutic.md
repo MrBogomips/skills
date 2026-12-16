@@ -1,6 +1,6 @@
 ---
 source: "skills/maieutic/README.md"
-sourceHash: "e8f2fa951ef32d4f"
+sourceHash: "4259d51206245342"
 summary: "Ti intervista su un piano o una decisione in brevi cicli di domande con risposta consigliata e registra cosa hai deciso e cosa hai scartato."
 ---
 
@@ -37,7 +37,7 @@ Nel piano non cambia nulla finché non confermi che il quadro è condiviso.
 
 ## Input e output
 
-`maieutic` legge il piano insieme alle decisioni già registrate nel progetto: `AGENTS.md`, `CLAUDE.md`, gli ADR e le specifiche di qualsiasi framework spec-driven in uso. Scrive il file `<topic>-decisions.md` con le sezioni **Decided** e **Discarded**, più una sezione **Open** se restano punti in sospeso. Lo salva dove indicano le istruzioni del progetto per i documenti di lavoro; altrimenti finisce nello scratchpad della sessione o nella directory temporanea di sistema, mai in una nuova cartella del repository.
+`maieutic` legge il piano insieme alle decisioni già registrate nel progetto: `AGENTS.md`, `CLAUDE.md`, gli ADR e le specifiche di qualsiasi framework spec-driven in uso. Scrive il file `<topic>-decisions.md` con le sezioni **Decided** e **Discarded**, più una sezione **Open** se restano punti in sospeso. Se il materiale sotto revisione sta in una cartella propria, come la cartella di progetto di [`solution-shaping`](../solution-shaping/README.md) o la cartella di una change di un framework di specifiche, il registro va in quella cartella, purché chi la gestisce ammetta file aggiuntivi, e gli altri file della cartella restano intatti. Altrimenti lo salva dove indicano le istruzioni del progetto per i documenti di lavoro, oppure nello scratchpad della sessione o nella directory temporanea di sistema, mai in una nuova cartella del repository.
 
 ## Requisiti
 

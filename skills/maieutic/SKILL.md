@@ -120,10 +120,19 @@ On top of everything above:
 
 ## Decision log
 
-A Markdown file named `<topic>-decisions.md`. Write it where the project's instruction files place working
-documents or drafts; otherwise in the session scratchpad, or in the system temporary directory when the harness
-has none. Never create a folder in the repository for it. Create it before round 1 and rewrite it after every
-answered round, so it survives a compaction of the conversation.
+A Markdown file named `<topic>-decisions.md`. Where it goes depends on what is under review:
+
+- **Material in a folder of its own**, made by another skill or workflow (a design folder, a plan's folder, a
+  spec-driven framework's change folder): write the log in that folder, unless the skill or framework that owns
+  it does not allow extra files there. If a log on the same topic is already there, resume it. Never edit the
+  other files of that folder: they stay authoritative, and a decision that contradicts one of them is offered
+  as an update at the [Ending](#ending).
+- **Anything else**, or a folder that does not allow it: where the project's instruction files place working
+  documents or drafts; otherwise in the session scratchpad, or in the system temporary directory when the
+  harness has none.
+
+Never create a folder in the repository for it. Create it before round 1 and rewrite it after every answered
+round, so it survives a compaction of the conversation.
 
 ```markdown
 # Decisions: <topic>
@@ -155,4 +164,6 @@ The session ends when the frontier is empty (after the pre-mortem in hard mode) 
 2. Ask the user to confirm the shared understanding. Until they do, change nothing.
 3. Offer the next step without doing it: a revised plan, an implementation plan, a spec in the project's
    framework, an ADR for a decision that deserves one, an update to any source a decision overrides, or a
-   handoff if someone else continues.
+   handoff if someone else continues. When the reviewed material has a folder of its own, also offer a link to
+   the log from that folder's main document, or, when the log could not go there, to carry the decisions into
+   the owner's own files through its workflow.
