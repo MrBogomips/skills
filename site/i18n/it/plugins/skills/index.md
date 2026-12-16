@@ -1,6 +1,6 @@
 ---
 source: "skills/README.md"
-sourceHash: "bba1b163d9e2df62"
+sourceHash: "f398797c8ff25129"
 summary: "Skill di uso generale per agenti di coding: passaggio di consegne della sessione, pausa e chiusura, verifica della tenuta dei piani, file AGENTS.md condivisi, ghostwriting, ricerca sul web, traduzione, revisione editoriale e immagini."
 ---
 
@@ -24,7 +24,7 @@ Gli skill seguono il formato [Agent Skills](https://agentskills.io) e non dipend
 | [`tldr`](tldr/README.md) | Riassume una risposta in un formato fisso e, su richiesta, mantiene lo stesso riquadro finale nelle successive risposte lunghe. |
 | [`pr-status`](pr-status/README.md) | Mostra lo stato aggiornato di più pull request, una per riga con la relativa emoji, leggendolo da GitHub al momento dell'invocazione. |
 | [`maieutic`](maieutic/README.md) | Pone brevi serie di domande su un piano o una decisione, proponendo risposte consigliate, e registra ciò che è stato deciso o scartato. |
-| [`solution-shaping`](solution-shaping/README.md) | Delinea una soluzione passo dopo passo insieme all'utente: prima un frame di una pagina con obiettivi e perimetro, poi una parte alla volta, scendendo nel dettaglio solo quanto serve alle altre parti. |
+| [`solution-shaping`](solution-shaping/README.md) | Delinea una soluzione passo dopo passo insieme all'utente: prima una overview di una pagina con obiettivi e perimetro, poi un componente alla volta, scendendo nel dettaglio solo quanto serve agli altri componenti. |
 | [`ghost-writer`](ghost-writer/README.md) | Imposta insieme all'utente un post per il blog, un articolo o un racconto (brief, consigli schietti su cosa tenere o tagliare, scaletta approvata) prima di stendere la bozza, per poi testarla su un lettore a freddo. |
 | [`optimize-agents-md`](optimize-agents-md/README.md) | Snellisce e riorganizza `AGENTS.md` e `CLAUDE.md` senza alterare le istruzioni destinate agli agenti. |
 | [`gemini-web-research`](gemini-web-research/README.md) | Delega la ricerca sul web a worker Gemini in parallelo e verifica ogni affermazione sulle pagine consultate. |

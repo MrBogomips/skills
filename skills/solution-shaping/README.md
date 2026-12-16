@@ -1,10 +1,10 @@
 ---
-summary: Designs a solution with you from an idea or a draft, level by level, in a dossier on disk; you keep scope and decisions.
+summary: Designs a solution with you from an idea or a draft, level by level, in a design folder on disk; you keep scope and decisions.
 ---
 
 # solution-shaping
 
-`solution-shaping` designs a solution with you, from an idea or a draft, one level at a time. It draws a one-page frame out of you first (objectives, scope, the parts), then works out one part at a time: its boundary and the choices costly to change later, nothing more. You get a dossier a new session can resume.
+`solution-shaping` designs a solution with you, from an idea or a draft, level by level. It draws a one-page overview out of you first (objectives, scope, components), then works out each component: its boundary and costly choices. You get a high-level design to hand over, not a requirements spec, and, past a small design, a status file to resume from.
 
 ## Why
 
@@ -18,7 +18,7 @@ Asked to design something together, an agent settles things for you: in our tria
 
 **Action:** Ask "let's shape this platform together, piece by piece".
 
-**Result:** A frame of objectives and parts you confirmed, then one file per part, worked out in the order you chose.
+**Result:** An overview of objectives and components you confirmed, then one file per component, worked out in the order you chose.
 
 ### Design a scheme that is not software
 
@@ -44,10 +44,10 @@ Ask in your own words, or invoke `/skills:solution-shaping` with the plugin in C
 /skills:solution-shaping a membership scheme for our 35-stall farmers' market
 ```
 
-It first asks about objectives and scope, or resumes an existing dossier. Rounds come as numbered questions, in plain text or through the harness's question tool:
+It first asks about objectives and scope, or resumes an existing design folder. Rounds come as numbered questions, in plain text or through the harness's question tool:
 
 ```markdown
-**Frame round 2.** We are on the frame; this round settles scope; next, the first part.
+**Overview round 2.** We are on the overview; this round settles scope; next, the first component.
 
 1. Should evening classes be in scope this year? → Recommended: no, they double the rooms to plan.
 2. Fact: how many teachers work part-time?
@@ -57,18 +57,20 @@ Say "you decide" to take a recommendation; a question you leave unanswered comes
 
 ## Inputs and outputs
 
-The dossier is `frame.md` and one `part-<name>.md` per part, or a single file for a small design. It goes where your project's instructions place working documents; otherwise the skill asks you once and tells you the path. Without file access, it prints the frame and the part in the conversation.
+Each design gets its own folder, `design-<slug>/` (for example `design-farmers-market/`), holding `overview.md` (the problem, then the solution: components, cross-cutting decisions, risks), one `component-<name>.md` per component, and `status.md` (working statuses, open scope questions, where the work stands). A small design is `overview.md` alone. The overview and the component files are what you hand over; `status.md` only serves the work. The folder goes where your project's instructions place working documents; otherwise the skill asks you once and tells you the path. Without file access, it prints the changed files in the conversation each time a component closes and at the end.
+
+A design written by version 4.2.0 or earlier (`frame.md` and `part-<name>.md`, or a single file for a small design) is resumed too, in the folder where it is: the skill offers once to move it to the current names and layout, and keeps the old layout if you decline.
 
 ## Requirements
 
-- Model: Opus class. On a less capable model the skill warns you before going on: in our trials on Sonnet the dossier of a complex design ended with stale or contradicting items.
+- Model: Opus class. On a less capable model the skill warns you before going on: in our trials on Sonnet the design folder of a complex design ended with stale or contradicting items.
 
 ## Limitations
 
-It is not for challenging a plan already written (use `maieutic`), open-ended idea generation, or an implementation plan, and it offers a next step without taking it. The limit of five questions a round is not always held when sub-questions are counted. The current text, revised after a review, has not been rerun against the trial scenarios.
+It is not for challenging a plan already written (use `maieutic`), open-ended idea generation, or an implementation plan, and it offers a next step without taking it. The limit of five questions a round is not always held when sub-questions are counted. The split into overview, components and status, and the resuming of designs written by earlier versions, have not been run against the trial scenarios yet.
 
 ## Related skills
 
 - **Alternative**: [`maieutic`](../maieutic/README.md): when the plan already exists and you want its open decisions settled in rounds of questions.
-- **Pairs with**: [`gemini-web-research`](../gemini-web-research/README.md): when a part of the design needs facts from the web, each checked against the page it came from.
+- **Pairs with**: [`gemini-web-research`](../gemini-web-research/README.md): when a component of the design needs facts from the web, each checked against the page it came from.
 - **Workflow**: [Design, stress-test, hand over](../../README.md#design-stress-test-hand-over): shape the design, then stress-test it and hand it over.

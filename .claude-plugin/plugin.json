@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "skills",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "description": "General-purpose agent skills by Mr Bogomips: handoff, done, pause, tldr, pr-status, maieutic (decision interviews), solution-shaping (designs shaped level by level), ghost-writer (short pieces written with a ghost writer's method), AGENTS.md optimization, Gemini web research, Gemini translation, editorial review by a second model through agy, Claude Code or codex and image generation.",
   "author": {
     "name": "Mr Bogomips",
