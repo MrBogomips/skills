@@ -45,7 +45,9 @@ count of sub-questions in D2 and F5a. The extra arms 3p, 3o and 3x below were ad
   steps 0–6 and the one-place rule answer failures seen in the runs. Rule 6's recheck of parts, rule 7, the
   decided-only-when-answered mark, step 7's check and the early close came from the adversarial review, with
   no run behind them: the owner kept them by choice, as safeguards for the person's consent and for the
-  final consistency (F6).
+  final consistency (F6). On 2026-12-16 the owner added, again with no run, the split into overview,
+  components and `status.md`, constraints, reasons for decisions and the **Older layout** section (see the last
+  section); the skill is now about 150 lines.
 - Minimum model: Opus class, chosen by the owner on 2026-12-13 after the runs with the skill (F6 below).
 
 ## Method
@@ -228,3 +230,24 @@ per turn, kept a single **Now** line, reopened the frame when the owner rejected
 part on a confirmed restatement and ran step 7 (three inconsistencies fixed, no *assumed* item left). Weak point of
 the trial, not of the skill: the simulated owner accepted almost every recommendation, so it says little about
 rules 7 and the early close. Judged by the skill's author, not blind.
+
+## Reorganization into overview, components and status (2026-12-16, not rerun)
+
+Owner's choice after a review of what the skill produces: the frame mixed the problem, the solution and the work
+state, so the work state reached the document handed over. The design folder is now `overview.md` (the problem,
+then the solution), one `component-<name>.md` per component, and `status.md` (statuses, open scope questions, the
+**Now** line); the terms dossier, frame and part are replaced. Each component's depth (*worked out*, *coarse is
+enough*, *deferred*, *out of scope*) stays in the overview, so the files handed over show it; `status.md` keeps
+only working statuses, and open scope questions the user accepts at the end move into the overview. Added in the
+same change: constraints in the overview (budget, deadlines and build or buy were asked in rounds but had no place
+in the file), one line of reason for each decided choice, a statement that the output is a high-level design and
+not a requirements specification, and a step 7 check that `status.md` and the overview list the same components.
+Folders in the older layout, single-file small designs included, are resumed from an **Older layout** section at
+the end of the skill, which offers the migration once and maps `status.md` back to `frame.md` if the user declines.
+None of this has been rerun against the scenarios; the separate `status.md` is the change most likely to affect F6
+(stale items), for better or worse.
+
+Also on 2026-12-16, by the owner's choice: each design gets its own `design-<slug>/` folder inside the place
+chosen for working documents, so that two designs in one project never overwrite each other's `overview.md` and
+`status.md`; resuming looks for the existing `design-*/` folders and asks which one when several could match.
+Not run either.
