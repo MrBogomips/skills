@@ -35,7 +35,7 @@ Nothing in the plan changes until you confirm the shared understanding.
 
 ## Inputs and outputs
 
-`maieutic` reads the plan under review along with your project's recorded decisions: `AGENTS.md`, `CLAUDE.md`, ADRs, and the specs of any spec-driven framework in use. It writes `<topic>-decisions.md` with **Decided** and **Discarded** sections, plus an **Open** section when anything stays unsettled. The file goes where your project's instructions place working documents. Otherwise, it goes to the session scratchpad or the system temporary directory, never to a new folder in the repository.
+`maieutic` reads the plan under review along with your project's recorded decisions: `AGENTS.md`, `CLAUDE.md`, ADRs, and the specs of any spec-driven framework in use. It writes `<topic>-decisions.md` with **Decided** and **Discarded** sections, plus an **Open** section when anything stays unsettled. When the material under review lives in a folder of its own, such as the design folder of [`solution-shaping`](../solution-shaping/README.md) or a spec framework's change folder, the log goes in that folder, provided its owner allows extra files there, and the other files of that folder stay untouched. Otherwise the file goes where your project's instructions place working documents, or else to the session scratchpad or the system temporary directory, never to a new folder in the repository.
 
 ## Requirements
 
