@@ -14,7 +14,7 @@
   - [ ] its description is short and keeps every trigger phrase
   - [ ] its body and references load only what a run needs
   - [ ] the pull request description says what was reviewed and what changed
-  - [ ] a new skill that enforces a discipline has its baseline run recorded in `tests/scenarios/<skill>/baseline.md`
+  - [ ] a new skill has its baseline run recorded in `tests/scenarios/<skill>/baseline.md`
   - [ ] a new skill, or a change of its scope, passed the value gate in `DESIGN.md`, with its outcome recorded
   - [ ] a new skill, a change of its scope, a rename or a removal: its `Related skills` section and the workflows in the `README.md` `Workflows` section were reviewed with `/skill-maker:skill-readme check` on every plugin the relations touch, and each new, changed or removed relation was approved by the owner
 - [ ] When a skill or plugin is added, renamed or removed: the `README.md` skill and plugin lists are updated
