@@ -92,7 +92,7 @@ const en: HomeText = {
     places: [
       { id: "plan", name: "The plan", skill: "maieutic", astray: "Nobody questions it. The wrong turn comes out halfway, and the road is walked twice.", straight: "A few questions at a time, each with a recommended answer, before the work starts. What was discarded stays on record.", leaves: "queue-decisions.md" },
       { id: "break", name: "The break", skill: "pause", astray: "The session is left as it is. Loops and background agents go on spending tokens with nobody there.", straight: "Whatever would run on its own is stopped and noted down. Back at the desk, “resume” is enough.", leaves: "pause-checkpoint.md" },
-      { id: "hands", name: "The change of hands", skill: "handoff", astray: "Whoever takes over starts without the context: settled choices come up again, and so do the dead ends.", straight: "One prompt carries state, decisions and dead ends. A patch brings the changes that were never pushed.", leaves: "bug22-handoff.zip" },
+      { id: "hands", name: "The change of hands", skill: "handoff", astray: "Whoever takes over starts without the context: settled choices come up again, and so do the dead ends.", straight: "One prompt carries state, decisions and dead ends. A patch brings the changes that were never pushed.", leaves: "HANDOFF.md, changes.patch" },
       { id: "done", name: "The “done”", skill: "done", astray: "The agent says it has finished, but the pull request is still a draft.", straight: "Each criterion is checked with a command or a file. What is missing is named, and the session closes when nothing is.", leaves: "DONE, closable" },
     ],
     allOn: "Switch all on",
@@ -154,7 +154,7 @@ const en: HomeText = {
       "session-pushed": { name: "a prompt, in the clipboard", load: "prompt", body: "# Handoff: fix bug 22, day-first dates\n\n## References\n/Users/ada/invoice-parser/invoice_parser/dates.py", says: "On the same machine absolute paths are enough: the new session opens the files where they are." },
       "session-loose": { name: "a prompt, in the clipboard", load: "prompt", body: "# Handoff: fix bug 22, day-first dates\n\n## State\nIn progress, not committed:\n/Users/ada/invoice-parser/invoice_parser/dates.py", says: "Nothing has to travel, not even the unpushed changes: the new session finds them in the same folder." },
       "colleague-pushed": { name: "a prompt, in the clipboard", load: "prompt", body: `# Handoff: fix bug 22, day-first dates\n${RELAY_HEAD}\nbranch ${BRANCH} · base 6ca41db\n\n## References\ninvoice_parser/dates.py`, says: "Everything is on the remote, so its address, the branch and the commit are enough. No path of this computer is in there." },
-      "colleague-loose": { name: "bug22-date-format-handoff.zip", load: "full", body: `HANDOFF.md\nchanges.patch\n\n# from HANDOFF.md\ngit switch -c ${BRANCH} 6ca41db\ngit apply changes.patch`, says: "The colleague cannot reach those changes, so they go along as a patch, with the commands that apply it." },
+      "colleague-loose": { name: "bug22-date-format-handoff.zip", load: "full", body: `HANDOFF.md\nchanges.patch\n\n# from HANDOFF.md\ngit fetch origin\ngit switch -c ${BRANCH} 6ca41db\ngit apply changes.patch`, says: "The colleague cannot reach those changes, so they go along as a patch, with the commands that apply it." },
       "cloud-pushed": { name: "a prompt, in the clipboard", load: "prompt", body: `# Handoff: fix bug 22, day-first dates\n${RELAY_HEAD}\nbranch ${BRANCH} · base 6ca41db\n\n## First step\nWrite the two-digit-year test.`, says: "The agent clones the repository: address, branch and commit tell it where to start." },
       "cloud-loose": { name: "a prompt, in the clipboard", load: "full", body: "## State\nApply this diff on 6ca41db:\n\n--- a/invoice_parser/dates.py\n+++ b/invoice_parser/dates.py\n-    \"%m/%d/%Y\",\n+    \"%d/%m/%Y\",", says: "There is no way to attach a file, so the diff goes inside the prompt." },
     },
@@ -203,7 +203,7 @@ const en: HomeText = {
     text: "Research, a draft, a cover, a second editor, a translation: some jobs call for several skills in a row. Every step is optional.",
     pick: "What is there to do?",
     alone: "And some for any moment",
-    all: "All {n} skills",
+    all: "All the standalone skills",
   },
   gate: {
     title: "What the agent already does well needs no skill",
@@ -214,7 +214,7 @@ const en: HomeText = {
     written: "it fails: the skill is written",
     proofs: [
       { figure: "6 of 6", says: "runs without the skill wrote an article or a story straight away, choosing readers and length by themselves. These are settled first with", skill: "ghost-writer" },
-      { figure: "16 of 18", says: "design sessions kept every round of questions to one level, instead of mixing the big picture with the details, with", skill: "solution-shaping" },
+      { figure: "16 of 18", says: "design sessions kept every round of questions to one level, without mixing the big picture and the details; it was 4 of 6 without the skill. They used", skill: "solution-shaping" },
     ],
     facts: [
       { name: "Changes wait for a yes", says: "Skills that touch instruction files or other skills show each change first, and apply only the approved ones." },
@@ -237,7 +237,7 @@ const en: HomeText = {
       "skill-maker": "Finds out by trial whether a skill should exist, then checks it against one set of rules.",
     },
     guide: "Installation guide",
-    all: "Browse the skills",
+    all: "Browse the standalone skills",
     needs: "MIT licence. The skills command needs Node.js 22.20 or later.",
   },
 };
@@ -250,7 +250,7 @@ const it: HomeText = {
     places: [
       { id: "plan", name: "Il piano", skill: "maieutic", astray: "Nessuno lo mette in discussione. L’errore viene fuori a metà strada, e un pezzo di lavoro è da rifare.", straight: "Poche domande per volta, con una risposta consigliata, prima di cominciare. Resta scritto anche ciò che si è scartato.", leaves: "coda-decisions.md" },
       { id: "break", name: "La pausa", skill: "pause", astray: "La sessione resta aperta così com’è. Loop e agenti in background continuano a consumare token, senza nessuno davanti.", straight: "Ciò che andrebbe avanti da solo viene fermato e annotato. Al ritorno basta scrivere «riprendi».", leaves: "pause-checkpoint.md" },
-      { id: "hands", name: "Il passaggio di consegne", skill: "handoff", astray: "Chi subentra non conosce il contesto: ridiscute scelte già fatte e riprova strade già chiuse.", straight: "Stato, decisioni e tentativi falliti stanno in un solo prompt. Le modifiche mai inviate al remoto viaggiano in una patch.", leaves: "bug22-handoff.zip" },
+      { id: "hands", name: "Il passaggio di consegne", skill: "handoff", astray: "Chi subentra non conosce il contesto: ridiscute scelte già fatte e riprova strade già chiuse.", straight: "Stato, decisioni e tentativi falliti stanno in un solo prompt. Le modifiche mai inviate al remoto viaggiano in una patch.", leaves: "HANDOFF.md, changes.patch" },
       { id: "done", name: "Il «fatto»", skill: "done", astray: "L’agente dice di aver finito, ma la pull request è ancora una bozza.", straight: "Ogni criterio si verifica con un comando o un file. Il report dice che cosa manca, e la sessione si chiude quando non manca più niente.", leaves: "DONE, closable" },
     ],
     allOn: "Attiva tutte",
@@ -312,7 +312,7 @@ const it: HomeText = {
       "session-pushed": { name: "un prompt, negli appunti", load: "prompt", body: "# Handoff: bug 22, date con il giorno prima\n\n## Riferimenti\n/Users/ada/invoice-parser/invoice_parser/dates.py", says: "Sullo stesso computer bastano i percorsi assoluti: la nuova sessione apre i file dove si trovano." },
       "session-loose": { name: "un prompt, negli appunti", load: "prompt", body: "# Handoff: bug 22, date con il giorno prima\n\n## Stato\nIn corso, senza commit:\n/Users/ada/invoice-parser/invoice_parser/dates.py", says: "Non deve viaggiare niente, nemmeno le modifiche in sospeso: la nuova sessione le trova nella stessa cartella." },
       "colleague-pushed": { name: "un prompt, negli appunti", load: "prompt", body: `# Handoff: bug 22, date con il giorno prima\n${RELAY_HEAD}\nbranch ${BRANCH} · base 6ca41db\n\n## Riferimenti\ninvoice_parser/dates.py`, says: "È già tutto sul remoto: bastano l’indirizzo, il branch e il commit. Nel prompt non compare nessun percorso di questo computer." },
-      "colleague-loose": { name: "bug22-date-format-handoff.zip", load: "full", body: `HANDOFF.md\nchanges.patch\n\n# da HANDOFF.md\ngit switch -c ${BRANCH} 6ca41db\ngit apply changes.patch`, says: "Il collega non può vedere quelle modifiche, quindi partono insieme al prompt: una patch, con i comandi per applicarla." },
+      "colleague-loose": { name: "bug22-date-format-handoff.zip", load: "full", body: `HANDOFF.md\nchanges.patch\n\n# da HANDOFF.md\ngit fetch origin\ngit switch -c ${BRANCH} 6ca41db\ngit apply changes.patch`, says: "Il collega non può vedere quelle modifiche, quindi partono insieme al prompt: una patch, con i comandi per applicarla." },
       "cloud-pushed": { name: "un prompt, negli appunti", load: "prompt", body: `# Handoff: bug 22, date con il giorno prima\n${RELAY_HEAD}\nbranch ${BRANCH} · base 6ca41db\n\n## Primo passo\nScrivere il test sugli anni a due cifre.`, says: "L’agente clona il repository: indirizzo, branch e commit gli dicono da dove partire." },
       "cloud-loose": { name: "un prompt, negli appunti", load: "full", body: "## Stato\nApplicare questo diff su 6ca41db:\n\n--- a/invoice_parser/dates.py\n+++ b/invoice_parser/dates.py\n-    \"%m/%d/%Y\",\n+    \"%d/%m/%Y\",", says: "Qui non si possono allegare file, perciò il diff finisce dentro il prompt." },
     },
@@ -361,7 +361,7 @@ const it: HomeText = {
     text: "Una ricerca, la bozza, la copertina, un secondo revisore, la traduzione: certi lavori chiedono più skill, una dopo l’altra. Nessun passaggio è obbligatorio.",
     pick: "Che cosa c’è da fare?",
     alone: "E alcune buone in ogni momento",
-    all: "Tutte le {n} skill",
+    all: "Tutte le skill autonome",
   },
   gate: {
     title: "Se l’agente ci riesce già da solo, la skill non serve",
@@ -372,7 +372,7 @@ const it: HomeText = {
     written: "sbaglia: la skill si scrive",
     proofs: [
       { figure: "6 su 6", says: "prove senza la skill hanno prodotto subito l’articolo o il racconto, scegliendo da sole lettori e lunghezza. Sono le cose da concordare per prime, con", skill: "ghost-writer" },
-      { figure: "16 su 18", says: "sessioni di progettazione hanno tenuto ogni giro di domande su un solo livello, senza mescolare il quadro generale con i dettagli, con", skill: "solution-shaping" },
+      { figure: "16 su 18", says: "sessioni di progettazione hanno tenuto ogni giro di domande su un solo livello, senza mescolare quadro generale e dettagli; senza la skill erano 4 su 6. È il lavoro di", skill: "solution-shaping" },
     ],
     facts: [
       { name: "Prima di cambiare, chiedono", says: "Le skill che intervengono su file di istruzioni o su altre skill mostrano ogni modifica e applicano solo quelle approvate." },
@@ -395,7 +395,7 @@ const it: HomeText = {
       "skill-maker": "Stabilisce con una prova se una skill debba esistere, poi la controlla con un unico insieme di regole.",
     },
     guide: "Guida all’installazione",
-    all: "Sfoglia le skill",
+    all: "Sfoglia le skill autonome",
     needs: "Licenza MIT. Il comando skills richiede Node.js 22.20 o successivo.",
   },
 };

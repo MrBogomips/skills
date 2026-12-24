@@ -18,6 +18,10 @@ const t = HOME[lang].relay;
 const first = TAKERS.indexOf(FIRST.taker);
 const shown: PanelId = `${FIRST.taker}-${FIRST.loose ? "loose" : "pushed"}`;
 
+/** A path or a name with hyphens goes to a new line after a slash, never at a hyphen. */
+const unbroken = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;")
+  .replace(/\S*[-/]\w\S*/g, (word) => word.split(/(?<=\/)(?=\w)/).map((piece) => `<span>${piece}</span>`).join("<wbr>"));
+
 const drawing = (shape: FanShape): string => {
   const fan = FANS[shape];
   const side = shape === "wide" ? 40 : 26;
@@ -49,7 +53,7 @@ const drawing = (shape: FanShape): string => {
         {(Object.entries(t.panels)).map(([key, { name, load, body, says }]) => (
           <div class:list={["gets", key === shown && "is-on"]} data-panel={key} data-load={load} data-parity-panel>
             <p class="gets__name">{name}</p>
-            <pre class="gets__body" translate="no">{body}</pre>
+            <pre class="gets__body" translate="no" set:html={unbroken(body)} />
             <p class="gets__says">{says}</p>
           </div>
         ))}

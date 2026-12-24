@@ -24,7 +24,7 @@
 .place__name { font: 500 var(--fs-h3)/1.25 var(--font-display); margin-top: .35rem; }
 .toggle { margin-top: .6rem; }
 .place__says { margin-top: .7rem; font-size: var(--fs-small); line-height: 1.5; color: var(--chalk-2); }
-.place__says code { display: block; width: fit-content; margin-top: .5rem; padding: .15rem .5rem; background: var(--wall-2); color: var(--chalk); font-size: var(--fs-fine); }
+.home .place__says code { display: block; white-space: normal; width: fit-content; margin-top: .5rem; padding: .15rem .5rem; background: var(--wall-2); color: var(--chalk); font-size: var(--fs-fine); }
 .place__straight { margin-top: .5rem; }
 /* The two sentences stand on the same place, so that nothing below them moves. */
 .js .place__says { display: grid; }

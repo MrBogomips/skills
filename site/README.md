@@ -144,7 +144,7 @@ component and one style sheet for each part, with every word of both languages i
 
 - Without scripts every text is in the page: the states a script hides carry `data-parity-panel`, which the
   browser gate compares.
-- The sequences, the skills on their own, their number and the versions come from the READMEs and the
+- The sequences, the skills on their own and the versions come from the READMEs and the
   `plugin.json` files at build time. The samples in `text.ts` follow the skills by hand: when `done`, `handoff`,
   `maieutic` or `pause` change what they write or decide, update `text.ts`, and `verdict.ts` with its test.
 - Colours, type and spaces are the harness's tokens. Some names are taken: `.day`, `.night` and `.room` are

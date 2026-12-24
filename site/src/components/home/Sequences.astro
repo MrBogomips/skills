@@ -14,7 +14,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = HOME[lang].sequences;
-const { sequences, alone, count } = readRepository(resolve(process.cwd(), ".."), lang);
+const { sequences, alone } = readRepository(resolve(process.cwd(), ".."), lang);
 ---
 
 <section class="part sequences" aria-labelledby="sequences-title">
@@ -49,7 +49,7 @@ const { sequences, alone, count } = readRepository(resolve(process.cwd(), ".."),
       <dl class="facts">
         {alone.map(({ name, href, html }) => <div><dt><a href={href} translate="no">{name}</a></dt><dd set:html={html} /></div>)}
       </dl>
-      <p class="more"><a href={pageOf(lang, "plugins/skills/")}>{t.all.replace("{n}", String(count))}<Fragment set:html={ARROW} /></a></p>
+      <p class="more"><a href={pageOf(lang, "plugins/skills/")}>{t.all}<Fragment set:html={ARROW} /></a></p>
     </div>
   </div>
 </section>

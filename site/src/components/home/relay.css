@@ -22,6 +22,7 @@
 .js .gets:not(.is-on) { display: none; }
 .gets__name { padding: .7rem 1.1rem; background: var(--wall); color: var(--chalk); font: 500 var(--fs-small)/1.4 var(--font-code); overflow-wrap: anywhere; }
 .gets__body { margin: 0; padding: 1rem 1.1rem; background: var(--ground-3); font: 400 .875rem/1.6 var(--font-code); white-space: pre-wrap; overflow-wrap: anywhere; }
+.gets__body span { white-space: nowrap; }
 .gets__says { margin-top: .9rem; max-width: 36rem; }
 .relay .facts { margin-top: var(--s-7); }
 @media (min-width: 64rem) {
@@ -37,4 +38,5 @@
 @media (max-width: 24rem) {
   .taker { padding-inline: .7rem 0; }
   .taker b { font-size: 1.125rem; }
+  .gets__name { font-size: .8125rem; }
 }
