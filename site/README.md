@@ -4,9 +4,10 @@ The source of <https://mrbogomips.github.io/skills/>, in English (at the root) a
 with a dark and a light theme.
 
 It is an Astro site on Starlight, themed and checked by the MrBogomips site harness: `@mrbogomips/theme`
-gives the look, the header and footer, the language switch and the theme toggles; `@mrbogomips/seo` gives
+gives the look, the header and footer, the language switch and the theme toggles; `@mrbogomips/components`
+gives the line, its drawings and its movement; `@mrbogomips/seo` gives
 the metadata, the sitemap, `llms.txt`, the Markdown copies and the gates. The site's URL, base path,
-languages, mark and inks come from its entry, `skills`, in the harness's registry.
+languages, colour and repository come from its entry, `skills`, in the harness's registry.
 
 ## Build and preview
 
@@ -117,13 +118,37 @@ in the sitemap and break the `hreflang` check.
 
 | Path | What it holds |
 | --- | --- |
-| `astro.config.mjs` | One call to the harness's `defineSiteConfig`: title, sidebar, edit link, styles |
+| `astro.config.mjs` | One call to the harness's `defineSiteConfig`: title, value proposition, navigation, sidebar |
 | `src/content/docs/` | The hand-written pages in MDX, English at the root and Italian under `it/` |
 | `src/lib/catalog.mjs` | The plugins, their skills and the sidebar |
-| `src/styles/site.css` | The home page's sections, cards, lists and call to action, on the harness's tokens |
+| `src/lib/sequences.mjs` | What the home page takes from the READMEs: the workflows, the skills outside them, the versions |
+| `src/components/home/` | The home page (see [The home page](#the-home-page)) |
 | `scripts/prepare.mjs` | Writes the generated pages before each build, in English and from fresh translations in Italian |
 | `scripts/i18n.mjs` | The translations' freshness, and the export and import of pages to translate |
 | `i18n/it/` | The Italian translations of the generated pages |
+
+## The home page
+
+`index.mdx` and `it/index.mdx` hold only the front matter; the page is `src/components/home/Home.astro`, one
+component and one style sheet for each part, with every word of both languages in `text.ts`:
+
+| Part | What the reader can do | Drawn by | Moved by |
+| --- | --- | --- | --- |
+| `Opening` | Switch on the skill for each place where a session goes astray | `day.ts` | `play-day.ts` |
+| `Round` (`maieutic`) | Answer three questions and read the log | `lanes.ts` | `play-round.ts` |
+| `Relay` (`pause`, `handoff`) | Choose who goes on and see what they get | `fan.ts` | `play-relay.ts` |
+| `Verdict` (`done`) | Change what the skill finds and read its report | `stops.ts`, `verdict.ts` | `play-verdict.ts` |
+| `Sequences` | Choose a job and follow its skills | CSS | `play-sequences.ts` |
+| `Gate` | Nothing: two ideas go through the trial | `Gate.astro` | `play-gate.ts` |
+| `Start` | Copy a command | CSS | the harness |
+
+- Without scripts every text is in the page: the states a script hides carry `data-parity-panel`, which the
+  browser gate compares.
+- The sequences, the skills on their own, their number and the versions come from the READMEs and the
+  `plugin.json` files at build time. The samples in `text.ts` follow the skills by hand: when `done`, `handoff`,
+  `maieutic` or `pause` change what they write or decide, update `text.ts`, and `verdict.ts` with its test.
+- Colours, type and spaces are the harness's tokens. Some names are taken: `.day`, `.night` and `.room` are
+  token classes, and `data-verdict` belongs to the harness's diagrams.
 
 ## Writing a hand-written page
 
