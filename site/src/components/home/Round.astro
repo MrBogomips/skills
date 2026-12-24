@@ -1,0 +1,64 @@
+---
+// maieutic: a round of three questions. The reader answers, the line runs under the answers, and the log follows.
+import { ARROW } from "@mrbogomips/components/line";
+import { path } from "@mrbogomips/components/line/drawing";
+import Head from "./Head.astro";
+import { GAP, joint, JOINT_HEIGHT, laneOf } from "./lanes";
+import { skillPageOf } from "./links";
+import { HOME, type Lang } from "./text";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].round;
+/** The bold of the log's Markdown. */
+const entry = (text: string): string => `- ${text}`.replace(/\*\*(.+?)\*\*/, "<b>**$1**</b>");
+---
+
+<section class="part round" aria-labelledby="round-title">
+  <div class="wrap">
+    <Head id="round-title" title={t.title} text={t.text} />
+    <div data-round>
+      <div class="round__hint js-only" data-parity-ignore>
+        <button class="toggle" type="button" role="switch" aria-checked="false" data-hard><span class="toggle__track" aria-hidden="true"></span>{t.hard}</button>
+        <p>{t.hint}</p>
+      </div>
+      <ol class="round__in">
+        {t.questions.map(({ name, asks, why, against, answers }, q) => (
+          <li class="question" data-question>
+            <div class="question__asks" id={`question-${q}`}>
+              <h3 id={`q${q + 1}`}>{name}</h3>
+              <p>{asks}</p>
+              <p class="question__against" data-parity-panel><b>{t.against}:</b> {against}</p>
+            </div>
+            <div class="question__answers" role="group" aria-labelledby={`question-${q}`}>
+              {answers.map(({ text }, a) => (
+                <button class="answer" type="button" data-answer aria-pressed={String(a === 0)}>
+                  <span class="answer__text">{text}{a === 0 && <small>{t.recommended}: {why}.</small>}</span>
+                  <span class="lane" aria-hidden="true"><span class="lane-dot"></span></span>
+                </button>
+              ))}
+              {q < t.questions.length - 1 && (
+                <svg class="joint" viewBox={`0 0 ${GAP} ${JOINT_HEIGHT}`} aria-hidden="true" set:html={path(joint(laneOf(0), laneOf(0)), "ln ln--butt", "data-joint")} />
+              )}
+            </div>
+            <div class="question__log">
+              {answers.map(({ decided, discarded }, a) => (
+                <dl class:list={["entry", a === 0 && "is-on"]} data-entry data-parity-panel>
+                  <dt>## {t.decided}</dt>
+                  <dd set:html={entry(decided)} />
+                  <dt>## {t.discarded}</dt>
+                  <dd class="entry__not" set:html={entry(discarded)} />
+                </dl>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <p class="round__file">{t.file} <code translate="no">{HOME[lang].opening.places[0]!.leaves}</code></p>
+    <p class="more"><a href={skillPageOf(lang, "maieutic")}>{t.more}<Fragment set:html={ARROW} /></a> <a href={skillPageOf(lang, "solution-shaping")}>{t.shape}<Fragment set:html={ARROW} /></a></p>
+  </div>
+</section>

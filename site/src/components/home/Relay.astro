@@ -1,0 +1,61 @@
+---
+// pause and handoff: the work goes on with the same person, another session, a colleague or an agent elsewhere, and what
+// travels follows from what they can reach. The eight cases are those of handoff's table of modes, and pause's checkpoint.
+import { ARROW } from "@mrbogomips/components/line";
+import { box, dot, GHOST, path, stop } from "@mrbogomips/components/line/drawing";
+import Facts from "./Facts.astro";
+import { FAN_HEIGHT, FANS, FIRST, lastWay, rowOf, TAKERS, wayTo, type FanShape, type PanelId } from "./fan";
+import Head from "./Head.astro";
+import { skillPageOf } from "./links";
+import { HOME, type Lang } from "./text";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].relay;
+const first = TAKERS.indexOf(FIRST.taker);
+const shown: PanelId = `${FIRST.taker}-${FIRST.loose ? "loose" : "pushed"}`;
+
+const drawing = (shape: FanShape): string => {
+  const fan = FANS[shape];
+  const side = shape === "wide" ? 40 : 26;
+  const [half, unit] = [side / 2, side / 40];
+  return TAKERS.map((_, i) => path(lastWay(fan, rowOf(i)), GHOST)).join("")
+    + path(wayTo(fan, rowOf(first)), "ln", "data-line") + `<path class="way" data-way d="${lastWay(fan, rowOf(first))}"/>`
+    + `<g data-load transform="translate(${fan.parcel} ${rowOf(first)})"><g class="load__stop">${stop(0, 0, half * .62)}</g><g class="load__box">${box(-half, -half, side, side)}${path(`M${-10 * unit} ${-6 * unit}h${20 * unit}M${-10 * unit} ${6 * unit}h${12 * unit}`, "ln ln--thin")}</g></g>`
+    + dot(fan.width - 16, rowOf(first), shape === "wide" ? 13 : 10).replace("/>", " data-dot/>");
+};
+---
+
+<section class="part relay" aria-labelledby="relay-title">
+  <div class="wrap">
+    <Head id="relay-title" title={t.title} text={t.text} />
+    <div class="relay__in" data-relay data-carries={t.panels[shown].load}>
+      <p class="relay__who" id="relay-who">{t.who}</p>
+      <div class="relay__fan" aria-hidden="true">
+        {(["wide", "narrow"] as const).map((shape) => (
+          <svg class={`fan fan--${shape}`} data-fan={shape} viewBox={`0 0 ${FANS[shape].width} ${FAN_HEIGHT}`} style={`--fw:${FANS[shape].weight}`} set:html={drawing(shape)} />
+        ))}
+      </div>
+      <ul class="relay__takers" aria-labelledby="relay-who">
+        {t.takers.map(({ name, says }, i) => (
+          <li><button class="taker" type="button" data-taker aria-pressed={String(i === first)}><b>{name}</b><span>{says}</span></button></li>
+        ))}
+      </ul>
+      <button class="toggle relay__loose js-only" data-parity-ignore type="button" role="switch" aria-checked={String(FIRST.loose)} data-unpushed><span class="toggle__track" aria-hidden="true"></span>{t.unpushed}</button>
+      <div class="relay__gets">
+        {(Object.entries(t.panels)).map(([key, { name, load, body, says }]) => (
+          <div class:list={["gets", key === shown && "is-on"]} data-panel={key} data-load={load} data-parity-panel>
+            <p class="gets__name">{name}</p>
+            <pre class="gets__body" translate="no">{body}</pre>
+            <p class="gets__says">{says}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <Facts facts={t.facts} />
+    <p class="more"><a href={skillPageOf(lang, "pause")}>{t.pause}<Fragment set:html={ARROW} /></a> <a href={skillPageOf(lang, "handoff")}>{t.handoff}<Fragment set:html={ARROW} /></a></p>
+  </div>
+</section>

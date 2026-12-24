@@ -1,0 +1,41 @@
+---
+// The home of skills: a session with an agent as one line, the places where it goes astray, and the skill for each.
+import "@mrbogomips/components/styles/line/figure.css";
+import "@mrbogomips/components/styles/line/controls.css";
+import "@mrbogomips/components/styles/line/command.css";
+import "./sections.css";
+import "./opening.css";
+import "./round.css";
+import "./relay.css";
+import "./verdict.css";
+import "./rest.css";
+import Gate from "./Gate.astro";
+import Opening from "./Opening.astro";
+import Relay from "./Relay.astro";
+import Round from "./Round.astro";
+import Sequences from "./Sequences.astro";
+import Start from "./Start.astro";
+import Verdict from "./Verdict.astro";
+import type { Lang } from "./text";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<div class="bleed home">
+  <Opening lang={lang} />
+  <Round lang={lang} />
+  <Relay lang={lang} />
+  <Verdict lang={lang} />
+  <Sequences lang={lang} />
+  <Gate lang={lang} />
+  <Start lang={lang} />
+</div>
+
+<script>
+  import { initHome } from "./play";
+  initHome();
+</script>

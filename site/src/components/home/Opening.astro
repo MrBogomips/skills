@@ -1,0 +1,63 @@
+---
+// The first screen: a session as one line, going astray in four places, and a switch at each. The build draws it astray;
+// play-day.ts sends the session along it, and pulls a stretch straight when its skill is on.
+import { ARROW } from "@mrbogomips/components/line";
+import Command from "@mrbogomips/components/line/Command.astro";
+import { dot, path } from "@mrbogomips/components/line/drawing";
+import { DOT, HEIGHT, LEVEL, linesAt, STRETCHES, WIDTH } from "./day";
+import { COMMANDS, pageOf } from "./links";
+import { HOME, type Lang } from "./text";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].opening;
+/** Longer than any screen: where a stretch stands at the edge of the page, the line goes on past it. */
+const FAR = 2400;
+const stretches = STRETCHES.map((stretch, i) => ({
+  ...t.places[i]!,
+  id: stretch.id,
+  body: path(`M${-FAR} ${LEVEL}H0`, "ln trip__before") + (stretch.id === "done" ? "" : path(`M${WIDTH} ${LEVEL}H${WIDTH + FAR}`, "ln trip__after"))
+    + linesAt(stretch, 0).map((d) => path(d, "ln", "data-line")).join("")
+    + `<g class="trip__astray">${stretch.only.astray}</g><g class="trip__straight">${stretch.only.straight}</g>`
+    + dot(0, LEVEL, DOT).replace("/>", ` data-dot${i > 0 ? ' opacity="0"' : ""}/>`),
+}));
+---
+
+<section class="opening on-wall" aria-labelledby="_top">
+  <div class="wrap opening__head">
+    <h1 class="opening__title" id="_top" data-page-title>{t.title}</h1>
+    <div class="opening__lead">
+      <p>{t.lead}</p>
+      <div class="opening__act">
+        <a class="btn btn--chalk" href={pageOf(lang, "install/")}>{t.install}<Fragment set:html={ARROW} /></a>
+        <Command lang={lang} command={COMMANDS.any} />
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap trip" data-day>
+    <ol class="trip__places">
+      {stretches.map(({ id, name, skill, astray, straight, leaves, body }) => (
+        <li class="place" data-stretch={id}>
+          <svg class="place__draw" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true" set:html={body} />
+          <h2 class="place__name" id={`place-${id}`}>{name}</h2>
+          <button class="toggle" type="button" role="switch" aria-checked="false" data-switch translate="no"><span class="toggle__track" aria-hidden="true"></span>{skill}</button>
+          <div class="place__says">
+            <p class="place__astray" data-astray>{astray}</p>
+            <p class="place__straight" data-straight>{straight} <code translate="no">{leaves}</code></p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="trip__foot js-only" data-parity-ignore>
+      <button class="tool" type="button" data-pause aria-label={t.pause} data-pause-label={t.pause} data-play-label={t.play}>
+        <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path class="ico__pause" d="M7 4.5v11M13 4.5v11" /><path class="ico__play" d="M6.5 4.5 15 10l-8.5 5.5z" /></svg>
+      </button>
+      <button class="btn btn--chalkline btn--s" type="button" data-all data-on={t.allOn} data-off={t.allOff} data-parity-ignore>{t.allOn}</button>
+      <p>{t.hint}</p>
+    </div>
+  </div>
+</section>

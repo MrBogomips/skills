@@ -1,0 +1,74 @@
+---
+// done: the reader changes what the skill finds in a session, and sees how far the line gets and what the report says.
+import { ARROW } from "@mrbogomips/components/line";
+import { dot } from "@mrbogomips/components/line/drawing";
+import Head from "./Head.astro";
+import { skillPageOf } from "./links";
+import { AXIS, drawStops, heightOf, reached, STOPS_HEIGHT, STOPS_WIDTH } from "./stops";
+import { HOME, type Lang } from "./text";
+import { FACT_NAMES, FACTS, NAMES, reportOf, START, verdictOf, type Verdict } from "./verdict";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].verdict;
+const shown: Record<string, string> = { ...reportOf(START), goal: "met" };
+const now = verdictOf(START);
+const verdicts = Object.entries(NAMES) as [Verdict, string][];
+const code = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const rows = (names: readonly string[]) => names.flatMap((name) => Object.entries(t.lines[name]!).map(([key, text]) => ({ name, key, text: code(text) })));
+const CONDITIONS = ["goal", "question", "tests", "pr", "scratch"];
+const ACTIONS = ["stopped", "files", "merge", "branch"];
+---
+
+<section class="part verdict on-wall" aria-labelledby="verdict-title">
+  <div class="wrap">
+    <Head id="verdict-title" title={t.title} text={t.text} />
+    <div class="verdict__in" data-done>
+      <div class="finds">
+        <p class="finds__label">{t.finds}</p>
+        <div class="finds__in">
+          <svg class="finds__draw" viewBox={`0 0 ${STOPS_WIDTH} ${STOPS_HEIGHT}`} aria-hidden="true">
+            <g data-stops set:html={drawStops(START)} />
+            <Fragment set:html={dot(AXIS, heightOf(reached(START)), 13).replace("/>", " data-dot/>")} />
+          </svg>
+          <ul class="finds__facts">
+            {FACT_NAMES.map((fact) => (
+              <li>
+                <p id={`fact-${fact}`}>{t.facts[fact].name}</p>
+                <div class="pick" role="group" aria-labelledby={`fact-${fact}`}>
+                  {FACTS[fact].map((value) => <button type="button" data-fact={fact} data-value={value} aria-pressed={String(START[fact] === value)}>{t.facts[fact].values[value]}</button>)}
+                </div>
+              </li>
+            ))}
+            <li class="finds__end">
+              {verdicts.map(([verdict, name]) => (
+                <div class:list={["outcome", verdict === now && "is-on"]} data-outcome={verdict} data-parity-panel>
+                  <p class="outcome__name" translate="no">{name}</p>
+                </div>
+              ))}
+            </li>
+          </ul>
+        </div>
+        <div class="finds__says" aria-live="polite">
+          {verdicts.map(([verdict]) => <p class:list={["outcome", verdict === now && "is-on"]} data-outcome={verdict} data-parity-panel>{t.outcomes[verdict]}</p>)}
+        </div>
+      </div>
+      <div class="answers">
+        <p class="finds__label">{t.report}</p>
+        <div class="report">
+          {verdicts.map(([verdict, name]) => <p class:list={["row", verdict === now && "is-on"]} data-row="verdict" data-key={verdict} data-parity-panel translate="no">{name}</p>)}
+          <p class="report__head">{t.conditions}</p>
+          <p class="row row--fixed">{t.lines.goal!.met}</p>
+          {rows(CONDITIONS.slice(1)).map(({ name, key, text }) => <p class:list={["row", shown[name] === key && "is-on"]} data-row={name} data-key={key} data-parity-panel set:html={text} />)}
+          <p class="report__head">{t.actions}</p>
+          {rows(ACTIONS).map(({ name, key, text }) => <p class:list={["row", shown[name] === key && "is-on"]} data-row={name} data-key={key} data-parity-panel set:html={text} />)}
+          {rows(["banner"]).map(({ name, key, text }) => <p class:list={["row", "row--banner", shown[name] === key && "is-on"]} data-row={name} data-key={key} data-parity-panel set:html={text} />)}
+        </div>
+        <p class="more"><a href={skillPageOf(lang, "done")}>{t.more}<Fragment set:html={ARROW} /></a></p>
+      </div>
+    </div>
+  </div>
+</section>

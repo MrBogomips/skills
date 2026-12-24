@@ -1,0 +1,56 @@
+---
+// The commands: one skill or some in any agent, all of them in Claude Code, and the three other plugins.
+import { resolve } from "node:path";
+import { ARROW } from "@mrbogomips/components/line";
+import Command from "@mrbogomips/components/line/Command.astro";
+import { readRepository } from "../../lib/sequences.mjs";
+import Head from "./Head.astro";
+import { COMMANDS, pageOf } from "./links";
+import { HOME, type Lang } from "./text";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].start;
+const { versions } = readRepository(resolve(process.cwd(), ".."), lang);
+const plugins = Object.entries(t.pluginSays);
+const unknown = plugins.find(([name]) => !versions[name]);
+if (unknown) throw new Error(`home: ${unknown[0]} is no plugin of the repository`);
+---
+
+<section class="part start on-wall" aria-labelledby="start-title">
+  <div class="wrap">
+    <Head id="start-title" title={t.title} text={t.text} />
+    <div class="start__ways">
+      <div>
+        <h3 id="any-agent">{t.any}</h3>
+        <Command lang={lang} command={COMMANDS.any} />
+        <Command lang={lang} command={COMMANDS.one} />
+        <p>{t.anySays}</p>
+      </div>
+      <div>
+        <h3 id="claude-code">{t.claude}</h3>
+        <Command lang={lang} command={COMMANDS.marketplace} />
+        <Command lang={lang} command={COMMANDS.plugin("skills")} />
+        <p>{t.claudeSays}</p>
+      </div>
+    </div>
+    <h3 class="start__more" id="more-plugins">{t.plugins}</h3>
+    <ul class="start__plugins">
+      {plugins.map(([name, says]) => (
+        <li>
+          <p class="start__name"><a href={pageOf(lang, `plugins/${name}/`)} translate="no">{name}</a> <small>v{versions[name]}</small></p>
+          <p class="start__says">{says}</p>
+          <Command lang={lang} command={COMMANDS.plugin(name)} />
+        </li>
+      ))}
+    </ul>
+    <div class="start__end">
+      <a class="btn btn--chalk" href={pageOf(lang, "install/")}>{t.guide}<Fragment set:html={ARROW} /></a>
+      <a class="btn btn--chalkline" href={pageOf(lang, "plugins/skills/")}>{t.all}</a>
+      <p>{t.needs}</p>
+    </div>
+  </div>
+</section>
