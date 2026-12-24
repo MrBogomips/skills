@@ -257,7 +257,7 @@ const it: HomeText = {
     allOff: "Disattiva tutte",
     hint: "Il punto rappresenta la sessione. Attivando una skill, prende la strada più corta.",
     pause: "Ferma la scena",
-    play: "Riavvia la scena",
+    play: "Riprendi la scena",
   },
   round: {
     title: "Le domande scomode, prima del codice",
