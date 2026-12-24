@@ -28,17 +28,19 @@ export function verdictOf(state: State): Verdict {
 export function reportOf(state: State): Record<string, string> {
   const verdict = verdictOf(state);
   const blocked = verdict === "blocked";
-  const count = String(blockers(state).length);
+  const count = blockers(state).length;
+  /** The file left behind fails its criterion too, without blocking. */
+  const failed = count + (state.scratch === "left" ? 1 : 0);
   return {
     verdict,
     question: state.question,
     tests: state.tests,
     pr: state.pr,
     scratch: state.scratch === "none" ? "none" : blocked ? "kept" : "deleted",
-    stopped: blocked ? count : "",
+    stopped: blocked ? String(failed) : "",
     files: blocked ? "" : state.scratch,
     merge: blocked ? "" : state.pr,
     branch: blocked ? "" : state.pr,
-    banner: blocked ? count : verdict,
+    banner: blocked ? String(count) : verdict,
   };
 }

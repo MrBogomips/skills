@@ -22,6 +22,7 @@ test("a question, failing tests and a draft each block, and are counted", () => 
 test("nothing is cleaned up while something blocks", () => {
   const report = reportOf(START);
   assert.equal(report.scratch, "kept");
+  assert.deepEqual([report.stopped, report.banner], ["2", "1"], "the file left behind fails, but does not block");
   assert.deepEqual([report.files, report.merge, report.branch], ["", "", ""]);
   assert.equal(reportOf({ ...START, pr: "merged" }).files, "left");
 });
