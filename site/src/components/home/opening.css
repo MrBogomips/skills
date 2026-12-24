@@ -1,0 +1,54 @@
+/* The opening. A stretch of the line is an SVG as wide as its column; the line runs on to the edges of the page. */
+.home { overflow-x: clip; }
+.opening { background: var(--wall); color: var(--chalk); padding-block: clamp(2.25rem, 4.5vw, 4rem) clamp(2rem, 3vw, 2.75rem); }
+.opening__head { display: grid; gap: var(--s-5) var(--s-8); }
+.opening__title { font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.9rem); font-weight: 400; letter-spacing: -.036em; line-height: 1.02; }
+.opening__lead { display: grid; gap: var(--s-5); align-content: end; }
+.opening__lead > p { font-size: var(--fs-lead); line-height: 1.45; color: var(--chalk-2); max-width: 38rem; }
+.opening__act { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+@media (min-width: 64rem) { .opening__head { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: end; } }
+
+.trip { margin-top: clamp(1.25rem, 3vw, 2.25rem); }
+.trip__places { display: grid; row-gap: var(--s-6); }
+.place { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; min-width: 0; }
+.place > :not(.place__draw) { margin-right: 1.75rem; }
+/* The dot passes from one drawing to the next above both lines. */
+.has-dot .place__draw { position: relative; z-index: 1; }
+.place__draw { width: 100%; height: auto; overflow: visible; --fw: 11; pointer-events: none; }
+.place__draw .bx { fill: var(--pale); stroke: var(--chalk); }
+.place__draw .bx ~ .ln--thin { stroke: var(--wall-2); }
+.trip__straight { opacity: 0; }
+.trip__astray, .trip__straight { transition: opacity var(--t-state) linear; }
+.is-on .trip__straight { opacity: 1; transition: opacity var(--t-travel) linear .35s; }
+.is-on .trip__astray { opacity: 0; }
+.place__name { font: 500 var(--fs-h3)/1.25 var(--font-display); margin-top: .35rem; }
+.toggle { margin-top: .6rem; }
+.place__says { margin-top: .7rem; font-size: var(--fs-small); line-height: 1.5; color: var(--chalk-2); }
+.home .place__says code { display: block; white-space: normal; width: fit-content; margin-top: .5rem; padding: .15rem .5rem; background: var(--wall-2); color: var(--chalk); font-size: var(--fs-fine); }
+.place__straight { margin-top: .5rem; }
+/* The two sentences stand on the same place, so that nothing below them moves. */
+.js .place__says { display: grid; }
+.js .place__says p { grid-area: 1 / 1; margin: 0; transition: opacity var(--t-state) linear; }
+.js .place:not(.is-on) .place__straight, .js .is-on .place__astray { opacity: 0; user-select: none; }
+.js .is-on .place__straight { color: var(--chalk); }
+
+.trip__foot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: var(--s-5); font-size: var(--fs-small); color: var(--chalk-2); }
+.trip__foot .tool { margin-left: -.75rem; color: var(--chalk); }
+.trip__foot p { flex: 1 1 16rem; }
+.trip__foot .ico__play, .trip__foot .is-paused .ico__pause { display: none; }
+.trip__foot .is-paused .ico__play { display: block; fill: currentColor; }
+
+/* One, two or four stretches in a row: only the outer ones reach the edges of the page. */
+@media (max-width: 39.99rem) { .place__draw { max-height: 11.5rem; } }
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .trip__places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .place:nth-child(even) .trip__before, .place:nth-child(odd) .trip__after { display: none; }
+}
+@media (min-width: 64rem) {
+  .trip__places { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .place:not(:first-child) .trip__before, .trip__after { display: none; }
+}
+/* Four narrow columns: the longest name stays on one line, so that the switches stay in a row. */
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  .place > .place__name { margin-right: 0; font-size: 1.125rem; letter-spacing: -.01em; white-space: nowrap; }
+}

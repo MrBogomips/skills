@@ -1,0 +1,37 @@
+/* What the parts of the home share. */
+.part { padding-block: clamp(3.5rem, 8vw, 7.5rem); }
+.part__head { display: grid; gap: var(--s-4) var(--s-8); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.part__head h2 { font-size: var(--fs-display-2); font-weight: 400; letter-spacing: -.035em; line-height: 1.04; }
+.part__head p { font-size: var(--fs-lead); line-height: 1.45; color: var(--ink-2); max-width: 38rem; }
+.on-wall .part__head p { color: var(--chalk-2); }
+@media (min-width: 64rem) { .part__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } }
+
+.facts { display: grid; gap: 0 var(--s-7); }
+.facts > div { border-top: 1px solid var(--rule-2); padding-block: 1.1rem 1.4rem; }
+.facts dt { font: 500 var(--fs-h3)/1.25 var(--font-display); }
+.facts dd { margin-top: .4rem; color: var(--ink-2); max-width: 34rem; }
+@media (min-width: 64rem) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.more { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: var(--s-4); }
+.more a { font-weight: 500; }
+.more .arw { white-space: nowrap; }
+/* The name of a skill or of a file stays on one line. */
+.home :is(p, dd) :is(code, a[translate="no"]) { white-space: nowrap; }
+html:not(.js) .home .js-only { visibility: hidden; }
+
+/* A switch: a dot at one end or at the other of a short line. */
+.toggle { display: inline-flex; align-items: center; gap: .65rem; min-height: 2.5rem; padding: .3rem 1.1rem .3rem .5rem; border: 1.5px solid var(--rule-2); border-radius: var(--r-press); font: 500 var(--fs-small)/1.25 var(--font-text); text-align: left; transition: background var(--t-press), color var(--t-press), border-color var(--t-press); }
+.toggle[translate="no"] { font-family: var(--font-code); }
+.toggle__track { position: relative; flex: none; width: 2.6rem; height: 1.5rem; border: 2px solid currentColor; border-radius: var(--r-press); }
+.toggle__track::before { content: ""; position: absolute; left: .2rem; top: 50%; width: .9rem; height: .9rem; margin-top: -.45rem; border-radius: 50%; background: currentColor; transition: transform var(--t-state) var(--ease-state); }
+.toggle[aria-checked="true"] .toggle__track::before { transform: translateX(1.07rem); }
+.toggle:hover { border-color: var(--ink); }
+.toggle[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.on-wall .toggle { border-color: var(--chalk-2); }
+.on-wall .toggle:hover { border-color: var(--chalk); background: var(--wall-2); }
+.on-wall .toggle[aria-checked="true"] { background: var(--chalk); border-color: var(--chalk); color: var(--wall-2); }
+
+/* Without scripts what is shown one at a time stands one under the other. */
+html:not(.js) .home .finds__end { height: auto; margin-top: 1.4rem; }
+html:not(.js) .home .finds__says { margin-top: var(--s-4); }
+html:not(.js) .home :is(.entry + .entry, .outcome + p.outcome) { margin-top: 1rem; }

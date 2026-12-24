@@ -1,0 +1,42 @@
+---
+// The first doubt: does the agent not do that already? The trial a skill comes from, with what two of them measured.
+import { ARROW } from "@mrbogomips/components/line";
+import { dot, GHOST, path, route, stop } from "@mrbogomips/components/line/drawing";
+import Facts from "./Facts.astro";
+import Head from "./Head.astro";
+import { OUTCOMES, skillPageOf } from "./links";
+import { HOME, type Lang } from "./text";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].gate;
+/** The trial stands on the line; the way out goes down, dotted. */
+const [X, Y, OUT, FAR] = [150, 26, 96, 2400];
+const out = route([[X, Y], [X, OUT], [X + 108, OUT]], 24);
+const drawing = path(`M${-FAR} ${Y}H${FAR}`) + path(route([[X, Y + 34], [X, OUT], [X + 98, OUT]], 24), GHOST) + stop(X, Y, 17)
+  + `<path class="way" data-way="out" d="M-120 ${Y}H${X}${out.slice(out.indexOf(" L"))}"/><path class="way" data-way="on" d="M-120 ${Y}H640"/>`
+  + dot(X, Y, 11).replace("/>", " data-dot/>");
+---
+
+<section class="part gate" aria-labelledby="gate-title">
+  <div class="wrap">
+    <Head id="gate-title" title={t.title} text={t.text} />
+    <div class="trial" data-gate>
+      <svg class="trial__draw" viewBox="0 0 640 120" aria-hidden="true" set:html={drawing} />
+      <p class="trial__idea">{t.idea}</p>
+      <p class="trial__name">{t.trial}</p>
+      <p class="trial__written">{t.written}</p>
+      <p class="trial__dropped">{t.dropped}</p>
+    </div>
+    <div class="gate__in">
+    <div class="proofs">
+      {t.proofs.map(({ figure, says, skill }) => <p><b>{figure}</b><span>{says} <a href={skillPageOf(lang, skill)} translate="no">{skill}</a>.</span></p>)}
+    </div>
+    <Facts facts={t.facts} />
+    </div>
+    <p class="more"><a href={OUTCOMES}>{t.record}<Fragment set:html={ARROW} /></a></p>
+  </div>
+</section>

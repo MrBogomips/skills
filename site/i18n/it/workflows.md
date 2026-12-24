@@ -5,19 +5,19 @@ sourceHash: "3c22fcb53f048d5a"
 
 ## Workflow
 
-Skill pensate per lavorare in sequenza, anche tra plugin diversi. Ogni passaggio è facoltativo: salta quelli che non ti servono. Il README di ciascuna skill elenca le alternative e le skill con cui si combina alla voce **Skill correlate**.
+Skill pensate per lavorare in sequenza, anche tra plugin diversi. Ogni passaggio è facoltativo: quelli che non servono si saltano. Il README di ciascuna skill elenca le alternative e le skill con cui si combina alla voce **Skill correlate**.
 
 ### Scrivere e pubblicare un articolo
 
 1. [`gemini-web-research`](skills/gemini-web-research/README.md): raccogliere i fatti, ciascuno verificato sulla pagina di origine.
-2. [`ghost-writer`](skills/ghost-writer/README.md): brief, scaletta e bozza, con un test del lettore; [`voice-write`](personal-voice/skills/voice-write/README.md) mantiene la tua voce.
+2. [`ghost-writer`](skills/ghost-writer/README.md): brief, scaletta e bozza, con un test del lettore; [`voice-write`](personal-voice/skills/voice-write/README.md) mantiene la voce dell'autore.
 3. [`image-gen`](skills/image-gen/README.md): la copertina o le illustrazioni.
 4. [`editorial-review`](skills/editorial-review/README.md): un secondo modello rivede la bozza.
 5. [`gemini-translate`](skills/gemini-translate/README.md): il pezzo in un'altra lingua, seguito da un altro passaggio di `editorial-review` sulla traduzione.
 
 ### Progettare, mettere alla prova, passare le consegne
 
-1. [`solution-shaping`](skills/solution-shaping/README.md): elabora il progetto insieme a te, livello per livello.
+1. [`solution-shaping`](skills/solution-shaping/README.md): il progetto, elaborato insieme all'utente, un livello per volta.
 2. [`maieutic`](skills/maieutic/README.md) in modalità hard: mette in discussione le decisioni e chiude con un pre-mortem.
 3. [`handoff`](skills/handoff/README.md): passa il progetto a chi lo realizzerà.
 
@@ -36,8 +36,8 @@ Skill pensate per lavorare in sequenza, anche tra plugin diversi. Ogni passaggio
 
 ### Scrivere con la propria voce e mantenerla aggiornata
 
-1. [`voice-write`](personal-voice/skills/voice-write/README.md): testi che invii a tuo nome, con il tuo tono e il tuo lessico.
-2. [`voice-learn`](personal-voice/skills/voice-learn/README.md): registra le tue revisioni sotto forma di osservazioni.
+1. [`voice-write`](personal-voice/skills/voice-write/README.md): testi da inviare a proprio nome, con il proprio tono e il proprio lessico.
+2. [`voice-learn`](personal-voice/skills/voice-learn/README.md): registra le revisioni come osservazioni.
 3. [`voice-maintain`](personal-voice/skills/voice-maintain/README.md): trasforma le osservazioni in regole e ripulisce il profilo.
 
 ### Mantenere snelle le istruzioni per gli agenti

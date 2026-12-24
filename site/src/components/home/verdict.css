@@ -1,0 +1,29 @@
+/* The verdict. The rows are those of stops.ts: 88 pixels each, 100 for the last. */
+.verdict { background: var(--wall); color: var(--chalk); }
+.verdict__in { display: grid; gap: var(--s-7) var(--s-8); }
+.finds, .answers { min-width: 0; }
+.finds__label { font-weight: 500; margin-bottom: var(--s-3); }
+.finds__in { display: grid; grid-template-columns: 4rem minmax(0, 1fr); }
+.finds__draw { width: 4rem; height: 28.25rem; max-width: none; overflow: visible; --fw: 10; pointer-events: none; }
+.finds__facts li { display: grid; align-content: center; justify-items: start; gap: .3rem; height: 5.5rem; }
+.finds__facts li > p { font-size: var(--fs-small); color: var(--chalk-2); }
+.finds__facts .pick button { min-height: 2.1rem; }
+.finds__facts .finds__end { height: 6.25rem; }
+.js .outcome:not(.is-on), .js .row:not(.is-on, .row--fixed) { display: none; }
+.outcome__name { font: 400 var(--fs-display-3)/1.1 var(--font-display); letter-spacing: -.03em; }
+.finds__says { margin-left: 4rem; max-width: 26rem; }
+.js .finds__says { min-height: 4.8rem; }
+.report { padding: 1.1rem 1.25rem 1.3rem; background: var(--wall-2); font: 400 .875rem/1.6 var(--font-code); overflow-wrap: anywhere; }
+.report__head { margin-top: 1rem; color: var(--chalk-2); }
+.row { padding-left: 1.75em; text-indent: -1.75em; }
+.row + .row { margin-top: .3rem; }
+.row[data-row="verdict"], .row--banner { font-weight: 600; }
+.row--banner { margin-top: 1rem; }
+@media (min-width: 64rem) {
+  .verdict__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+@media (max-width: 24rem) {
+  .finds__in { grid-template-columns: 3.4rem minmax(0, 1fr); }
+  .finds__facts .pick button { padding-inline: .7rem; font-size: .875rem; }
+  .finds__says { margin-left: 3.4rem; }
+}

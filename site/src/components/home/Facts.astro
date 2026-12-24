@@ -1,0 +1,12 @@
+---
+// Short facts side by side, each under a rule.
+interface Props {
+  facts: readonly { readonly name: string; readonly says: string }[];
+}
+
+const { facts } = Astro.props;
+---
+
+<dl class="facts">
+  {facts.map(({ name, says }) => <div><dt>{name}</dt><dd>{says}</dd></div>)}
+</dl>

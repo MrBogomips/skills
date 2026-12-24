@@ -1,0 +1,55 @@
+---
+// The workflows of the repository README as lines with stops, one at a time, and the skills in none of them. Both come from
+// the repository's files at build time.
+import { resolve } from "node:path";
+import { ARROW } from "@mrbogomips/components/line";
+import { readRepository } from "../../lib/sequences.mjs";
+import Head from "./Head.astro";
+import { pageOf } from "./links";
+import { HOME, type Lang } from "./text";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].sequences;
+const { sequences, alone } = readRepository(resolve(process.cwd(), ".."), lang);
+---
+
+<section class="part sequences" aria-labelledby="sequences-title">
+  <div class="wrap" data-sequences>
+    <Head id="sequences-title" title={t.title} text={t.text} />
+    <div class="sequences__in">
+      <div class="sequences__picks">
+        <p id="sequences-pick">{t.pick}</p>
+        <ul aria-labelledby="sequences-pick">
+          {sequences.map(({ title }, i) => <li><a class="job" href={`#sequence-${i + 1}`} data-pick aria-current={i === 0 ? "true" : undefined}>{title}</a></li>)}
+        </ul>
+      </div>
+      <div class="sequences__lines">
+        {sequences.map(({ title, steps }, i) => (
+          <div class:list={["sequence", i === 0 && "is-on"]} data-sequence data-parity-panel>
+            <h3 id={`sequence-${i + 1}`}>{title}</h3>
+            <ol>
+              {steps.map(({ skills, html }) => (
+                <li data-stop>
+                  <p class="sequence__skills">{skills.map(({ name, href }) => <a href={href} translate="no">{name}</a>)}</p>
+                  <p set:html={html} />
+                </li>
+              ))}
+              <li class="sequence__run" data-run aria-hidden="true"></li>
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="alone">
+      <h3 id="on-their-own">{t.alone}</h3>
+      <dl class="facts">
+        {alone.map(({ name, href, html }) => <div><dt><a href={href} translate="no">{name}</a></dt><dd set:html={html} /></div>)}
+      </dl>
+      <p class="more"><a href={pageOf(lang, "plugins/skills/")}>{t.all}<Fragment set:html={ARROW} /></a></p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+/* ---------- the sequences ---------- */
+.sequences__in { display: grid; gap: var(--s-6) var(--s-8); }
+.sequences__picks > p { font-weight: 500; margin-bottom: .6rem; }
+.sequences__picks ul { border-top: 1px solid var(--rule-2); }
+.job { display: block; text-decoration: none; width: 100%; min-height: 3.25rem; padding: .7rem 1rem; border-bottom: 1px solid var(--rule-2); text-align: left; font: 500 var(--fs-h3)/1.25 var(--font-display); color: var(--ink-2); transition: background var(--t-press), color var(--t-press); }
+.job:hover { background: var(--ground-2); color: var(--ink); }
+html.js .job[aria-current] { background: var(--tint); color: var(--ink); }
+.job:focus-visible { outline-offset: -3px; }
+.js .sequence:not(.is-on) { display: none; }
+.sequence + .sequence { margin-top: var(--s-6); }
+.js .sequence h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sequence h3 { margin-bottom: var(--s-4); }
+.sequence ol { position: relative; }
+.sequence li { position: relative; padding: 0 0 1.6rem 3.25rem; }
+.sequence li::before { content: ""; position: absolute; left: .7rem; top: 1rem; bottom: -1rem; width: .5rem; background: var(--ink); }
+.sequence li::after { content: ""; position: absolute; left: .2rem; top: .25rem; width: 1.5rem; height: 1.5rem; border: .3rem solid var(--ink); border-radius: 50%; background: var(--ground); }
+.sequence li:nth-last-child(-n + 2) { padding-bottom: 0; }
+.sequence li:nth-last-child(-n + 2)::before { display: none; }
+.sequence li:not(.sequence__run) > p + p { margin-top: .15rem; color: var(--ink-2); max-width: 38rem; }
+.sequence__skills { display: flex; flex-wrap: wrap; gap: 0 1rem; font: 500 1.125rem/2rem var(--font-code); }
+.sequence .sequence__run { position: absolute; left: .45rem; top: .5rem; width: 1rem; height: 1rem; padding: 0; border-radius: 50%; background: var(--signal); }
+.sequence .sequence__run::after { display: none; }
+html:not(.js) .sequence__run { display: none; }
+.home :is(.sequence, .alone) p code, .home .facts dd code { font-size: .92em; }
+.alone { margin-top: var(--s-8); }
+.alone h3 { font-size: var(--fs-h2); font-weight: 400; margin-bottom: var(--s-5); }
+.alone dt a { font-family: var(--font-code); font-size: 1.125rem; }
+@media (min-width: 64rem) { .sequences__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .sequences__lines { min-height: 30rem; } }
+
+/* ---------- the trial: the drawing is 640 by 120, never scaled ---------- */
+.gate { background: var(--ground-2); }
+.trial { position: relative; height: 10rem; margin-top: 3rem; }
+.trial__draw { position: absolute; left: 0; top: 0; width: 40rem; height: 7.5rem; max-width: none; overflow: visible; --fw: 10; pointer-events: none; }
+.trial__draw .way { fill: none; }
+.gate .st { fill: var(--ground-2); }
+.trial p { position: absolute; font-size: var(--fs-small); line-height: 1.35; }
+.trial__idea { left: 0; bottom: calc(100% + .1rem); color: var(--ink-2); }
+.trial__name { left: 8.6rem; bottom: calc(100% + .1rem); font-weight: 600; }
+.trial__written { left: 24rem; top: 2.9rem; font-weight: 600; }
+.trial__dropped { left: 18rem; top: 5.3rem; color: var(--ink-2); }
+@media (max-width: 47.99rem) {
+  .trial__written { left: 11.6rem; top: 2.6rem; right: 0; }
+  .trial__dropped { left: 9rem; top: 7rem; right: 0; }
+}
+.gate__in { display: grid; gap: var(--s-7) var(--s-8); margin-top: var(--s-6); }
+.gate__in .facts { grid-template-columns: minmax(0, 1fr); align-content: start; }
+.proofs { display: grid; gap: var(--s-6); align-content: start; }
+.proofs p { display: grid; gap: .4rem; max-width: 34rem; }
+.proofs b { font: 400 var(--fs-display-2)/1 var(--font-display); letter-spacing: -.035em; }
+.proofs a { font: 500 .95em/1.4 var(--font-code); }
+@media (min-width: 64rem) { .gate__in { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- the commands ---------- */
+.start { background: var(--wall); color: var(--chalk); }
+.start__ways { display: grid; gap: var(--s-7) var(--s-8); }
+.start__ways > div { display: grid; gap: .75rem; align-content: start; min-width: 0; }
+.start h3 { font-size: var(--fs-h2); font-weight: 400; }
+.start__ways p, .start__says { color: var(--chalk-2); max-width: 34rem; }
+.start__more { margin-top: var(--s-8); margin-bottom: var(--s-4); }
+.start__plugins li { position: relative; display: grid; gap: .4rem 2rem; padding: 1.35rem 0 1.5rem 2.75rem; }
+.start__plugins li::before { content: ""; position: absolute; right: calc(100% - 1rem); top: 2.15rem; width: 100vw; height: .5rem; background: var(--chalk); }
+.start__plugins li::after { content: ""; position: absolute; left: .5rem; top: 1.75rem; width: 1.3rem; height: 1.3rem; border: .28rem solid var(--chalk); border-radius: 50%; background: var(--wall); }
+.start__name { font: 500 var(--fs-h2)/1.2 var(--font-display); }
+.start__name a { text-decoration-color: var(--chalk-3); }
+.start__name small { font: 400 var(--fs-small)/1 var(--font-text); color: var(--chalk-2); white-space: nowrap; }
+/* On a phone the long commands stay on as few lines as they can. */
+@media (max-width: 40rem) {
+  .start .cmd { padding-inline: .8rem; }
+  .start__plugins .cmd { margin-left: -2.75rem; max-width: none; }
+  .start .cmd code { font-size: clamp(.7rem, 3.2vw, .9rem); }
+}
+.start__end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-4); margin-top: var(--s-6); }
+.start__end p { font-size: var(--fs-small); color: var(--chalk-2); }
+@media (min-width: 78rem) {
+  .start__ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .start__plugins li { grid-template-columns: 18.5rem minmax(0, 1fr) auto; align-items: center; }
+}

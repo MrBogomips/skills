@@ -1,0 +1,15 @@
+---
+// The title of a part, with what it says beside it.
+interface Props {
+  id: string;
+  title: string;
+  text: string;
+}
+
+const { id, title, text } = Astro.props;
+---
+
+<div class="part__head">
+  <h2 id={id}>{title}</h2>
+  <p>{text}</p>
+</div>
