@@ -10,7 +10,7 @@
 
 .trip { margin-top: clamp(1.25rem, 3vw, 2.25rem); }
 .trip__places { display: grid; row-gap: var(--s-6); }
-.place { display: grid; align-content: start; justify-items: start; min-width: 0; }
+.place { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; min-width: 0; }
 .place > :not(.place__draw) { margin-right: 1.75rem; }
 /* The dot passes from one drawing to the next above both lines. */
 .has-dot .place__draw { position: relative; z-index: 1; }
@@ -47,4 +47,8 @@
 @media (min-width: 64rem) {
   .trip__places { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .place:not(:first-child) .trip__before, .trip__after { display: none; }
+}
+/* Four narrow columns: the longest name stays on one line, so that the switches stay in a row. */
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  .place > .place__name { margin-right: 0; font-size: 1.125rem; letter-spacing: -.01em; white-space: nowrap; }
 }
