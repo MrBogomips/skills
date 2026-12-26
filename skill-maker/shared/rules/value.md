@@ -22,12 +22,22 @@ skill's baseline file, which lives with the project's test material (rule T7; by
 it was measured on, the reason) in a register next to it, by default `tests/scenarios/dropped.md`: a
 drop holds for the models it was measured on, and the line is the evidence that reopens it.
 
+**Operating procedures** pass the gate by their nature. An operating procedure is work of several steps
+that its owner carries out again and again, or has just carried out and wants repeated the same way, where what is right is set by the owner's own rules, sources,
+order of steps or recipients, and there is more of it than a plain request could carry: a monthly report
+with its checks and calculations, the publication of a video with its reviews. No model can know it, so a
+baseline fails by construction and shows nothing. Its value is that every run follows the same procedure
+and that the procedure changes on purpose. The outcome is recorded as **go, operating procedure**, with
+the sources it was distilled from, the approved steps, and who approved them and when, in place of the runs; V1 asks
+only that no existing skill or feature already carries it out. A generic capability, or a format that
+fits in one request, is not an operating procedure, even when the user calls it their own.
+
 ### V1. Not native
 
 Neither the model, asked in one plain request, nor the harness (built-in features, settings, official
 skills and plugins) already does the job well. Evidence: the baseline run of rule T1 shows a failure that
 repeats, and the official documentation shows no equivalent feature. A skill whose baseline does not fail
-is not written; an existing one is a retire candidate.
+is not written; an existing one is a retire candidate. An operating procedure (see above) has no baseline.
 
 A baseline run fails in one of four ways, which are the value a skill can add:
 
@@ -67,7 +77,9 @@ Checked by: reviewer
 ### V4. Thin
 
 The skill holds only what the baseline lacks; whatever the model does unaided is cut. A difference that
-a request of five to seven meaningful words already conveys needs no skill.
+a request of five to seven meaningful words already conveys needs no skill. In an operating procedure the
+owner's choices stay even where the model could do the step unaided: made afresh, they would differ from
+run to run.
 
 V4 is about which behaviour belongs in the skill; V7 is about what kind of text carries it.
 

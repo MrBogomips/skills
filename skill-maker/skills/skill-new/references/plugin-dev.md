@@ -15,4 +15,4 @@ rules, a command, plugin settings. The skill itself still takes the direct or th
 3. Do not take its skill template for the skill: it adds a `version` key and a title-case `name`, which
    break rules S12 and P1.
 4. When the skill ships in a plugin, these parts make it plugin-only: say so in the plugin's README.
-5. Go back to step 7 of `SKILL.md`.
+5. Go back to step 7 of `SKILL.md`, or to step 8 of `procedure.md` for an operating procedure.

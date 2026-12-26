@@ -145,6 +145,10 @@ d="$(new_repo gateok)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/
 printf '# alpha baseline\n\n**Value gate: go.**\n' > "$d/tests/scenarios/alpha/baseline.md"
 expect_pass "skill with a recorded gate outcome" "$d"
 
+d="$(new_repo gateprocedure)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/tests/scenarios/alpha"
+printf '# alpha\n\n**Outcome: go, operating procedure.**\n' > "$d/tests/scenarios/alpha/baseline.md"
+expect_pass "operating procedure recorded as a go" "$d"
+
 d="$(new_repo gateempty)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/tests/scenarios/alpha"
 printf '# alpha baseline\n\nNotes only.\n' > "$d/tests/scenarios/alpha/baseline.md"
 expect_fail "baseline file without an outcome line" "$d" "NO GATE OUTCOME ./skills/alpha"

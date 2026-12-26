@@ -48,7 +48,8 @@ plugin: say so and stop.
    exist, the project's own value rules (a `DESIGN.md` or a section of its instruction files) and the
    skill's recorded baseline run and gate outcome. Say whether the skill is new: added on the current
    branch or not yet committed (ask when there is no git history to tell). A new skill with no recorded
-   outcome is an error (T1): the next step is `skill-new`, not a fix here.
+   outcome is an error (T1): the next step is `skill-new`, not a fix here. `go, operating procedure` is a
+   recorded outcome, with no baseline runs.
    Never pass your own opinion of the files. Without a subagent tool, apply the rules marked `reviewer`
    or `both` yourself, one file at a time, confirm or reject each `S3` warning, and say in the report
    that the review was not independent.

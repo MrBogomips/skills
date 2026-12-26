@@ -13,7 +13,9 @@ Before writing a skill, run its task on a fresh agent without the skill and writ
 the agent's own words. Then write the least text that fixes those failures, run again, and close the
 loopholes the new run shows. Required for every new skill: the baseline is the evidence of rule V1, which
 sets how many runs and what counts as a failure, and a new skill with no recorded outcome is a blocking
-finding. For a skill that existed before this rule, a missing baseline is a suggestion.
+finding. For a skill that existed before this rule, a missing baseline is a suggestion. An operating
+procedure (see [value.md](value.md)) has no baseline: its recorded outcome names the sources and the
+owner's approval instead, and T2 says how it is tested.
 
 Run the baseline where nothing already tells the agent the answer: an empty folder outside the project,
 when the project's instruction files describe the gate or the skill's subject.
@@ -38,6 +40,13 @@ still steers enough; on the strongest, that it does not over-explain (V7).
 When the output is a matter of taste (style, tone, the quality of prose), the comparison is a person's
 judgement of paired outputs, with and without the skill, and not a set of assertions. Whatever can still
 be measured is measured: the structure and the format of the output (rule V1).
+
+An operating procedure is compared with its own past: a fresh agent replays a past case with the skill,
+without seeing the result delivered then and stopping before anything is published, sent or paid, and the
+two results are compared. The replay is recorded next to the outcome and repeated at every change of the
+procedure. Without a past case the first real use is the test. Until a case other than the ones the
+procedure was distilled from has been run, the record says "not yet tried on a second case", which is a
+suggestion and not an error.
 
 In Claude Code (v2.1.269 or later), `claude plugin eval <plugin> --ablation with-without` runs a plugin's
 eval cases with and without it and reports the difference.

@@ -1,6 +1,6 @@
 ---
 source: "README.md"
-sourceHash: "4d61cac29085720c"
+sourceHash: "21cb3aa9230e0b32"
 ---
 
 ## Skill e plugin
@@ -43,7 +43,7 @@ Il plugin installa tutte le skill autonome; invocale con `/skills:<name>` (ad es
 |---|---|---|
 | [`kaizen`](kaizen/README.md) | Retrospettiva di sessione: collega errori, rilavorazioni e ambiguità alle skill, alle regole, a `CLAUDE.md`, alla memoria, agli hook e alle impostazioni che ne sono all'origine; applica solo le correzioni revisionate che autorizzi. Un hook Stop la propone quando una sessione presenta attrito. | **Sì, con limitazioni**: `npx skills add MrBogomips/skills/kaizen` installa la skill `kaizen`; eseguila con `/kaizen`. Manca la proposta dell'hook Stop e la revisione è affidata a un sottoagente generico. |
 | [`personal-voice`](personal-voice/README.md) | Scrive documenti, email e messaggi con il tuo tono e lessico (`voice-write`), impara dalle tue revisioni e dai tuoi testi (`voice-learn`) e mantiene il profilo con approvazione per singolo elemento (`voice-maintain`). | **No**: solo come plugin. Le skill condividono il formato dell'archivio del plugin e la sua impostazione `store_dir`. |
-| [`skill-maker`](skill-maker/README.md) | Strumenti con un approccio ben definito per creare e mantenere skill e plugin di qualità secondo un unico regolamento di creazione. `skill-new` stabilisce con una prova pratica se una nuova skill debba esistere e ne indirizza la scrittura; `skill-check` controlla una skill o un plugin e corregge solo i problemi rilevati che approvi; `skill-audit` assegna a ogni skill di una raccolta un verdetto tra mantenere, migliorare, unire o ritirare; `skill-readme` verifica README pubblici o ne prepara una bozza secondo un contratto prefissato. Ogni strumento si appoggia ad agenti revisori in sola lettura e a un validatore; skill-creator e plugin-dev di Anthropic sono strumenti complementari fortemente consigliati. | **No**: solo come plugin. Le skill eseguono gli script del plugin e avviano i suoi agenti revisori. |
+| [`skill-maker`](skill-maker/README.md) | Strumenti con un approccio ben definito per creare e mantenere skill e plugin di qualità secondo un unico regolamento di creazione. `skill-new` stabilisce con una prova pratica se una nuova skill debba esistere, distilla le tue procedure operative senza bisogno di prova e guida la stesura; `skill-check` controlla una skill o un plugin e corregge solo i problemi rilevati che approvi; `skill-audit` assegna a ogni skill di una raccolta un verdetto tra mantenere, migliorare, unire o ritirare; `skill-readme` verifica README pubblici o ne prepara una bozza secondo un contratto prefissato. Ogni strumento si appoggia ad agenti revisori in sola lettura e a un validatore; skill-creator e plugin-dev di Anthropic sono strumenti complementari fortemente consigliati. | **No**: solo come plugin. Le skill eseguono gli script del plugin e avviano i suoi agenti revisori. |
 
 Installa un plugin dal marketplace `mrbogomips`:
 

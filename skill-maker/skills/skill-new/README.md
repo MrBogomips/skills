@@ -1,21 +1,26 @@
 ---
-summary: Decides by trial whether a new skill should exist, then gets it written thin with the official authoring tools.
+summary: Decides by trial whether a new skill should exist, distils your own operating procedures without a trial, then gets the skill written.
 ---
 
 # skill-new
 
 Takes a skill idea and first asks whether it should become a skill at all. It runs the task on fresh
 agents without the skill, against a failure criterion you agree to beforehand, and ends in go, reshape
-or drop. After a go it gets the skill written with only what the runs showed missing, and closes with
+or drop. An operating procedure of your own is not tried: it is distilled into a sheet you approve.
+
+After a go, the skill is written with only what the runs or the sheet call for, and checked with
 `skill-check`.
 
 ## Why
 
 Asked to create a skill, an agent wrote one at once in nine runs out of nine, on three ideas whose right
-answer was a drop, no script or a thin skill: none tried the task without the skill first, and every run on a "save a note" idea
-added a script of over a hundred lines with tests. skill-creator and plugin-dev help write and test a
-skill, and neither asks whether it should exist. skill-new puts that question first and answers it with
-runs, with drop as the default outcome, and then uses those tools for what they do well.
+answer was a drop, no script or a thin skill: none tried the task without the skill first. skill-creator
+and plugin-dev help write and test a skill, and neither asks whether it should exist. skill-new puts that
+question first and answers it with runs, with drop as the default outcome.
+
+A procedure only you know, such as a monthly report with its checks or the publication of a video, is
+the exception: no model could pass that trial. There the value is that every run follows the same steps,
+and that the procedure changes only when you decide.
 
 ## Usage
 
@@ -24,6 +29,8 @@ runs, with drop as the default outcome, and then uses those tools for what they 
 ```
 
 - You approve the test requests and what counts as a failure before anything runs.
+- For an operating procedure you approve its sheet instead: what is fixed, what changes each time, the
+  checks and your reviews. Ask at the end of the session where the work was done, or point to past outputs.
 - A go needs the same failure in at least two runs.
 - After a go, the skill is written thin, directly or through skill-creator or plugin-dev, with a brief
   that carries the rulebook.
@@ -35,7 +42,7 @@ runs, with drop as the default outcome, and then uses those tools for what they 
 
 The outcome is recorded with your project's test material, where its instruction files say or where you
 agree: by default a go or reshape at the top of `tests/scenarios/<skill>/baseline.md`, and a drop as one
-line in `tests/scenarios/dropped.md`. After a go, the new skill is written where your project keeps its
+line in `tests/scenarios/dropped.md`. For an operating procedure, `baseline.md` holds the approved sheet. After a go, the new skill is written where your project keeps its
 skills.
 
 ## Requirements
