@@ -28,15 +28,14 @@ and that the procedure changes only when you decide.
 /skill-maker:skill-new <the skill idea, in a sentence>
 ```
 
-- You approve the test requests and what counts as a failure before anything runs.
-- For an operating procedure you approve its sheet instead: what is fixed, what changes each time, the
-  checks and your reviews. Ask at the end of the session where the work was done, or point to past outputs.
-- A go needs the same failure in at least two runs.
-- After a go, the skill is written thin, directly or through skill-creator or plugin-dev, with a brief
-  that carries the rulebook.
-- In a hurry, ask for the one-request gate. If you say to skip the gate, the skill is written thin with
-  no recorded outcome, and `skill-check` reports the missing gate.
-- A drop comes with what to do instead, and is recorded in one line so it can be reopened.
+- When something you have already does the job, it says so and stops.
+- **For most ideas**, you approve the test requests and what counts as a failure before anything runs. A go
+  needs a failure that repeats, and the skill is then written thin. A drop comes with what to do instead.
+- **For an operating procedure**, you approve its sheet instead: what is fixed, what changes each time, the
+  checks and your reviews. Ask at the end of the session where the work was done, point to past outputs, or
+  describe it and answer the questions. The skill keeps every choice you approved.
+- To change a procedure, ask again: the skill is updated after the same approval.
+- In a hurry, ask for the one-request gate. If you skip the gate, `skill-check` reports it. The approval of a procedure's sheet cannot be skipped.
 
 ## Inputs and outputs
 
@@ -52,9 +51,11 @@ recommended: see the [plugin README](../../README.md#recommended-tools).
 
 ## Limitations
 
-- The baseline costs model usage: three runs of each test request, two for a shortcut skill.
+- The gate costs model usage: three runs of each test request, two for a shortcut skill, and as many again
+  with the skill. A procedure costs the replay of a past case.
 - Three runs do not catch a failure that happens once in ten.
-- The routes through skill-creator and plugin-dev have not been tested yet.
+- The route through plugin-dev has not been tested yet, nor has distilling a procedure from the session
+  where the work was done: the recorded runs started from files.
 - Without skill-creator or plugin-dev the skill is written directly, with the manual tests of the
   rulebook.
 
@@ -62,4 +63,4 @@ recommended: see the [plugin README](../../README.md#recommended-tools).
 
 - **Pairs with**: [`skill-check`](../skill-check/README.md): checks the new skill against the rulebook once it is written.
 - **Pairs with**: [`skill-readme`](../skill-readme/README.md): drafts the public README of the new skill.
-- **Workflow**: [Create a new skill](../../../README.md#create-a-new-skill): decide by trial whether the skill should exist, then get it written.
+- **Workflow**: [Create a new skill](../../../README.md#create-a-new-skill): decide by trial whether the skill should exist, or distil a procedure of your own, then get it written.

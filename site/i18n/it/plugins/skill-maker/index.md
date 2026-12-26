@@ -1,7 +1,7 @@
 ---
 source: "skill-maker/README.md"
-sourceHash: "7802c55629a2a2e7"
-summary: "Plugin per Claude Code che stabilisce con una prova pratica se una nuova skill debba esistere, verifica skill e plugin secondo un unico regolamento, esamina le raccolte e controlla i loro README o ne prepara una bozza."
+sourceHash: "890cc6650612de01"
+summary: "Plugin per Claude Code che stabilisce con una prova pratica se una nuova skill debba esistere, distilla le tue procedure, verifica skill e plugin secondo un unico regolamento, esamina le raccolte e controlla i loro README o ne prepara una bozza."
 ---
 
 # skill-maker
@@ -49,7 +49,7 @@ Python 3.9 o successivo, disponibile come `python3`. Fortemente consigliati: ski
 
 ## Limiti
 
-- `skill-new` esegue il compito su agenti che partono da zero, tranne per le procedure che fornisci tu, e questo comporta un consumo del modello; le altre skill leggono i file e non eseguono mai una skill né le sue eval.
+- `skill-new` esegue task su agenti che partono da zero, quindi comporta un consumo del modello; le altre skill leggono file e non eseguono mai una skill né le relative eval.
 - Le revisioni si basano su un modello, quindi i rilievi possono variare da un'esecuzione all'altra.
 
 ## Regolamento di creazione

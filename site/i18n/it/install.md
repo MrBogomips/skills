@@ -1,6 +1,6 @@
 ---
 source: "README.md"
-sourceHash: "21cb3aa9230e0b32"
+sourceHash: "915d6f0c2737c94a"
 ---
 
 ## Skill e plugin

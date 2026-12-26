@@ -1,6 +1,6 @@
 ---
 source: "README.md"
-sourceHash: "3c22fcb53f048d5a"
+sourceHash: "f2c63d2b7ea82f19"
 ---
 
 ## Workflow
@@ -23,7 +23,7 @@ Skill pensate per lavorare in sequenza, anche tra plugin diversi. Ogni passaggio
 
 ### Creare una nuova skill
 
-1. [`skill-new`](skill-maker/skills/skill-new/README.md): valutare con una prova pratica se la skill debba esistere, poi farla scrivere.
+1. [`skill-new`](skill-maker/skills/skill-new/README.md): valutare con una prova pratica se la skill debba esistere, oppure distillare una tua procedura, poi farla scrivere.
 2. [`skill-check`](skill-maker/skills/skill-check/README.md): verificarla rispetto alle regole di scrittura.
 3. [`skill-readme`](skill-maker/skills/skill-readme/README.md): stendere la bozza del suo README pubblico, incluse le skill correlate.
 4. [`done`](skills/done/README.md): verificare il lavoro rispetto alla Definition of Done e riordinare.

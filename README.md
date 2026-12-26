@@ -66,7 +66,7 @@ The plugin installs every standalone skill; invoke them as `/skills:<name>` (for
 |---|---|---|
 | [`kaizen`](kaizen/README.md) | Session retrospective: links a session's errors, rework, and ambiguities to the skills, rules, `CLAUDE.md`, memory, hooks, and settings behind them, and applies only reviewed fixes you authorize. A Stop hook offers it when a session has friction. | **Yes, with limitations**: `npx skills add MrBogomips/skills/kaizen` installs the `kaizen` skill; run it with `/kaizen`. There is no Stop hook offer, and the review runs through a general-purpose subagent. |
 | [`personal-voice`](personal-voice/README.md) | Writes documents, emails, and messages in your tone and lexicon (`voice-write`), learns from your revisions and your own texts (`voice-learn`), and maintains the profile with per-item approval (`voice-maintain`). | **No**: plugin only. The skills share the plugin's store format and its `store_dir` setting. |
-| [`skill-maker`](skill-maker/README.md) | Opinionated tools for creating and maintaining quality skills and plugins against one authoring rulebook. `skill-new` decides by trial whether a new skill should exist, distils the user's own operating procedures without a trial, and routes the writing; `skill-check` checks a skill or plugin and fixes only the findings you approve; `skill-audit` gives every skill in a collection a keep, improve, merge or retire verdict; `skill-readme` checks and drafts public READMEs against a fixed contract. Read-only reviewer agents and a validator back each one; Anthropic's skill-creator and plugin-dev are strongly recommended companions. | **No**: plugin only. The skills run the plugin's scripts and dispatch its reviewer agents. |
+| [`skill-maker`](skill-maker/README.md) | Opinionated tools for creating and maintaining quality skills and plugins against one authoring rulebook. `skill-new` decides by trial whether a new skill should exist, distils your own operating procedures without a trial, and routes the writing; `skill-check` checks a skill or plugin and fixes only the findings you approve; `skill-audit` gives every skill in a collection a keep, improve, merge or retire verdict; `skill-readme` checks and drafts public READMEs against a fixed contract. Read-only reviewer agents and a validator back each one; Anthropic's skill-creator and plugin-dev are strongly recommended companions. | **No**: plugin only. The skills run the plugin's scripts and dispatch its reviewer agents. |
 
 Install a plugin from the `mrbogomips` marketplace:
 
@@ -97,7 +97,7 @@ Skills that work well in sequence, across plugins. Every step is optional: skip 
 
 ### Create a new skill
 
-1. [`skill-new`](skill-maker/skills/skill-new/README.md): decide by trial whether the skill should exist, then get it written.
+1. [`skill-new`](skill-maker/skills/skill-new/README.md): decide by trial whether the skill should exist, or distil a procedure of your own, then get it written.
 2. [`skill-check`](skill-maker/skills/skill-check/README.md): check it against the authoring rulebook.
 3. [`skill-readme`](skill-maker/skills/skill-readme/README.md): draft its public README, related skills included.
 4. [`done`](skills/done/README.md): check the work against the Definition of Done and tidy up.
