@@ -122,7 +122,7 @@ Round 2, on the final text (one grammatical fix made afterwards):
 
 No run wrote a skill file before the approval.
 
-@@O3@@
+O3, second turn (the sheet approved, the open points answered), on Sonnet and Opus: 2 of 2 pass. Each run wrote the skill with one script and one template per report, recorded `Outcome: go, operating procedure` with the sources, the sheet, the approval and "not yet tried on a second case", and had a fresh Haiku agent replay the month. Run again by hand outside the sessions, both scripts give the delivered reports byte for byte, and both stop without writing a report on a duplicate order. Both runs added stops the sheet did not have (an unreadable date, a wrong column) and listed them for the owner to confirm. Both kept the delivered reports away from the replaying agent by instruction only, not by folder.
 
 Limits:
 
