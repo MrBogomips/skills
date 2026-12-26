@@ -13,6 +13,7 @@
   - [ ] its description and its context use were reviewed with the `skill-creator` skill, changing no behavior and running no evals
   - [ ] its description is short and keeps every trigger phrase
   - [ ] its body and references load only what a run needs
+  - [ ] the fact review of `/skill-maker:skill-readme check` was run on the READMEs the change touches, before the pull request was opened
   - [ ] the pull request description says what was reviewed and what changed
   - [ ] a new skill has its baseline run, or for an operating procedure its sources and the owner's approval, recorded in `tests/scenarios/<skill>/baseline.md`
   - [ ] a new skill, or a change of its scope, passed the value gate in `DESIGN.md`, with its outcome recorded
