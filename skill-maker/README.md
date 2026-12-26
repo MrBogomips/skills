@@ -5,9 +5,9 @@ summary: Claude Code plugin that decides by trial whether a new skill should exi
 # skill-maker
 
 A Claude Code plugin for creating and publishing skills and plugins that hold up. It decides by trial
-whether a new skill should exist, checks a skill or plugin against an authoring rulebook, audits a
-collection, and checks or drafts public READMEs. Every verdict comes with its evidence, and no existing
-skill or README changes until you approve.
+whether a new skill should exist, distils your own operating procedures, checks a skill or plugin against
+an authoring rulebook, audits a collection, and checks or drafts public READMEs. Every verdict comes with
+its evidence, and nothing existing changes until you approve.
 
 ## Why
 
@@ -23,7 +23,7 @@ the plugin means adopting them.
 
 | Skill | What it does |
 |---|---|
-| [`skill-new`](skills/skill-new/README.md) | Decides by trial whether a new skill should exist, then gets it written thin. |
+| [`skill-new`](skills/skill-new/README.md) | Decides by trial whether a new skill should exist, or distils a procedure of your own, then gets it written. |
 | [`skill-check`](skills/skill-check/README.md) | Checks one skill or plugin against the rulebook and fixes only the findings you approve by ID. |
 | [`skill-audit`](skills/skill-audit/README.md) | Gives every skill in a collection a keep, improve, merge or retire verdict, read-only. |
 | [`skill-readme`](skills/skill-readme/README.md) | Checks and drafts the README of a plugin and of each skill it ships, with its related skills. |
@@ -59,7 +59,7 @@ Python 3.9 or later, available as `python3`. Strongly recommended: skill-creator
 
 ## Limitations
 
-- `skill-new` runs the task on fresh agents, which costs model usage; the other skills read files and
+- `skill-new` runs the task on fresh agents, except for your own procedures, which costs model usage; the other skills read files and
   never run a skill or its evals.
 - The reviews rely on a model, so their findings can vary between runs.
 

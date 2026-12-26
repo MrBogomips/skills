@@ -1,6 +1,6 @@
 # Scenario tests
 
-Manual checklists for the plugin skills (`kaizen`, `personal-voice`, `skill-maker`). A `baseline.md` records the value-gate outcome of a skill (`DESIGN.md`) on a line that starts with `Outcome:`, and the run of its task without the skill (rule T1), or the desk review that stands in for it until that run is made. `gate-pending.txt` lists the skills that have no recorded outcome yet, and `dropped.md` the ideas the gate dropped. The automated checks
+Manual checklists for the plugin skills (`kaizen`, `personal-voice`, `skill-maker`). A `baseline.md` records the value-gate outcome of a skill (`DESIGN.md`) on a line that starts with `Outcome:`, and the run of its task without the skill (rule T1), or the desk review that stands in for it until that run is made; for an operating procedure, its sources and the owner's approval instead. `gate-pending.txt` lists the skills that have no recorded outcome yet, and `dropped.md` the ideas the gate dropped. The automated checks
 (`tests/validate.sh`, `tests/selftest.sh`, `tests/test-kaizen-stop-gate.sh`) run in CI; these
 scenarios need a person or a live Claude Code session.
 

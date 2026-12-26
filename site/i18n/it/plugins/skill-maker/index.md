@@ -1,12 +1,12 @@
 ---
 source: "skill-maker/README.md"
-sourceHash: "f5c624a169614d46"
+sourceHash: "7802c55629a2a2e7"
 summary: "Plugin per Claude Code che stabilisce con una prova pratica se una nuova skill debba esistere, verifica skill e plugin secondo un unico regolamento, esamina le raccolte e controlla i loro README o ne prepara una bozza."
 ---
 
 # skill-maker
 
-Un plugin per Claude Code con cui creare e pubblicare skill e plugin solidi. Stabilisce con una prova pratica se una nuova skill debba esistere, verifica una skill o un plugin secondo un regolamento di creazione, esamina una raccolta e controlla i README pubblici o ne prepara una bozza. Ogni verdetto mostra le prove su cui si basa e nessuna skill o README esistente viene modificato finché non approvi.
+Un plugin per Claude Code con cui creare e pubblicare skill e plugin solidi. Stabilisce con una prova pratica se una nuova skill debba esistere, distilla le tue procedure operative, verifica una skill o un plugin secondo un regolamento di creazione, esamina una raccolta e controlla i README pubblici o ne prepara una bozza. Ogni verdetto mostra le prove su cui si basa e nulla di esistente viene modificato finché non approvi.
 
 ## Perché
 
@@ -16,7 +16,7 @@ Se chiedi a un agente di creare una skill, la scrive subito, che il modello sapp
 
 | Skill | Cosa fa |
 |---|---|
-| [`skill-new`](skills/skill-new/README.md) | Stabilisce con una prova pratica se una nuova skill debba esistere, poi la fa scrivere ridotta all'essenziale. |
+| [`skill-new`](skills/skill-new/README.md) | Verifica con una prova pratica se una nuova skill merita di esistere, oppure distilla una tua procedura, e poi la fa scrivere. |
 | [`skill-check`](skills/skill-check/README.md) | Verifica una skill o un plugin secondo il regolamento e risolve solo i rilievi che approvi tramite ID. |
 | [`skill-audit`](skills/skill-audit/README.md) | Esamina in sola lettura una raccolta e assegna a ogni skill un verdetto: mantenere, migliorare, unire o ritirare. |
 | [`skill-readme`](skills/skill-readme/README.md) | Verifica e stende la bozza del README di un plugin e di ciascuna skill che include, con le relative skill correlate. |
@@ -49,7 +49,7 @@ Python 3.9 o successivo, disponibile come `python3`. Fortemente consigliati: ski
 
 ## Limiti
 
-- `skill-new` esegue il compito su agenti che partono da zero e questo comporta un consumo del modello; le altre skill leggono i file e non eseguono mai una skill né le sue eval.
+- `skill-new` esegue il compito su agenti che partono da zero, tranne per le procedure che fornisci tu, e questo comporta un consumo del modello; le altre skill leggono i file e non eseguono mai una skill né le sue eval.
 - Le revisioni si basano su un modello, quindi i rilievi possono variare da un'esecuzione all'altra.
 
 ## Regolamento di creazione

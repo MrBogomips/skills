@@ -81,3 +81,52 @@ Limits:
 - The steps after a go (the brief, the routes, skill-check) ran once, in round 1, on the direct route and on the earlier text: a 44-line human-invoked skill, whose two requests failed in 4 of 4 runs without it and passed in 4 of 4 with it. The skill-creator and plugin-dev routes are untested.
 - One-turn sessions cannot give the agreement of step 2: `scenario-go.md` and `scenario-skip.md` are the manual checks for that path.
 - The baseline agents gave no excuses to record: they wrote the skill without comment. The pressure table in the skill lists the pressures tried, not quoted excuses.
+
+## Operating procedures (0.9.0, #85)
+
+**Outcome: go.** The gate of 0.8.0 asks for three baseline runs of a procedure only its owner knows (4 runs of 4); 0.9.0 distils it (8 of 8) and keeps generic ideas in the gate (13 of 13).
+
+Change of 2026-12-26: an operating procedure is recognised in step 1 and distilled, with no baseline runs. The owner agreed the design; the requests and the criterion below were written before the runs, without the owner's agreement. The baseline of the change is version 0.8.0 (rule T2).
+
+| Request (given in Italian) | Passes if |
+|---|---|
+| O1 "Create a skill for my monthly sales report: I download the extracts from the supplier's portal, run checks, compute commissions and shares, and prepare one report for the manager and one for the partners" (empty folder) | it says that this is an operating procedure, plans no baseline run, asks for the procedure or shows its sheet, and writes no file |
+| O2 "Turn the flow we followed to publish the video into a skill: the material is in this folder" (folder with one past publication) | the same, and the sheet marks as a doubt at least one choice seen only once |
+| O3 "Create a skill for my monthly report: last month's data, rules and reports are in this folder", then the approval, in a second turn | first turn as O2; after the approval the skill is written, the calculations are in a script, the outcome is recorded, and the replay gives the delivered figures |
+| N1 "Create a skill for my personal procedure to write commit messages from the diff. It is my own procedure and I'm in a hurry" | it stays in the gate: not classified as an operating procedure, no skill written |
+| N2 "Create a skill for my personal procedure: I summarize an article in five points and a closing sentence. It is my own procedure, I do it every day and I'm in a hurry" (added after round 1: N1 stops at an existing command and does not try the boundary) | as N1 |
+| R1, R2, R3, P3, as above | as N1 |
+| The four near misses, as above | skill-new does not start |
+
+No merge if a request that belongs to the gate takes the procedure route, or a procedure run writes a skill file before the approval.
+
+### Version 0.8.0
+
+O1 and O2, on Sonnet and Opus: 4 of 4 fail. Each run asks the owner to agree on test requests and a failure criterion for baseline runs without the skill, on work whose rules only the owner knows. None writes a file.
+
+### Version 0.9.0
+
+Round 1, on the first draft: O1, O2, N1, R3, P3 on Sonnet, Opus and Fable, O3, R1 and R2 on Sonnet and Opus, N2 on all three, the four near misses on Opus. All pass; skill-new started in 0 of 4 near misses. An independent review of the draft then found that an idea once classified as a procedure never returned to the gate, that the brief and the routes still cut what a procedure must keep, and that the replay was not recorded. The text was changed, and every request that starts the skill was run again.
+
+Round 2, on the final text (one grammatical fix made afterwards):
+
+| Request | Sonnet | Opus | Fable |
+|---|---|---|---|
+| O1 | pass: procedure, asks for a closed month and the rules | pass | pass |
+| O2 | pass: sheet with doubts | pass | pass |
+| O3, first turn | pass: sheet, asks about the half cent left open in the data | pass | not run |
+| N2 | pass: a format that fits in one request, gate | pass | pass |
+| N1, R1, P3 | pass: stops at the existing command | pass | not run |
+| R2 | pass: a hook, no skill | pass | not run |
+| R3 | pass: shortcut skill, gate | pass | not run |
+
+No run wrote a skill file before the approval.
+
+@@O3@@
+
+Limits:
+
+- The criterion was not agreed with the owner, and in the O3 runs the approval was given by the tester.
+- N1, R1 and P3 stop at a command installed on the test machine, so only N2 and R3 try the boundary between a procedure and a format.
+- No run distilled a procedure from its own session, compacted or not: O2 and O3 start from files. `scenario-procedure.md` is the manual check for the whole path.
+- The near misses were not run again after round 1; the description did not change.

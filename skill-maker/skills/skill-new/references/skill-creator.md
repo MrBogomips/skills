@@ -18,5 +18,5 @@ optional.
 5. When it proposes a script because the test runs kept writing the same helper, that is the evidence
    rule S7 asks for: accept it. Refuse a script proposed for a reason step 5 does not list.
 6. Do not use its validator or its packager as the check: `skill-check` is the check (step 8).
-7. Go back to step 7 of `SKILL.md`. skill-creator tests the quality of an output, not whether a rule
+7. Go back to step 7 of `SKILL.md`, or to step 8 of `procedure.md` for an operating procedure. skill-creator tests the quality of an output, not whether a rule
    survives pressure: the pressure runs of a discipline skill are made there.

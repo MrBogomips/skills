@@ -20,6 +20,7 @@ skill-maker; the authoring rules (how a skill is written) live beside it.
   the scope of an existing skill changes, apply the same rules by hand, with the previous version as
   the baseline of a change (rule T2). The gate decides by trial: the task is run on fresh agents
   without the skill, against a failure criterion agreed beforehand, and the default outcome is drop.
+  An operating procedure of its owner is not tried: it is distilled, and the owner approves its steps.
 - **Go and reshape** are recorded, with the reason, at the top of `tests/scenarios/<skill>/baseline.md`,
   on a line that starts with `Outcome:`. `tests/validate.sh` fails for a skill with no recorded outcome.
   `tests/scenarios/gate-pending.txt` lists the skills written before that check; a name leaves the list

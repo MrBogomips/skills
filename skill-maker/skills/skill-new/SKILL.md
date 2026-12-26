@@ -1,6 +1,6 @@
 ---
 name: skill-new
-description: The first step of creating any skill, before a line of it is written. Decides by trial, on fresh agents, whether the skill should exist at all, and gets it written thin, with the official authoring tools, when it should. Use whenever the user asks to create, make, add, write, build or scaffold a skill, or to turn a workflow or a repeated prompt into one, including when the request is only to write the files, is urgent, or says to skip the tests; also when the user asks whether a skill idea is worth building. Not for checking, fixing or extending an existing skill (skill-check), auditing a collection (skill-audit), READMEs (skill-readme), or writing agents, hooks and commands that belong to no new skill (plugin-dev).
+description: The first step of creating any skill, before a line of it is written. Decides by trial, on fresh agents, whether the skill should exist at all, and gets it written thin, with the official authoring tools, when it should; an operating procedure of the user's own is distilled instead of tried. Use whenever the user asks to create, make, add, write, build or scaffold a skill, or to turn a workflow, a repeated prompt or the work just done in the session into one, including when the request is only to write the files, is urgent, or says to skip the tests; also when the user asks whether a skill idea is worth building. Not for checking, fixing or extending an existing skill (skill-check), auditing a collection (skill-audit), READMEs (skill-readme), or writing agents, hooks and commands that belong to no new skill (plugin-dev).
 license: MIT
 argument-hint: "<the skill idea, in a sentence>"
 effort: high
@@ -15,6 +15,9 @@ Needs a model of Sonnet class or above. On a less capable model, tell the user b
 Most skill ideas should not become skills: the model already does the job, and a skill that copies it
 costs context and maintenance. So the gate comes first and its default outcome is **drop**. Nothing of
 the skill is written before a go, unless the user, told what is lost, says to skip the gate.
+
+An **operating procedure** is the exception: how the work must be done is known only to its owner, so
+there is nothing to try. It is distilled, and its owner approves it before it is written.
 
 The idea: `$ARGUMENTS`
 
@@ -35,6 +38,18 @@ plugin: say so and stop.
    give no place for test material, agree one with the user. Then check that the harness has no
    equivalent feature or official skill, and the user no skill or command that already does it (V1,
    V3); if one exists, the outcome is drop, or reshape into a skill that drives it.
+
+   Then say in one line which kind of idea it is, naming the user's rules or sources that decide it, so
+   that the user can correct you. It is an **operating procedure** when both hold (`value.md`):
+   - it is work of several steps that the user carries out again and again, or has just carried out and
+     wants repeated the same way;
+   - what is right is set by the user's own rules, sources, order of steps or recipients, and there is
+     more of it than a plain request could carry.
+
+   Then follow `references/procedure.md` in place of steps 2 to 7: no baseline, and no question on
+   whether the skill is needed. When a skill already carries the procedure out, propose to update that
+   one, with the same sheet and replay. Everything else goes on to step 2: a generic capability, and a format or a
+   handful of rules that fit in one request, whoever they belong to.
 2. **Requests and criterion, before any run.** Write one to three plain requests for the task, in the
    words the user would type, with no hint of the answer; one is enough for a shortcut skill (V4) or a
    user in a hurry. For each, write what counts as a failure, in the four forms of V1: wrong, unstable,
@@ -98,5 +113,6 @@ never skipped.
 | The request says only "create" or "write" | Creating starts with the gate. A drop is a result the user can use. |
 | The user is in a hurry | One request and three runs in parallel take minutes: say so, and ask for the agreement of step 2. |
 | The skill is small | A shortcut skill needs two runs. That is the whole gate. |
-| A script would make it reliable | Only for what step 5 lists, shown by the runs. |
-| The user says to skip the tests | Step 1 is done all the same: it costs no runs, and an existing equivalent is a drop whatever the hurry. Then say once what is lost and offer the one-request gate. If they still say skip, or said it and nobody can answer, write the skill thin, record no outcome, and say that `skill-check` will report the missing gate. |
+| The user calls it "my own procedure" | Step 1 decides, not the name. A commit message or a three-section report fits in one request: gate. |
+| A script would make it reliable | Only for what step 5 lists, shown by the runs, or for the calculations and checks of an operating procedure. |
+| The user says to skip the tests | Step 1 is done all the same: it costs no runs, and an existing equivalent is a drop whatever the hurry. Then say once what is lost and offer the one-request gate. If they still say skip, or said it and nobody can answer, write the skill thin, record no outcome, and say that `skill-check` will report the missing gate. The sheet of an operating procedure is approved all the same. |
