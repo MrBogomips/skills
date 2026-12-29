@@ -48,7 +48,8 @@ pnpm exec mrbogomips-seo check:previews dist --site skills
 ```
 
 `check.mjs` adds what the gates do not see: every hand-written page exists in both languages, Italian pages
-link Italian pages, every link to an anchor finds it, and no source carries AI attribution.
+link Italian pages, every link to an anchor finds it, every old address in `redirects.json` leads to a page of
+its own language, and no source carries AI attribution.
 
 ## Generated pages
 
@@ -57,7 +58,7 @@ writes these pages, which git ignores (their Italian versions are under [Transla
 
 | Page | Written from |
 | --- | --- |
-| `plugins/<plugin>/` | The plugin's README (`skills/README.md` for the `skills` plugin) and its version in `plugin.json` |
+| `plugins/<plugin>/` | The plugin's README (`skills/README.md` for the `bogoskills` plugin) and its version in `plugin.json` |
 | `plugins/<plugin>/<skill>/` | The skill's README, after a line naming its plugin, version and source folder |
 | `install/` | The "Skills and plugins", "Install" and "Plugins" sections of the repository `README.md` |
 
@@ -123,6 +124,7 @@ in the sitemap and break the `hreflang` check.
 | `src/lib/catalog.mjs` | The plugins, their skills and the sidebar |
 | `src/lib/sequences.mjs` | What the home page takes from the READMEs: the workflows, the skills outside them, the versions |
 | `src/components/home/` | The home page (see [The home page](#the-home-page)) |
+| `redirects.json` | The addresses of pages that moved, each with its new one: the build writes a redirect for each |
 | `scripts/prepare.mjs` | Writes the generated pages before each build, in English and from fresh translations in Italian |
 | `scripts/i18n.mjs` | The translations' freshness, and the export and import of pages to translate |
 | `i18n/it/` | The Italian translations of the generated pages |

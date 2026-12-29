@@ -17,17 +17,17 @@ The finished text goes to a fresh reader, a subagent given the text alone, so it
 ## Installation
 
 ```bash
-npx skills add MrBogomips/skills --skill ghost-writer
+npx skills add MrBogomips/skills/bogostudio --skill ghost-writer
 ```
 
-This command installs the same skill included in the `bogoskills` plugin, under the name `ghost-writer` instead of `bogoskills:ghost-writer`.
+This command installs the same skill included in the `bogostudio` plugin, under the name `ghost-writer` instead of `bogostudio:ghost-writer`.
 
 ## Usage
 
-Invoke `/bogoskills:ghost-writer` with the plugin in Claude Code, or `/ghost-writer` or `$ghost-writer` where the skill is installed alone, followed by what you want to write:
+Invoke `/bogostudio:ghost-writer` with the plugin in Claude Code, or `/ghost-writer` or `$ghost-writer` where the skill is installed alone, followed by what you want to write:
 
 ```text
-/bogoskills:ghost-writer an article for a trade magazine on language models in code review
+/bogostudio:ghost-writer an article for a trade magazine on language models in code review
 ```
 
 It starts by asking you everything you have on the piece. Answer in shorthand, and by number when it lists questions or candidate material ("1 yes, 3 skip", "keep 2 4, cut 5"). Once the draft is written, tell it what to change rather than editing the file yourself: it carries each preference over to the parts not yet written.
@@ -48,8 +48,8 @@ It handles one short piece in a session. It is not for books or other work that 
 
 ## Related skills
 
-- **Pairs with**: [`voice-write`](../../personal-voice/skills/voice-write/README.md): keeps the piece in your tone and lexicon, from your approved voice profile.
+- **Pairs with**: [`voice-write`](../../../personal-voice/skills/voice-write/README.md): keeps the piece in your tone and lexicon, from your approved voice profile.
 - **Pairs with**: [`editorial-review`](../editorial-review/README.md): has the finished draft revised by a second model.
 - **Pairs with**: [`image-gen`](../image-gen/README.md): draws the cover or the illustrations of the piece.
 - **Pairs with**: [`gemini-web-research`](../gemini-web-research/README.md): researches the facts the piece cites, each checked against the page it came from.
-- **Workflow**: [Write and publish an article](../../README.md#write-and-publish-an-article): from the research to the translated piece.
+- **Workflow**: [Write and publish an article](../../../README.md#write-and-publish-an-article): from the research to the translated piece.

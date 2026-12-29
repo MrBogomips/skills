@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "bogoskills",
   "version": "5.0.0",
-  "description": "General-purpose agent skills by Mr Bogomips: handoff, done, pause, tldr, pr-status, maieutic (decision interviews), solution-shaping (designs shaped level by level), ghost-writer (short pieces written with a ghost writer's method), AGENTS.md optimization, Gemini web research, Gemini translation, editorial review by a second model, image generation, and the creation, check and audit of skills and their READMEs against one authoring rulebook.",
+  "description": "General-purpose agent skills by Mr Bogomips: handoff, done, pause, tldr, pr-status, maieutic (decision interviews), solution-shaping (designs shaped level by level), AGENTS.md optimization, and the creation, check and audit of skills and their READMEs against one authoring rulebook.",
   "author": {
     "name": "Mr Bogomips",
     "url": "https://github.com/MrBogomips"
@@ -19,13 +19,6 @@
     "pull-requests",
     "interview",
     "agents-md",
-    "codex",
-    "gemini",
-    "research",
-    "translation",
-    "editing",
-    "writing",
-    "image-generation",
     "productivity",
     "skill-authoring",
     "readme",

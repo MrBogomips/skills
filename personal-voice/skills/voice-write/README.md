@@ -62,7 +62,7 @@ The `personal-voice` plugin with [`store_dir`](../../README.md#configuration) co
 
 ## Related skills
 
-- **Pairs with**: [`ghost-writer`](../../../skills/ghost-writer/README.md): runs the piece (brief, outline, reader test) while `voice-write` keeps it in your voice.
-- **Pairs with**: [`editorial-review`](../../../skills/editorial-review/README.md): has what you wrote in your voice revised by a second model.
+- **Pairs with**: [`ghost-writer`](../../../bogostudio/skills/ghost-writer/README.md): runs the piece (brief, outline, reader test) while `voice-write` keeps it in your voice.
+- **Pairs with**: [`editorial-review`](../../../bogostudio/skills/editorial-review/README.md): has what you wrote in your voice revised by a second model.
 - **Workflow**: [Write and publish an article](../../../README.md#write-and-publish-an-article): keep the draft in your voice.
 - **Workflow**: [Write in your voice and keep it current](../../../README.md#write-in-your-voice-and-keep-it-current): write in your voice, then learn from your revisions.

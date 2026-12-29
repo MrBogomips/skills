@@ -16,12 +16,20 @@ export const REPO_URL = "https://github.com/MrBogomips/skills";
  */
 export const PLUGINS = [
   {
-    id: "skills",
+    id: "bogoskills",
     readme: "skills/README.md",
     manifest: ".claude-plugin/plugin.json",
     skillsDir: "skills",
-    title: { en: "skills plugin: standalone agent skills", it: "plugin skills: skill autonome per agenti" },
-    label: { en: "skills", it: "skills" },
+    title: { en: "bogoskills plugin: skills for coding agents", it: "plugin bogoskills: skill per agenti di coding" },
+    label: { en: "bogoskills", it: "bogoskills" },
+  },
+  {
+    id: "bogostudio",
+    readme: "bogostudio/README.md",
+    manifest: "bogostudio/.claude-plugin/plugin.json",
+    skillsDir: "bogostudio/skills",
+    title: { en: "bogostudio plugin: texts and images", it: "plugin bogostudio: testi e immagini" },
+    label: { en: "bogostudio", it: "bogostudio" },
   },
   {
     id: "kaizen",
@@ -38,14 +46,6 @@ export const PLUGINS = [
     skillsDir: "personal-voice/skills",
     title: { en: "personal-voice plugin: write in your voice", it: "plugin personal-voice: scrivi con la tua voce" },
     label: { en: "personal-voice", it: "personal-voice" },
-  },
-  {
-    id: "skill-maker",
-    readme: "skill-maker/README.md",
-    manifest: "skill-maker/.claude-plugin/plugin.json",
-    skillsDir: "skill-maker/skills",
-    title: { en: "skill-maker plugin: skills that hold up", it: "plugin skill-maker: skill che reggono alla prova" },
-    label: { en: "skill-maker", it: "skill-maker" },
   },
 ];
 

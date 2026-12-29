@@ -72,5 +72,5 @@ It is not for challenging a plan already written (use `maieutic`), open-ended id
 ## Related skills
 
 - **Alternative**: [`maieutic`](../maieutic/README.md): when the plan already exists and you want its open decisions settled in rounds of questions.
-- **Pairs with**: [`gemini-web-research`](../gemini-web-research/README.md): when a component of the design needs facts from the web, each checked against the page it came from.
+- **Pairs with**: [`gemini-web-research`](../../bogostudio/skills/gemini-web-research/README.md): when a component of the design needs facts from the web, each checked against the page it came from.
 - **Workflow**: [Design, stress-test, hand over](../../README.md#design-stress-test-hand-over): shape the design, then stress-test it and hand it over.

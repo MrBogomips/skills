@@ -1,5 +1,5 @@
 ---
-source: "skills/gemini-web-research/README.md"
+source: "bogostudio/skills/gemini-web-research/README.md"
 sourceHash: "e9e62749f27fff87"
 summary: "Delega la ricerca web a worker Gemini in parallelo tramite la CLI agy e restituisce una risposta con ogni fatto verificato sulle pagine lette dai worker."
 ---

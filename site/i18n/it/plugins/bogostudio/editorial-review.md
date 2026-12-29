@@ -1,5 +1,5 @@
 ---
-source: "skills/editorial-review/README.md"
+source: "bogostudio/skills/editorial-review/README.md"
 sourceHash: "b713a6033c5e7c9a"
 summary: "Fa rivedere il tuo testo o file a un secondo modello nel ruolo di editor, tramite agy, Claude Code o codex sulla tua macchina, adattando la revisione a scopo, pubblico e lingua e applicando le tue regole di scrittura."
 ---

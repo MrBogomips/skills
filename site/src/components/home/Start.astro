@@ -33,7 +33,7 @@ if (unknown) throw new Error(`home: ${unknown[0]} is no plugin of the repository
       <div>
         <h3 id="claude-code">{t.claude}</h3>
         <Command lang={lang} command={COMMANDS.marketplace} />
-        <Command lang={lang} command={COMMANDS.plugin("skills")} />
+        <Command lang={lang} command={COMMANDS.plugin("bogoskills")} />
         <p>{t.claudeSays}</p>
       </div>
     </div>
@@ -49,7 +49,7 @@ if (unknown) throw new Error(`home: ${unknown[0]} is no plugin of the repository
     </ul>
     <div class="start__end">
       <a class="btn btn--chalk" href={pageOf(lang, "install/")}>{t.guide}<Fragment set:html={ARROW} /></a>
-      <a class="btn btn--chalkline" href={pageOf(lang, "plugins/skills/")}>{t.all}</a>
+      <a class="btn btn--chalkline" href={pageOf(lang, "plugins/bogoskills/")}>{t.all}</a>
       <p>{t.needs}</p>
     </div>
   </div>

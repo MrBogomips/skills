@@ -2,12 +2,14 @@
 // Checks the site's hand-written sources with Node alone, before the site is installed: the harness
 // gates (build, browser, previews) run in the Pages workflow. Fails (exit 1) on: AI attribution or
 // AI-service links in a source; a hand-written page that exists in one language only; a link between
-// pages that leaves the page's language; a link to an anchor the target page does not declare.
+// pages that leaves the page's language; a link to an anchor the target page does not declare; an old
+// address in redirects.json that leads to no page, changes language or misses its Italian twin.
 // The pages written from the READMEs and their translations (install, plugins/**, in both languages)
 // may be missing when this runs: links to them are checked by the build. Prints one line per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { catalog, pluginSlug, skillSlug } from "./src/lib/catalog.mjs";
 
 /** AI attribution and AI-service links: never in the site, the commits or the pull request. */
 export const FORBIDDEN = [
@@ -98,8 +100,32 @@ export function checkSources(siteDir) {
   return problems;
 }
 
+/** The addresses of the plugin and skill pages, in both languages, each with its trailing slash. */
+export function catalogAddresses(plugins) {
+  const english = plugins.flatMap((plugin) => [pluginSlug(plugin), ...plugin.skills.map((skill) => skillSlug(plugin, skill))]);
+  return new Set(english.flatMap((slug) => [`${slug}/`, `it/${slug}/`]));
+}
+
+/**
+ * The problems of the redirect map ({ old address: new address }, both below the base): other sites link the
+ * old addresses, so each must lead to an existing page in its own language, and exist in both languages.
+ */
+export function checkRedirects(map, addresses) {
+  const problems = [];
+  for (const [from, to] of Object.entries(map)) {
+    if (!addresses.has(to)) problems.push(`redirects.json: ${from} leads to ${to}, which is no plugin or skill page`);
+    if (addresses.has(from)) problems.push(`redirects.json: ${from} is a page of the site`);
+    if (from.startsWith("it/") !== to.startsWith("it/")) problems.push(`redirects.json: ${from} leads to the other language`);
+    const twin = from.startsWith("it/") ? from.slice(3) : `it/${from}`;
+    if (!(twin in map)) problems.push(`redirects.json: ${from} has no twin ${twin}`);
+  }
+  return problems;
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const problems = checkSources(dirname(fileURLToPath(import.meta.url)));
+  const site = dirname(fileURLToPath(import.meta.url));
+  const redirects = JSON.parse(readFileSync(join(site, "redirects.json"), "utf8"));
+  const problems = [...checkSources(site), ...checkRedirects(redirects, catalogAddresses(catalog(resolve(site, ".."))))];
   for (const p of problems) console.error(p);
   if (problems.length) process.exit(1);
   console.log("site: sources checked");

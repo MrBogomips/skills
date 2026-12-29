@@ -1,10 +1,10 @@
 ---
-summary: "General-purpose skills for coding agents: handing off, pausing and closing sessions, designs and decisions, writing, translation, web research, images, and creating and checking skills."
+summary: "General-purpose skills for coding agents: handing off, pausing and closing sessions, designs and decisions, instruction files, and creating and checking skills."
 ---
 
 # bogoskills
 
-Skills for daily work with coding agents. They pause, close and hand off sessions, shape a design and stress-test a plan, slim down instruction files, ghost-write, and delegate web research, translation, editorial review and images to other tools. Four more create, check and audit skills and their READMEs.
+Skills for daily work with coding agents. They pause, close and hand off sessions, follow pull requests, shape a design, stress-test a plan and slim down instruction files. Four more create, check and audit skills and their READMEs.
 
 ## Why
 
@@ -23,12 +23,7 @@ The authoring skills answer a question the authoring tools leave out: whether a 
 | [`pr-status`](pr-status/README.md) | Prints the live status of several pull requests, one line each with a status emoji, read from GitHub when you invoke it. |
 | [`maieutic`](maieutic/README.md) | Interviews you about a plan or decision in short rounds of questions with recommended answers, and logs what was decided and discarded. |
 | [`solution-shaping`](solution-shaping/README.md) | Shapes a solution with you level by level: a one-page overview of objectives and scope first, then one component at a time, only as deep as the other components need. |
-| [`ghost-writer`](ghost-writer/README.md) | Sets up a blog post, article or short story with you (brief, honest keep-or-cut advice, approved outline) before drafting it, then tests it on a fresh reader. |
 | [`optimize-agents-md`](optimize-agents-md/README.md) | Slims down and restructures `AGENTS.md` and `CLAUDE.md` without changing what they tell agents. |
-| [`gemini-web-research`](gemini-web-research/README.md) | Delegates web research to parallel Gemini workers and checks every claim against the pages they read. |
-| [`image-gen`](image-gen/README.md) | Generates or edits images through the `codex` CLI (Codex login quota) or, on request, the Google Gemini API with your own key. |
-| [`gemini-translate`](gemini-translate/README.md) | Translates text and files into any language and register with Google Gemini, keeping code and placeholders intact. |
-| [`editorial-review`](editorial-review/README.md) | Has a text revised by a second editor, another model started as an editor through agy, Claude Code or codex, following your project's writing rules. |
 | [`skill-new`](skill-new/README.md) | Decides by trial whether a new skill should exist, or distils a procedure of your own, then gets it written. |
 | [`skill-check`](skill-check/README.md) | Checks one skill or plugin against the rulebook and fixes only the findings you approve by ID. |
 | [`skill-audit`](skill-audit/README.md) | Gives every skill in a collection a keep, improve, merge or retire verdict, read-only. |
@@ -55,6 +50,8 @@ npx skills add MrBogomips/skills --skill <name>
 ```
 
 Up to version 4 this plugin was called `skills`, and the four authoring skills were the `skill-maker` plugin. The marketplace moves existing installs to the new name. `/skills:done` is now `/bogoskills:done`, and `/skill-maker:skill-check` is `/bogoskills:skill-check`.
+
+`ghost-writer`, `editorial-review`, `gemini-translate`, `gemini-web-research` and `image-gen` moved to the [`bogostudio`](../bogostudio/README.md) plugin in 5.0.0: after an update from `skills` they are missing until you install it with `/plugin install bogostudio@mrbogomips`.
 
 ## Quick start
 

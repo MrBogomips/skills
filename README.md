@@ -9,7 +9,7 @@ Each skill lives in a directory with a `SKILL.md` that follows the [Agent Skills
 This repository contains two kinds of components:
 
 - **Skills**, in `skills/`. Install them all at once as the `bogoskills` Claude Code plugin, or pick the ones you want with the `skills` CLI: each works on its own in any agent, except the four [authoring skills](#authoring-skills), which come only with the plugin because they use its scripts, rulebook and reviewer agents.
-- **Two more Claude Code plugins**, `kaizen/` and `personal-voice/`, which you switch on and off on their own. A plugin can bundle more than skills (hooks, agents, settings) and is installed as a whole. Each plugin's README states whether its skills can also be installed individually with the `skills` CLI and what is lost by doing so.
+- **Three more Claude Code plugins**, `bogostudio/`, `kaizen/` and `personal-voice/`, which you switch on and off on their own. A plugin can bundle more than skills (hooks, agents, settings) and is installed as a whole. Each plugin's README states whether its skills can also be installed individually with the `skills` CLI and what is lost by doing so.
 
 All plugins are available from the `mrbogomips` marketplace, which lists my plugins from several repositories.
 
@@ -40,6 +40,12 @@ Invoke its skills as `/bogoskills:<name>` (for example, `/bogoskills:done`). To 
 
 Up to version 4 the plugin was called `skills`, and the authoring skills were a plugin of their own, `skill-maker`. The marketplace maps both old names to `bogoskills`, so Claude Code moves an existing install to it at the next marketplace update. The skills keep their names and only the prefix changes: `/skills:done` is now `/bogoskills:done`, and `/skill-maker:skill-check` is `/bogoskills:skill-check`.
 
+**Five skills moved to another plugin in 5.0.0**: `ghost-writer`, `editorial-review`, `gemini-translate`, `gemini-web-research` and `image-gen` are now in [`bogostudio`](bogostudio/README.md). An update from `skills` does not bring them along: install that plugin to get them back, as `/bogostudio:<name>`:
+
+```text
+/plugin install bogostudio@mrbogomips
+```
+
 ## Skills
 
 | Skill | What it does |
@@ -51,12 +57,7 @@ Up to version 4 the plugin was called `skills`, and the authoring skills were a 
 | [`pr-status`](skills/pr-status/SKILL.md) | Prints the live status of the pull requests you are working on, one line each: a status emoji (merged, closed, blocked, failed check, draft, not reviewed, in progress), the repository, the number, the status in words and the URL. Reads GitHub with `gh` at that moment through a tested script. Runs only when you invoke it. |
 | [`maieutic`](skills/maieutic/SKILL.md) | Interviews you about a plan, design, or decision in short rounds of up to five questions, each with a recommended answer, until every decision is settled. Looks up the facts it can find and asks you for decisions and for facts only you know. Keeps a log of what was decided and what was explicitly discarded, each with a short rationale. A hard mode plays devil's advocate and ends with a pre-mortem. |
 | [`solution-shaping`](skills/solution-shaping/SKILL.md) | Shapes a solution with you one level at a time: first a one-page overview of objectives, value, scope, constraints and components, drawn out of you, then one component at a time worked out only as far as the other components need. Each round stays on one level, asks at most five questions with a recommended answer, and parks new scope ideas for you to decide. The design lives in an overview and one file per component, with a status file so a new session can pick it up (a small design is one file). |
-| [`ghost-writer`](skills/ghost-writer/SKILL.md) | Runs the writing of a blog post, article, essay or short story the way a ghost writer works with a client: a brief you confirm, a numbered brainstorm with honest keep-or-cut advice, an outline you approve before any drafting, then a filler pass and a test by a fresh reader that knows nothing of your conversation. Asks you only about choices that change the piece. Runs only when you invoke it. |
 | [`optimize-agents-md`](skills/optimize-agents-md/SKILL.md) | Slims down and restructures `CLAUDE.md` / `AGENTS.md` without changing what they tell agents. Drops repository history (git already tracks it), resolves overlaps and conflicts with the project's skills, keeps the root file under the size the tools recommend, and moves details needed only for specific tasks or directories into nested or on-demand files that Claude Code, Codex, and other agents can all load. Every change is a diff you approve. |
-| [`gemini-web-research`](skills/gemini-web-research/SKILL.md) | Delegates web research to parallel Gemini jobs through the `agy` CLI. A script verifies the quote for every claim against the pages each job actually read. |
-| [`image-gen`](skills/image-gen/SKILL.md) | Generates or edits images through the `codex` CLI's built-in image tool (Codex login quota, no API key) or, only when you ask, the Google Gemini API with your own key (`GEMINI_API_KEY`). |
-| [`gemini-translate`](skills/gemini-translate/SKILL.md) | Translates text and Markdown files through the Google Gemini API into any language and register (formal, professional, technical, informal). Detects the source language and checks that code, links, and placeholders remain unchanged. Uses your own API key (`GEMINI_API_KEY`). |
-| [`editorial-review`](skills/editorial-review/SKILL.md) | Has a text or Markdown file revised by a second editor: another model, started as an editor through an agent CLI installed on your machine (`agy` by default, Claude Code or `codex`), with a persona system prompt in place of the CLI's coding prompt and isolated from your CLI configuration. Fits the revision to the purpose, domain, audience and language you give or it infers, applies the writing rules in `AGENTS.md`, `CLAUDE.md` and the style guides they cite, and can deliver the text in another language. Checks that code, links, placeholders and figures survive. Runs only when you ask for it. |
 
 ### Authoring skills
 
@@ -71,7 +72,7 @@ Opinionated tools for creating and maintaining quality skills and plugins agains
 
 ### Renamed and retired
 
-`gemini-editorial-review` became `editorial-review` in 4.0.0: invoke it as `/bogoskills:editorial-review`. It now reaches the second editor only through agent CLIs installed on your machine (agy, Claude Code, codex); the Gemini API backend was removed.
+`gemini-editorial-review` became `editorial-review` in 4.0.0: invoke it as `/bogostudio:editorial-review`. It now reaches the second editor only through agent CLIs installed on your machine (agy, Claude Code, codex); the Gemini API backend was removed.
 
 `spawn-session` was retired in 2.0.0. Its successor is the `session-hub` plugin ([MrBogomips/agent-orchestration](https://github.com/MrBogomips/agent-orchestration)): install it with `/plugin install session-hub@mrbogomips`, then use `/session-hub:spawn`. A hub that pins this repository in a lock file keeps the old skill until it updates the pin.
 
@@ -79,6 +80,7 @@ Opinionated tools for creating and maintaining quality skills and plugins agains
 
 | Plugin | What it does | Skills installable alone? |
 |---|---|---|
+| [`bogostudio`](bogostudio/README.md) | Texts, research and images, mostly through other models and agent CLIs: short pieces written with a ghost writer's method (`ghost-writer`), revision by a second editor (`editorial-review`), translation (`gemini-translate`), web research with every fact checked against its page (`gemini-web-research`) and images (`image-gen`). | **Yes**: `npx skills add MrBogomips/skills/bogostudio`, with nothing lost. |
 | [`kaizen`](kaizen/README.md) | Session retrospective: links a session's errors, rework, and ambiguities to the skills, rules, `CLAUDE.md`, memory, hooks, and settings behind them, and applies only reviewed fixes you authorize. A Stop hook offers it when a session has friction. | **Yes, with limitations**: `npx skills add MrBogomips/skills/kaizen` installs the `kaizen` skill; run it with `/kaizen`. There is no Stop hook offer, and the review runs through a general-purpose subagent. |
 | [`personal-voice`](personal-voice/README.md) | Writes documents, emails, and messages in your tone and lexicon (`voice-write`), learns from your revisions and your own texts (`voice-learn`), and maintains the profile with per-item approval (`voice-maintain`). | **No**: plugin only. The skills share the plugin's store format and its `store_dir` setting. |
 
@@ -97,11 +99,11 @@ Skills that work well in sequence, across plugins. Every step is optional: skip 
 
 ### Write and publish an article
 
-1. [`gemini-web-research`](skills/gemini-web-research/README.md): gather the facts, each checked against the page it came from.
-2. [`ghost-writer`](skills/ghost-writer/README.md): brief, outline and draft, with a reader test; [`voice-write`](personal-voice/skills/voice-write/README.md) keeps it in your voice.
-3. [`image-gen`](skills/image-gen/README.md): the cover or the illustrations.
-4. [`editorial-review`](skills/editorial-review/README.md): a second model revises the draft.
-5. [`gemini-translate`](skills/gemini-translate/README.md): the piece in another language, then another pass of `editorial-review` on the translation.
+1. [`gemini-web-research`](bogostudio/skills/gemini-web-research/README.md): gather the facts, each checked against the page it came from.
+2. [`ghost-writer`](bogostudio/skills/ghost-writer/README.md): brief, outline and draft, with a reader test; [`voice-write`](personal-voice/skills/voice-write/README.md) keeps it in your voice.
+3. [`image-gen`](bogostudio/skills/image-gen/README.md): the cover or the illustrations.
+4. [`editorial-review`](bogostudio/skills/editorial-review/README.md): a second model revises the draft.
+5. [`gemini-translate`](bogostudio/skills/gemini-translate/README.md): the piece in another language, then another pass of `editorial-review` on the translation.
 
 ### Design, stress-test, hand over
 
@@ -138,7 +140,7 @@ Skills that work well in sequence, across plugins. Every step is optional: skip 
 - `skills/<name>/SKILL.md`: one directory per skill, with any supporting files alongside it.
 - `.claude-plugin/plugin.json`: manifest for the `bogoskills` Claude Code plugin, which loads every skill in `skills/` and every agent in `agents/`.
 - `agents/`, `scripts/`, `shared/`: the reviewer agents, the validator and the rulebook that the authoring skills use.
-- `<plugin>/`: a Claude Code plugin (`kaizen/`, `personal-voice/`) with its own `.claude-plugin/plugin.json`, skills, and any hooks or agents.
+- `<plugin>/`: a Claude Code plugin (`bogostudio/`, `kaizen/`, `personal-voice/`) with its own `.claude-plugin/plugin.json`, skills, and any hooks or agents.
 - `tests/validate.sh`: checks every plugin manifest and skill frontmatter; CI runs it on every push and pull request alongside `tests/test-kaizen-stop-gate.sh`.
 - `tests/scenarios/`: manual scenario checklists for the plugin skills.
 - `tests/test_*.py`: unit tests for the scripts bundled with skills (`python3 -m unittest discover -s tests -p 'test_*.py'`).

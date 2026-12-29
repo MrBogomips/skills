@@ -17,17 +17,17 @@ The research does not run in your agent's own context or on its own usage. Each 
 ## Installation
 
 ```bash
-npx skills add MrBogomips/skills --skill gemini-web-research
+npx skills add MrBogomips/skills/bogostudio --skill gemini-web-research
 ```
 
-This installs the same skill included in the `bogoskills` plugin, under the name `gemini-web-research` instead of `bogoskills:gemini-web-research`.
+This installs the same skill included in the `bogostudio` plugin, under the name `gemini-web-research` instead of `bogostudio:gemini-web-research`.
 
 ## Usage
 
 Ask your agent to research a topic with Gemini or `agy`, or invoke the skill directly. It does not run for ordinary research requests.
 
 ```text
-/bogoskills:gemini-web-research <what you want to know>
+/bogostudio:gemini-web-research <what you want to know>
 ```
 
 Your agent splits the request into questions (one per worker) and scales the research to match the difficulty. A round takes 3 to 6 minutes. You get a synthesis linking each fact to the page it came from, along with a plain statement of what remains unconfirmed.
@@ -52,5 +52,5 @@ One setting persists between runs: the environment variable `GEMINI_RESEARCH_MOD
 ## Related skills
 
 - **Pairs with**: [`ghost-writer`](../ghost-writer/README.md): turns the researched facts into an article or essay you publish as your own.
-- **Pairs with**: [`solution-shaping`](../solution-shaping/README.md): uses the facts in a design worked out level by level.
-- **Workflow**: [Write and publish an article](../../README.md#write-and-publish-an-article): gather and check the facts before the brief.
+- **Pairs with**: [`solution-shaping`](../../../skills/solution-shaping/README.md): uses the facts in a design worked out level by level.
+- **Workflow**: [Write and publish an article](../../../README.md#write-and-publish-an-article): gather and check the facts before the brief.

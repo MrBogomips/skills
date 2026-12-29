@@ -9,7 +9,7 @@ A collection of small, general-purpose agent skills, shared through two channels
 - **Any harness**, via the [`skills` CLI](https://github.com/vercel-labs/skills): `npx skills add MrBogomips/skills` (pick skills with `--skill <name>`, agents with `-a <agent>`, user scope with `-g`).
 - **Claude Code plugin**: the skills in `skills/` make up one plugin, `bogoskills`, with the repository root as its folder. It is listed in the `mrbogomips` marketplace, which lives in its own repository and also lists the author's other plugins: `/plugin marketplace add MrBogomips/claude-plugins`, then `/plugin install bogoskills@mrbogomips`. Skills are invoked as `/bogoskills:<name>`. Users who want a single skill use the `skills` CLI instead.
 
-The repository also hosts two **separate Claude Code plugins**, `kaizen` and `personal-voice`, each switched on and off on its own: one top-level folder each, listed as separate plugins in the same marketplace. See [Plugins](#plugins).
+The repository also hosts three **separate Claude Code plugins**, `bogostudio`, `kaizen` and `personal-voice`, each switched on and off on its own: one top-level folder each, listed as separate plugins in the same marketplace. See [Plugins](#plugins).
 
 There is no build step. The repository is Markdown skills and agents, a few scripts, and one JSON manifest per plugin.
 
@@ -18,7 +18,7 @@ There is no build step. The repository is Markdown skills and agents, a few scri
 - `skills/<name>/SKILL.md`: one directory per skill. Supporting files (`references/`, `scripts/`, `assets/`) go inside that directory.
 - `.claude-plugin/plugin.json`: the manifest of the `bogoskills` plugin, with `name`, `version`, `description`, `author` and `keywords`. It has **no `skills` field**, so Claude Code loads every `skills/<name>/SKILL.md`. There is no `marketplace.json` here: the marketplace entry (source `github`, `category`, `tags`) lives in `MrBogomips/claude-plugins` and carries no `version`, so the version is read from `plugin.json`.
 - `agents/`, `scripts/`, `shared/`: the parts of the `bogoskills` plugin that are not skills: its read-only reviewer agents, the validator and its helpers, and the files several skills read. Only plugin-only skills may use them (see [Portability rules](#portability-rules)).
-- `<plugin>/` (today `kaizen/` and `personal-voice/`): a Claude Code plugin with its own `.claude-plugin/plugin.json`, `skills/`, and optionally `agents/`, `hooks/` and shared files. The root plugin loads only the root folders, and the `skills` CLI lists only the root `skills/` for `npx skills add MrBogomips/skills`, so plugin skills stay out of both.
+- `<plugin>/` (today `bogostudio/`, `kaizen/` and `personal-voice/`): a Claude Code plugin with its own `.claude-plugin/plugin.json`, `skills/`, and optionally `agents/`, `hooks/` and shared files. The root plugin loads only the root folders, and the `skills` CLI lists only the root `skills/` for `npx skills add MrBogomips/skills`, so plugin skills stay out of both.
 - `tests/`: `validate.sh` (repository checks), `selftest.sh` (the validator's own tests), `test-kaizen-stop-gate.sh` (the kaizen Stop hook) and the `test_*.py` unit tests of bundled scripts, all run by `.github/workflows/validate.yml` on pushes and pull requests to `main`; `scenarios/` holds manual scenario checklists for the plugins.
 - `shared/rules/`: the authoring rulebook every skill here follows. `shared/official-baseline.json` records the official sources it rests on; `.github/scripts/official_drift.py`, run monthly by `.github/workflows/official-drift.yml`, opens an `official-drift` issue when one changes (see [Official drift](#official-drift)).
 - `DESIGN.md`: what earns a place here. It points to the value gate (rules V1–V7 of the rulebook, `shared/rules/value.md`) and holds this repository's own rules for recording its outcomes.
@@ -54,7 +54,7 @@ A skill in `skills/` has to work in every harness the `skills` CLI targets, not 
 
 ## Plugins
 
-Skills, agents, hooks and shared files belong to `bogoskills`, at the repository root, by default. A top-level plugin folder is for a component that users switch on and off on its own, or that has settings of its own (`userConfig`): a plugin is on or off as a whole. Today these are `kaizen` and `personal-voice`. The rules below are for those folders, except **Tests**, which is for every plugin.
+Skills, agents, hooks and shared files belong to `bogoskills`, at the repository root, by default. A top-level plugin folder is for a component that users switch on and off on its own, that has settings of its own (`userConfig`), or that rests on other models and agent CLIs (`bogostudio`): a plugin is on or off as a whole. Today these are `bogostudio`, `kaizen` and `personal-voice`. No skill of `bogoskills` depends on another plugin: where one names a skill of theirs, it is optional. The rules below are for those folders, except **Tests**, which is for every plugin.
 
 - **Manifest**: `<plugin>/.claude-plugin/plugin.json`, with `name` equal to the folder name, a semver `version`, and no `skills` field. No `marketplace.json`.
 - **Marketplace entry**: in `MrBogomips/claude-plugins`, with source `{"source": "git-subdir", "url": "https://github.com/MrBogomips/skills.git", "path": "<plugin>"}` and no `version`. Claude Code checks out only that folder, so a plugin may use nothing outside it.
@@ -72,10 +72,11 @@ bash tests/validate.sh                             # every plugin.json and its s
 bash tests/test-kaizen-stop-gate.sh                # the kaizen Stop hook (CI runs this; needs git)
 python3 -m unittest discover -s tests -p 'test_*.py'  # unit tests of bundled scripts (CI runs this)
 claude plugin validate . --strict                  # plugin.json schema of the root plugin
-claude plugin validate ./kaizen --strict           # ... and of each plugin folder
+claude plugin validate ./bogostudio --strict       # ... and of each plugin folder
+claude plugin validate ./kaizen --strict
 claude plugin validate ./personal-voice --strict
 python3 scripts/validate.py --no-claude --portable .  # bogoskills: rulebook lint and README contract
-for p in kaizen personal-voice; do python3 scripts/validate.py --no-claude $p; done  # each plugin folder
+for p in bogostudio kaizen personal-voice; do python3 scripts/validate.py --no-claude $p; done  # each plugin folder
 DISABLE_TELEMETRY=1 npx -y skills add ./ --list    # what the skills CLI discovers (Node >= 22.20): only skills/, without the plugin-only ones
 DISABLE_TELEMETRY=1 npx -y skills add ./kaizen --list  # a plugin's skills, reached by its folder
 ```

@@ -37,14 +37,14 @@ For you, the isolation is only as tight as each CLI allows: what still gets thro
 ## Installation
 
 ```bash
-npx skills add MrBogomips/skills --skill editorial-review
+npx skills add MrBogomips/skills/bogostudio --skill editorial-review
 ```
 
-This installs the same skill bundled in the `bogoskills` plugin, registered as `editorial-review` instead of `bogoskills:editorial-review`.
+This installs the same skill bundled in the `bogostudio` plugin, registered as `editorial-review` instead of `bogostudio:editorial-review`.
 
 ## Usage
 
-Ask your agent for an editorial review or a second editor, or run `/bogoskills:editorial-review [purpose] <text-or-file>` in Claude Code with the plugin. The agent settles the brief, collects your writing rules and runs the bundled script, for example:
+Ask your agent for an editorial review or a second editor, or run `/bogostudio:editorial-review [purpose] <text-or-file>` in Claude Code with the plugin. The agent settles the brief, collects your writing rules and runs the bundled script, for example:
 
 ```bash
 python3 <skill-dir>/scripts/editorial_review.py -i README.md -o README.reviewed.md --purpose technical-doc --rules docs/style-guide.md
@@ -125,5 +125,5 @@ Options of a single run of `scripts/editorial_review.py`. Without a flag, the ru
 
 - **Alternative**: [`gemini-translate`](../gemini-translate/README.md): when you want a faithful translation of the same text, not a revision.
 - **Pairs with**: [`ghost-writer`](../ghost-writer/README.md): has the piece a ghost-writer session drafted revised by a second model.
-- **Pairs with**: [`voice-write`](../../personal-voice/skills/voice-write/README.md): has a text written in your voice revised by a model with other habits.
-- **Workflow**: [Write and publish an article](../../README.md#write-and-publish-an-article): revise the draft, and later the translation.
+- **Pairs with**: [`voice-write`](../../../personal-voice/skills/voice-write/README.md): has a text written in your voice revised by a model with other habits.
+- **Workflow**: [Write and publish an article](../../../README.md#write-and-publish-an-article): revise the draft, and later the translation.

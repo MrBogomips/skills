@@ -1,5 +1,5 @@
 ---
-source: "skills/gemini-translate/README.md"
+source: "bogostudio/skills/gemini-translate/README.md"
 sourceHash: "3cd4f8399dc1192a"
 summary: "Traduce testo e file Markdown con Google Gemini in qualsiasi lingua e nel registro scelto, lasciando intatti codice, link e segnaposto."
 ---

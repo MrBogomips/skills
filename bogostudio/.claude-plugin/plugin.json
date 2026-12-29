@@ -1,0 +1,11 @@
+{
+  "name": "bogostudio",
+  "version": "1.0.0",
+  "description": "Skills that hand writing, translation, research and image work to other models and agent CLIs: ghost-writer (short pieces written with a ghost writer's method), editorial-review (a second editor through agy, Claude Code or codex), gemini-translate (faithful translation), gemini-web-research (facts checked against the pages read) and image-gen (raster images through codex or the Gemini API)",
+  "author": {
+    "name": "MrBogomips",
+    "url": "https://github.com/MrBogomips"
+  },
+  "license": "MIT",
+  "keywords": ["writing", "editing", "translation", "research", "image-generation", "gemini", "codex"]
+}

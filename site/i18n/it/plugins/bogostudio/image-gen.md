@@ -1,5 +1,5 @@
 ---
-source: "skills/image-gen/README.md"
+source: "bogostudio/skills/image-gen/README.md"
 sourceHash: "caf8c839027b85bf"
 summary: "Genera o modifica immagini raster e le salva nel percorso indicato, usando la CLI codex con la tua quota Codex oppure, quando lo chiedi, l'API Google Gemini con la tua chiave."
 ---

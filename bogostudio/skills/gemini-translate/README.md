@@ -13,14 +13,14 @@ Translations from a general-purpose agent often read like translations, with bor
 ## Installation
 
 ```bash
-npx skills add MrBogomips/skills --skill gemini-translate
+npx skills add MrBogomips/skills/bogostudio --skill gemini-translate
 ```
 
-This installs the same skill included in the `bogoskills` plugin, under the name `gemini-translate` instead of `bogoskills:gemini-translate`.
+This installs the same skill included in the `bogostudio` plugin, under the name `gemini-translate` instead of `bogostudio:gemini-translate`.
 
 ## Usage
 
-Set `GEMINI_API_KEY`, then ask your agent to translate with Gemini, specifying the target language and an optional register (`/bogoskills:gemini-translate` in Claude Code with the plugin). The agent runs the bundled script from the skill's folder:
+Set `GEMINI_API_KEY`, then ask your agent to translate with Gemini, specifying the target language and an optional register (`/bogostudio:gemini-translate` in Claude Code with the plugin). The agent runs the bundled script from the skill's folder:
 
 ```bash
 python3 scripts/gemini_translate.py --to it --register technical -i README.md -o README.it.md
@@ -71,4 +71,4 @@ Options of `scripts/gemini_translate.py`:
 ## Related skills
 
 - **Alternative**: [`editorial-review`](../editorial-review/README.md): when the text should also be revised for its readers, or rewritten in the target language by a second editor.
-- **Workflow**: [Write and publish an article](../../README.md#write-and-publish-an-article): translate the revised piece for readers of another language.
+- **Workflow**: [Write and publish an article](../../../README.md#write-and-publish-an-article): translate the revised piece for readers of another language.

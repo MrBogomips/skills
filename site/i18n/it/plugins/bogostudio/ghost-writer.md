@@ -1,5 +1,5 @@
 ---
-source: "skills/ghost-writer/README.md"
+source: "bogostudio/skills/ghost-writer/README.md"
 sourceHash: "46668d4afcf26adc"
 summary: "Collabora con te come un ghostwriter alla stesura di un post per il blog, un articolo, un saggio o un racconto da pubblicare a tuo nome, definendone lo scopo prima di scrivere la bozza."
 ---
