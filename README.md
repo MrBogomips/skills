@@ -58,8 +58,8 @@ Up to version 4 the plugin was called `skills`, and the authoring skills were a 
 | [`maieutic`](skills/maieutic/SKILL.md) | Interviews you about a plan, design, or decision in short rounds of up to five questions, each with a recommended answer, until every decision is settled. Looks up the facts it can find and asks you for decisions and for facts only you know. Keeps a log of what was decided and what was explicitly discarded, each with a short rationale. A hard mode plays devil's advocate and ends with a pre-mortem. |
 | [`solution-shaping`](skills/solution-shaping/SKILL.md) | Shapes a solution with you one level at a time: first a one-page overview of objectives, value, scope, constraints and components, drawn out of you, then one component at a time worked out only as far as the other components need. Each round stays on one level, asks at most five questions with a recommended answer, and parks new scope ideas for you to decide. The design lives in an overview and one file per component, with a status file so a new session can pick it up (a small design is one file). |
 | [`work-plan`](skills/work-plan/SKILL.md) | Turns an approved design into a plan of about a page: increments usable one by one, the uncertain part first, one line per task with its proof. Stops for your approval. |
-| [`work-execution`](skills/work-execution/SKILL.md) | Carries an approved plan to the end: a commit and a proof for each task, an independent review of each increment, a trial of the real product. Asks only for what cannot be undone, leaves the project or changes a decision of yours. |
-| [`method-guide`](skills/method-guide/SKILL.md) | Says which skill to start from, when you are asked, and what work is open. The Claude Code plugin shows it at the start of every session; the line `Bogoskills guide: off` in a project's `AGENTS.md` turns that off. |
+| [`work-execution`](skills/work-execution/SKILL.md) | Carries an approved plan to the end: a commit and a proof for each task, an independent review of each increment, a trial of the real product. Stops mainly for what cannot be undone, leaves the project or changes a decision of yours. |
+| [`method-guide`](skills/method-guide/SKILL.md) | Says which skill to start from, when you are asked, and what work is open. The Claude Code plugin shows it when a session starts; the line `Bogoskills guide: off` in a project's `AGENTS.md` turns that off. |
 | [`optimize-agents-md`](skills/optimize-agents-md/SKILL.md) | Slims down and restructures `CLAUDE.md` / `AGENTS.md` without changing what they tell agents. Drops repository history (git already tracks it), resolves overlaps and conflicts with the project's skills, keeps the root file under the size the tools recommend, and moves details needed only for specific tasks or directories into nested or on-demand files that Claude Code, Codex, and other agents can all load. Every change is a diff you approve. |
 
 ### Authoring skills
@@ -118,7 +118,7 @@ Skills that work well in sequence, across plugins. Every step is optional: skip 
 
 1. [`solution-shaping`](skills/solution-shaping/README.md): the design, with your approval.
 2. [`work-plan`](skills/work-plan/README.md): the increments and their proofs, with your approval.
-3. [`work-execution`](skills/work-execution/README.md): the work, task by task, with a review of each increment. Then close the session, as in the workflow below.
+3. [`work-execution`](skills/work-execution/README.md): the work, task by task, with a review of each increment. Then close the session.
 
 ### Create a new skill
 

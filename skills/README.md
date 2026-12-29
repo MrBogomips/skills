@@ -8,7 +8,7 @@ Skills for daily work with coding agents. They pause, close and hand off session
 
 ## Why
 
-Working with agents brings the same chores to every project: passing a task on without losing context, verifying with evidence that it is finished, and keeping `AGENTS.md` short and shared across tools. Each skill handles one of them. Most work in any agent that supports the [Agent Skills](https://agentskills.io) format.
+Working with agents brings the same chores to every project: passing a task on without losing context, verifying with evidence that it is finished, keeping `AGENTS.md` short and shared across tools, and taking a piece of work from its design to delivery without losing its decisions. Most skills handle one of them. Most work in any agent that supports the [Agent Skills](https://agentskills.io) format.
 
 The authoring skills answer a question the authoring tools leave out: whether a skill should exist at all. They put a value gate before the writing, and check the result against fixed rules with scripts and an independent read-only reviewer. The rulebook and the README contract are opinionated: using them means adopting them.
 
@@ -36,12 +36,12 @@ The authoring skills answer a question the authoring tools leave out: whether a 
 
 - `rulebook-reviewer`: reviews skills, agents and plugins against the rulebook in a fresh context, read-only.
 - `work-reviewer`: reviews an increment of work against its plan and design, read-only.
-- `fresh-reader`: reads a design knowing nothing of it and says what it would have to guess, read-only.
+- `fresh-reader`: reads a design knowing nothing of it and says what it would have to guess, read-only; ask for it by name.
 - `readme-reviewer`: rereads each README in a fresh context and checks its facts against the source files, read-only.
 
 ## Hooks
 
-- `SessionStart`: shows the method guide and the open work when a session starts, is cleared or compacted. `Bogoskills guide: off` on a line of a project's `AGENTS.md` turns it off; with superpowers enabled it steps back.
+- `SessionStart`: shows the method guide and the open work when a session starts, is cleared or compacted. `Bogoskills guide: off` on a line of a project's `AGENTS.md` turns it off; with superpowers enabled, it shows one line instead.
 
 ## Installation
 

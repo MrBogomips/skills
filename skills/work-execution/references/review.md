@@ -42,6 +42,6 @@ what you looked at.
 | Finding | What to do |
 |---|---|
 | Confirmed, critical or serious | Write the check that shows it, fix it, close it |
-| Confirmed, minor | Note it in `progress.md`; fix it only if it costs a line |
+| Confirmed, minor | Note it in `progress.md`, or in the answer when there is none; fix it only if it costs a line |
 | Not confirmed | Note why, in a line; to a person, answer with the evidence |
 | Changes a decision of the user | Do not fix it: ask |

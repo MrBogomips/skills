@@ -4,11 +4,11 @@ summary: Carries an approved plan to the end, one proven task at a time, with an
 
 # work-execution
 
-`work-execution` carries out a plan you approved without asking at every step. Each task ends with a commit and its proof, a fresh agent reviews each increment, and the real product is tried. You get the finished work and a short message that also says what was not checked.
+`work-execution` carries out a plan you approved without asking at every step. Each task ends with a commit and its proof, a fresh agent reviews each increment, and the real product is tried. You get the finished work, a message that also says what was not checked, and a record another session can resume from.
 
 ## Why
 
-Over a long piece of work, an agent tends to stop for choices it could make, or to go on past the ones that are yours, and a new session cannot tell what is finished. Here the stops are few and fixed: what cannot be undone, what leaves the project, what changes a decision of yours. The record of finished tasks lets another session continue.
+Over a long piece of work, an agent tends to stop for choices it could make, or to go on past the ones that are yours, and a new session cannot tell what is finished. Here the stops are few and fixed: what cannot be undone, what leaves the project, what changes a decision of yours, or a design or a serious defect it cannot settle alone. The record of finished tasks lets another session continue.
 
 ## Installation
 
@@ -26,11 +26,11 @@ This installs the same skill included in the `bogoskills` plugin, under the name
 
 You can also say "go ahead" after approving a plan, or ask to resume open work. Give it review comments from a colleague and it verifies each one before changing anything, even without a plan.
 
-The next increment starts by itself when it is in the approved plan. Your project's instructions prevail, on this and on how work is merged; if they say nothing about merging, the branch is left ready and you are asked.
+The next increment starts by itself when it is in the approved plan and its scope has not changed. Your project's instructions prevail, on this and on how work is merged; if they say nothing about merging, the branch is left ready and you are asked.
 
 ## Inputs and outputs
 
-It reads `plan.md` and the design in the work folder, `work/<name>/`. It writes `progress.md` there, one line for each finished task with its commit and proof, and keeps `status.md` up to date.
+It reads `plan.md` and the design in the work folder, `work/<name>/` (or the `design-<name>/` folder of `solution-shaping`). It writes `progress.md` there: one line for each finished task, with its commit and proof, and the technical choices it made, with their reasons. It adds the tasks of each later increment to `plan.md` and keeps `status.md` up to date.
 
 ## Requirements
 

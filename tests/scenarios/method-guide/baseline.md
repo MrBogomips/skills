@@ -14,6 +14,7 @@
 | When | at the start, after `/clear`, after a compaction |
 | What | the guide, then the open work: name, state and "Now" line |
 | Which work | every `work/<name>/status.md` of the project except `archive/`, and the older `design-*/` folders |
+| The head of `status.md` | the title, then the lines `State:` (in design, approved, in progress, closed, abandoned), **Now** and `Read:`, always in this form |
 | How much | the guide under 2,500 characters; ten works at most, the most recent, and how many more |
 | Turned off in a project | the line `Bogoskills guide: off` in `AGENTS.md` |
 | With superpowers enabled | the guide is not shown, and one line says so |

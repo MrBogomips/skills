@@ -1,12 +1,11 @@
 ---
 name: work-execution
 description: >-
-  Carries an approved plan to the end: one task at a time, proof before code, a commit and a progress line for
-  each, an independent review at the end of every increment, a trial of the real product, and a delivery that
-  says what was not checked. Use when the user approves a plan or asks to carry it out ("go ahead", "build
-  it", "do the next increment"), to resume work left open in a work folder, or to deal with review comments
-  that came from outside, even without a plan. Not for writing the plan (work-plan), a change that takes one
-  step, or the final check against the Definition of Done (done).
+  Carries an approved plan to the end without asking at every step, and leaves finished and reviewed work, with
+  a record that any session can resume from. Use when the user approves a plan or asks to carry it out ("go
+  ahead", "build it", "do the next increment"), to resume work left open in a work folder, or to deal with
+  review comments that came from outside, even without a plan. Not for writing the plan (work-plan), a change
+  that takes one step, or the final check against the Definition of Done (done).
 license: MIT
 compatibility: >-
   Any agent harness with access to files and git. Uses subagents when the harness has them and works in
@@ -50,12 +49,17 @@ State: in design | approved | in progress | closed | abandoned
 Read: overview.md, decisions.md, plan.md
 ```
 
+`approved` means that the user approved the design; the plan has its own `Approved:` line. Abandoned work gives
+the reason on the **Now** line.
+
 - **Where it goes**: the place the project's instruction files give to working documents. With a
   specification framework (OpenSpec, Spec Kit), the folder of its change, holding only the files it admits.
   With no place given, propose one, once, and record the answer in the instruction file. When the project
-  keeps such documents out of git, the session's temporary folder, telling the user that it can be lost.
-- `work/archive/` holds finished work: never resume it or edit it. A `design-<name>/` folder is the older
-  form of a work folder: read it as it is.
+  keeps such documents out of git, the ignored folder it names for them; with none, the session's temporary
+  folder, telling the user that it can be lost and that other sessions do not see it.
+- `work/archive/` holds finished work, moved there with the user's yes: never resume it or edit it.
+- A `design-<name>/` folder is the older form of a work folder, where the decisions may be in
+  `<topic>-decisions.md`: use it as it is, and write the other files of the work into it.
 
 ## Steps
 
@@ -63,9 +67,11 @@ Steps 2 to 5 repeat for each task; 6 and 7 close each increment; 8 closes the wo
 
 1. **Pick up the thread.** Read `status.md`, `progress.md` and `plan.md`, then git: branch, last commits,
    uncommitted changes. Where the record and git disagree, git is right: correct the record. Without an
-   approved plan, propose `work-plan` and stop; a change that takes one step needs neither, and review
-   comments start from step 6. Set `State: in progress`. Work on a branch or a worktree as the project says. If
-   the tasks of this increment are not written yet, write them in `plan.md` first, one line each.
+   approved plan (a date in its `Approved:` line, or the user's yes in this conversation), propose `work-plan`
+   and stop; a change that takes one step needs neither, and review comments have
+   [a path of their own](#review-comments-from-outside). Set `State: in progress`. Work on a branch or a
+   worktree as the project says; if it says nothing, on a new branch. If the tasks of this increment are not
+   written yet, write them in `plan.md` first, one line each.
 2. **Do one task.** Write first the check that can fail, aimed at what could really break, and see it fail
    for the right reason; then make it pass. Where a test makes no sense (a text, a layout), use the proof the
    plan names. If the project asks for more, do what the project asks.
@@ -80,7 +86,8 @@ Steps 2 to 5 repeat for each task; 6 and 7 close each increment; 8 closes the wo
    ```
 
    The line names a commit, so it is written after it and travels with the next one; the last goes in a commit of
-   its own. If the project keeps the state of tasks in its issues, it goes there instead.
+   its own. If the project keeps the state of tasks in its issues, it goes there instead. If the
+   work folder is out of git, the line just stays in it.
 4. **Work in parallel** only on independent parts, with the boundary between them written before they start:
    which files each one owns and what they exchange. Never two agents on the same files. Without subagents, or
    when in doubt, go in sequence.
@@ -90,15 +97,27 @@ Steps 2 to 5 repeat for each task; 6 and 7 close each increment; 8 closes the wo
    design itself does not hold, stop the work, say what showed it and go back to `solution-shaping`.
 6. **Have it reviewed** at the end of each increment by a fresh agent that did not write the code and cannot
    change it: follow `references/review.md`. Verify each finding against the code before touching anything,
-   and say so when one is wrong; comments from people are verified in the same way. Close the critical and serious
+   and say so when one is wrong. Close the critical and serious
    ones, note the minor ones. At most three rounds: if a serious defect is still there, ask the user.
 7. **Try the real thing**: run the product as its user would, beyond the automated tests, with a difficult
    case among the easy ones. For a defect, find the cause before the fix, and add the check that would have
    caught it.
 8. **Deliver**, in a short message: what works now, what was **not** checked, what is needed from the user.
-   Merge or open the pull request as the project says; if it says nothing, leave the branch ready and ask. Then
-   propose `done`.
+   Merge or open the pull request as the project says; if it says nothing, leave the branch ready and ask. Once it is
+   merged, or the user accepts it, set `State: closed`. Then propose `done`.
 
 **The next increment** starts from step 1 without asking when it is in the approved plan and its scope has not
 changed, unless the project's instruction files say otherwise. Work that stops before the end leaves the reason
 on the **Now** line.
+
+## Review comments from outside
+
+Comments from a person or a tool on work already done start here, with or without a plan:
+
+1. Read the comments and the change they are about, then verify each one against the code, as in step 6. The
+   table at the end of `references/review.md` says what to do with each.
+2. Fix the confirmed ones as in step 2, with a commit for each. No new review is started, unless the fixes
+   change how the thing works.
+3. Answer every comment: what changed and in which commit, or why nothing did, with the evidence. Minor
+   findings left open go in the answer; add a line to `progress.md` only when the work has a folder. Post the
+   answers outside the project only if the user asked for that; otherwise give them the text.

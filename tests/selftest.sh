@@ -280,6 +280,11 @@ printf "${FOLDER}1. Alpha.\n" >> "$d/skills/alpha/SKILL.md"; printf "${FOLDER}1.
 expect_pass "same work folder section in two skills" "$d"
 printf '\n## The work folder\n\nAnother folder.\n' >> "$d/skills/gamma/SKILL.md"
 expect_fail "work folder section that differs" "$d" "WORK FOLDER skills/gamma/SKILL.md"
+d="$(new_repo worknone)"; write_plugin "$d"; write_skill "$d" alpha; write_skill "$d" method-guide
+printf '\nLook in `work/<name>/`.\n' >> "$d/skills/method-guide/SKILL.md"
+expect_pass "method-guide names the work folder without describing it" "$d"
+printf '\nWrite `work/<name>/notes.md`.\n' >> "$d/skills/alpha/SKILL.md"
+expect_fail "work folder named and not described" "$d" "WORK FOLDER skills/alpha/SKILL.md"
 
 echo ""
 if [[ $FAILURES -gt 0 ]]; then

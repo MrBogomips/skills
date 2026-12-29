@@ -1,8 +1,7 @@
 ---
 name: work-plan
 description: >-
-  Turns an approved design into a short plan: increments that are each usable on their own, the uncertain part
-  first, one line per task with its proof, and a summary the user approves before the work starts. Use when a
+  Turns an approved design into a plan of about a page, which the user approves before the work starts. Use when a
   design has been approved and is to be built, or when the user asks for a plan, an implementation plan or how
   to split a piece of work ("plan this", "write the plan", "break this into tasks", "what do we do first?").
   Not for designing the solution (solution-shaping), carrying out the plan (work-execution), schedules,
@@ -46,12 +45,17 @@ State: in design | approved | in progress | closed | abandoned
 Read: overview.md, decisions.md, plan.md
 ```
 
+`approved` means that the user approved the design; the plan has its own `Approved:` line. Abandoned work gives
+the reason on the **Now** line.
+
 - **Where it goes**: the place the project's instruction files give to working documents. With a
   specification framework (OpenSpec, Spec Kit), the folder of its change, holding only the files it admits.
   With no place given, propose one, once, and record the answer in the instruction file. When the project
-  keeps such documents out of git, the session's temporary folder, telling the user that it can be lost.
-- `work/archive/` holds finished work: never resume it or edit it. A `design-<name>/` folder is the older
-  form of a work folder: read it as it is.
+  keeps such documents out of git, the ignored folder it names for them; with none, the session's temporary
+  folder, telling the user that it can be lost and that other sessions do not see it.
+- `work/archive/` holds finished work, moved there with the user's yes: never resume it or edit it.
+- A `design-<name>/` folder is the older form of a work folder, where the decisions may be in
+  `<topic>-decisions.md`: use it as it is, and write the other files of the work into it.
 
 ## Steps
 
@@ -59,8 +63,9 @@ Read: overview.md, decisions.md, plan.md
    `DoD.md` and its instruction files. Look things up in the code; ask only what the files cannot answer.
    Without a design the user approved, say so and stop: propose `solution-shaping`, or one page written
    together. The one exception is medium-sized work, whose design is a single `overview.md`: it may still be
-   waiting for approval, and the design and the plan then go to the user together, for one yes. A project with
-   a planning method of its own follows that one: say so and stop.
+   waiting for approval, and the design and the plan then go to the user together, for one yes. A project
+   whose method has a plan of its own (such as the tasks file of a specification framework) follows that one:
+   say so and stop.
 2. **Put the uncertain part first.** Ask what could sink the plan: an assumption nobody has tried, a tool
    that may not do it, a measure that may not be reached. That is the first task, with **Passes if** and
    **If not** written before it is tried. What depends on its outcome is not detailed yet.
@@ -76,10 +81,10 @@ Read: overview.md, decisions.md, plan.md
    hand, access and accounts. Ask for it all in one go, at the start when it blocks the work.
 7. **Check the coverage.** Go through the design point by point: each has a task, belongs to a later
    increment or is in **Out**. Add what is missing, or ask; then go through it again.
-8. **Get it approved.** Write `plan.md`, and create or update `status.md` (`State: approved` only after the
-   yes). Then summarize it in the chat, short enough for a phone: the increments, the uncertain part, what is
-   out, what you need from them. End your turn there. Without a yes, nothing starts. After it, propose
-   `work-execution`.
+8. **Get it approved.** Write `plan.md` with `Approved: no`, and create or update `status.md`. Then summarize it
+   in the chat, short enough for a phone: the increments, the uncertain part, what is out, what you need from
+   them. End your turn there. Without a yes, nothing starts. After it, write its date in `Approved:`, set
+   `State: approved` if the design was waiting for the same yes, and propose `work-execution`.
 
 Never in the plan: code, dates, estimates in days, or the micro-steps of a task ("write the test, run it,
 commit").
@@ -88,6 +93,7 @@ commit").
 
 ```markdown
 # Plan: seed library
+Approved: no
 
 Design: overview.md. First the label scanner: if it cannot read worn labels, the loans change shape.
 

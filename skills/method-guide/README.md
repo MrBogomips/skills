@@ -16,7 +16,7 @@ Skills start one at a time, each from its own description, and nothing says whic
 npx skills add MrBogomips/skills --skill method-guide
 ```
 
-This installs the same skill included in the `bogoskills` plugin, under the name `method-guide` instead of `bogoskills:method-guide`. In Claude Code the plugin also shows the guide at the start of every session. Installed alone, it runs when you ask; to have it followed every time, name it in your project's `AGENTS.md`.
+This installs the same skill included in the `bogoskills` plugin, under the name `method-guide` instead of `bogoskills:method-guide`. In Claude Code the plugin also shows the guide when a session starts (see [Configuration](#configuration)). Installed alone, it runs when you ask, or when the agent picks it at the start of a piece of work.
 
 ## Usage
 
@@ -24,9 +24,14 @@ This installs the same skill included in the `bogoskills` plugin, under the name
 /bogoskills:method-guide
 ```
 
-You can also ask "where were we?" or "which skill do I use?".
+You can also ask "where were we?" or "which skill do I use?". You get the guide, unless the session already shows it, and each open work with its state and its next step.
+
+## Configuration
+
+With the plugin in Claude Code, the line `Bogoskills guide: off` in a project's `AGENTS.md` or `CLAUDE.md` stops the guide and the list of open work from being shown there. Default: shown, unless the superpowers plugin is enabled, which has a guide of its own.
 
 ## Limitations
 
 - It is guidance: the agent can still choose differently, and your instructions and your project's come first.
+- It names some skills that are not in this repository; a step whose skill is missing is done with what your agent offers.
 - It lists open work only from the `status.md` files of work folders and older design folders.
