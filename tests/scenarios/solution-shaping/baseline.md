@@ -251,3 +251,18 @@ Also on 2026-12-16, by the owner's choice: each design gets its own `design-<slu
 chosen for working documents, so that two designs in one project never overwrite each other's `overview.md` and
 `status.md`; resuming looks for the existing `design-*/` folders and asks which one when several could match.
 Not run either.
+
+## The work folder, the ways compared, the fresh reader (2026-12-30, not rerun)
+
+Decided by the owner on 2026-12-29, with the method of `work-plan` and `work-execution`:
+
+- a design lives in `work/<name>/`, with the plan, the decisions and the progress of the same work, and its
+  `status.md` starts with the four lines the other skills and the session hook read; a `design-<name>/` folder is
+  resumed where it is;
+- step 2 compares two or three ways of reaching the objectives, after the user has answered on them, so that the
+  finding of the first trials (a structure offered first anchors the user) still holds;
+- step 9 gives the finished design to a fresh agent that knows nothing of it and reports what it would have to
+  guess;
+- the design ends with an explicit approval, which `work-plan` starts from.
+
+None of this has been rerun against the scenarios.

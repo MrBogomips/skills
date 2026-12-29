@@ -47,7 +47,7 @@ The response follows a fixed format: the verdict, each condition with its status
 
 `DoD.md` is optional, lives at the repository root and contains two sections: `## Requirements` holds your checklist (one condition per item, with sub-items grouped under a shared trigger such as "At a release:"), and `## On Done` lists the cleanup actions the file authorizes or disables. See [references/init.md](references/init.md) for the format.
 
-The output is a short report in the conversation. `done` writes no files unless you run `init`, or accept its offer of a `DoD.md` after a run without one; either writes `DoD.md` only after you confirm.
+The output is a short report in the conversation. `done` writes no files unless you run `init`, or accept its offer of a `DoD.md` after a run without one; either writes `DoD.md` only after you confirm. When the work has a folder of its own, `work/<name>/`, and nothing of its plan is left, `done` offers to archive it: it lists what should outlive the folder (domain facts, decisions for an ADR, open points) and, with one yes, moves the folder to `work/archive/`.
 
 ## Requirements
 
@@ -55,7 +55,7 @@ A model of Sonnet class or above; a less capable model does not do this job well
 
 ## Limitations
 
-- `done` never commits, stashes, resets, force-pushes, or rewrites history. Uncommitted work results in a `NOT DONE` verdict.
+- `done` never commits (except to archive a work folder, with your yes), stashes, resets, force-pushes, or rewrites history. Uncommitted work results in a `NOT DONE` verdict.
 - It evaluates only the work of the current session. Other stale branches are reported separately and do not affect the verdict.
 - A criterion that cannot be verified (no `gh`, another forge, or no network) does not fail the verdict but rules out `DONE, closable`.
 

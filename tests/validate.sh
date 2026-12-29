@@ -279,16 +279,19 @@ check_relations
 # --- The work folder ------------------------------------------------------------
 # The skills that read or write a work folder each describe it in a "## The work folder" section, since
 # a skill cannot read another one's files. The sections are one contract, so they must be identical.
-# method-guide only names the folder and points to the skills that use it.
+# The skills in FOLDER_READERS touch one or two of its files and leave the contract out: every file of the folder
+# they name must be one of the contract's.
+FOLDER_READERS=" method-guide maieutic done pause handoff "
 work_folder() { awk '/^## / { inside = ($0 ~ /^## The work folder[ \t]*$/) } inside' "$1"; }
 
 check_work_folder() {
-    local file first="" expected="" text
+    local file skill first="" expected="" text name
     for file in "$ROOT"/skills/*/SKILL.md; do
         [[ -f "$file" ]] || continue
+        skill="$(basename "$(dirname "$file")")"
         text="$(work_folder "$file")"
         if [[ -z "$text" ]]; then
-            if [[ "$file" != */method-guide/SKILL.md ]] && grep -qF 'work/<name>/' "$file"; then
+            if [[ "$FOLDER_READERS" != *" $skill "* ]] && grep -qF 'work/<name>/' "$file"; then
                 error "WORK FOLDER ${file#"$ROOT"/}: names work/<name>/ and has no section 'The work folder'"
             fi
             continue
@@ -298,6 +301,15 @@ check_work_folder() {
         elif [[ "$text" != "$expected" ]]; then
             error "WORK FOLDER ${file#"$ROOT"/}: its section 'The work folder' differs from the one in $first"
         fi
+    done
+    [[ -n "$expected" ]] || return 0
+    for skill in $FOLDER_READERS; do
+        [[ -d "$ROOT/skills/$skill" ]] || continue
+        for name in $(grep -rhoE 'work/<name>/[A-Za-z0-9<>-]+\.md' "$ROOT/skills/$skill" | sort -u); do
+            name="${name#work/<name>/}"
+            [[ "$expected" == *"\`$name\`"* ]] ||
+                error "WORK FOLDER skills/$skill: names work/<name>/$name, which is not in the section of $first"
+        done
     done
 }
 

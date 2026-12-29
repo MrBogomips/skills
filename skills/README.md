@@ -36,7 +36,7 @@ The authoring skills answer a question the authoring tools leave out: whether a 
 
 - `rulebook-reviewer`: reviews skills, agents and plugins against the rulebook in a fresh context, read-only.
 - `work-reviewer`: reviews an increment of work against its plan and design, read-only.
-- `fresh-reader`: reads a design knowing nothing of it and says what it would have to guess, read-only; ask for it by name.
+- `fresh-reader`: reads a design knowing nothing of it and says what it would have to guess, read-only.
 - `readme-reviewer`: rereads each README in a fresh context and checks its facts against the source files, read-only.
 
 ## Hooks

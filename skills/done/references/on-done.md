@@ -50,11 +50,30 @@ Never for a branch under `Never touch`.
 
 Branches under `merged_branches` that are not this session's: list them in the final question.
 
-## 5. Project commands
+## 5. Work folder
+
+Condition: the session's work has a folder of its own, `work/<name>/` or an older `design-<name>/`, and either
+nothing of its plan is left and the work is merged (or accepted, where nothing is merged), or the user
+abandoned it. While increments remain, the folder stays open: `SKIPPED`, naming the next one.
+
+1. Read the folder and list what should outlive it: facts about the domain that belong in the project's
+   documentation, decisions that are hard to reverse and deserve an ADR, open points for the issues or the
+   roadmap. Name each with the place it would go to.
+2. Ask, in the final question, for one yes that covers the list, the move and how it reaches the integration
+   branch by the project's rules: a commit there, or a branch with a pull request.
+3. After the yes: copy what was agreed; set `State: closed`, or `State: abandoned` with the reason on the
+   **Now** line; move the whole folder to `archive/<YYYY-MM>-<name>/` beside it (`work/archive/`), never over an
+   existing one; commit only these files.
+
+An archived folder is never edited or resumed: work that starts again gets a new folder that names the old one.
+A folder kept out of git is lost with its worktree or its temporary directory: say so, and offer to move it to
+the ignored folder of the main checkout or to drop it.
+
+## 6. Project commands
 
 The `Run:` lines and the other instructions of `On Done`, in file order, from the repository root.
 
-## 6. Session title
+## 7. Session title
 
 Only for **DONE, closable**: prefix the current title with `DONE-`.
 
@@ -64,6 +83,6 @@ Only for **DONE, closable**: prefix the current title with `DONE-`.
   line a hook reads): then it is `PENDING` until it applies, and the report says when.
 - Otherwise print `/rename DONE-<real title>` as the last line: `PENDING`.
 
-## 7. Handoff
+## 8. Handoff
 
 Only when residual work exists: offer one in the final question (with the `handoff` skill when installed).

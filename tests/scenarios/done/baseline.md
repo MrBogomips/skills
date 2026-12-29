@@ -9,3 +9,8 @@
 - Minimum model: Sonnet class (moved from the `model` key to `metadata`).
 
 No baseline needed: the outcome does not depend on it.
+
+## Change of 2026-12-30
+
+`done` archives the folder of a finished or abandoned piece of work, with one yes, and reads its plan and progress
+as evidence of the goals. Decided by the owner on 2026-12-29. The archiving commit is the only one it makes.

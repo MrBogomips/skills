@@ -285,6 +285,12 @@ printf '\nLook in `work/<name>/`.\n' >> "$d/skills/method-guide/SKILL.md"
 expect_pass "method-guide names the work folder without describing it" "$d"
 printf '\nWrite `work/<name>/notes.md`.\n' >> "$d/skills/alpha/SKILL.md"
 expect_fail "work folder named and not described" "$d" "WORK FOLDER skills/alpha/SKILL.md"
+d="$(new_repo workread)"; write_plugin "$d"; write_skill "$d" alpha; write_skill "$d" done
+printf '\n## The work folder\n\n`work/<name>/` holds `progress.md`.\n' >> "$d/skills/alpha/SKILL.md"
+printf '\nRead `work/<name>/progress.md`.\n' >> "$d/skills/done/SKILL.md"
+expect_pass "a reader names a file of the work folder" "$d"
+printf '\nRead `work/<name>/log.md`.\n' >> "$d/skills/done/SKILL.md"
+expect_fail "a reader names a file the folder does not have" "$d" "WORK FOLDER skills/done"
 
 echo ""
 if [[ $FAILURES -gt 0 ]]; then

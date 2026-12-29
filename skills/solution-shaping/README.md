@@ -1,10 +1,10 @@
 ---
-summary: Designs a solution with you from an idea or a draft, level by level, in a design folder on disk; you keep scope and decisions.
+summary: Designs a solution with you from an idea or a draft, level by level, in files on disk; you keep scope and decisions.
 ---
 
 # solution-shaping
 
-`solution-shaping` designs a solution with you, from an idea or a draft, level by level. It draws a one-page overview out of you first (objectives, scope, components), then works out each component: its boundary and costly choices. You get a high-level design to hand over, not a requirements spec, and, past a small design, a status file to resume from.
+`solution-shaping` designs a solution with you, from an idea or a draft, level by level. It draws the objectives out of you, compares the ways to reach them, writes a one-page overview, then works out each component: its boundary and costly choices. You get a high-level design to hand over, not a requirements spec.
 
 ## Why
 
@@ -44,7 +44,7 @@ Ask in your own words, or invoke `/bogoskills:solution-shaping` with the plugin 
 /bogoskills:solution-shaping a membership scheme for our 35-stall farmers' market
 ```
 
-It first asks about objectives and scope, or resumes an existing design folder. Rounds come as numbered questions, in plain text or through the harness's question tool:
+It first asks about objectives and scope, or resumes a design already on disk, then compares two or three ways of getting there. Rounds come as numbered questions, in plain text or through the harness's question tool:
 
 ```markdown
 **Overview round 2.** We are on the overview; this round settles scope; next, the first component.
@@ -57,9 +57,11 @@ Say "you decide" to take a recommendation; a question you leave unanswered comes
 
 ## Inputs and outputs
 
-Each design gets its own folder, `design-<slug>/` (for example `design-farmers-market/`), holding `overview.md` (the problem, then the solution: components, cross-cutting decisions, risks), one `component-<name>.md` per component, and `status.md` (working statuses, open scope questions, where the work stands). A small design is `overview.md` alone. The overview and the component files are what you hand over; `status.md` only serves the work. The folder goes where your project's instructions place working documents; otherwise the skill asks you once and tells you the path. Without file access, it prints the changed files in the conversation each time a component closes and at the end.
+Each design gets a work folder, `work/<name>/`, holding `overview.md` (the problem, then the solution), one `component-<name>.md` per component, and `status.md` (the state of the work, the open scope questions, the next step). A small design is `overview.md` alone. The overview and the component files are what you hand over; the plan, the decisions and the progress of the same work join them there. The folder goes where your project keeps working documents; otherwise the skill proposes a place once and records it. Without file access, it prints the files in the conversation.
 
-A design written by version 4.2.0 or earlier (`frame.md` and `part-<name>.md`, or a single file for a small design) is resumed too, in the folder where it is: the skill offers once to move it to the current names and layout, and keeps the old layout if you decline.
+Before you approve, a fresh agent that knows nothing of the design reads it and says what it would have to guess.
+
+A design in a `design-<name>/` folder is resumed where it is; for the layouts of version 4.2.0 or earlier, the skill offers once to move to the current names.
 
 ## Requirements
 
@@ -67,7 +69,7 @@ A design written by version 4.2.0 or earlier (`frame.md` and `part-<name>.md`, o
 
 ## Limitations
 
-It is not for challenging a plan already written (use `maieutic`), open-ended idea generation, or an implementation plan, and it offers a next step without taking it. The limit of five questions a round is not always held when sub-questions are counted. The split into overview, components and status, and the resuming of designs written by earlier versions, have not been run against the trial scenarios yet.
+It is not for challenging a plan already written (use `maieutic`), open-ended idea generation, or an implementation plan, and it offers a next step without taking it. The limit of five questions a round is not always held when sub-questions are counted. The split into overview, components and status, the comparison of the ways, the reading by a fresh agent and the resuming of designs written by earlier versions have not been run against the trial scenarios yet.
 
 ## Related skills
 

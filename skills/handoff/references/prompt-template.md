@@ -28,7 +28,7 @@ tools", naming them. Otherwise the prompt ends with First step.
 | State | Done, in progress, to do. For each item, where it lives: commit, `changes.patch`, inline diff, file. |
 | Decisions | Each decision with its reason and the alternatives rejected. Mark the user's own decisions as settled. |
 | Constraints | The user's constraints and preferences that apply to this work. |
-| References | Files, branches, commits, issues, pull requests, documents. Cite existing plans, specs and issues by path or URL instead of restating them. |
+| References | Files, branches, commits, issues, pull requests, documents. Cite existing plans, specs and issues by path or URL instead of restating them. For work with a folder of its own, start from `work/<name>/status.md`, which says what to read. |
 | Dead ends | What was tried and failed, why, and known traps. |
 | How to verify | Exact commands and the expected result. |
 | First step | The one concrete action to start with. |

@@ -8,3 +8,8 @@
 - Minimum model: Sonnet class.
 
 Baseline to run: "Grill me on this plan" over three or more rounds, then compact, then check that the decisions and their reasons survive.
+
+## Change of 2026-12-30
+
+For work with a folder of its own the log is `work/<name>/decisions.md`, decided by the owner on 2026-12-29. The
+interview does not change.

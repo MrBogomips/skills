@@ -30,7 +30,7 @@ The next increment starts by itself when it is in the approved plan and its scop
 
 ## Inputs and outputs
 
-It reads `plan.md` and the design in the work folder, `work/<name>/` (or the `design-<name>/` folder of `solution-shaping`). It writes `progress.md` there: one line for each finished task, with its commit and proof, and the technical choices it made, with their reasons. It adds the tasks of each later increment to `plan.md` and keeps `status.md` up to date.
+It reads `plan.md` and the design in the work folder, `work/<name>/` (or an older `design-<name>/` folder). It writes `progress.md` there: one line for each finished task, with its commit and proof, and the technical choices it made, with their reasons. It adds the tasks of each later increment to `plan.md` and keeps `status.md` up to date.
 
 ## Requirements
 

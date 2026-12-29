@@ -120,16 +120,20 @@ On top of everything above:
 
 ## Decision log
 
-A Markdown file named `<topic>-decisions.md`. Where it goes depends on what is under review:
+A Markdown file. Its name and place depend on what is under review:
 
-- **Material in a folder of its own**, made by another skill or workflow (a design folder, a plan's folder, a
-  spec-driven framework's change folder): write the log in that folder, unless the skill or framework that owns
-  it does not allow extra files there. If a log on the same topic is already there, resume it. Never edit the
-  other files of that folder: they stay authoritative, and a decision that contradicts one of them is offered
-  as an update at the [Ending](#ending).
-- **Anything else**, or a folder that does not allow it: where the project's instruction files place working
-  documents or drafts; otherwise in the session scratchpad, or in the system temporary directory when the
-  harness has none.
+- **A piece of work with its own work folder**, `work/<name>/` (the design, the plan and the state of the work,
+  recognized by its `status.md` or `overview.md`): `work/<name>/decisions.md`.
+- **Other material in a folder of its own**, made by another skill or workflow (an older `design-<name>/`
+  folder, a spec-driven framework's change folder): `<topic>-decisions.md` in that folder, unless the skill or
+  framework that owns it does not allow extra files there.
+- **Anything else**, or a folder that does not allow it: `<topic>-decisions.md` where the project's instruction
+  files place working documents or drafts; otherwise in the session scratchpad, or in the system temporary
+  directory when the harness has none.
+
+If a log on the same topic is already there, under either name, resume it and go on with its IDs. Never edit
+the other files of a folder that holds the log: they stay authoritative, and a decision that contradicts one
+of them is offered as an update at the [Ending](#ending).
 
 Never create a folder in the repository for it. Create it before round 1 and rewrite it after every answered
 round, so it survives a compaction of the conversation.
