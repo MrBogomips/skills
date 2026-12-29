@@ -78,7 +78,7 @@ claude plugin validate ./personal-voice --strict
 for p in . bogostudio; do python3 scripts/validate.py --no-claude --portable $p; done  # rulebook lint and README contract; --portable: the skills also install alone
 for p in kaizen personal-voice; do python3 scripts/validate.py --no-claude $p; done  # each plugin folder
 DISABLE_TELEMETRY=1 npx -y skills add ./ --list    # what the skills CLI discovers (Node >= 22.20): only skills/, without the plugin-only ones
-DISABLE_TELEMETRY=1 npx -y skills add ./kaizen --list  # a plugin's skills, reached by its folder
+for p in bogostudio kaizen; do DISABLE_TELEMETRY=1 npx -y skills add ./$p --list; done  # a plugin's skills, reached by its folder
 ```
 
 `tests/validate.sh` exists because the other two commands don't report a skill directory with no `SKILL.md` or a frontmatter `name` that differs from its directory. It also checks the `Related skills` sections and the workflows of `README.md` (links resolve, relations are reciprocal), checks that a root skill is marked plugin-only if and only if it uses the plugin's files, requires a recorded value-gate outcome for every skill not listed in `tests/scenarios/gate-pending.txt`, and enforces the frontmatter limits, each plugin's name (equal to its folder for plugin folders) and semver version, the absence of a `skills` field (which would stop the default scan of `skills/`) and of a `marketplace.json`.

@@ -28,6 +28,7 @@ and that the procedure changes only when you decide.
 /bogoskills:skill-new <the skill idea, in a sentence>
 ```
 
+- A plain request starts it too: "create a skill that writes our release notes".
 - When something you have already does the job, it says so and stops.
 - **For most ideas**, you approve the test requests and what counts as a failure before anything runs. A go
   needs a failure that repeats, and the skill is then written thin. A drop comes with what to do instead.
@@ -46,7 +47,8 @@ skills.
 
 ## Requirements
 
-The `bogoskills` plugin, on a model of Sonnet class or above. skill-creator and plugin-dev are
+The `bogoskills` plugin, on a model of Sonnet class or above, and Python 3.9 or later for the closing
+`skill-check`. skill-creator and plugin-dev are
 recommended: see the [plugin README](../README.md#recommended-tools).
 
 ## Limitations
@@ -54,7 +56,7 @@ recommended: see the [plugin README](../README.md#recommended-tools).
 - The gate costs model usage: three runs of each test request, two for a shortcut skill, and as many again
   with the skill. A procedure costs the replay of a past case.
 - Three runs do not catch a failure that happens once in ten.
-- The route through plugin-dev has not been tested yet, nor has distilling a procedure from the session
+- The routes through skill-creator and plugin-dev have not been tested yet, nor has distilling a procedure from the session
   where the work was done: the recorded runs started from files.
 - Without skill-creator or plugin-dev the skill is written directly, with the manual tests of the
   rulebook.

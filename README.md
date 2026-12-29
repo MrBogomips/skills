@@ -2,7 +2,7 @@
 
 Simple, general-purpose agent skills that I found useful in daily work and want to share.
 
-Each skill lives in a directory with a `SKILL.md` that follows the [Agent Skills](https://agentskills.io) format, so it works with any coding agent that supports skills.
+Each skill lives in a directory with a `SKILL.md` that follows the [Agent Skills](https://agentskills.io) format, so most of them work with any coding agent that supports skills.
 
 ## Skills and plugins
 
@@ -50,8 +50,8 @@ Up to version 4 the plugin was called `skills`, and the authoring skills were a 
 
 | Skill | What it does |
 |---|---|
-| [`handoff`](skills/handoff/SKILL.md) | Prepares a handoff prompt so another agent session or a colleague can pick up the work. Copies the prompt to the clipboard by default (`--file` writes `<topic>-handoff.md`). When the recipient cannot access some of the material, it builds `<topic>-handoff.zip` with a patch and the missing files. Asks you to confirm sensitive data before anything leaves the machine. |
-| [`done`](skills/done/SKILL.md) | Verifies with evidence whether a work session meets its Definition of Done, then cleans up temporary files, merged branches (local and remote), the local integration branch, and the session title. Reads the Definition of Done from the `DoD.md` at the repository root or falls back to a generic default. If anything blocks completion, it returns a short list of what is missing. |
+| [`handoff`](skills/handoff/SKILL.md) | Prepares a handoff prompt so another agent session or a colleague can pick up the work. Copies the prompt to the clipboard by default (`--file` writes `<topic>-handoff.md`). When the recipient cannot access some of the material, it adds the changes to the prompt, or builds `<topic>-handoff.zip` with a patch and the missing files. Asks you to confirm sensitive data before anything leaves the machine. |
+| [`done`](skills/done/SKILL.md) | Verifies with evidence whether a work session meets its Definition of Done, then cleans up temporary files, merged branches (local and remote), the local integration branch, and the session title. Reads the Definition of Done from the `DoD.md` at the repository root or falls back to a generic default. If anything blocks completion, the verdict is `NOT DONE`, with the next action for each failed condition. |
 | [`pause`](skills/pause/SKILL.md) | Pauses agentic work safely so you can resume it hours later in the same session. Stops anything that would run or wake up while you are away (subagents, background commands, loops), writes a short checkpoint, and gives you a `/compact` command to run while the prompt cache is still warm so resuming stays cheap. Say "resume" to pick up where you left off. |
 | [`tldr`](skills/tldr/SKILL.md) | Summarizes a reply in a fixed format: a few labelled bullets, what needs your attention first. Runs when you invoke it or type `TLDR`, `TL;DR` or "in short"; then adds the same footer to later long replies until you say "stop TLDR". |
 | [`pr-status`](skills/pr-status/SKILL.md) | Prints the live status of the pull requests you are working on, one line each: a status emoji (merged, closed, blocked, failed check, draft, not reviewed, in progress), the repository, the number, the status in words and the URL. Reads GitHub with `gh` at that moment through a tested script. Runs only when you invoke it. |
@@ -61,7 +61,7 @@ Up to version 4 the plugin was called `skills`, and the authoring skills were a 
 
 ### Authoring skills
 
-Opinionated tools for creating and maintaining quality skills and plugins against one [authoring rulebook](shared/rules/README.md). They come only with the `bogoskills` plugin: read-only reviewer agents and a validator back each one, and Anthropic's skill-creator and plugin-dev are strongly recommended companions.
+Opinionated tools for creating and maintaining quality skills and plugins against one [authoring rulebook](shared/rules/README.md). They come only with the `bogoskills` plugin: read-only reviewer agents and a validator back the checks, and Anthropic's skill-creator and plugin-dev are strongly recommended companions.
 
 | Skill | What it does |
 |---|---|
@@ -141,9 +141,9 @@ Skills that work well in sequence, across plugins. Every step is optional: skip 
 - `.claude-plugin/plugin.json`: manifest for the `bogoskills` Claude Code plugin, which loads every skill in `skills/` and every agent in `agents/`.
 - `agents/`, `scripts/`, `shared/`: the reviewer agents, the validator and the rulebook that the authoring skills use.
 - `<plugin>/`: a Claude Code plugin (`bogostudio/`, `kaizen/`, `personal-voice/`) with its own `.claude-plugin/plugin.json`, skills, and any hooks or agents.
-- `tests/validate.sh`: checks every plugin manifest and skill frontmatter; CI runs it on every push and pull request alongside `tests/test-kaizen-stop-gate.sh`.
-- `tests/scenarios/`: manual scenario checklists for the plugin skills.
-- `tests/test_*.py`: unit tests for the scripts bundled with skills (`python3 -m unittest discover -s tests -p 'test_*.py'`).
+- `tests/validate.sh`: checks plugin manifests, skill frontmatter and Related skills links. CI runs it on pushes and pull requests to `main`, with its self-test, the kaizen hook test and the unit tests.
+- `tests/scenarios/`: value-gate outcomes and baselines of the skills, and manual scenario checklists.
+- `tests/test_*.py`: unit tests for the scripts bundled with skills, the validator and the official-drift check (`python3 -m unittest discover -s tests -p 'test_*.py'`).
 
 ## License
 

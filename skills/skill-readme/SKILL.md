@@ -33,7 +33,7 @@ Arguments: `$ARGUMENTS`
 
 ## Files of this plugin
 
-- Scripts: `${CLAUDE_PLUGIN_ROOT}/scripts/` (`inventory.py`, `readme_lint.py`, `validate.py`; Python 3).
+- Scripts: `${CLAUDE_PLUGIN_ROOT}/scripts/` (`inventory.py`, `readme_lint.py`, `validate.py`; Python 3.9 or later).
 - Contract: `references/contract.md`. Read it before the first check or draft of the session.
 - Writing rules: `references/writing-rules.md`. Read it before drafting.
 - Notes format: `references/review-notes.md`. Read it before writing notes.

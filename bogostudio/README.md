@@ -1,14 +1,14 @@
 ---
-summary: Claude Code plugin for texts, research and images. It ghost-writes, has texts revised by a second model, translates, researches the web and draws, mostly through other models.
+summary: Ghost-writes texts, has them revised by a second model, translates them, researches the web and draws images, mostly through other models.
 ---
 
 # bogostudio
 
-Skills for texts, research and images. They ghost-write a piece with you, have it revised by a second editor, translate it, research the web with every fact checked against its page, and generate or edit images. Most of them hand the work to another model or agent CLI installed on your machine.
+Skills for texts, research and images. They ghost-write a piece with you, have it revised by a second editor, translate it, research the web with every fact checked against its page, and generate or edit images. Most of them hand the work to another model, through an agent CLI on your machine or the Gemini API.
 
 ## Why
 
-Some work is better done by a model other than the one you are talking to: a revision that does not share the writer's habits, research that does not fill your session, an image your agent cannot draw. Each skill here drives such a tool with a fixed procedure and checks what comes back, instead of trusting it. They are a plugin of their own because they need those tools, accounts and quotas, which the other skills of this repository do not.
+Some work is better done by a model other than the one you are talking to: a revision that does not share the writer's habits, research that does not fill your session, an image your agent cannot draw. Most of the skills here drive such a tool with a fixed procedure and check what comes back, instead of trusting it. They are a plugin of their own because most need tools, accounts and quotas that the other skills of this repository do not.
 
 ## Included components
 
@@ -16,7 +16,7 @@ Some work is better done by a model other than the one you are talking to: a rev
 |---|---|
 | [`ghost-writer`](skills/ghost-writer/README.md) | Sets up a blog post, article or short story with you (brief, honest keep-or-cut advice, approved outline) before drafting it, then tests it on a fresh reader. |
 | [`editorial-review`](skills/editorial-review/README.md) | Has a text revised by a second editor, another model started as an editor through agy, Claude Code or codex, following your project's writing rules. |
-| [`gemini-translate`](skills/gemini-translate/README.md) | Translates text and files into any language and register with Google Gemini, keeping code and placeholders intact. |
+| [`gemini-translate`](skills/gemini-translate/README.md) | Translates text and files into any language, in the register you choose, with Google Gemini, keeping code and placeholders intact. |
 | [`gemini-web-research`](skills/gemini-web-research/README.md) | Delegates web research to parallel Gemini workers and checks every claim against the pages they read. |
 | [`image-gen`](skills/image-gen/README.md) | Generates or edits images through the `codex` CLI (Codex login quota) or, on request, the Google Gemini API with your own key. |
 
@@ -43,12 +43,15 @@ Up to version 4 of the `skills` plugin, now `bogoskills`, these five skills were
 /bogostudio:image-gen a paper boat on a calm lake, watercolour, saved as boat.png
 ```
 
-You get the image at that path, or the reason why none was produced.
+With the `codex` CLI logged in, you get the image at that path, or the reason why none was produced.
 
 ## Requirements
 
-Each skill needs its own tools or keys, listed in its README: the `agy` or `codex` CLI, or a Gemini API key.
-`ghost-writer` needs none of them.
+Each skill lists its own in its README: the `agy`, Claude Code or `codex` CLI, signed in, or a Gemini API key,
+plus Python 3.9 or later. `ghost-writer` needs none of them.
+
+Except for `ghost-writer`, what you give a skill goes to the provider behind its tool, and each run uses that
+account's quota or is billed to your key.
 
 ## License
 
