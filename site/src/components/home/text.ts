@@ -71,12 +71,12 @@ export interface HomeText {
   readonly sequences: { title: string; text: string; pick: string; alone: string; all: string };
   readonly gate: {
     title: string; text: string; idea: string; trial: string; dropped: string; written: string;
-    proofs: readonly { figure: string; says: string; skill: string }[];
+    proofs: readonly { figure: string; says: string; skill: string; plugin?: string }[];
     facts: readonly Named[]; record: string;
   };
   readonly start: {
     title: string; text: string; any: string; anySays: string; claude: string; claudeSays: string;
-    plugins: string; pluginSays: Record<"kaizen" | "personal-voice" | "skill-maker", string>;
+    plugins: string; pluginSays: Record<"bogostudio" | "kaizen" | "personal-voice", string>;
     guide: string; all: string; needs: string;
   };
 }
@@ -203,7 +203,7 @@ const en: HomeText = {
     text: "Research, a draft, a cover, a second editor, a translation: some jobs call for several skills in a row. Every step is optional.",
     pick: "What is there to do?",
     alone: "And some for any moment",
-    all: "All the standalone skills",
+    all: "All of bogoskills",
   },
   gate: {
     title: "What the agent already does well needs no skill",
@@ -213,7 +213,7 @@ const en: HomeText = {
     dropped: "the agent manages: dropped",
     written: "it fails: the skill is written",
     proofs: [
-      { figure: "6 of 6", says: "runs without the skill wrote an article or a story straight away, choosing readers and length by themselves. These are settled first with", skill: "ghost-writer" },
+      { figure: "6 of 6", says: "runs without the skill wrote an article or a story straight away, choosing readers and length by themselves. These are settled first with", skill: "ghost-writer", plugin: "bogostudio" },
       { figure: "16 of 18", says: "design sessions kept every round of questions to one level, without mixing the big picture and the details; it was 4 of 6 without the skill. They used", skill: "solution-shaping" },
     ],
     facts: [
@@ -229,15 +229,15 @@ const en: HomeText = {
     any: "In any agent",
     anySays: "The first command lets you choose skills and agents from a list, the second installs done alone.",
     claude: "In Claude Code, all together",
-    claudeSays: "The standalone skills are also one plugin, updated with the marketplace.",
+    claudeSays: "One plugin, bogoskills, for sessions, decisions and designs, with four more skills that create and check skills. The marketplace keeps it up to date.",
     plugins: "Three more plugins, for Claude Code",
     pluginSays: {
+      "bogostudio": "Writes a piece with you, has it revised and translated, researches the web and draws, mostly through other models.",
       "kaizen": "Goes back over a session, finds the instruction behind each mistake and corrects only what you name.",
       "personal-voice": "Learns from your corrections how you write, then drafts messages and documents that way.",
-      "skill-maker": "Finds out by trial whether a skill should exist, then checks it against one set of rules.",
     },
     guide: "Installation guide",
-    all: "Browse the standalone skills",
+    all: "Browse bogoskills",
     needs: "MIT licence. The skills command needs Node.js 22.20 or later.",
   },
 };
@@ -361,7 +361,7 @@ const it: HomeText = {
     text: "Una ricerca, la bozza, la copertina, un secondo revisore, la traduzione: certi lavori richiedono più skill, una dopo l’altra. Nessun passaggio è obbligatorio.",
     pick: "Che cosa c’è da fare?",
     alone: "E alcune utili in ogni momento",
-    all: "Tutte le skill autonome",
+    all: "Tutto bogoskills",
   },
   gate: {
     title: "Se l’agente ci riesce già da solo, la skill non serve",
@@ -371,7 +371,7 @@ const it: HomeText = {
     dropped: "l’agente ci riesce: scartata",
     written: "sbaglia: la skill si scrive",
     proofs: [
-      { figure: "6 su 6", says: "prove senza la skill hanno prodotto subito l’articolo o il racconto, scegliendo da sole lettori e lunghezza. Sono le cose da concordare per prime, con", skill: "ghost-writer" },
+      { figure: "6 su 6", says: "prove senza la skill hanno prodotto subito l’articolo o il racconto, scegliendo da sole lettori e lunghezza. Sono le cose da concordare per prime, con", skill: "ghost-writer", plugin: "bogostudio" },
       { figure: "16 su 18", says: "sessioni di progettazione hanno tenuto ogni giro di domande su un solo livello, senza mescolare quadro generale e dettagli; senza la skill erano 4 su 6. È il lavoro di", skill: "solution-shaping" },
     ],
     facts: [
@@ -387,15 +387,15 @@ const it: HomeText = {
     any: "Con qualsiasi agente",
     anySays: "Il primo comando fa scegliere skill e agenti da un elenco, il secondo installa soltanto done.",
     claude: "In Claude Code, tutte insieme",
-    claudeSays: "Le skill autonome formano anche un plugin unico, che si aggiorna dal marketplace.",
+    claudeSays: "Un plugin unico, bogoskills, per sessioni, decisioni e progetti, con altre quattro skill che creano e controllano skill. Si aggiorna dal marketplace.",
     plugins: "Altri tre plugin, per Claude Code",
     pluginSays: {
+      "bogostudio": "Scrive un testo insieme al suo autore, lo fa rivedere e tradurre, cerca sul web e disegna, quasi sempre con altri modelli.",
       "kaizen": "Ripercorre la sessione, risale all’istruzione dietro ogni errore e corregge solo ciò che viene indicato.",
       "personal-voice": "Impara dalle correzioni come scrive una persona, poi prepara messaggi e documenti con lo stesso stile.",
-      "skill-maker": "Stabilisce con una prova se una skill debba esistere, poi la controlla con un unico insieme di regole.",
     },
     guide: "Guida all’installazione",
-    all: "Sfoglia le skill autonome",
+    all: "Sfoglia bogoskills",
     needs: "Licenza MIT. Il comando skills richiede Node.js 22.20 o successivo.",
   },
 };

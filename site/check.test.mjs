@@ -1,10 +1,12 @@
 // Unit tests of the site's source check (check.mjs) on small sites written to a temporary folder.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { checkSources, siteLinks } from "./check.mjs";
+import { fileURLToPath } from "node:url";
+import { catalogAddresses, checkRedirects, checkSources, siteLinks } from "./check.mjs";
+import { catalog } from "./src/lib/catalog.mjs";
 
 function site(files) {
   const root = mkdtempSync(join(tmpdir(), "site-check-"));
@@ -75,4 +77,32 @@ test("reports AI attribution", () => {
 test("reports AI attribution in a translation", () => {
   const problems = problemsOf({ "i18n/it/plugins/skills/done.md": "---\nsource: x\n---\n\nCo-Authored-By: someone\n" });
   assert.deepEqual(problems, ["i18n/it/plugins/skills/done.md: forbidden text /co-authored-by/i"]);
+});
+
+// The pages published before 5.0.0 under other plugins: other sites link them, so this list never shrinks.
+const FORMER = {
+  "plugins/skills/": ["done", "editorial-review", "gemini-translate", "gemini-web-research", "ghost-writer", "handoff", "image-gen", "maieutic", "optimize-agents-md", "pause", "pr-status", "solution-shaping", "tldr"],
+  "plugins/skill-maker/": ["skill-audit", "skill-check", "skill-new", "skill-readme"],
+};
+
+test("every address published before 5.0.0 leads to its page, in both languages", () => {
+  const map = JSON.parse(readFileSync(new URL("./redirects.json", import.meta.url), "utf8"));
+  const addresses = catalogAddresses(catalog(fileURLToPath(new URL("..", import.meta.url))));
+  for (const [folder, skills] of Object.entries(FORMER)) {
+    for (const from of [folder, ...skills.map((name) => `${folder}${name}/`)].flatMap((path) => [path, `it/${path}`])) {
+      assert.ok(from in map, `${from} is not redirected`);
+    }
+  }
+  assert.deepEqual(checkRedirects(map, addresses), []);
+});
+
+test("reports a redirect to no page, from a live page, to the other language or without its twin", () => {
+  const addresses = new Set(["plugins/a/", "it/plugins/a/"]);
+  assert.deepEqual(checkRedirects({ "plugins/old/": "plugins/a/", "it/plugins/old/": "it/plugins/a/" }, addresses), []);
+  assert.deepEqual(checkRedirects({ "plugins/old/": "plugins/gone/", "it/plugins/old/": "plugins/a/", "plugins/a/": "plugins/a/" }, addresses), [
+    "redirects.json: plugins/old/ leads to plugins/gone/, which is no plugin or skill page",
+    "redirects.json: it/plugins/old/ leads to the other language",
+    "redirects.json: plugins/a/ is a page of the site",
+    "redirects.json: plugins/a/ has no twin it/plugins/a/",
+  ]);
 });

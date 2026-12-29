@@ -33,7 +33,7 @@ const drawing = path(`M${-FAR} ${Y}H${FAR}`) + path(route([[X, Y + 34], [X, OUT]
     </div>
     <div class="gate__in">
     <div class="proofs">
-      {t.proofs.map(({ figure, says, skill }) => <p><b>{figure}</b><span>{says} <a href={skillPageOf(lang, skill)} translate="no">{skill}</a>.</span></p>)}
+      {t.proofs.map(({ figure, says, skill, plugin }) => <p><b>{figure}</b><span>{says} <a href={skillPageOf(lang, skill, plugin)} translate="no">{skill}</a>.</span></p>)}
     </div>
     <Facts facts={t.facts} />
     </div>

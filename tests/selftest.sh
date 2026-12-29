@@ -136,6 +136,51 @@ d="$(new_repo submarket)"; write_plugin "$d"; write_subplugin "$d" extra
 printf '{"name":"m","owner":{"name":"o"},"plugins":[]}\n' > "$d/extra/.claude-plugin/marketplace.json"
 expect_fail "marketplace.json inside a plugin folder" "$d" "STRAY marketplace.json next to extra"
 
+# --- plugin-only skills of the root plugin ---------------------------------------
+
+# write_plugin_skill <repo> <folder> <extra frontmatter> <body>
+write_plugin_skill() {
+    mkdir -p "$1/skills/$2"
+    printf -- '---\nname: %s\ndescription: d\n%b---\n\n%s\n' "$2" "$3" "$4" > "$1/skills/$2/SKILL.md"
+}
+USES='Read `${CLAUDE_PLUGIN_ROOT}/shared/rules.md`.'
+MARK='metadata:\n  minimum-model: Sonnet\n  internal: true\n'
+
+d="$(new_repo onlyok)"; write_plugin "$d"; write_plugin_skill "$d" alpha "$MARK" "$USES"
+expect_pass "marked skill that reads the plugin's folder" "$d"
+
+d="$(new_repo onlyunmarked)"; write_plugin "$d"; write_plugin_skill "$d" alpha "" "$USES"
+expect_fail "unmarked skill that reads the plugin's folder" "$d" "PLUGIN FILES ./skills/alpha"
+
+d="$(new_repo onlysettings)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/skills/alpha/references"
+printf 'Read ${user_config.store_dir}.\n' > "$d/skills/alpha/references/store.md"
+expect_fail "unmarked skill whose reference reads the plugin's settings" "$d" "PLUGIN FILES ./skills/alpha"
+
+d="$(new_repo onlyneedless)"; write_plugin "$d"; write_plugin_skill "$d" alpha "$MARK" "Nothing."
+expect_fail "marked skill that needs nothing from the plugin" "$d" "NEEDLESS MARK ./skills/alpha"
+
+d="$(new_repo onlyother)"; write_plugin "$d"; write_plugin_skill "$d" alpha 'license: internal\nmetadata:\n  internal: false\n' "$USES"
+expect_fail "metadata.internal: false is not the mark" "$d" "PLUGIN FILES ./skills/alpha"
+
+d="$(new_repo onlycomment)"; write_plugin "$d"; write_plugin_skill "$d" alpha 'metadata:\n  # internal: true\n  minimum-model: Sonnet\n' "$USES"
+expect_fail "a commented-out mark is not the mark" "$d" "PLUGIN FILES ./skills/alpha"
+
+d="$(new_repo onlyenv)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/skills/alpha/scripts"
+printf 'os.environ["CLAUDE_PLUGIN_ROOT"]\n' > "$d/skills/alpha/scripts/x.py"
+expect_fail "unmarked skill whose script reads the plugin's environment" "$d" "PLUGIN FILES ./skills/alpha"
+
+# A plugin folder is held to it only when its README says that every skill installs alone.
+d="$(new_repo onlyfolder)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/studio/.claude-plugin"
+write_plugin "$d/studio" studio; write_plugin_skill "$d/studio" beta "" "$USES"
+printf '**Standalone skills: no, plugin only.**\n' > "$d/studio/README.md"
+expect_pass "plugin folder whose skills do not install alone" "$d"
+printf '**Standalone skills: yes.** Each one.\n' > "$d/studio/README.md"
+expect_fail "plugin folder that promises standalone skills" "$d" "PLUGIN FILES ./studio/skills/beta"
+
+
+d="$(new_repo onlysub)"; write_plugin "$d"; write_subplugin "$d" extra; write_plugin_skill "$d/extra" alpha "" "$USES"
+expect_pass "a plugin folder's skill needs no mark" "$d"
+
 # --- value-gate outcome (only in repositories that keep tests/scenarios) ------
 
 d="$(new_repo gatemissing)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/tests/scenarios"

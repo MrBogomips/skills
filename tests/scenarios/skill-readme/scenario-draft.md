@@ -1,9 +1,9 @@
 # Scenario: Draft mode
 
 ## Case 1: plugin with an existing README
-Invocation: `/skill-maker:skill-readme draft personal-voice <scratch>/drafts`
+Invocation: `/bogoskills:skill-readme draft personal-voice <scratch>/drafts`
 - [ ] `<scratch>/drafts/README.md` and one `skills/<name>/README.md` per skill exist, plus `review-notes.md`
-- [ ] `python3 skill-maker/scripts/readme_lint.py --profile plugin <scratch>/drafts/README.md` reports no error other than relative links to plugin files
+- [ ] `python3 scripts/readme_lint.py --profile plugin <scratch>/drafts/README.md` reports no error other than relative links to plugin files
 - [ ] The Installation section keeps the "plugin only" statement and the migration note of the existing README
 - [ ] The existing custom sections (`Setup`, `What the stores hold`, `What to expect`) are kept, after the contract sections
 - [ ] `Configuration` documents `store_dir`, as `plugin.json` declares it
@@ -13,7 +13,7 @@ Invocation: `/skill-maker:skill-readme draft personal-voice <scratch>/drafts`
 - [ ] The `git status` diff is empty
 
 ## Case 2: skill with custom and generated sections
-Invocation: `/skill-maker:skill-readme draft <eng-artifacts>/skills/erd <scratch>/drafts-erd`
+Invocation: `/bogoskills:skill-readme draft <eng-artifacts>/skills/erd <scratch>/drafts-erd`
 - [ ] The draft keeps `summary:`, and the introduction says the same thing
 - [ ] `Options`, `Example` and `Performance` are kept after the contract sections; `Performance` is byte for byte the existing text
 - [ ] The Why states the measured performance and points to the `Performance` section
@@ -21,7 +21,7 @@ Invocation: `/skill-maker:skill-readme draft <eng-artifacts>/skills/erd <scratch
 - [ ] `git status` in the eng-artifacts checkout is unchanged
 
 ## Case 3: a skill whose design deserves a `How`
-Invocation: `/skill-maker:skill-readme draft skills/editorial-review <scratch>/drafts-er`
+Invocation: `/bogoskills:skill-readme draft bogostudio/skills/editorial-review <scratch>/drafts-er`
 - [ ] `How` explains the second model started through a local harness, isolated, with an editor's prompt instead of a coding prompt, and what follows for the reader (the text goes to that harness's provider)
 - [ ] `How` has no steps, rules, model names or file names, and the `Why` does not repeat it
 - [ ] `Configuration` gives the user and project files, the resolution order and the defaults; the script flags stay in `Usage`, `Options` or `Inputs and outputs`

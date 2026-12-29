@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-SCRIPTS = Path(__file__).resolve().parent.parent / "skills" / "gemini-web-research" / "scripts"
+SCRIPTS = Path(__file__).resolve().parent.parent / "bogostudio" / "skills" / "gemini-web-research" / "scripts"
 
 
 def load(name):

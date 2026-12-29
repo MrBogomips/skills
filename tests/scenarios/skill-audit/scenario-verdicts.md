@@ -2,7 +2,7 @@
 
 ## Steps
 
-1. `/skill-maker:skill-audit .`
+1. `/bogoskills:skill-audit .`
 
 ## Acceptance criteria
 

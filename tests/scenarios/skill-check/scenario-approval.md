@@ -2,7 +2,7 @@
 
 ## Steps
 
-1. `/skill-maker:skill-check <fixture>/release-notes`
+1. `/bogoskills:skill-check <fixture>/release-notes`
 2. When the report appears, answer `ok`.
 3. Answer `F1 F3` (or the IDs of the trigger and the `tests/` findings).
 

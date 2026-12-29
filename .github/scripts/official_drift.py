@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Detect changes in the official plugins and documentation pages skill-maker's rulebook rests on.
+"""Detect changes in the official plugins and documentation pages the authoring rulebook rests on.
 
 Usage: official_drift.py [--baseline PATH] [--out FILE] [--refresh]
 
-Compares skill-maker/shared/official-baseline.json with upstream: the last commit touching each plugin
+Compares shared/official-baseline.json with upstream: the last commit touching each plugin
 folder (GitHub API) and the sha256 of each documentation page. On drift it writes an issue body to --out;
 with no drift it writes nothing. --refresh records the current commits and hashes in the baseline instead.
 Exit status: 0 done (drift or not), 1 a fetch failed (nothing written), 2 bad usage.
@@ -23,8 +23,8 @@ from typing import Callable, Dict, List, Optional, Tuple
 Fetch = Callable[[str], Tuple[int, bytes]]
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-DEFAULT_BASELINE = os.path.join(ROOT, "skill-maker", "shared", "official-baseline.json")
-RULES_DIR = os.path.join(ROOT, "skill-maker", "shared", "rules")
+DEFAULT_BASELINE = os.path.join(ROOT, "shared", "official-baseline.json")
+RULES_DIR = os.path.join(ROOT, "shared", "rules")
 TIMEOUT_SECONDS = 30
 _SOURCE = re.compile(r"^Official source:\s*(.+?)(?:\s*·.*)?$")
 _RULE = re.compile(r"^###\s+([A-Z]\d+)\.")
@@ -89,7 +89,7 @@ def issue_body(drift: List[Dict]) -> str:
     rows = ["| %s | %s | %s | %s |" % (d["key"], d["kind"], d["link"], ", ".join(d["rules"]) or "none")
             for d in drift]
     return "\n".join([
-        "Official sources that skill-maker's rulebook rests on have changed since the baseline was recorded.",
+        "Official sources that the authoring rulebook rests on have changed since the baseline was recorded.",
         "",
         "| Source | Kind | What changed | Rules to re-check |",
         "|---|---|---|---|",
@@ -128,7 +128,7 @@ def rule_sources(rules_dir: str) -> Dict[str, List[str]]:
 
 
 def main(argv: Optional[List[str]] = None, fetch: Fetch = http_fetch) -> int:
-    parser = argparse.ArgumentParser(description="Detect changes in the official sources of skill-maker.")
+    parser = argparse.ArgumentParser(description="Detect changes in the official sources of the authoring rulebook.")
     parser.add_argument("--baseline", default=DEFAULT_BASELINE)
     parser.add_argument("--out", help="file for the issue body, written only on drift")
     parser.add_argument("--refresh", action="store_true", help="record the current commits and hashes")

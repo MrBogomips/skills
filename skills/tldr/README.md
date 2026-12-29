@@ -16,11 +16,11 @@ Any model can summarize when asked, but a bare "TLDR" gets a different shape eac
 npx skills add MrBogomips/skills --skill tldr
 ```
 
-This installs the same skill included in the `skills` plugin, under the name `tldr` instead of `skills:tldr`.
+This installs the same skill included in the `bogoskills` plugin, under the name `tldr` instead of `bogoskills:tldr`.
 
 ## Usage
 
-Send `TLDR`, `TL;DR`, "in short", `/tldr` or `$tldr` as a standalone prompt (or `/skills:tldr` when using the plugin in Claude Code). This summarizes the preceding reply:
+Send `TLDR`, `TL;DR`, "in short", `/tldr` or `$tldr` as a standalone prompt (or `/bogoskills:tldr` when using the plugin in Claude Code). This summarizes the preceding reply:
 
 ```markdown
 **TLDR**

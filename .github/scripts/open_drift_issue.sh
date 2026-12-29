@@ -5,7 +5,7 @@ set -euo pipefail
 
 body="$1"
 label="official-drift"
-title="Official skills or docs changed: review skill-maker's rulebook"
+title="Official skills or docs changed: review the authoring rulebook"
 
 gh label create "$label" --color FBCA04 --description "$title" --force
 open_issue=$(gh issue list --label "$label" --state open --json number -q '.[0].number')

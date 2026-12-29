@@ -18,12 +18,12 @@ Leaving a session mid-task has two costs. Loops, scheduled wakeups, and backgrou
 npx skills add MrBogomips/skills --skill pause
 ```
 
-This installs the same skill included in the `skills` plugin, under the name `pause` instead of `skills:pause`.
+This installs the same skill included in the `bogoskills` plugin, under the name `pause` instead of `bogoskills:pause`.
 
 ## Usage
 
 ```text
-/skills:pause
+/bogoskills:pause
 ```
 
 You can also trigger it in plain language, such as "pause" or "I must go". The agent lists what it stopped, the checkpoint path, and a `/compact` command to run if the context is large. After that, it does no further work.

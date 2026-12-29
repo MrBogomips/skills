@@ -1,13 +1,13 @@
 # skill-readme Test Scenarios
 
-Manual scenarios for the `skill-readme` skill of the `skill-maker` plugin and its `readme-reviewer`
-agent. The scripts have automated tests (`tests/test_skill_maker_*.py`); these scenarios cover what
+Manual scenarios for the `skill-readme` skill of the `bogoskills` plugin and its `readme-reviewer`
+agent. The scripts have automated tests (`tests/test_rulebook_*.py`); these scenarios cover what
 needs a live session: reading sources, drafting, the fact review.
 
 ## Setup
 
 ```bash
-cd <repo> && claude --plugin-dir ./skill-maker
+cd <repo> && claude --plugin-dir .
 git status --short > "<scratch>/before.txt"       # the runs must leave the repository untouched
 ```
 

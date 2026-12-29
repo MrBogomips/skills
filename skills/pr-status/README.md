@@ -16,11 +16,11 @@ Work that spans several pull requests, often in several repositories, needs a st
 npx skills add MrBogomips/skills --skill pr-status
 ```
 
-This installs the same skill included in the `skills` plugin, under the name `pr-status` instead of `skills:pr-status`.
+This installs the same skill included in the `bogoskills` plugin, under the name `pr-status` instead of `bogoskills:pr-status`.
 
 ## Usage
 
-Invoke `/pr-status` or `$pr-status` (`/skills:pr-status` with the plugin in Claude Code), with or without references:
+Invoke `/pr-status` or `$pr-status` (`/bogoskills:pr-status` with the plugin in Claude Code), with or without references:
 
 ```
 /pr-status acme/design#78 acme/app#421 https://github.com/acme/app/pull/430

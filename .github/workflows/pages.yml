@@ -4,7 +4,8 @@ name: Pages
 # deploys it to GitHub Pages (the repository's Pages source must be "GitHub Actions"). The plugin and
 # skill pages are written from the READMEs and the plugin manifests, the install page from the
 # repository README, and the list of skills from the skill folders; a README links files anywhere in
-# its skill or plugin folder. So a change in any skill or plugin folder redeploys too.
+# its skill or plugin folder (for the root plugin: agents/, scripts/ and shared/). So a change in any of
+# them redeploys too.
 #
 # A pull request that touches the same paths runs the same checks, without upload or deploy.
 #
@@ -19,9 +20,12 @@ on:
       - 'README.md'
       - 'LICENSE'
       - 'skills/**'
+      - 'bogostudio/**'
       - 'kaizen/**'
       - 'personal-voice/**'
-      - 'skill-maker/**'
+      - 'agents/**'
+      - 'scripts/**'
+      - 'shared/**'
       - '.claude-plugin/plugin.json'
       - '.github/workflows/pages.yml'
   pull_request:
@@ -31,9 +35,12 @@ on:
       - 'README.md'
       - 'LICENSE'
       - 'skills/**'
+      - 'bogostudio/**'
       - 'kaizen/**'
       - 'personal-voice/**'
-      - 'skill-maker/**'
+      - 'agents/**'
+      - 'scripts/**'
+      - 'shared/**'
       - '.claude-plugin/plugin.json'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -132,7 +139,7 @@ jobs:
 
       - name: Browser checks (parity, keyboard, axe in the four themes)
         if: steps.verified.outputs.skip != 'true'
-        run: pnpm exec mrbogomips-seo check:browser dist --site skills
+        run: pnpm exec mrbogomips-seo check:browser dist --site skills --redirects redirects.json
 
       - name: Link-preview checks
         if: steps.verified.outputs.skip != 'true'

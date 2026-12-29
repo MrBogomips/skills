@@ -1,7 +1,7 @@
 name: Official drift
 
-# Monthly: have the official plugins or documentation pages that skill-maker's rulebook rests on
-# changed since skill-maker/shared/official-baseline.json was recorded? If so, open (or update) one
+# Monthly: have the official plugins or documentation pages that the authoring rulebook rests on
+# changed since shared/official-baseline.json was recorded? If so, open (or update) one
 # issue labelled official-drift. Handling it is described in AGENTS.md, section "Official drift".
 
 on:

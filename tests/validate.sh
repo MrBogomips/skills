@@ -6,7 +6,9 @@
 # without a SKILL.md, frontmatter names that differ from their directory, a `skills` field
 # that would stop Claude Code from loading all of a plugin's skills/, a plugin folder whose
 # name differs from its plugin, a stray marketplace.json. In a repository that keeps
-# tests/scenarios/, also a skill with no recorded value-gate outcome (rule V1). Also the
+# tests/scenarios/, also a skill with no recorded value-gate outcome (rule V1). Also a root skill
+# that needs the plugin's own files or settings without the mark that keeps it out of the `skills`
+# CLI (metadata.internal: true), or that carries the mark without needing them. Also the
 # "Related skills" sections of the skill READMEs: links resolve, Alternative and Pairs with are
 # reciprocal, and workflows of the repository README and their skills point at each other.
 #
@@ -23,6 +25,8 @@ MAX_DESCRIPTION=1024
 SCENARIOS="$ROOT/tests/scenarios"
 GATE_PENDING="$SCENARIOS/gate-pending.txt"
 GATE_OUTCOME_RE='(outcome|value gate): *(go|reshape)'
+PLUGIN_FILES_RE='CLAUDE_PLUGIN_(ROOT|DATA|OPTION_)|\$[{]user_config[.]'
+STANDALONE_RE='^\*\*Standalone skills: yes\.\*\*'
 ERRORS=0
 TAB="$(printf '\t')"
 
@@ -66,6 +70,32 @@ check_skill() {
         error "$rel/SKILL.md: frontmatter description missing"
     elif [[ ${#description} -gt $MAX_DESCRIPTION ]]; then
         error "$rel/SKILL.md: description is ${#description} characters (max $MAX_DESCRIPTION)"
+    fi
+}
+
+# Succeeds when the SKILL.md frontmatter has `internal: true` under `metadata:`.
+is_plugin_only() {
+    awk '
+        NR == 1 { if ($0 != "---") exit; next }
+        /^---[ \t]*$/ { exit }
+        /^[^ \t]/ { inside = ($0 ~ /^metadata:/) }
+        /^[ \t]*#/ { next }
+        inside && /(^|[ \t{,])internal:[ \t]*["\047]?true(["\047 \t,}]|$)/ { found = 1; exit }
+        END { exit !found }
+    ' "$1"
+}
+
+# check_channel <dir> <rel>: a skill that installs alone, or sits beside skills that do, reads the plugin's folder or settings if and only if it
+# is marked plugin-only, because the `skills` CLI installs the skill's folder alone.
+check_channel() {
+    local dir="$1" rel="$2" uses=0 marked=0
+    [[ -f "$dir/SKILL.md" ]] || return 0
+    if grep -rqE --exclude='README.md' --exclude-dir='__pycache__' "$PLUGIN_FILES_RE" "$dir"; then uses=1; fi
+    if is_plugin_only "$dir/SKILL.md"; then marked=1; fi
+    if [[ $uses -eq 1 && $marked -eq 0 ]]; then
+        error "PLUGIN FILES $rel: it reads the plugin's folder or settings, so mark it with metadata.internal: true"
+    elif [[ $uses -eq 0 && $marked -eq 1 ]]; then
+        error "NEEDLESS MARK $rel: it needs nothing from the plugin, so remove metadata.internal and let it install alone"
     fi
 }
 
@@ -137,6 +167,9 @@ check_plugin "$MANIFEST" "plugin.json"
 ROOT_PLUGIN="$LAST_PLUGIN"
 check_skills "$ROOT" "."
 SUMMARY="OK: $COUNT skill(s) in plugin $ROOT_PLUGIN"
+for d in "$ROOT"/skills/*/; do
+    [[ -d "$d" ]] && check_channel "${d%/}" "./skills/$(basename "$d")"
+done
 
 # Top-level plugin folders: <folder>/.claude-plugin/plugin.json, named after the folder.
 for m in "$ROOT"/*/.claude-plugin/plugin.json; do
@@ -145,6 +178,11 @@ for m in "$ROOT"/*/.claude-plugin/plugin.json; do
     folder="$(basename "$dir")"
     check_plugin "$m" "$folder/.claude-plugin/plugin.json" "$folder"
     check_skills "$dir" "./$folder"
+    if [[ -f "$dir/README.md" ]] && grep -qE "$STANDALONE_RE" "$dir/README.md"; then
+        for d in "$dir"/skills/*/; do
+            [[ -d "$d" ]] && check_channel "${d%/}" "./$folder/skills/$(basename "$d")"
+        done
+    fi
     SUMMARY="$SUMMARY; plugin $LAST_PLUGIN with $COUNT skill(s)"
 done
 
