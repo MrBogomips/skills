@@ -273,6 +273,14 @@ write_related "$d/skills/alpha" '- **Workflow**: [Ship a thing](../../README.md#
 write_related "$d/skills/beta" '- **Workflow**: [Ship a thing](../../README.md#ship-a-thing): step 2.'
 expect_fail "Workflow line to a workflow that does not list the skill" "$d" "UNKNOWN WORKFLOW alpha: '#other'"
 
+# --- the work folder: one contract in every skill that describes it -----------------
+FOLDER='\n## The work folder\n\nOne folder.\n\n## Steps\n\n'
+d="$(new_repo workok)"; write_plugin "$d"; write_skill "$d" alpha; write_skill "$d" beta; write_skill "$d" gamma
+printf "${FOLDER}1. Alpha.\n" >> "$d/skills/alpha/SKILL.md"; printf "${FOLDER}1. Beta.\n" >> "$d/skills/beta/SKILL.md"
+expect_pass "same work folder section in two skills" "$d"
+printf '\n## The work folder\n\nAnother folder.\n' >> "$d/skills/gamma/SKILL.md"
+expect_fail "work folder section that differs" "$d" "WORK FOLDER skills/gamma/SKILL.md"
+
 echo ""
 if [[ $FAILURES -gt 0 ]]; then
     echo "selftest: $FAILURES case(s) failed"

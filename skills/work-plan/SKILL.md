@@ -1,0 +1,113 @@
+---
+name: work-plan
+description: >-
+  Turns an approved design into a short plan: increments that are each usable on their own, the uncertain part
+  first, one line per task with its proof, and a summary the user approves before the work starts. Use when a
+  design has been approved and is to be built, or when the user asks for a plan, an implementation plan or how
+  to split a piece of work ("plan this", "write the plan", "break this into tasks", "what do we do first?").
+  Not for designing the solution (solution-shaping), carrying out the plan (work-execution), schedules,
+  estimates or roadmaps, nor for a small and clear change, which needs no plan.
+license: MIT
+compatibility: Any agent harness with access to files.
+metadata:
+  minimum-model: Opus class
+---
+
+# Work plan
+
+Needs a model of Opus class. On a less capable model, tell the user before going on.
+
+Turn an approved design into `plan.md`, get it approved, and stop. A plan is read by whoever carries out the
+work and approved by a person: it says what each step delivers and how that is proved, and leaves the how to
+the moment of doing it. In earlier use, plans split into micro-steps ran to hundreds of lines and went stale at
+the first surprise; the ones that held fit on a page.
+
+## The work folder
+
+A piece of work keeps all its documents in one folder, `work/<name>/` (a short name, lowercase with
+hyphens), so that any session can pick it up. Only the files the work needs exist, and each fact lives in
+one of them.
+
+| File | Holds | Written by |
+|---|---|---|
+| `status.md` | the state of the work and what to read | whoever is working on it |
+| `overview.md`, `component-<name>.md` | the design | `solution-shaping` |
+| `decisions.md` | what was decided, discarded and left open | `maieutic` |
+| `research-<topic>.md`, `trial-<doubt>.md` | facts with their source; the outcome of a trial | whoever looked or tried |
+| `plan.md` | the increments and their tasks | `work-plan` |
+| `progress.md` | one line per finished task | `work-execution` |
+
+`status.md` starts with these four lines, in this form, because other tools read them:
+
+```text
+# <Title>
+State: in design | approved | in progress | closed | abandoned
+**Now**: <the step under way>; next: <the one after it>
+Read: overview.md, decisions.md, plan.md
+```
+
+- **Where it goes**: the place the project's instruction files give to working documents. With a
+  specification framework (OpenSpec, Spec Kit), the folder of its change, holding only the files it admits.
+  With no place given, propose one, once, and record the answer in the instruction file. When the project
+  keeps such documents out of git, the session's temporary folder, telling the user that it can be lost.
+- `work/archive/` holds finished work: never resume it or edit it. A `design-<name>/` folder is the older
+  form of a work folder: read it as it is.
+
+## Steps
+
+1. **Read** the design, the decisions, the research and the trials in the work folder, the project's
+   `DoD.md` and its instruction files. Look things up in the code; ask only what the files cannot answer.
+   Without a design the user approved, say so and stop: propose `solution-shaping`, or one page written
+   together. The one exception is medium-sized work, whose design is a single `overview.md`: it may still be
+   waiting for approval, and the design and the plan then go to the user together, for one yes. A project with
+   a planning method of its own follows that one: say so and stop.
+2. **Put the uncertain part first.** Ask what could sink the plan: an assumption nobody has tried, a tool
+   that may not do it, a measure that may not be reached. That is the first task, with **Passes if** and
+   **If not** written before it is tried. What depends on its outcome is not detailed yet.
+3. **Divide into increments.** Each one leaves something the user can really use, even if the work stopped
+   there, and has a **Done when** that a person can observe. One that cannot be used alone is merged into
+   another. Say in a line why they come in this order.
+4. **Detail the first increment only**: one line per task, with its result and the proof that it works. The
+   others stay one line each; their tasks are written when they start, with what was learned by then.
+5. **Write the constraints and what is out.** Constraints carry exact values and their source (the design, a
+   decision, a file, the user); one without a source is not written. **Out** lists openly what will not be
+   done.
+6. **Gather what is needed from the user**: listening or looking where measures are not enough, trials by
+   hand, access and accounts. Ask for it all in one go, at the start when it blocks the work.
+7. **Check the coverage.** Go through the design point by point: each has a task, belongs to a later
+   increment or is in **Out**. Add what is missing, or ask; then go through it again.
+8. **Get it approved.** Write `plan.md`, and create or update `status.md` (`State: approved` only after the
+   yes). Then summarize it in the chat, short enough for a phone: the increments, the uncertain part, what is
+   out, what you need from them. End your turn there. Without a yes, nothing starts. After it, propose
+   `work-execution`.
+
+Never in the plan: code, dates, estimates in days, or the micro-steps of a task ("write the test, run it,
+commit").
+
+## `plan.md`
+
+```markdown
+# Plan: seed library
+
+Design: overview.md. First the label scanner: if it cannot read worn labels, the loans change shape.
+
+## Increments
+1. **Borrow a packet**: a member takes a packet home and the shelf count drops. Done when the desk lends ten
+   real packets in a row without typing a code.
+2. **Return a harvest**: seeds come back with their year. Done when a returned packet can be borrowed again.
+
+## Increment 1
+- 1.1 The scanner reads worn labels. Passes if 18 of 20 labels from the oldest drawer are read. If not: codes
+  typed by hand, and 1.3 changes.
+- 1.2 A packet has a card with its variety and year. Proof: the 40 packets of drawer A are listed.
+- 1.3 A loan lowers the count. Proof: a test of two loans of the last packet, the second refused.
+
+## Constraints
+- At most 3 packets for each member (decisions.md, D4).
+
+## Out
+- Reminders for late returns: left for later (overview.md, scope).
+
+## Needed from you
+- The oldest drawer, before 1.1.
+```
