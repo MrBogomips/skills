@@ -92,9 +92,11 @@ Steps 2 to 5 repeat for each task; 6 and 7 close each increment; 8 closes the wo
    which files each one owns and what they exchange. Never two agents on the same files. Without subagents, or
    when in doubt, go in sequence.
 5. **Decide and go on.** Make technical choices yourself and note each one that was a real choice under
-   **Choices** in `progress.md`, with its reason. Stop for the user only when a step cannot be undone, leaves
-   the project (publishing, sending, spending, installing a release), or changes a decision of theirs. If the
-   design itself does not hold, stop the work, say what showed it and go back to `solution-shaping`.
+   **Choices** in `progress.md`, with its reason. When a constraint of the plan forces a workaround that will
+   stay in the code, note it there as a decision to confirm. Stop for the user only when a step cannot be
+   undone, leaves the project (publishing, sending, spending, installing a release), or changes a decision of
+   theirs. If the design itself does not hold, stop the work, say what showed it and go back to
+   `solution-shaping`.
 6. **Have it reviewed** at the end of each increment by a fresh agent that did not write the code and cannot
    change it: follow `references/review.md`. Verify each finding against the code before touching anything,
    and say so when one is wrong. Close the critical and serious
@@ -103,8 +105,11 @@ Steps 2 to 5 repeat for each task; 6 and 7 close each increment; 8 closes the wo
    case among the easy ones. For a defect, find the cause before the fix, and add the check that would have
    caught it.
 8. **Deliver**, in a short message: what works now, what was **not** checked, what is needed from the user.
-   Merge or open the pull request as the project says; if it says nothing, leave the branch ready and ask. Once it is
-   merged, or the user accepts it, set `State: closed`. Then propose `done`.
+   Decisions to confirm come numbered, not among the notes: each workaround a constraint forced, with what it
+   costs and what you would do without the constraint. Merge or open the pull request as the project says; if it
+   says nothing, leave the branch ready and ask. Set `State: closed` only when the work is merged, or the user
+   has accepted it, and no trial of theirs is still to be done; until then it stays `in progress`, and the
+   **Now** line says what is awaited. Then propose `done`.
 
 **The next increment** starts from step 1 without asking when it is in the approved plan and its scope has not
 changed, unless the project's instruction files say otherwise. Work that stops before the end leaves the reason

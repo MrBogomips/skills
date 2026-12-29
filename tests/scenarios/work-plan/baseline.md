@@ -14,7 +14,7 @@
 | 1. Read | design, decisions, research, trials, Definition of Done, project instructions | which of them exist | without an approved design it stops and says so |
 | 2. Uncertain part first | what could sink the plan is the first step, with "passes if" and "if not" | the doubt | what depends on the outcome is not detailed yet |
 | 3. Increments | each is useful and usable alone, with an observable "done when" | how many, in which order, why | one that cannot be used is merged |
-| 4. Detail only the first | the others stay one line | the tasks | every task has a result and its proof |
+| 4. Detail only the first | the others stay one line | the tasks | every task has a result and its proof; over seven tasks, the increment is divided (added after the replay) |
 | 5. Constraints and "out" | exact values; what is not done, said openly | which | a constraint without a source is not written |
 | 6. What is needed from the user | listening, trials by hand, access: only where measures are not enough, all in one go | which | what blocks goes first |
 | 7. Coverage | every point of the design has a task or is "out" | | what is missing is added or asked |
@@ -28,5 +28,29 @@ Never: code in the plan, dates, estimates in days.
 
 ## Replay
 
-Pending: a fresh agent plans again a case already closed, without seeing its real plan, and the two are compared.
-Not yet tried on a second case.
+A fresh agent plans again a case already closed, without seeing its real plan, and the two are compared.
+
+**2026-12-30, the plan of a release of a real app, already delivered** (Opus, medium effort, superpowers off, 25
+turns, 7 minutes; the skill as of commit 6ca68a7). Run by the owner's coordinating session on private material.
+
+- Held: the skill started by itself and stopped for the yes, with no code and no commit; the uncertain part came
+  first, with "passes if" and "if not" written before; three usable increments with an observable "done when";
+  constraints with their source; an open "out"; one list of requests to the user; no code, dates or estimates.
+- Better than the real plan: it found an exception by reading the code, and a doubt about the data of the previous
+  version.
+- Different, and corrected in the skill:
+
+| Difference | Kind | Correction |
+|---|---|---|
+| 68 lines against 33, tasks of 2 to 4 lines | error of the skill: "one line for each task" could not be checked | limits counted before the plan is shown: 60 lines, two for each task, three with "passes if" and "if not" |
+| a first increment of ten tasks, with two doubts | rule missing from the sheet | over seven tasks, the increment is divided |
+| `State: in design` with the design already approved | error of the skill | the plan has its own `Approved:` line (corrected before the outcome arrived) |
+| a long message, with the questions at the end | error of the skill | at most ten lines, the decisions first and numbered |
+
+**2026-12-30, the corrected text on an invented case**: the design of a photo archive for a small museum, seven
+components on one page (Opus, medium effort, one run). The plan has 43 lines, four increments and six tasks of two or
+three lines in the first; the handwriting that may not be readable comes first; every component is in an increment; the
+message has the four decisions first, numbered, and nine lines in all. Two tasks with "passes if" and "if not" ran to
+three lines, which the limit now allows for them.
+
+The real case has not been replayed with the corrected text.

@@ -72,8 +72,10 @@ the reason on the **Now** line.
 3. **Divide into increments.** Each one leaves something the user can really use, even if the work stopped
    there, and has a **Done when** that a person can observe. One that cannot be used alone is merged into
    another. Say in a line why they come in this order.
-4. **Detail the first increment only**: one line per task, with its result and the proof that it works. The
-   others stay one line each; their tasks are written when they start, with what was learned by then.
+4. **Detail the first increment only**: for each task, one line with its result and one with the proof that it
+   works. More than seven tasks means that the increment is too large: divide it, and let the first one hold
+   the main doubt and little else. The others stay one line each; their tasks are written when they start, with
+   what was learned by then.
 5. **Write the constraints and what is out.** Constraints carry exact values and their source (the design, a
    decision, a file, the user); one without a source is not written. **Out** lists openly what will not be
    done.
@@ -81,10 +83,14 @@ the reason on the **Now** line.
    hand, access and accounts. Ask for it all in one go, at the start when it blocks the work.
 7. **Check the coverage.** Go through the design point by point: each has a task, belongs to a later
    increment or is in **Out**. Add what is missing, or ask; then go through it again.
-8. **Get it approved.** Write `plan.md` with `Approved: no`, and create or update `status.md`. Then summarize it
-   in the chat, short enough for a phone: the increments, the uncertain part, what is out, what you need from
-   them. End your turn there. Without a yes, nothing starts. After it, write its date in `Approved:`, set
-   `State: approved` if the design was waiting for the same yes, and propose `work-execution`.
+8. **Measure it, then get it approved.** Write `plan.md` with `Approved: no`, and create or update `status.md`.
+   Before showing it, count: at most 60 lines of 120 characters in the whole file, two lines for each task (three
+   with **Passes if** and **If not**), seven tasks in the first increment. Over any of these, divide the increment or cut
+   what whoever does the work can decide, then count again.
+   Then write to the user in at most ten lines, readable on a phone: first what they must decide or
+   provide, numbered, each with your recommendation; then the increments, the uncertain part and what is out,
+   and the path of the plan. End your turn there. Without a yes, nothing starts. After it, write its date in
+   `Approved:`, set `State: approved` if the design was waiting for the same yes, and propose `work-execution`.
 
 Never in the plan: code, dates, estimates in days, or the micro-steps of a task ("write the test, run it,
 commit").
