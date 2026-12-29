@@ -1,6 +1,6 @@
 ---
 source: "bogostudio/skills/ghost-writer/README.md"
-sourceHash: "46668d4afcf26adc"
+sourceHash: "33a913f8164f6e8c"
 summary: "Collabora con te come un ghostwriter alla stesura di un post per il blog, un articolo, un saggio o un racconto da pubblicare a tuo nome, definendone lo scopo prima di scrivere la bozza."
 ---
 
@@ -19,17 +19,17 @@ Il testo finito passa a un lettore privo di contesto: un sottoagente che riceve 
 ## Installazione
 
 ```bash
-npx skills add MrBogomips/skills --skill ghost-writer
+npx skills add MrBogomips/skills/bogostudio --skill ghost-writer
 ```
 
-Questo comando installa lo stesso skill incluso nel plugin `skills`, con il nome `ghost-writer` invece di `skills:ghost-writer`.
+Questo comando installa lo stesso skill incluso nel plugin `bogostudio`, con il nome `ghost-writer` invece di `bogostudio:ghost-writer`.
 
 ## Uso
 
-Richiama `/skills:ghost-writer` con il plugin in Claude Code, oppure `/ghost-writer` o `$ghost-writer` quando lo skill è installato da solo, seguito da ciò che vuoi scrivere:
+Richiama `/bogostudio:ghost-writer` con il plugin in Claude Code, oppure `/ghost-writer` o `$ghost-writer` quando lo skill è installato da solo, seguito da ciò che vuoi scrivere:
 
 ```text
-/skills:ghost-writer an article for a trade magazine on language models in code review
+/bogostudio:ghost-writer an article for a trade magazine on language models in code review
 ```
 
 Per iniziare ti chiede tutto il materiale che hai sul testo. Rispondi in modo telegrafico e usa i numeri quando elenca domande o materiale proposto ("1 sì, 3 salta", "tieni 2 4, taglia 5"). Una volta pronta la bozza, indica cosa cambiare anziché modificare direttamente il file: ogni preferenza viene applicata anche alle parti non ancora scritte.
@@ -50,8 +50,8 @@ Gestisce un solo testo breve per sessione. Non è pensato per libri o altri lavo
 
 ## Skill correlate
 
-- **Si combina con**: [`voice-write`](../../personal-voice/skills/voice-write/README.md): mantiene nel pezzo il tuo tono e il tuo lessico, basandosi sul profilo di voce approvato.
+- **Si combina con**: [`voice-write`](../../../personal-voice/skills/voice-write/README.md): mantiene nel pezzo il tuo tono e il tuo lessico, basandosi sul profilo di voce approvato.
 - **Si combina con**: [`editorial-review`](../editorial-review/README.md): fa rivedere la bozza finita da un secondo modello.
 - **Si combina con**: [`image-gen`](../image-gen/README.md): genera la copertina o le illustrazioni del pezzo.
 - **Si combina con**: [`gemini-web-research`](../gemini-web-research/README.md): ricerca i fatti citati nel pezzo, ciascuno verificato sulla pagina di origine.
-- **Workflow**: [Scrivere e pubblicare un articolo](../../README.md#write-and-publish-an-article): dalla ricerca al pezzo tradotto.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../../README.md#write-and-publish-an-article): dalla ricerca al pezzo tradotto.

@@ -1,6 +1,6 @@
 ---
-source: "skill-maker/skills/skill-readme/README.md"
-sourceHash: "5abeee8062e5cec6"
+source: "skills/skill-readme/README.md"
+sourceHash: "60b3c430e1e8bcc7"
 summary: "Verifica e prepara la bozza del README pubblico di un plugin di Claude Code e di ogni skill che include, secondo un contratto fisso per le sezioni."
 ---
 
@@ -18,7 +18,7 @@ Un README scritto a mano finisce per disallinearsi dal codice, mentre una bozza 
 
 **Contesto:** Dopo la stesura del README sono stati aggiunti al plugin un agente e un'impostazione.
 
-**Azione:** Esegui `/skill-maker:skill-readme check <plugin folder>`.
+**Azione:** Esegui `/bogoskills:skill-readme check <plugin folder>`.
 
 **Risultato:** Note di revisione nella risposta, con ogni rilievo organizzato per sezione e riga.
 
@@ -26,7 +26,7 @@ Un README scritto a mano finisce per disallinearsi dal codice, mentre una bozza 
 
 **Contesto:** Il README di una skill ha sezioni proprie, tra cui una generata da uno strumento.
 
-**Azione:** Esegui `/skill-maker:skill-readme draft <skill folder> <output folder>`.
+**Azione:** Esegui `/bogoskills:skill-readme draft <skill folder> <output folder>`.
 
 **Risultato:** Una bozza che apre con le sezioni previste dal contratto e conserva di seguito quelle esistenti, oltre a un file `review-notes.md` con le domande rimaste in sospeso per te.
 
@@ -34,14 +34,14 @@ Un README scritto a mano finisce per disallinearsi dal codice, mentre una bozza 
 
 **Contesto:** Hai aggiunto una skill accanto ad altre in un repository che ospita diversi plugin.
 
-**Azione:** Esegui `/skill-maker:skill-readme draft <skill folder>`.
+**Azione:** Esegui `/bogoskills:skill-readme draft <skill folder>`.
 
 **Risultato:** Una sezione `Related skills` che ne indica alternative, abbinamenti e workflow, più le righe speculari da aggiungere ai README delle altre skill, elencate nelle note per la tua approvazione.
 
 ## Uso
 
 ```text
-/skill-maker:skill-readme check|draft <plugin or skill folder> [output folder]
+/bogoskills:skill-readme check|draft <plugin or skill folder> [output folder]
 ```
 
 `check` è in sola lettura. `draft` scrive nella cartella di output e non sovrascrive mai un README esistente; la skill applica una bozza solo quando glielo chiedi. Se ometti la cartella del plugin o della skill, la skill usa il plugin nella directory di lavoro. Se ometti la cartella di output, le bozze vanno in `readme-drafts/<plugin name>/` nella directory temporanea della sessione, ciascun README nel suo percorso all'interno del plugin, con `review-notes.md` accanto. La modalità check non scrive nulla e fornisce le note nella risposta.
@@ -50,7 +50,7 @@ Consulta [references/contract.md](references/contract.md) per le sezioni obbliga
 
 ## Requisiti
 
-Il plugin `skill-maker` e Python 3.9 o successivo, disponibile come `python3`.
+Il plugin `bogoskills` e Python 3.9 o successivo, disponibile come `python3`.
 
 ## Limiti
 
@@ -61,4 +61,4 @@ Il plugin `skill-maker` e Python 3.9 o successivo, disponibile come `python3`.
 ## Skill correlate
 
 - **Si combina con**: [`skill-new`](../skill-new/README.md): fa scrivere la skill di cui poi stendi il README.
-- **Workflow**: [Creare una nuova skill](../../../README.md#create-a-new-skill): stendere la bozza del README della nuova skill.
+- **Workflow**: [Creare una nuova skill](../../README.md#create-a-new-skill): stendere la bozza del README della nuova skill.

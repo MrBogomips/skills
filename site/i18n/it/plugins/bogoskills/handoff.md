@@ -1,6 +1,6 @@
 ---
 source: "skills/handoff/README.md"
-sourceHash: "d402cb333c801ceb"
+sourceHash: "7ce51d0cbbb938be"
 summary: "Scrive un prompt per il passaggio di consegne che permette a un'altra sessione dell'agente o a un collega di proseguire un lavoro, con una patch o uno zip per il materiale a cui non ha accesso."
 ---
 
@@ -46,12 +46,12 @@ Quando il lavoro passa a un'altra sessione, a un'altra macchina o a un'altra per
 npx skills add MrBogomips/skills --skill handoff
 ```
 
-Questo comando installa la stessa skill inclusa nel plugin `skills`, con il nome `handoff` anziché `skills:handoff`.
+Questo comando installa la stessa skill inclusa nel plugin `bogoskills`, con il nome `handoff` anziché `bogoskills:handoff`.
 
 ## Uso
 
 ```text
-/skills:handoff [--file] [--zip | --no-zip] [--patch | --no-patch] [free text]
+/bogoskills:handoff [--file] [--zip | --no-zip] [--patch | --no-patch] [free text]
 ```
 
 Il testo libero facoltativo circoscrive l'argomento e può indicare il destinatario; se lo ometti, l'argomento predefinito è l'attività corrente. Senza flag, la skill sceglie la modalità di consegna in base al destinatario e a ciò a cui non ha accesso. `--zip` crea sempre uno zip, con copie complete dei file a meno che tu non aggiunga `--patch`; `--no-zip` non ne crea mai. `--patch` consegna le tue modifiche ai file del repository come diff rispetto all'ultimo commit di cui è stato fatto il push; `--no-patch` consegna copie complete in uno zip e, in un prompt, si limita a indicare i file che mancano al destinatario. Puoi anche esprimere le opzioni in linguaggio naturale: "salvalo su file" equivale a `--file` e "crea uno zip" equivale a `--zip`.
@@ -59,7 +59,7 @@ Il testo libero facoltativo circoscrive l'argomento e può indicare il destinata
 Per esempio:
 
 ```text
-/skills:handoff --file only the parser fix
+/bogoskills:handoff --file only the parser fix
 ```
 
 Questo comando scrive il prompt in `<topic>-handoff.md` invece di copiarlo negli appunti e indica cosa ha prodotto e cosa ha tralasciato.

@@ -1,6 +1,6 @@
 ---
 source: "skills/done/README.md"
-sourceHash: "9e3f55668aa1125b"
+sourceHash: "adb492cef95837eb"
 summary: "Verifica in base a prove se una sessione di lavoro soddisfa la Definition of Done, poi sistema i file temporanei, i branch già uniti, il branch di integrazione locale e il titolo della sessione."
 ---
 
@@ -20,12 +20,12 @@ La pulizia rimuove solo ciò che è dimostrabilmente eliminabile. Il merge richi
 npx skills add MrBogomips/skills --skill done
 ```
 
-Questo comando installa la stessa skill dal plugin `skills`, con il nome `done` invece di `skills:done`.
+Questo comando installa la stessa skill dal plugin `bogoskills`, con il nome `done` invece di `bogoskills:done`.
 
 ## Uso
 
 ```text
-/skills:done [init] [--check] [free text]
+/bogoskills:done [init] [--check] [free text]
 ```
 
 | Argomento | Comportamento |
@@ -40,7 +40,7 @@ Puoi anche invocare `done` in linguaggio naturale, ad esempio con "abbiamo finit
 Esempio:
 
 ```text
-/skills:done --check
+/bogoskills:done --check
 ```
 
 La risposta segue un formato fisso: il verdetto, ogni criterio con indicatore di stato (superato, non superato, non verificabile o non applicabile) e prove, ogni azione di pulizia con l'esito (`OK`, `FAILED`, `SKIPPED`, `DECLINED`, `PENDING` o, con `--check`, `WOULD RUN`) e al massimo una domanda per eventuali conferme rimaste.

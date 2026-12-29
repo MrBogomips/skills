@@ -1,7 +1,7 @@
 ---
-source: "skill-maker/skills/skill-check/README.md"
-sourceHash: "52ba36aa0cfc7063"
-summary: "Controlla una skill o un plugin in base al regolamento di scrittura di skill-maker e risolve solo i rilievi che approvi per ID."
+source: "skills/skill-check/README.md"
+sourceHash: "7a818ff525b79c63"
+summary: "Controlla una skill o un plugin in base al regolamento di scrittura di bogoskills e risolve solo i rilievi che approvi per ID."
 ---
 
 # skill-check
@@ -15,7 +15,7 @@ Quando gli è stato chiesto di controllare e correggere una skill prima della pu
 ## Uso
 
 ```text
-/skill-maker:skill-check <skill or plugin folder> [--custom]
+/bogoskills:skill-check <skill or plugin folder> [--custom]
 ```
 
 - Una cartella con `SKILL.md` è una singola skill, all'interno di un plugin o autonoma. Una cartella con `.claude-plugin/plugin.json` è un intero plugin.
@@ -26,7 +26,7 @@ Su una skill con tre problemi inseriti appositamente, il primo report li ha elen
 
 ## Requisiti
 
-Il plugin `skill-maker` e Python 3.9 o superiore come `python3`. Si consigliano skill-creator e plugin-dev: vedi il [README del plugin](../../README.md#recommended-tools).
+Il plugin `bogoskills` e Python 3.9 o superiore come `python3`. Si consigliano skill-creator e plugin-dev: vedi il [README del plugin](../README.md#recommended-tools).
 
 ## Limiti
 
@@ -38,4 +38,4 @@ Il plugin `skill-maker` e Python 3.9 o superiore come `python3`. Si consigliano 
 
 - **Alternativa**: [`skill-audit`](../skill-audit/README.md): per un'intera cartella di skill, con un verdetto per ciascuna (mantenere, migliorare, unire o ritirare).
 - **Si combina con**: [`skill-new`](../skill-new/README.md): valuta se una skill debba esistere e la fa scrivere; `skill-check` poi la verifica.
-- **Workflow**: [Creare una nuova skill](../../../README.md#create-a-new-skill): verificare la nuova skill rispetto alle regole.
+- **Workflow**: [Creare una nuova skill](../../README.md#create-a-new-skill): verificare la nuova skill rispetto alle regole.

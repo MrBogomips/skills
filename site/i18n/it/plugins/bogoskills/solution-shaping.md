@@ -1,6 +1,6 @@
 ---
 source: "skills/solution-shaping/README.md"
-sourceHash: "7d0cda60d3a75864"
+sourceHash: "71d0abdaac5d9ee4"
 summary: "Progetta con te una soluzione a partire da un'idea o da una bozza, un livello alla volta, salvandola in una cartella di progetto su disco; il perimetro e le decisioni restano tuoi."
 ---
 
@@ -36,14 +36,14 @@ Quando chiedi a un agente di progettare qualcosa insieme, tende a decidere al po
 npx skills add MrBogomips/skills --skill solution-shaping
 ```
 
-Questo comando installa lo stesso skill incluso nel plugin `skills`, con il nome `solution-shaping` invece di `skills:solution-shaping`.
+Questo comando installa lo stesso skill incluso nel plugin `bogoskills`, con il nome `solution-shaping` invece di `bogoskills:solution-shaping`.
 
 ## Uso
 
-Fai la richiesta con parole tue, oppure invoca `/skills:solution-shaping` tramite il plugin in Claude Code, seguito dall'idea o dal percorso di una bozza:
+Fai la richiesta con parole tue, oppure invoca `/bogoskills:solution-shaping` tramite il plugin in Claude Code, seguito dall'idea o dal percorso di una bozza:
 
 ```text
-/skills:solution-shaping a membership scheme for our 35-stall farmers' market
+/bogoskills:solution-shaping a membership scheme for our 35-stall farmers' market
 ```
 
 Lo skill inizia chiedendoti obiettivi e perimetro, oppure riprende una cartella di progetto esistente. I turni si presentano come domande numerate, in testo semplice o tramite lo strumento per le domande dell'ambiente di esecuzione:
@@ -74,5 +74,5 @@ Non è pensato per mettere alla prova un piano già scritto (per quello usa `mai
 ## Skill correlate
 
 - **Alternativa**: [`maieutic`](../maieutic/README.md): quando il piano esiste già e vuoi chiudere le decisioni aperte con cicli di domande.
-- **Si combina con**: [`gemini-web-research`](../gemini-web-research/README.md): quando un componente del progetto richiede dati dal web, ciascuno verificato sulla pagina di origine.
+- **Si combina con**: [`gemini-web-research`](../../bogostudio/skills/gemini-web-research/README.md): quando un componente del progetto richiede dati dal web, ciascuno verificato sulla pagina di origine.
 - **Workflow**: [Progettare, mettere alla prova, passare le consegne](../../README.md#design-stress-test-hand-over): definire il progetto, poi metterlo alla prova e passare le consegne.

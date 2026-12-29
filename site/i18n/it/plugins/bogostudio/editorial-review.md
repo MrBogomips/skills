@@ -1,6 +1,6 @@
 ---
 source: "bogostudio/skills/editorial-review/README.md"
-sourceHash: "b713a6033c5e7c9a"
+sourceHash: "5f0b8e980d0c2cc9"
 summary: "Fa rivedere il tuo testo o file a un secondo modello nel ruolo di editor, tramite agy, Claude Code o codex sulla tua macchina, adattando la revisione a scopo, pubblico e lingua e applicando le tue regole di scrittura."
 ---
 
@@ -39,14 +39,14 @@ Per te, l'isolamento arriva solo fin dove ciascuna CLI lo consente: ciò che pas
 ## Installazione
 
 ```bash
-npx skills add MrBogomips/skills --skill editorial-review
+npx skills add MrBogomips/skills/bogostudio --skill editorial-review
 ```
 
-Questo comando installa la stessa skill inclusa nel plugin `skills`, con il nome `editorial-review` invece di `skills:editorial-review`.
+Questo comando installa la stessa skill inclusa nel plugin `bogostudio`, con il nome `editorial-review` invece di `bogostudio:editorial-review`.
 
 ## Uso
 
-Chiedi al tuo agente una revisione editoriale o un secondo editor, oppure esegui `/skills:editorial-review [purpose] <text-or-file>` in Claude Code con il plugin. L'agente stabilisce il brief, raccoglie le tue regole di scrittura ed esegue lo script incluso, per esempio:
+Chiedi al tuo agente una revisione editoriale o un secondo editor, oppure esegui `/bogostudio:editorial-review [purpose] <text-or-file>` in Claude Code con il plugin. L'agente stabilisce il brief, raccoglie le tue regole di scrittura ed esegue lo script incluso, per esempio:
 
 ```bash
 python3 <skill-dir>/scripts/editorial_review.py -i README.md -o README.reviewed.md --purpose technical-doc --rules docs/style-guide.md
@@ -127,5 +127,5 @@ Opzioni di una singola esecuzione di `scripts/editorial_review.py`. Senza flag, 
 
 - **Alternativa**: [`gemini-translate`](../gemini-translate/README.md): quando serve una traduzione fedele dello stesso testo, non una revisione.
 - **Si combina con**: [`ghost-writer`](../ghost-writer/README.md): per far rivedere da un secondo modello la bozza prodotta in una sessione di ghost-writer.
-- **Si combina con**: [`voice-write`](../../personal-voice/skills/voice-write/README.md): per far rivedere un testo scritto con la tua voce da un modello con abitudini diverse.
-- **Workflow**: [Scrivere e pubblicare un articolo](../../README.md#write-and-publish-an-article): rivedere la bozza e, in seguito, la traduzione.
+- **Si combina con**: [`voice-write`](../../../personal-voice/skills/voice-write/README.md): per far rivedere un testo scritto con la tua voce da un modello con abitudini diverse.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../../README.md#write-and-publish-an-article): rivedere la bozza e, in seguito, la traduzione.

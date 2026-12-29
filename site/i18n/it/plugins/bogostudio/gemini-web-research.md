@@ -1,6 +1,6 @@
 ---
 source: "bogostudio/skills/gemini-web-research/README.md"
-sourceHash: "e9e62749f27fff87"
+sourceHash: "65a45397e2deaac8"
 summary: "Delega la ricerca web a worker Gemini in parallelo tramite la CLI agy e restituisce una risposta con ogni fatto verificato sulle pagine lette dai worker."
 ---
 
@@ -19,17 +19,17 @@ La ricerca non gira nel contesto del tuo agente né pesa sul suo consumo. Ogni r
 ## Installazione
 
 ```bash
-npx skills add MrBogomips/skills --skill gemini-web-research
+npx skills add MrBogomips/skills/bogostudio --skill gemini-web-research
 ```
 
-Il comando installa la stessa skill inclusa nel plugin `skills`, con il nome `gemini-web-research` anziché `skills:gemini-web-research`.
+Il comando installa la stessa skill inclusa nel plugin `bogostudio`, con il nome `gemini-web-research` anziché `bogostudio:gemini-web-research`.
 
 ## Uso
 
 Chiedi all'agente di fare una ricerca su un argomento con Gemini o `agy`, oppure richiama direttamente la skill. Per le normali richieste di ricerca non si attiva.
 
 ```text
-/skills:gemini-web-research <what you want to know>
+/bogostudio:gemini-web-research <what you want to know>
 ```
 
 L'agente suddivide la richiesta in domande (una per worker) e adatta l'ampiezza della ricerca alla difficoltà. Un'esecuzione richiede dai 3 ai 6 minuti. Il risultato è una sintesi che collega ogni fatto alla pagina di origine e segnala con chiarezza ciò che resta non confermato.
@@ -54,5 +54,5 @@ Una sola impostazione resta valida tra un'esecuzione e l'altra: la variabile d'a
 ## Skill correlate
 
 - **Si combina con**: [`ghost-writer`](../ghost-writer/README.md): trasforma i fatti raccolti in un articolo o saggio da pubblicare a tuo nome.
-- **Si combina con**: [`solution-shaping`](../solution-shaping/README.md): usa i fatti raccolti in un progetto elaborato livello per livello.
-- **Workflow**: [Scrivere e pubblicare un articolo](../../README.md#write-and-publish-an-article): raccogliere e verificare i fatti prima del brief.
+- **Si combina con**: [`solution-shaping`](../../../skills/solution-shaping/README.md): usa i fatti raccolti in un progetto elaborato livello per livello.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../../README.md#write-and-publish-an-article): raccogliere e verificare i fatti prima del brief.

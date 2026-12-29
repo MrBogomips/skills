@@ -1,6 +1,6 @@
 ---
 source: "README.md"
-sourceHash: "f2c63d2b7ea82f19"
+sourceHash: "bdbc9efa633dcb26"
 ---
 
 ## Workflow
@@ -9,11 +9,11 @@ Skill pensate per lavorare in sequenza, anche tra plugin diversi. Ogni passaggio
 
 ### Scrivere e pubblicare un articolo
 
-1. [`gemini-web-research`](skills/gemini-web-research/README.md): raccogliere i fatti, ciascuno verificato sulla pagina di origine.
-2. [`ghost-writer`](skills/ghost-writer/README.md): brief, scaletta e bozza, con un test del lettore; [`voice-write`](personal-voice/skills/voice-write/README.md) mantiene la voce dell'autore.
-3. [`image-gen`](skills/image-gen/README.md): la copertina o le illustrazioni.
-4. [`editorial-review`](skills/editorial-review/README.md): un secondo modello rivede la bozza.
-5. [`gemini-translate`](skills/gemini-translate/README.md): il pezzo in un'altra lingua, seguito da un altro passaggio di `editorial-review` sulla traduzione.
+1. [`gemini-web-research`](bogostudio/skills/gemini-web-research/README.md): raccogliere i fatti, ciascuno verificato sulla pagina di origine.
+2. [`ghost-writer`](bogostudio/skills/ghost-writer/README.md): brief, scaletta e bozza, con un test del lettore; [`voice-write`](personal-voice/skills/voice-write/README.md) mantiene la voce dell'autore.
+3. [`image-gen`](bogostudio/skills/image-gen/README.md): la copertina o le illustrazioni.
+4. [`editorial-review`](bogostudio/skills/editorial-review/README.md): un secondo modello rivede la bozza.
+5. [`gemini-translate`](bogostudio/skills/gemini-translate/README.md): il pezzo in un'altra lingua, seguito da un altro passaggio di `editorial-review` sulla traduzione.
 
 ### Progettare, mettere alla prova, passare le consegne
 
@@ -23,9 +23,9 @@ Skill pensate per lavorare in sequenza, anche tra plugin diversi. Ogni passaggio
 
 ### Creare una nuova skill
 
-1. [`skill-new`](skill-maker/skills/skill-new/README.md): valutare con una prova pratica se la skill debba esistere, oppure distillare una tua procedura, poi farla scrivere.
-2. [`skill-check`](skill-maker/skills/skill-check/README.md): verificarla rispetto alle regole di scrittura.
-3. [`skill-readme`](skill-maker/skills/skill-readme/README.md): stendere la bozza del suo README pubblico, incluse le skill correlate.
+1. [`skill-new`](skills/skill-new/README.md): valutare con una prova pratica se la skill debba esistere, oppure distillare una tua procedura, poi farla scrivere.
+2. [`skill-check`](skills/skill-check/README.md): verificarla rispetto alle regole di scrittura.
+3. [`skill-readme`](skills/skill-readme/README.md): stendere la bozza del suo README pubblico, incluse le skill correlate.
 4. [`done`](skills/done/README.md): verificare il lavoro rispetto alla Definition of Done e riordinare.
 
 ### Chiudere una sessione di lavoro

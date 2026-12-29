@@ -1,59 +1,82 @@
 ---
 source: "skills/README.md"
-sourceHash: "f398797c8ff25129"
-summary: "Skill di uso generale per agenti di coding: passaggio di consegne della sessione, pausa e chiusura, verifica della tenuta dei piani, file AGENTS.md condivisi, ghostwriting, ricerca sul web, traduzione, revisione editoriale e immagini."
+sourceHash: "e02d312a1378f3eb"
+summary: "Skill di uso generale per agenti di coding: passaggio di consegne, sospensione e chiusura delle sessioni, progettazione e decisioni, file di istruzioni, creazione e verifica di skill."
 ---
 
-# skills
+# bogoskills
 
-Piccoli skill per il lavoro quotidiano con gli agenti di coding. Consentono di mettere in pausa e chiudere una sessione, passare un'attività a un'altra sessione o a un collega, mettere alla prova un piano, mantenere un unico file di istruzioni snello per tutti gli agenti, scrivere un testo con un ghostwriter e delegare ad altri strumenti la ricerca sul web, la traduzione, la revisione editoriale e la generazione di immagini. Ogni skill funziona in modo indipendente.
+Skill per il lavoro quotidiano con gli agenti di coding. Puoi usarle per mettere in pausa e chiudere le sessioni, fare il passaggio di consegne, seguire le pull request, dare forma a un progetto, mettere alla prova un piano e snellire i file di istruzioni. Altre quattro creano, verificano e revisionano skill e i loro README.
 
 ## Perché
 
-Lavorare con gli agenti ripropone in ogni progetto le stesse incombenze: passare un'attività senza perdere il contesto, verificare con prove concrete che sia conclusa e mantenere `AGENTS.md` breve e condiviso tra i diversi strumenti. Ogni skill si occupa di una di queste esigenze.
+Lavorare con gli agenti ripropone in ogni progetto le stesse incombenze: passare un compito senza perdere il contesto, verificare con prove concrete che il lavoro sia concluso e mantenere `AGENTS.md` conciso e condiviso tra gli strumenti. Ogni skill si occupa di una di queste attività. La maggior parte funziona in qualsiasi agente compatibile con il formato [Agent Skills](https://agentskills.io).
 
-Gli skill seguono il formato [Agent Skills](https://agentskills.io) e non dipendono da uno specifico ambiente di esecuzione né dalla configurazione dell'autore: lo stesso skill funziona quindi in Claude Code, Codex, Cursor, OpenCode e in altri agenti compatibili. Installa il set completo come plugin di Claude Code oppure scegli i singoli skill con la CLI `skills`.
+Le skill per creare skill rispondono a una domanda che gli strumenti di creazione tralasciano: se una skill debba esistere. Impongono un filtro sul valore effettivo prima di scriverla e verificano il risultato rispetto a regole fisse con script e un revisore indipendente in sola lettura. Il regolamento e il contratto per i README seguono scelte precise: usarli significa adottarli.
 
 ## Componenti inclusi
 
-| Skill | Funzione |
+| Skill | Cosa fa |
 |---|---|
-| [`handoff`](handoff/README.md) | Scrive un prompt che permette a un'altra sessione o a un collega di proseguire un'attività, allegando una patch o un archivio zip per i file a cui non ha accesso. |
-| [`done`](done/README.md) | Verifica con prove concrete se il lavoro della sessione soddisfa la Definition of Done stabilita, poi fa pulizia di file temporanei e branch già uniti. |
-| [`pause`](pause/README.md) | Interrompe le attività in background e salva un checkpoint, così da poter staccare e riprendere più tardi nella stessa sessione. |
-| [`tldr`](tldr/README.md) | Riassume una risposta in un formato fisso e, su richiesta, mantiene lo stesso riquadro finale nelle successive risposte lunghe. |
-| [`pr-status`](pr-status/README.md) | Mostra lo stato aggiornato di più pull request, una per riga con la relativa emoji, leggendolo da GitHub al momento dell'invocazione. |
-| [`maieutic`](maieutic/README.md) | Pone brevi serie di domande su un piano o una decisione, proponendo risposte consigliate, e registra ciò che è stato deciso o scartato. |
-| [`solution-shaping`](solution-shaping/README.md) | Delinea una soluzione passo dopo passo insieme all'utente: prima una overview di una pagina con obiettivi e perimetro, poi un componente alla volta, scendendo nel dettaglio solo quanto serve agli altri componenti. |
-| [`ghost-writer`](ghost-writer/README.md) | Imposta insieme all'utente un post per il blog, un articolo o un racconto (brief, consigli schietti su cosa tenere o tagliare, scaletta approvata) prima di stendere la bozza, per poi testarla su un lettore a freddo. |
-| [`optimize-agents-md`](optimize-agents-md/README.md) | Snellisce e riorganizza `AGENTS.md` e `CLAUDE.md` senza alterare le istruzioni destinate agli agenti. |
-| [`gemini-web-research`](gemini-web-research/README.md) | Delega la ricerca sul web a worker Gemini in parallelo e verifica ogni affermazione sulle pagine consultate. |
-| [`image-gen`](image-gen/README.md) | Genera o modifica immagini tramite la CLI `codex` (usando la quota dell'account Codex) o, su richiesta, tramite l'API di Google Gemini con una chiave personale. |
-| [`gemini-translate`](gemini-translate/README.md) | Traduce testi e file in qualsiasi lingua e registro con Google Gemini, lasciando intatti codice e segnaposto. |
-| [`editorial-review`](editorial-review/README.md) | Fa revisionare un testo da un secondo revisore (un altro modello avviato in quel ruolo tramite agy, Claude Code o codex) seguendo le regole di scrittura del progetto. |
+| [`handoff`](handoff/README.md) | Scrive un prompt che permette a un'altra sessione o a un collega di proseguire un'attività, con una patch o uno zip per i file a cui non ha accesso. |
+| [`done`](done/README.md) | Verifica con prove concrete se il lavoro della sessione soddisfa la Definition of Done e poi rimuove i file temporanei e i branch già uniti. |
+| [`pause`](pause/README.md) | Ferma le attività in background e salva un checkpoint per interrompere il lavoro e riprenderlo più tardi nella stessa sessione. |
+| [`tldr`](tldr/README.md) | Riassume una risposta in un formato fisso e, su richiesta, mantiene lo stesso piè di pagina nelle risposte lunghe successive. |
+| [`pr-status`](pr-status/README.md) | Stampa lo stato in tempo reale di più pull request, una per riga con un'emoji di stato, leggendolo da GitHub quando la invochi. |
+| [`maieutic`](maieutic/README.md) | Propone brevi cicli di domande con risposte consigliate su un piano o una decisione e registra ciò che è stato deciso e ciò che è stato scartato. |
+| [`solution-shaping`](solution-shaping/README.md) | Modella una soluzione insieme a te, livello per livello: prima una panoramica di una pagina su obiettivi e perimetro, poi un componente alla volta, scendendo nel dettaglio solo quanto serve agli altri componenti. |
+| [`optimize-agents-md`](optimize-agents-md/README.md) | Snellisce e ristruttura `AGENTS.md` e `CLAUDE.md` senza alterare le istruzioni per gli agenti. |
+| [`skill-new`](skill-new/README.md) | Stabilisce con prove pratiche se una nuova skill debba esistere, oppure distilla una tua procedura, e poi fa scrivere la skill. |
+| [`skill-check`](skill-check/README.md) | Verifica una skill o un plugin rispetto al regolamento e corregge solo i rilievi che approvi per ID. |
+| [`skill-audit`](skill-audit/README.md) | Assegna a ogni skill di una raccolta un verdetto (mantenere, migliorare, unire o ritirare), in sola lettura. |
+| [`skill-readme`](skill-readme/README.md) | Verifica e scrive il README di un plugin e di ciascuna skill inclusa, con le rispettive skill correlate. |
+
+## Agenti
+
+- `rulebook-reviewer`: esamina skill, agenti e plugin rispetto al regolamento in un contesto pulito, in sola lettura.
+- `readme-reviewer`: rilegge ogni README in un contesto pulito e ne verifica i fatti confrontandoli con i file sorgente, in sola lettura.
 
 ## Installazione
 
 ```text
 /plugin marketplace add MrBogomips/claude-plugins
-/plugin install skills@mrbogomips
+/plugin install bogoskills@mrbogomips
 ```
 
-Il plugin installa tutti gli skill, invocabili con `/skills:<name>`.
+Il plugin installa tutte le skill; puoi invocarle con `/bogoskills:<name>`.
 
-**Skill singoli: sì.** Puoi installare ogni skill anche singolarmente in qualsiasi agente compatibile con la CLI [`skills`](https://github.com/vercel-labs/skills) (richiede Node.js 22.20 o versione successiva), senza perdere alcuna funzionalità. In questo caso lo skill viene installato con il proprio nome, senza il prefisso `skills:`.
+**Skill autonome: sì, tranne quattro.** Puoi installare singolarmente tutte le altre skill in qualsiasi agente supportato dalla CLI [`skills`](https://github.com/vercel-labs/skills) (richiede Node.js 22.20 o versione successiva): mantengono tutte le funzionalità e le invochi con il loro nome, senza il prefisso `bogoskills:`. `skill-new`, `skill-check`, `skill-audit` e `skill-readme` sono invece distribuite solo con il plugin: ne usano gli script, il regolamento e gli agenti, perciò la CLI non le elenca.
 
 ```bash
 npx skills add MrBogomips/skills --skill <name>
 ```
 
+Fino alla versione 4 questo plugin si chiamava `skills`, mentre le quattro skill per creare skill formavano il plugin `skill-maker`. Il marketplace migra le installazioni esistenti al nuovo nome. `/skills:done` diventa `/bogoskills:done` e `/skill-maker:skill-check` diventa `/bogoskills:skill-check`.
+
+Nella versione 5.0.0 `ghost-writer`, `editorial-review`, `gemini-translate`, `gemini-web-research` e `image-gen` sono passate al plugin [`bogostudio`](../bogostudio/README.md): dopo un aggiornamento da `skills` non saranno più presenti finché non installi il nuovo plugin con `/plugin install bogostudio@mrbogomips`.
+
 ## Avvio rapido
 
 ```text
-/skills:done --check
+/bogoskills:done --check
 ```
 
 Restituisce un verdetto sul lavoro della sessione (`NOT DONE`, `DONE` oppure `DONE, closable`) e indica le operazioni di pulizia previste, senza modificare nulla.
+
+## Regolamento di scrittura
+
+Le regole si trovano in [`shared/rules/`](../shared/rules/README.md), raggruppate per ID: il valore aggiunto di una skill rispetto alle funzionalità native (V); `SKILL.md` e descrizioni (S); test (T); struttura e manifest (P); agenti, hook e comandi di Claude Code (C). I file `AGENTS.md` o `CLAUDE.md` del progetto prevalgono sulla documentazione ufficiale, ed entrambi prevalgono sul regolamento. Le indicazioni degli strumenti ufficiali di creazione e della pagina sulle best practice di scrittura hanno valore consultivo: quando una regola se ne discosta, lo dichiara e ne spiega il motivo.
+
+## Strumenti consigliati
+
+Fortemente consigliati per le skill per creare skill. Queste funzionano anche senza, ripiegando sui metodi manuali previsti dalle regole, ma a ogni esecuzione i report di `skill-check` e `skill-audit` segnalano ciascuno strumento mancante:
+
+- **skill-creator**, per preparare bozze di skill ed eval e ottimizzare le descrizioni:
+  `/plugin install skill-creator@claude-plugins-official`
+- **plugin-dev**, per scrivere agenti, hook, comandi e impostazioni dei plugin:
+  `/plugin install plugin-dev@claude-plugins-official`
+
+Il file [`shared/official-references.md`](../shared/official-references.md) descrive il contributo specifico di ogni strumento e gli altri strumenti ufficiali a cui si appoggiano le skill per creare skill.
 
 ## Licenza
 

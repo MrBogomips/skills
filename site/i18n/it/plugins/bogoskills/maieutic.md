@@ -1,6 +1,6 @@
 ---
 source: "skills/maieutic/README.md"
-sourceHash: "4259d51206245342"
+sourceHash: "cf62b71652af6713"
 summary: "Ti intervista su un piano o una decisione in brevi cicli di domande con risposta consigliata e registra cosa hai deciso e cosa hai scartato."
 ---
 
@@ -18,11 +18,11 @@ Quando leggi un piano da solo, i punti deboli restano nascosti: scelte che nessu
 npx skills add MrBogomips/skills --skill maieutic
 ```
 
-Questo comando installa la stessa skill inclusa nel plugin `skills`, con il nome `maieutic` invece di `skills:maieutic`.
+Questo comando installa la stessa skill inclusa nel plugin `bogoskills`, con il nome `maieutic` invece di `bogoskills:maieutic`.
 
 ## Uso
 
-Avvia una sessione con parole tue (per esempio "mettimi sotto torchio su `drafts/plan.md`" o "fammi le domande difficili su questo piano") oppure invoca `/skills:maieutic` con il plugin in Claude Code. Indica alla skill un file, una pull request o un'idea nella conversazione. Una domanda tipica si presenta così:
+Avvia una sessione con parole tue (per esempio "mettimi sotto torchio su `drafts/plan.md`" o "fammi le domande difficili su questo piano") oppure invoca `/bogoskills:maieutic` con il plugin in Claude Code. Indica alla skill un file, una pull request o un'idea nella conversazione. Una domanda tipica si presenta così:
 
 ```markdown
 **Q6. Queue technology** — The plan adds RabbitMQ. Options: (A) a jobs table in the existing PostgreSQL;

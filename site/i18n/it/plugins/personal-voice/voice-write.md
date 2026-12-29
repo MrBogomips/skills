@@ -1,6 +1,6 @@
 ---
 source: "personal-voice/skills/voice-write/README.md"
-sourceHash: "5bae75668e2d6bd7"
+sourceHash: "15280f6b27af1a81"
 summary: "Applica le regole di tono e lessico approvate nel tuo profilo di voce quando Claude scrive documenti, email, messaggi e post che invierai a tuo nome."
 ---
 
@@ -64,7 +64,7 @@ Il plugin `personal-voice` con [`store_dir`](../../README.md#configuration) conf
 
 ## Skill correlate
 
-- **Si combina con**: [`ghost-writer`](../../../skills/ghost-writer/README.md): gestisce la stesura del pezzo (brief, scaletta, test del lettore) mentre `voice-write` mantiene la tua voce.
-- **Si combina con**: [`editorial-review`](../../../skills/editorial-review/README.md): fa rivedere da un secondo modello ciò che hai scritto con la tua voce.
+- **Si combina con**: [`ghost-writer`](../../../bogostudio/skills/ghost-writer/README.md): gestisce la stesura del pezzo (brief, scaletta, test del lettore) mentre `voice-write` mantiene la tua voce.
+- **Si combina con**: [`editorial-review`](../../../bogostudio/skills/editorial-review/README.md): fa rivedere da un secondo modello ciò che hai scritto con la tua voce.
 - **Workflow**: [Scrivere e pubblicare un articolo](../../../README.md#write-and-publish-an-article): mantenere la tua voce nella bozza.
 - **Workflow**: [Scrivere con la propria voce e mantenerla aggiornata](../../../README.md#write-in-your-voice-and-keep-it-current): scrivere con la tua voce, poi imparare dalle tue revisioni.

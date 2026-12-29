@@ -1,6 +1,6 @@
 ---
 source: "bogostudio/skills/gemini-translate/README.md"
-sourceHash: "3cd4f8399dc1192a"
+sourceHash: "92b077fd5911aac6"
 summary: "Traduce testo e file Markdown con Google Gemini in qualsiasi lingua e nel registro scelto, lasciando intatti codice, link e segnaposto."
 ---
 
@@ -15,14 +15,14 @@ Le traduzioni prodotte da un agente generico tradiscono spesso l'origine del tes
 ## Installazione
 
 ```bash
-npx skills add MrBogomips/skills --skill gemini-translate
+npx skills add MrBogomips/skills/bogostudio --skill gemini-translate
 ```
 
-Questo comando installa la stessa skill inclusa nel plugin `skills`, con il nome `gemini-translate` invece di `skills:gemini-translate`.
+Questo comando installa la stessa skill inclusa nel plugin `bogostudio`, con il nome `gemini-translate` invece di `bogostudio:gemini-translate`.
 
 ## Uso
 
-Imposta `GEMINI_API_KEY`, poi chiedi all'agente di tradurre con Gemini indicando la lingua di destinazione e un eventuale registro (`/skills:gemini-translate` in Claude Code con il plugin). L'agente esegue lo script incluso nella cartella della skill:
+Imposta `GEMINI_API_KEY`, poi chiedi all'agente di tradurre con Gemini indicando la lingua di destinazione e un eventuale registro (`/bogostudio:gemini-translate` in Claude Code con il plugin). L'agente esegue lo script incluso nella cartella della skill:
 
 ```bash
 python3 scripts/gemini_translate.py --to it --register technical -i README.md -o README.it.md
@@ -73,4 +73,4 @@ Opzioni di `scripts/gemini_translate.py`:
 ## Skill correlate
 
 - **Alternativa**: [`editorial-review`](../editorial-review/README.md): quando il testo va anche rivisto per i lettori o riscritto nella lingua di arrivo da un secondo revisore.
-- **Workflow**: [Scrivere e pubblicare un articolo](../../README.md#write-and-publish-an-article): tradurre il pezzo rivisto per i lettori di un'altra lingua.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../../README.md#write-and-publish-an-article): tradurre il pezzo rivisto per i lettori di un'altra lingua.

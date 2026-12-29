@@ -34,8 +34,8 @@ and that the procedure changes only when you decide.
   needs a failure that repeats, and the skill is then written thin. A drop comes with what to do instead.
 - **For an operating procedure**, you approve its sheet instead: what is fixed, what changes each time, the
   checks and your reviews. Ask at the end of the session where the work was done, point to past outputs, or
-  describe it and answer the questions. The skill keeps every choice you approved.
-- To change a procedure, ask again: the skill is updated after the same approval.
+  describe it and answer the questions.
+- To change a procedure, ask again: same approval.
 - In a hurry, ask for the one-request gate. If you skip the gate, `skill-check` reports it. The approval of a procedure's sheet cannot be skipped.
 
 ## Inputs and outputs

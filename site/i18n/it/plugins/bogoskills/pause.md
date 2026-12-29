@@ -1,6 +1,6 @@
 ---
 source: "skills/pause/README.md"
-sourceHash: "1aa358fc8a51dd52"
+sourceHash: "8b131be1d8087701"
 summary: "Mette in pausa il lavoro dell'agente perché nulla resti in esecuzione o consumi token mentre non ci sei, scrive un checkpoint e riprende più tardi nella stessa sessione."
 ---
 
@@ -20,12 +20,12 @@ Lasciare una sessione a metà lavoro ha due costi. Loop, attivazioni pianificate
 npx skills add MrBogomips/skills --skill pause
 ```
 
-Questo comando installa la stessa skill inclusa nel plugin `skills`, con il nome `pause` invece di `skills:pause`.
+Questo comando installa la stessa skill inclusa nel plugin `bogoskills`, con il nome `pause` invece di `bogoskills:pause`.
 
 ## Uso
 
 ```text
-/skills:pause
+/bogoskills:pause
 ```
 
 Puoi attivarla anche in linguaggio naturale, ad esempio con "metti in pausa" o "devo andare". L'agente elenca quello che ha fermato, il percorso del checkpoint e un comando `/compact` da eseguire se il contesto è ampio. Poi interrompe ogni attività.

@@ -1,6 +1,6 @@
 ---
-source: "skill-maker/skills/skill-audit/README.md"
-sourceHash: "d898b9286ba4db8d"
+source: "skills/skill-audit/README.md"
+sourceHash: "7444a95f88790452"
 summary: "Esamina una cartella di skill o plugin e assegna a ogni skill un verdetto (mantenere, migliorare, unire o ritirare), senza modificare nulla."
 ---
 
@@ -15,7 +15,7 @@ Controllare le skill una alla volta non fa emergere quali rispondono alle stesse
 ## Uso
 
 ```text
-/skill-maker:skill-audit <folder holding skills or plugins> [--custom]
+/bogoskills:skill-audit <folder holding skills or plugins> [--custom]
 ```
 
 - La cartella può contenere insieme plugin e skill autonome.
@@ -31,7 +31,7 @@ Il report è un file Markdown salvato nel percorso indicato dai file di istruzio
 
 ## Requisiti
 
-Il plugin `skill-maker` e Python 3.9 o successivo come `python3`. Si consigliano skill-creator e plugin-dev: consulta il [README del plugin](../../README.md#recommended-tools).
+Il plugin `bogoskills` e Python 3.9 o successivo come `python3`. Si consigliano skill-creator e plugin-dev: consulta il [README del plugin](../README.md#recommended-tools).
 
 ## Limiti
 

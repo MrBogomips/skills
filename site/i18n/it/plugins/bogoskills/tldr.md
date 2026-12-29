@@ -1,6 +1,6 @@
 ---
 source: "skills/tldr/README.md"
-sourceHash: "0cc0c551852d4132"
+sourceHash: "8bf3c46ef03f1112"
 summary: "Riassume una risposta in un formato fisso, dando priorità a ciò che richiede attenzione, e può mantenerlo attivo come footer nelle risposte lunghe successive."
 ---
 
@@ -18,11 +18,11 @@ Qualsiasi modello sa riassumere su richiesta, ma un semplice "TLDR" produce ogni
 npx skills add MrBogomips/skills --skill tldr
 ```
 
-Questo comando installa la stessa skill inclusa nel plugin `skills`, con il nome `tldr` invece di `skills:tldr`.
+Questo comando installa la stessa skill inclusa nel plugin `bogoskills`, con il nome `tldr` invece di `bogoskills:tldr`.
 
 ## Uso
 
-Invia `TLDR`, `TL;DR`, "in breve", `/tldr` o `$tldr` come prompt a sé stante (oppure `/skills:tldr` se usi il plugin in Claude Code). Così l'agente riassume la risposta precedente:
+Invia `TLDR`, `TL;DR`, "in breve", `/tldr` o `$tldr` come prompt a sé stante (oppure `/bogoskills:tldr` se usi il plugin in Claude Code). Così l'agente riassume la risposta precedente:
 
 ```markdown
 **TLDR**

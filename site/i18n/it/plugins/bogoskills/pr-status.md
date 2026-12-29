@@ -1,6 +1,6 @@
 ---
 source: "skills/pr-status/README.md"
-sourceHash: "fff661dac1703892"
+sourceHash: "69634b9fdf75b626"
 summary: "Stampa lo stato in tempo reale di più pull request alla volta, una per riga con un'emoji, leggendolo da GitHub quando lo chiedi."
 ---
 
@@ -18,11 +18,11 @@ Quando lavori su più pull request, spesso in repository diversi, ti serve un el
 npx skills add MrBogomips/skills --skill pr-status
 ```
 
-Questo comando installa la stessa skill inclusa nel plugin `skills`, con il nome `pr-status` invece di `skills:pr-status`.
+Questo comando installa la stessa skill inclusa nel plugin `bogoskills`, con il nome `pr-status` invece di `bogoskills:pr-status`.
 
 ## Uso
 
-Esegui `/pr-status` o `$pr-status` (`/skills:pr-status` con il plugin in Claude Code), con o senza riferimenti:
+Esegui `/pr-status` o `$pr-status` (`/bogoskills:pr-status` con il plugin in Claude Code), con o senza riferimenti:
 
 ```
 /pr-status acme/design#78 acme/app#421 https://github.com/acme/app/pull/430

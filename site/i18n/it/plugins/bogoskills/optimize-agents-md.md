@@ -1,6 +1,6 @@
 ---
 source: "skills/optimize-agents-md/README.md"
-sourceHash: "007377d26ed26399"
+sourceHash: "2c6772b0a16e9a04"
 summary: "Snellisce e ristruttura i file AGENTS.md e CLAUDE.md di un progetto senza alterare le indicazioni per gli agenti; propone ogni modifica come diff da approvare."
 ---
 
@@ -24,12 +24,12 @@ Per un progetto letto da più di un harness, la skill punta a un'unica fonte di 
 npx skills add MrBogomips/skills --skill optimize-agents-md
 ```
 
-Questo comando installa la stessa skill inclusa nel plugin `skills`, con il nome `optimize-agents-md` anziché `skills:optimize-agents-md`.
+Questo comando installa la stessa skill inclusa nel plugin `bogoskills`, con il nome `optimize-agents-md` anziché `bogoskills:optimize-agents-md`.
 
 ## Uso
 
 ```text
-/skills:optimize-agents-md [--check] [--threshold N] [path]
+/bogoskills:optimize-agents-md [--check] [--threshold N] [path]
 ```
 
 | Argomento | Descrizione |
@@ -41,7 +41,7 @@ Questo comando installa la stessa skill inclusa nel plugin `skills`, con il nome
 Per vedere in anteprima il report senza modificare i file, esegui:
 
 ```text
-/skills:optimize-agents-md --check
+/bogoskills:optimize-agents-md --check
 ```
 
 Ogni esecuzione produce un unico report con le domande a cui solo tu puoi rispondere, le righe e i byte caricati all'avvio da ciascun harness (prima e dopo) e le modifiche numerate con i relativi diff. Senza `--check`, la skill applica poi solo quelle che approvi.
