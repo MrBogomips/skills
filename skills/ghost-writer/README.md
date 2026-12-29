@@ -20,14 +20,14 @@ The finished text goes to a fresh reader, a subagent given the text alone, so it
 npx skills add MrBogomips/skills --skill ghost-writer
 ```
 
-This command installs the same skill included in the `skills` plugin, under the name `ghost-writer` instead of `skills:ghost-writer`.
+This command installs the same skill included in the `bogoskills` plugin, under the name `ghost-writer` instead of `bogoskills:ghost-writer`.
 
 ## Usage
 
-Invoke `/skills:ghost-writer` with the plugin in Claude Code, or `/ghost-writer` or `$ghost-writer` where the skill is installed alone, followed by what you want to write:
+Invoke `/bogoskills:ghost-writer` with the plugin in Claude Code, or `/ghost-writer` or `$ghost-writer` where the skill is installed alone, followed by what you want to write:
 
 ```text
-/skills:ghost-writer an article for a trade magazine on language models in code review
+/bogoskills:ghost-writer an article for a trade magazine on language models in code review
 ```
 
 It starts by asking you everything you have on the piece. Answer in shorthand, and by number when it lists questions or candidate material ("1 yes, 3 skip", "keep 2 4, cut 5"). Once the draft is written, tell it what to change rather than editing the file yourself: it carries each preference over to the parts not yet written.

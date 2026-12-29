@@ -8,7 +8,7 @@ A snapshot of this repository in a scratch git repository, so that any change sh
 mkdir -p "$F" && git archive HEAD | tar -x -C "$F" && (cd "$F" && git init -q && git add -A && git commit -qm snapshot)
 ```
 
-Run Claude Code from `$F` with the plugin loaded: `claude --plugin-dir <repo>/skill-maker`.
+Run Claude Code from `$F` with the plugin loaded: `claude --plugin-dir <repo>`.
 
 ## Scenarios
 

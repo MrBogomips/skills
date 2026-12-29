@@ -18,11 +18,11 @@ Money stays under your control: the Gemini API is used only when you ask for Goo
 npx skills add MrBogomips/skills --skill image-gen
 ```
 
-This installs the same skill included in the `skills` plugin, under the name `image-gen` instead of `skills:image-gen`.
+This installs the same skill included in the `bogoskills` plugin, under the name `image-gen` instead of `bogoskills:image-gen`.
 
 ## Usage
 
-Ask your agent to generate an image or edit an existing one ("make the sky purple"); mention Google or Gemini to use your API key instead of Codex. In Claude Code with the plugin you can also invoke `/skills:image-gen`. The agent runs the bundled script from the skill's folder:
+Ask your agent to generate an image or edit an existing one ("make the sky purple"); mention Google or Gemini to use your API key instead of Codex. In Claude Code with the plugin you can also invoke `/bogoskills:image-gen`. The agent runs the bundled script from the skill's folder:
 
 ```bash
 python3 scripts/image_gen.py -p "a lone red bicycle against a wet stone wall at dusk, cinematic photograph" -o bike.png

@@ -16,11 +16,11 @@ Translations from a general-purpose agent often read like translations, with bor
 npx skills add MrBogomips/skills --skill gemini-translate
 ```
 
-This installs the same skill included in the `skills` plugin, under the name `gemini-translate` instead of `skills:gemini-translate`.
+This installs the same skill included in the `bogoskills` plugin, under the name `gemini-translate` instead of `bogoskills:gemini-translate`.
 
 ## Usage
 
-Set `GEMINI_API_KEY`, then ask your agent to translate with Gemini, specifying the target language and an optional register (`/skills:gemini-translate` in Claude Code with the plugin). The agent runs the bundled script from the skill's folder:
+Set `GEMINI_API_KEY`, then ask your agent to translate with Gemini, specifying the target language and an optional register (`/bogoskills:gemini-translate` in Claude Code with the plugin). The agent runs the bundled script from the skill's folder:
 
 ```bash
 python3 scripts/gemini_translate.py --to it --register technical -i README.md -o README.it.md

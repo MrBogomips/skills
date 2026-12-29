@@ -22,12 +22,12 @@ For a project that more than one harness reads, the skill aims at one source of 
 npx skills add MrBogomips/skills --skill optimize-agents-md
 ```
 
-This installs the same skill included in the `skills` plugin, under the name `optimize-agents-md` instead of `skills:optimize-agents-md`.
+This installs the same skill included in the `bogoskills` plugin, under the name `optimize-agents-md` instead of `bogoskills:optimize-agents-md`.
 
 ## Usage
 
 ```text
-/skills:optimize-agents-md [--check] [--threshold N] [path]
+/bogoskills:optimize-agents-md [--check] [--threshold N] [path]
 ```
 
 | Argument | Description |
@@ -39,7 +39,7 @@ This installs the same skill included in the `skills` plugin, under the name `op
 To preview the report without modifying files, run:
 
 ```text
-/skills:optimize-agents-md --check
+/bogoskills:optimize-agents-md --check
 ```
 
 Each run produces a single report containing the questions only you can answer, the lines and bytes each harness loads at startup before and after, and the numbered changes with their diffs. Without `--check`, the skill then applies only the changes you approve.

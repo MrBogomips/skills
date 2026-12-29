@@ -40,11 +40,11 @@ For you, the isolation is only as tight as each CLI allows: what still gets thro
 npx skills add MrBogomips/skills --skill editorial-review
 ```
 
-This installs the same skill bundled in the `skills` plugin, registered as `editorial-review` instead of `skills:editorial-review`.
+This installs the same skill bundled in the `bogoskills` plugin, registered as `editorial-review` instead of `bogoskills:editorial-review`.
 
 ## Usage
 
-Ask your agent for an editorial review or a second editor, or run `/skills:editorial-review [purpose] <text-or-file>` in Claude Code with the plugin. The agent settles the brief, collects your writing rules and runs the bundled script, for example:
+Ask your agent for an editorial review or a second editor, or run `/bogoskills:editorial-review [purpose] <text-or-file>` in Claude Code with the plugin. The agent settles the brief, collects your writing rules and runs the bundled script, for example:
 
 ```bash
 python3 <skill-dir>/scripts/editorial_review.py -i README.md -o README.reviewed.md --purpose technical-doc --rules docs/style-guide.md

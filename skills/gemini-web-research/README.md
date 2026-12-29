@@ -20,14 +20,14 @@ The research does not run in your agent's own context or on its own usage. Each 
 npx skills add MrBogomips/skills --skill gemini-web-research
 ```
 
-This installs the same skill included in the `skills` plugin, under the name `gemini-web-research` instead of `skills:gemini-web-research`.
+This installs the same skill included in the `bogoskills` plugin, under the name `gemini-web-research` instead of `bogoskills:gemini-web-research`.
 
 ## Usage
 
 Ask your agent to research a topic with Gemini or `agy`, or invoke the skill directly. It does not run for ordinary research requests.
 
 ```text
-/skills:gemini-web-research <what you want to know>
+/bogoskills:gemini-web-research <what you want to know>
 ```
 
 Your agent splits the request into questions (one per worker) and scales the research to match the difficulty. A round takes 3 to 6 minutes. You get a synthesis linking each fact to the page it came from, along with a plain statement of what remains unconfirmed.

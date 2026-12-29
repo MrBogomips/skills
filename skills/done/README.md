@@ -18,12 +18,12 @@ Cleanup removes only what is provably disposable. Merging requires your approval
 npx skills add MrBogomips/skills --skill done
 ```
 
-This installs the same skill from the `skills` plugin, under the name `done` instead of `skills:done`.
+This installs the same skill from the `bogoskills` plugin, under the name `done` instead of `bogoskills:done`.
 
 ## Usage
 
 ```text
-/skills:done [init] [--check] [free text]
+/bogoskills:done [init] [--check] [free text]
 ```
 
 | Argument | Behavior |
@@ -38,7 +38,7 @@ You can also invoke it in plain language, such as "are we done?" or "finalize an
 Example:
 
 ```text
-/skills:done --check
+/bogoskills:done --check
 ```
 
 The response follows a fixed format: the verdict, each condition with its status mark (passed, failed, not verifiable, or not applicable) and evidence, each cleanup action with its outcome (`OK`, `FAILED`, `SKIPPED`, `DECLINED`, `PENDING`, or `WOULD RUN` with `--check`), and at most one question covering any remaining confirmations.

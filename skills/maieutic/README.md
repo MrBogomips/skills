@@ -16,11 +16,11 @@ When you read a plan on your own, its weak spots stay hidden: choices nobody mad
 npx skills add MrBogomips/skills --skill maieutic
 ```
 
-This command installs the same skill included in the `skills` plugin, under the name `maieutic` instead of `skills:maieutic`.
+This command installs the same skill included in the `bogoskills` plugin, under the name `maieutic` instead of `bogoskills:maieutic`.
 
 ## Usage
 
-Start a session in your own words (such as "grill me about `drafts/plan.md`" or "ask me the hard questions about this plan"), or invoke `/skills:maieutic` with the plugin in Claude Code. Point the skill to a file, a pull request, or an idea in the conversation. A typical question looks like this:
+Start a session in your own words (such as "grill me about `drafts/plan.md`" or "ask me the hard questions about this plan"), or invoke `/bogoskills:maieutic` with the plugin in Claude Code. Point the skill to a file, a pull request, or an idea in the conversation. A typical question looks like this:
 
 ```markdown
 **Q6. Queue technology** — The plan adds RabbitMQ. Options: (A) a jobs table in the existing PostgreSQL;

@@ -8,8 +8,8 @@ Each skill lives in a directory with a `SKILL.md` that follows the [Agent Skills
 
 This repository contains two kinds of components:
 
-- **Standalone skills**, in `skills/`. Each works on its own in any agent: install the ones you want with the `skills` CLI, or install all of them at once as the `skills` Claude Code plugin.
-- **Claude Code plugins**, one top-level directory each (`kaizen/`, `personal-voice/`, `skill-maker/`). A plugin can bundle more than skills (hooks, agents, settings) and is installed as a whole. Each plugin's README states whether its skills can also be installed individually with the `skills` CLI and what is lost by doing so.
+- **Skills**, in `skills/`. Install them all at once as the `bogoskills` Claude Code plugin, or pick the ones you want with the `skills` CLI: each works on its own in any agent, except the four [authoring skills](#authoring-skills), which come only with the plugin because they use its scripts, rulebook and reviewer agents.
+- **Two more Claude Code plugins**, `kaizen/` and `personal-voice/`, which you switch on and off on their own. A plugin can bundle more than skills (hooks, agents, settings) and is installed as a whole. Each plugin's README states whether its skills can also be installed individually with the `skills` CLI and what is lost by doing so.
 
 All plugins are available from the `mrbogomips` marketplace, which lists my plugins from several repositories.
 
@@ -25,18 +25,20 @@ npx skills add MrBogomips/skills --list                # list the available skil
 npx skills add MrBogomips/skills --skill <name> -g     # one skill, for all your projects
 ```
 
-These commands cover the standalone skills in `skills/`. When a plugin's README notes that its skills work alone, install them from the plugin directory: `npx skills add MrBogomips/skills/<plugin>`.
+These commands cover the skills in `skills/` that work on their own. When a plugin's README notes that its skills work alone, install them from the plugin directory: `npx skills add MrBogomips/skills/<plugin>`.
 
 ### Claude Code, as a plugin
 
-All standalone skills are also bundled into a single `skills` plugin from the `mrbogomips` marketplace:
+All the skills in `skills/` make up a single plugin, `bogoskills`, in the `mrbogomips` marketplace:
 
 ```text
 /plugin marketplace add MrBogomips/claude-plugins
-/plugin install skills@mrbogomips
+/plugin install bogoskills@mrbogomips
 ```
 
-The plugin installs every standalone skill; invoke them as `/skills:<name>` (for example, `/skills:done`). To install only specific skills, use the `skills` CLI above, which also supports Claude Code.
+Invoke its skills as `/bogoskills:<name>` (for example, `/bogoskills:done`). To install only specific skills, use the `skills` CLI above, which also supports Claude Code.
+
+Up to version 4 the plugin was called `skills`, and the authoring skills were a plugin of their own, `skill-maker`. The marketplace maps both old names to `bogoskills`, so Claude Code moves an existing install to it at the next marketplace update. The skills keep their names and only the prefix changes: `/skills:done` is now `/bogoskills:done`, and `/skill-maker:skill-check` is `/bogoskills:skill-check`.
 
 ## Skills
 
@@ -56,7 +58,20 @@ The plugin installs every standalone skill; invoke them as `/skills:<name>` (for
 | [`gemini-translate`](skills/gemini-translate/SKILL.md) | Translates text and Markdown files through the Google Gemini API into any language and register (formal, professional, technical, informal). Detects the source language and checks that code, links, and placeholders remain unchanged. Uses your own API key (`GEMINI_API_KEY`). |
 | [`editorial-review`](skills/editorial-review/SKILL.md) | Has a text or Markdown file revised by a second editor: another model, started as an editor through an agent CLI installed on your machine (`agy` by default, Claude Code or `codex`), with a persona system prompt in place of the CLI's coding prompt and isolated from your CLI configuration. Fits the revision to the purpose, domain, audience and language you give or it infers, applies the writing rules in `AGENTS.md`, `CLAUDE.md` and the style guides they cite, and can deliver the text in another language. Checks that code, links, placeholders and figures survive. Runs only when you ask for it. |
 
-`gemini-editorial-review` became `editorial-review` in 4.0.0: invoke it as `/skills:editorial-review`. It now reaches the second editor only through agent CLIs installed on your machine (agy, Claude Code, codex); the Gemini API backend was removed.
+### Authoring skills
+
+Opinionated tools for creating and maintaining quality skills and plugins against one [authoring rulebook](shared/rules/README.md). They come only with the `bogoskills` plugin: read-only reviewer agents and a validator back each one, and Anthropic's skill-creator and plugin-dev are strongly recommended companions.
+
+| Skill | What it does |
+|---|---|
+| [`skill-new`](skills/skill-new/SKILL.md) | Decides by trial whether a new skill should exist, distils your own operating procedures without a trial, and routes the writing. |
+| [`skill-check`](skills/skill-check/SKILL.md) | Checks a skill or plugin against the rulebook and fixes only the findings you approve. |
+| [`skill-audit`](skills/skill-audit/SKILL.md) | Gives every skill in a collection a keep, improve, merge or retire verdict. |
+| [`skill-readme`](skills/skill-readme/SKILL.md) | Checks and drafts public READMEs against a fixed contract. |
+
+### Renamed and retired
+
+`gemini-editorial-review` became `editorial-review` in 4.0.0: invoke it as `/bogoskills:editorial-review`. It now reaches the second editor only through agent CLIs installed on your machine (agy, Claude Code, codex); the Gemini API backend was removed.
 
 `spawn-session` was retired in 2.0.0. Its successor is the `session-hub` plugin ([MrBogomips/agent-orchestration](https://github.com/MrBogomips/agent-orchestration)): install it with `/plugin install session-hub@mrbogomips`, then use `/session-hub:spawn`. A hub that pins this repository in a lock file keeps the old skill until it updates the pin.
 
@@ -66,7 +81,6 @@ The plugin installs every standalone skill; invoke them as `/skills:<name>` (for
 |---|---|---|
 | [`kaizen`](kaizen/README.md) | Session retrospective: links a session's errors, rework, and ambiguities to the skills, rules, `CLAUDE.md`, memory, hooks, and settings behind them, and applies only reviewed fixes you authorize. A Stop hook offers it when a session has friction. | **Yes, with limitations**: `npx skills add MrBogomips/skills/kaizen` installs the `kaizen` skill; run it with `/kaizen`. There is no Stop hook offer, and the review runs through a general-purpose subagent. |
 | [`personal-voice`](personal-voice/README.md) | Writes documents, emails, and messages in your tone and lexicon (`voice-write`), learns from your revisions and your own texts (`voice-learn`), and maintains the profile with per-item approval (`voice-maintain`). | **No**: plugin only. The skills share the plugin's store format and its `store_dir` setting. |
-| [`skill-maker`](skill-maker/README.md) | Opinionated tools for creating and maintaining quality skills and plugins against one authoring rulebook. `skill-new` decides by trial whether a new skill should exist, distils your own operating procedures without a trial, and routes the writing; `skill-check` checks a skill or plugin and fixes only the findings you approve; `skill-audit` gives every skill in a collection a keep, improve, merge or retire verdict; `skill-readme` checks and drafts public READMEs against a fixed contract. Read-only reviewer agents and a validator back each one; Anthropic's skill-creator and plugin-dev are strongly recommended companions. | **No**: plugin only. The skills run the plugin's scripts and dispatch its reviewer agents. |
 
 Install a plugin from the `mrbogomips` marketplace:
 
@@ -97,9 +111,9 @@ Skills that work well in sequence, across plugins. Every step is optional: skip 
 
 ### Create a new skill
 
-1. [`skill-new`](skill-maker/skills/skill-new/README.md): decide by trial whether the skill should exist, or distil a procedure of your own, then get it written.
-2. [`skill-check`](skill-maker/skills/skill-check/README.md): check it against the authoring rulebook.
-3. [`skill-readme`](skill-maker/skills/skill-readme/README.md): draft its public README, related skills included.
+1. [`skill-new`](skills/skill-new/README.md): decide by trial whether the skill should exist, or distil a procedure of your own, then get it written.
+2. [`skill-check`](skills/skill-check/README.md): check it against the authoring rulebook.
+3. [`skill-readme`](skills/skill-readme/README.md): draft its public README, related skills included.
 4. [`done`](skills/done/README.md): check the work against the Definition of Done and tidy up.
 
 ### Close a work session
@@ -122,8 +136,9 @@ Skills that work well in sequence, across plugins. Every step is optional: skip 
 ## Repository layout
 
 - `skills/<name>/SKILL.md`: one directory per skill, with any supporting files alongside it.
-- `.claude-plugin/plugin.json`: manifest for the `skills` Claude Code plugin, which loads every skill in `skills/`.
-- `<plugin>/`: a Claude Code plugin (`kaizen/`, `personal-voice/`, `skill-maker/`) with its own `.claude-plugin/plugin.json`, skills, and any hooks or agents.
+- `.claude-plugin/plugin.json`: manifest for the `bogoskills` Claude Code plugin, which loads every skill in `skills/` and every agent in `agents/`.
+- `agents/`, `scripts/`, `shared/`: the reviewer agents, the validator and the rulebook that the authoring skills use.
+- `<plugin>/`: a Claude Code plugin (`kaizen/`, `personal-voice/`) with its own `.claude-plugin/plugin.json`, skills, and any hooks or agents.
 - `tests/validate.sh`: checks every plugin manifest and skill frontmatter; CI runs it on every push and pull request alongside `tests/test-kaizen-stop-gate.sh`.
 - `tests/scenarios/`: manual scenario checklists for the plugin skills.
 - `tests/test_*.py`: unit tests for the scripts bundled with skills (`python3 -m unittest discover -s tests -p 'test_*.py'`).

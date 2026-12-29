@@ -8,15 +8,15 @@ A skill or plugin is worth adding only when it carries value that frontier model
 not already deliver, and are unlikely to deliver soon: a method, a process, a discipline or an
 integration of tools the user owns, never a copy of a capability they already have.
 
-The gate itself is skill-maker's rules V1–V7, in
-[`skill-maker/shared/rules/value.md`](skill-maker/shared/rules/value.md): what counts as value, how the
+The gate itself is rules V1–V7 of the authoring rulebook, in
+[`shared/rules/value.md`](shared/rules/value.md): what counts as value, how the
 baseline measures it, the three outcomes (go, reshape, drop), shortcut skills, and how a skill declares
 its minimum model and effort. That file is the single source, here and in every project that installs
-skill-maker; the authoring rules (how a skill is written) live beside it.
+the `bogoskills` plugin; the authoring rules (how a skill is written) live beside it.
 
 ## In this repository
 
-- **Run the gate with `/skill-maker:skill-new`** before writing a skill. For a new plugin, and when
+- **Run the gate with `/bogoskills:skill-new`** before writing a skill. For a new plugin, and when
   the scope of an existing skill changes, apply the same rules by hand, with the previous version as
   the baseline of a change (rule T2). The gate decides by trial: the task is run on fresh agents
   without the skill, against a failure criterion agreed beforehand, and the default outcome is drop.

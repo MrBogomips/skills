@@ -34,14 +34,14 @@ Asked to design something together, an agent settles things for you: in our tria
 npx skills add MrBogomips/skills --skill solution-shaping
 ```
 
-This command installs the same skill included in the `skills` plugin, under the name `solution-shaping` instead of `skills:solution-shaping`.
+This command installs the same skill included in the `bogoskills` plugin, under the name `solution-shaping` instead of `bogoskills:solution-shaping`.
 
 ## Usage
 
-Ask in your own words, or invoke `/skills:solution-shaping` with the plugin in Claude Code, followed by the idea or the path of a draft:
+Ask in your own words, or invoke `/bogoskills:solution-shaping` with the plugin in Claude Code, followed by the idea or the path of a draft:
 
 ```text
-/skills:solution-shaping a membership scheme for our 35-stall farmers' market
+/bogoskills:solution-shaping a membership scheme for our 35-stall farmers' market
 ```
 
 It first asks about objectives and scope, or resumes an existing design folder. Rounds come as numbered questions, in plain text or through the harness's question tool:

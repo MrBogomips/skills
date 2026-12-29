@@ -4,7 +4,8 @@ name: Pages
 # deploys it to GitHub Pages (the repository's Pages source must be "GitHub Actions"). The plugin and
 # skill pages are written from the READMEs and the plugin manifests, the install page from the
 # repository README, and the list of skills from the skill folders; a README links files anywhere in
-# its skill or plugin folder. So a change in any skill or plugin folder redeploys too.
+# its skill or plugin folder (for the root plugin: agents/, scripts/ and shared/). So a change in any of
+# them redeploys too.
 #
 # A pull request that touches the same paths runs the same checks, without upload or deploy.
 #
@@ -21,7 +22,9 @@ on:
       - 'skills/**'
       - 'kaizen/**'
       - 'personal-voice/**'
-      - 'skill-maker/**'
+      - 'agents/**'
+      - 'scripts/**'
+      - 'shared/**'
       - '.claude-plugin/plugin.json'
       - '.github/workflows/pages.yml'
   pull_request:
@@ -33,7 +36,9 @@ on:
       - 'skills/**'
       - 'kaizen/**'
       - 'personal-voice/**'
-      - 'skill-maker/**'
+      - 'agents/**'
+      - 'scripts/**'
+      - 'shared/**'
       - '.claude-plugin/plugin.json'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
