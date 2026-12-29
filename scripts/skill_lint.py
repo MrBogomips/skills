@@ -40,7 +40,7 @@ _PLACEHOLDER = re.compile(r"\b(?:TODO|TBD|FIXME)\b|\{\{[^}]*\}\}|<(?:placeholder
 _INLINE_CODE = re.compile(r"`+[^`]*`+")
 _KEY_LINE = re.compile(r"^([A-Za-z_][A-Za-z0-9_.-]*):")
 # What only an installed plugin provides: its folder, its data folder, its settings.
-_PLUGIN_FILES = re.compile(r"\$\{?CLAUDE_PLUGIN_(?:ROOT|DATA)\b|\$\{user_config\.")
+_PLUGIN_FILES = re.compile(r"\bCLAUDE_PLUGIN_(?:ROOT\b|DATA\b|OPTION_)|\$\{user_config\.")
 _INTERNAL = re.compile(r"\binternal:\s*[\"']?true\b")
 _CONTENTS = re.compile(r"^(?:#+\s*|\*\*)?(?:table of )?contents\b", re.IGNORECASE)
 
@@ -233,9 +233,10 @@ def is_plugin_only(skill_dir: str) -> bool:
 
 def _plugin_files(skill_dir: str) -> List[Finding]:
     """Rule P2: a skill that also installs alone cannot read the plugin's folder or settings."""
-    files = [os.path.join(skill_dir, "SKILL.md")]
-    files += [path for path in _markdown_files(skill_dir) if os.path.basename(path) != "README.md"]
-    files += [os.path.join(skill_dir, relative) for relative in sorted(_bundled_scripts(skill_dir))]
+    files = []
+    for current, dirs, names in os.walk(skill_dir):
+        dirs[:] = sorted(d for d in dirs if d not in IGNORED_DIRS)
+        files += [os.path.join(current, name) for name in sorted(names) if name != "README.md"]
     found = []
     for path in files:
         for number, line in enumerate((_read(path) or "").splitlines(), start=1):
@@ -245,6 +246,11 @@ def _plugin_files(skill_dir: str) -> List[Finding]:
                                      "drop it, or mark the skill plugin-only with `metadata.internal: true`"))
                 break
     return found
+
+
+def uses_plugin_files(skill_dir: str) -> bool:
+    """Whether the skill reads what only its plugin provides (its README apart)."""
+    return bool(_plugin_files(skill_dir))
 
 
 def lint_skill(skill_dir: str, portable: bool, public: bool) -> List[Finding]:

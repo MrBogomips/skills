@@ -66,6 +66,11 @@ class SkillLintTest(unittest.TestCase):
         self.write("scripts/x.sh", 'cat "$CLAUDE_PLUGIN_ROOT/shared/a.md"\n')
         self.assertEqual(self.found(portable=True), [("error", "P2"), ("error", "P2")])
 
+    def test_plugin_environment_in_a_script_or_asset_error_in_portable(self):
+        self.write("scripts/x.py", 'root = os.environ["CLAUDE_PLUGIN_ROOT"]\n')
+        self.write("assets/template.txt", "${CLAUDE_PLUGIN_DATA}/store\n")
+        self.assertEqual(self.found(portable=True), [("error", "P2"), ("error", "P2")])
+
     def test_readme_mention_of_the_plugin_folder_passes(self):
         self.write("README.md", "The skill reads `${CLAUDE_PLUGIN_ROOT}`.\n")
         self.assertEqual(self.found(portable=True), [])

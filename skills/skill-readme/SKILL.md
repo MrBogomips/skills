@@ -137,8 +137,11 @@ Only when the user asks, after they have read the draft and the notes.
    put the previous README back) and run it again; then report its output as it is:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate.py" <plugin root>
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate.py" [--portable] <plugin root>
 ```
+
+`--portable` applies when the skills are also distributed through the `skills` CLI: the project's
+instruction files say so.
 
 It checks the manifest, the skill and agent frontmatter and every README, and runs
 `claude plugin validate --strict` when the `claude` command is available.

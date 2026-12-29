@@ -126,11 +126,18 @@ class ValidateTest(unittest.TestCase):
         self.assertEqual(self.all_findings(portable=True), [])
 
     def test_plugin_only_skill_offers_no_standalone_install(self):
-        self.write("skills/alpha/SKILL.md", "---\nname: alpha\ndescription: Does alpha.\nmetadata:\n  internal: true\n---\n")
+        self.write("skills/alpha/SKILL.md", "---\nname: alpha\ndescription: Does alpha.\nmetadata:\n  internal: true\n"
+                                            "---\n\nRead `${CLAUDE_PLUGIN_ROOT}/shared/a.md`.\n")
         self.write("README.md", (PLUGIN_README % "demo").replace("## Installation\n\nText.", "## Installation\n\n`alpha`: no."))
         self.write("skills/alpha/README.md", (SKILL_README % "alpha").replace(
             "## Usage", "## Installation\n\n`npx skills add x`\n\n## Usage"))
         self.assertEqual(self.all_findings(portable=True), [("error", "Installation")])
+
+    def test_needless_plugin_only_mark_is_an_error_in_portable(self):
+        self.write("skills/alpha/SKILL.md", "---\nname: alpha\ndescription: Does alpha.\nmetadata:\n  internal: true\n---\n")
+        self.write("README.md", (PLUGIN_README % "demo").replace("## Installation\n\nText.", "## Installation\n\n`alpha`: no."))
+        self.assertEqual(self.all_findings(portable=True), [("error", "P2")])
+        self.assertEqual(self.all_findings(), [])
 
     def test_cli_exit_status(self):
         script = os.path.join(SCRIPTS, "validate.py")

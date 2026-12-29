@@ -25,7 +25,8 @@ MAX_DESCRIPTION=1024
 SCENARIOS="$ROOT/tests/scenarios"
 GATE_PENDING="$SCENARIOS/gate-pending.txt"
 GATE_OUTCOME_RE='(outcome|value gate): *(go|reshape)'
-PLUGIN_FILES_RE='\$[{]?CLAUDE_PLUGIN_(ROOT|DATA)|\$[{]user_config[.]'
+PLUGIN_FILES_RE='CLAUDE_PLUGIN_(ROOT|DATA|OPTION_)|\$[{]user_config[.]'
+STANDALONE_RE='^\*\*Standalone skills: yes\.\*\*'
 ERRORS=0
 TAB="$(printf '\t')"
 
@@ -78,12 +79,13 @@ is_plugin_only() {
         NR == 1 { if ($0 != "---") exit; next }
         /^---[ \t]*$/ { exit }
         /^[^ \t]/ { inside = ($0 ~ /^metadata:/) }
-        inside && /(^|[ \t{,])internal:[ \t]*["\047]?true/ { found = 1; exit }
+        /^[ \t]*#/ { next }
+        inside && /(^|[ \t{,])internal:[ \t]*["\047]?true(["\047 \t,}]|$)/ { found = 1; exit }
         END { exit !found }
     ' "$1"
 }
 
-# check_channel <dir> <rel>: a root skill reads the plugin's folder or settings if and only if it
+# check_channel <dir> <rel>: a skill that installs alone, or sits beside skills that do, reads the plugin's folder or settings if and only if it
 # is marked plugin-only, because the `skills` CLI installs the skill's folder alone.
 check_channel() {
     local dir="$1" rel="$2" uses=0 marked=0
@@ -176,6 +178,11 @@ for m in "$ROOT"/*/.claude-plugin/plugin.json; do
     folder="$(basename "$dir")"
     check_plugin "$m" "$folder/.claude-plugin/plugin.json" "$folder"
     check_skills "$dir" "./$folder"
+    if [[ -f "$dir/README.md" ]] && grep -qE "$STANDALONE_RE" "$dir/README.md"; then
+        for d in "$dir"/skills/*/; do
+            [[ -d "$d" ]] && check_channel "${d%/}" "./$folder/skills/$(basename "$d")"
+        done
+    fi
     SUMMARY="$SUMMARY; plugin $LAST_PLUGIN with $COUNT skill(s)"
 done
 

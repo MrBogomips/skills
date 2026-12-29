@@ -71,7 +71,7 @@ export interface HomeText {
   readonly sequences: { title: string; text: string; pick: string; alone: string; all: string };
   readonly gate: {
     title: string; text: string; idea: string; trial: string; dropped: string; written: string;
-    proofs: readonly { figure: string; says: string; skill: string }[];
+    proofs: readonly { figure: string; says: string; skill: string; plugin?: string }[];
     facts: readonly Named[]; record: string;
   };
   readonly start: {
@@ -213,7 +213,7 @@ const en: HomeText = {
     dropped: "the agent manages: dropped",
     written: "it fails: the skill is written",
     proofs: [
-      { figure: "6 of 6", says: "runs without the skill wrote an article or a story straight away, choosing readers and length by themselves. These are settled first with", skill: "ghost-writer" },
+      { figure: "6 of 6", says: "runs without the skill wrote an article or a story straight away, choosing readers and length by themselves. These are settled first with", skill: "ghost-writer", plugin: "bogostudio" },
       { figure: "16 of 18", says: "design sessions kept every round of questions to one level, without mixing the big picture and the details; it was 4 of 6 without the skill. They used", skill: "solution-shaping" },
     ],
     facts: [
@@ -371,7 +371,7 @@ const it: HomeText = {
     dropped: "l’agente ci riesce: scartata",
     written: "sbaglia: la skill si scrive",
     proofs: [
-      { figure: "6 su 6", says: "prove senza la skill hanno prodotto subito l’articolo o il racconto, scegliendo da sole lettori e lunghezza. Sono le cose da concordare per prime, con", skill: "ghost-writer" },
+      { figure: "6 su 6", says: "prove senza la skill hanno prodotto subito l’articolo o il racconto, scegliendo da sole lettori e lunghezza. Sono le cose da concordare per prime, con", skill: "ghost-writer", plugin: "bogostudio" },
       { figure: "16 su 18", says: "sessioni di progettazione hanno tenuto ogni giro di domande su un solo livello, senza mescolare quadro generale e dettagli; senza la skill erano 4 su 6. È il lavoro di", skill: "solution-shaping" },
     ],
     facts: [

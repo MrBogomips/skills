@@ -102,6 +102,9 @@ def _check_plugin_only(root: str, inv: Dict[str, Any]) -> List[Finding]:
     for skill in inv["skills"]:
         if not skill_lint.is_plugin_only(os.path.join(root, skill["directory"])):
             continue
+        if not skill_lint.uses_plugin_files(os.path.join(root, skill["directory"])):
+            found.append(finding("error", os.path.join(root, skill["directory"], "SKILL.md"), 1, "P2",
+                                 "needs nothing from the plugin: remove `metadata.internal`, so that it installs alone"))
         if installation and "`%s`" % skill["name"] not in installation["text"]:
             found.append(finding("error", plugin_readme, installation["line"], "Installation",
                                  "does not name the plugin-only skill `%s`" % skill["name"]))

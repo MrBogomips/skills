@@ -139,7 +139,7 @@ jobs:
 
       - name: Browser checks (parity, keyboard, axe in the four themes)
         if: steps.verified.outputs.skip != 'true'
-        run: pnpm exec mrbogomips-seo check:browser dist --site skills
+        run: pnpm exec mrbogomips-seo check:browser dist --site skills --redirects redirects.json
 
       - name: Link-preview checks
         if: steps.verified.outputs.skip != 'true'

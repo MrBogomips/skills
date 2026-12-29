@@ -42,9 +42,9 @@ pnpm exec mrbogomips-seo site-kit setup     # writes or completes the declaratio
 ## Gates
 
 ```bash
-pnpm exec mrbogomips-seo check:static dist --site skills
-pnpm exec mrbogomips-seo check:browser dist --site skills    # needs: pnpm exec playwright install chromium
-pnpm exec mrbogomips-seo check:previews dist --site skills
+pnpm check:static
+pnpm check:browser     # needs: pnpm exec playwright install chromium
+pnpm check:previews
 ```
 
 `check.mjs` adds what the gates do not see: every hand-written page exists in both languages, Italian pages

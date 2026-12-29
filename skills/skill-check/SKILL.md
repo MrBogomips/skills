@@ -45,7 +45,7 @@ plugin: say so and stop.
 
    Keep only the findings for the target. Errors from the README contract belong to skill-readme: list
    them under Next steps instead of fixing them here.
-4. **Independent review.** Dispatch the `rulebook-reviewer` agent in `check` mode with the target's
+4. **Independent review.** Dispatch the `bogoskills:rulebook-reviewer` agent in `check` mode with the target's
    paths, the rulebook path, the path of `official-references.md`, the validator output and, when they
    exist, the project's own value rules (a `DESIGN.md` or a section of its instruction files) and the
    skill's recorded baseline run and gate outcome. Say whether the skill is new: added on the current

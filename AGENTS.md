@@ -75,8 +75,8 @@ claude plugin validate . --strict                  # plugin.json schema of the r
 claude plugin validate ./bogostudio --strict       # ... and of each plugin folder
 claude plugin validate ./kaizen --strict
 claude plugin validate ./personal-voice --strict
-python3 scripts/validate.py --no-claude --portable .  # bogoskills: rulebook lint and README contract
-for p in bogostudio kaizen personal-voice; do python3 scripts/validate.py --no-claude $p; done  # each plugin folder
+for p in . bogostudio; do python3 scripts/validate.py --no-claude --portable $p; done  # rulebook lint and README contract; --portable: the skills also install alone
+for p in kaizen personal-voice; do python3 scripts/validate.py --no-claude $p; done  # each plugin folder
 DISABLE_TELEMETRY=1 npx -y skills add ./ --list    # what the skills CLI discovers (Node >= 22.20): only skills/, without the plugin-only ones
 DISABLE_TELEMETRY=1 npx -y skills add ./kaizen --list  # a plugin's skills, reached by its folder
 ```

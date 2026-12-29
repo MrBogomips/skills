@@ -39,7 +39,7 @@ plugin: say so and stop.
    `official-references.md`, Built-in commands); without it, say so in the report. When the project
    keeps its own value rules (a `DESIGN.md` or a section of its instruction files), pass its path to the
    reviewer: it wins over rules V1–V7.
-5. **Review in batches.** Split the skills into batches of about 20 and dispatch the `rulebook-reviewer`
+5. **Review in batches.** Split the skills into batches of about 20 and dispatch the `bogoskills:rulebook-reviewer`
    agent in `audit` mode for each batch, in parallel when the harness allows, with the batch's paths,
    the rulebook path, the path of `official-references.md`, the validator findings and, when they exist,
    the usage data, the project's own value rules and each skill's recorded baseline run and gate outcome. Without a subagent tool, judge the batches yourself and say so in the report.

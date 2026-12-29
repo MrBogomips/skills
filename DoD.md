@@ -7,7 +7,7 @@
 - [ ] The kaizen Stop hook test passes: `bash tests/test-kaizen-stop-gate.sh`
 - [ ] Bundled-script tests pass: `python3 -m unittest discover -s tests -p 'test_*.py'`
 - [ ] Every manifest schema is valid: `for m in .claude-plugin/plugin.json */.claude-plugin/plugin.json; do claude plugin validate "$(dirname "$(dirname "$m")")" --strict || exit 1; done`
-- [ ] Every skill follows the rulebook and every README the contract: `python3 scripts/validate.py --no-claude --portable . && for m in */.claude-plugin/plugin.json; do python3 scripts/validate.py --no-claude "$(dirname "$(dirname "$m")")" || exit 1; done`
+- [ ] Every skill follows the rulebook and every README the contract: `python3 scripts/validate.py --no-claude --portable . && python3 scripts/validate.py --no-claude --portable bogostudio && for m in */.claude-plugin/plugin.json; do python3 scripts/validate.py --no-claude "$(dirname "$(dirname "$m")")" || exit 1; done`
 - [ ] When the pull request changes a skill:
   - [ ] `version` is bumped in the `plugin.json` of the plugin that ships it (`.claude-plugin/plugin.json` for `skills/`, `agents/`, `scripts/` and `shared/`), by the patch, minor or major rule of `AGENTS.md`
   - [ ] its description and its context use were reviewed with the `skill-creator` skill, changing no behavior and running no evals

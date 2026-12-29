@@ -162,6 +162,22 @@ expect_fail "marked skill that needs nothing from the plugin" "$d" "NEEDLESS MAR
 d="$(new_repo onlyother)"; write_plugin "$d"; write_plugin_skill "$d" alpha 'license: internal\nmetadata:\n  internal: false\n' "$USES"
 expect_fail "metadata.internal: false is not the mark" "$d" "PLUGIN FILES ./skills/alpha"
 
+d="$(new_repo onlycomment)"; write_plugin "$d"; write_plugin_skill "$d" alpha 'metadata:\n  # internal: true\n  minimum-model: Sonnet\n' "$USES"
+expect_fail "a commented-out mark is not the mark" "$d" "PLUGIN FILES ./skills/alpha"
+
+d="$(new_repo onlyenv)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/skills/alpha/scripts"
+printf 'os.environ["CLAUDE_PLUGIN_ROOT"]\n' > "$d/skills/alpha/scripts/x.py"
+expect_fail "unmarked skill whose script reads the plugin's environment" "$d" "PLUGIN FILES ./skills/alpha"
+
+# A plugin folder is held to it only when its README says that every skill installs alone.
+d="$(new_repo onlyfolder)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/studio/.claude-plugin"
+write_plugin "$d/studio" studio; write_plugin_skill "$d/studio" beta "" "$USES"
+printf '**Standalone skills: no, plugin only.**\n' > "$d/studio/README.md"
+expect_pass "plugin folder whose skills do not install alone" "$d"
+printf '**Standalone skills: yes.** Each one.\n' > "$d/studio/README.md"
+expect_fail "plugin folder that promises standalone skills" "$d" "PLUGIN FILES ./studio/skills/beta"
+
+
 d="$(new_repo onlysub)"; write_plugin "$d"; write_subplugin "$d" extra; write_plugin_skill "$d/extra" alpha "" "$USES"
 expect_pass "a plugin folder's skill needs no mark" "$d"
 
