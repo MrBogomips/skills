@@ -296,3 +296,22 @@ Scenarios A, B and C, and the resuming of an older layout, were not rerun.
 Step 3 offers `domain-research` or `feasibility-trial` when the solution leans on something nobody knows or has tried.
 E and F were rerun once on Opus with the offer in its first wording, one sentence in the list of the overview: the same
 verdicts as above, F5a the only failure. The final wording, a paragraph of its own, was not rerun.
+
+### The interview offered on an ambiguous point (5.6.0)
+
+Two opening requests, three headless runs each on Opus, two turns, with the plugin loaded from a copy:
+
+- **Ambiguous** (a choir wants to keep track of attendance; the second answer stays vague): in 3 runs of 3 the skill said which
+  point was still ambiguous and offered an interview on it alone, after the first round of questions; 2 of 3 named
+  `maieutic`. None offered it in the first message.
+- **Clear** (a request with its objectives, limits and users stated): 0 runs of 3 offered it. All three wrote a design of one
+  page and asked for approval.
+
+**The way back** was tried once, on Opus, in four turns on an invented case (a volunteer workshop that lends bikes), with
+the text corrected after a review: the point was named in the first message, a yes created the work folder and the log,
+the interview took two rounds, and the design was resumed with no second question. The choices the user made or
+delegated became *decided* items that cite their entry; the one default stayed *assumed*. Three items named only the
+subject and left the choice in the log: the text now asks for the choice itself, and a rerun of the return alone wrote it
+in every item.
+
+Not tried: an interview on a design in an older `design-<name>/` folder.

@@ -46,6 +46,10 @@ To apply changes, reply with the item IDs and option letters, such as `apply A1a
 or "go ahead" applies nothing. Once the edits are applied, you get a report of what changed and how
 to undo it with git.
 
+## Inputs and outputs
+
+It reads the current session with its transcript, and the project's instruction files (`CLAUDE.md`, `AGENTS.md`), rules, skills, agents, hooks and settings that the incidents lead to. It writes no report: the recap stays in the chat. With your item IDs it edits those files, only the ones git tracks in the project, and creates none.
+
 ## Requirements
 
 - Claude Code: the retrospective reads the current session and its transcript.
@@ -53,7 +57,7 @@ to undo it with git.
 
 ## Limitations
 
-- Edits only git-tracked files in the project. User configuration, plugins, managed settings,
+- Edits only git-tracked files in the project, and asks first when one has uncommitted changes. User configuration, plugins, managed settings,
   generated files, and untracked files receive advice only. Auto memory is never edited, though a
   fact from it that mattered can be proposed for a project file.
 - Never creates skills or agents, and never commits changes.

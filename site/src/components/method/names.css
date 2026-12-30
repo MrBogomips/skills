@@ -1,0 +1,21 @@
+/* The name of a skill and the name of a file, wherever a text names them. A skill is on a tint; a file is in a frame with its
+   corner turned. Both are in code, on one line, and lead somewhere. */
+:is(.sk, .af) { font-family: var(--font-code); font-size: .875em; line-height: 1.5; white-space: nowrap; text-decoration-line: none; box-decoration-break: clone; }
+.sk { padding: .1em .38em; border-radius: 3px; background: var(--tint); color: var(--ink); font-weight: 500; box-shadow: inset 0 -1.5px 0 var(--line); }
+.sk:hover { background: var(--ink); color: var(--ground); box-shadow: none; }
+.af { padding: .08em .42em .08em .38em; border: 1px solid var(--ink-3); border-top-right-radius: .55em; color: var(--ink); background: var(--ground); }
+.af:hover { border-color: var(--ink); background: var(--ground-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.on-wall .sk { background: var(--chalk); color: var(--wall-2); box-shadow: none; }
+.on-wall .sk:hover { background: var(--wall-2); color: var(--chalk); }
+.on-wall .af { background: transparent; border-color: var(--chalk-2); color: var(--chalk); }
+.on-wall .af:hover { background: var(--wall-2); border-color: var(--chalk); }
+@media (max-width: 599px) { :is(.sk, .af) { white-space: normal; overflow-wrap: anywhere; } }
+/* In a page written from a README the same names are links around a code span: to a page of the site, or to a file on the map. */
+:is(.sl-markdown-content, .prose) a:not([href^="http"], [href^="#"]):has(> code:only-child) { white-space: nowrap; text-decoration-line: none; }
+:is(.sl-markdown-content, .prose) a:not([href^="http"], [href^="#"]) > code:only-child { padding: .1em .38em; border: 0; border-radius: 3px; background: var(--tint); color: var(--ink); font-weight: 500; box-shadow: inset 0 -1.5px 0 var(--line); }
+:is(.sl-markdown-content, .prose) a:not([href^="http"], [href^="#"]):hover > code:only-child { background: var(--ink); color: var(--ground); box-shadow: none; }
+:is(.sl-markdown-content, .prose) a[href*="map/#file-"] > code:only-child { padding: .08em .42em .08em .38em; border: 1px solid var(--ink-3); border-top-right-radius: .55em; background: var(--ground); box-shadow: none; }
+:is(.sl-markdown-content, .prose) a[href*="map/#file-"]:hover > code:only-child { border-color: var(--ink); background: var(--ground-2); color: var(--ink); }
+@media (max-width: 599px) { :is(.sl-markdown-content, .prose) a:has(> code:only-child) { white-space: normal; overflow-wrap: anywhere; } }
+/* Any other code is only code: no tint, or it would pass for a skill. */
+.prose :not(pre) > code:not(.sk, .af), .home :not(pre) > code:not(.sk, .af) { padding: 0; border: 0; background: none; box-shadow: none; color: inherit; font-weight: 500; }

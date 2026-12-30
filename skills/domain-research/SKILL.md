@@ -34,6 +34,7 @@ one of them. What holds beyond the piece of work goes to `docs/` when it is clos
 | `overview.md`, `component-<name>.md` | the design | `solution-shaping` |
 | `decisions.md` | what was decided, discarded and left open | `maieutic` |
 | `research-<topic>.md`, `trial-<doubt>.md` | facts with their source; the outcome of a trial | whoever looked or tried |
+| `mockup/` | the screens to approve, one image for each state | `ui-mockup` |
 | `plan.md` | the increments and their tasks | `work-plan` |
 | `progress.md` | one line per finished task | `work-execution` |
 
@@ -127,7 +128,7 @@ read says how it does on worn labels: that is to try before the design relies on
 | # | Fact | Label, source, date | What it changes |
 |---|---|---|---|
 | F1 | Code 128 is decoded on the device | read, <https://scankit.example/docs/formats>, 2026-03-14 | no connection needed at the desk |
-| F2 | Our labels are Code 128 | read, decisions.md D2, 2026-03-14 | F1 covers them. Lasts -> docs/labels.md |
+| F2 | Our labels are Code 128 | read, decisions.md Q2, 2026-03-14 | F1 covers them. Lasts -> docs/labels.md |
 
 ## Constraints
 | Candidate | License | Terms, cost | Data that leaves |

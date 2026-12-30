@@ -36,7 +36,6 @@
 .entry__not { color: var(--ink-2); }
 .js .entry:not(.is-on) { display: none; }
 .round__file { margin-top: var(--s-4); font-size: var(--fs-small); color: var(--ink-2); }
-.round__file code { color: var(--ink); font-size: .95em; overflow-wrap: anywhere; }
 .round .more { margin-top: var(--s-6); }
 
 /* One question under the other: each lane runs from edge to edge. */

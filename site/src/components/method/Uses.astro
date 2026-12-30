@@ -1,0 +1,13 @@
+---
+// The three verbs of the table and of the map, one line each.
+import type { Lang } from "../home/text";
+import { mapOf, USES } from "./map";
+import { METHOD } from "./texts";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { relations } = mapOf(lang);
+const { uses } = METHOD[lang];
+---
+<dl class="uses" aria-label={uses.label}>
+  {USES.map((use) => <div><dt>{uses.names[use]}</dt><dd>{relations[use]}</dd></div>)}
+</dl>

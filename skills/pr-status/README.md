@@ -8,7 +8,7 @@ summary: Prints the live status of several pull requests at once, one line each 
 
 ## Why
 
-Work that spans several pull requests, often in several repositories, needs a status list you can read at a glance. An agent asked in a few words can read every pull request correctly and still answer with a different table each time: it shows raw merge states and leaves you to work out which pull request needs you. The rules are easy to get wrong: a bot's review is not a review, and a re-run check leaves its old failure behind. `pr-status` always reads GitHub again, applies the same rules through a tested script and prints the same list.
+Work that spans several pull requests, often in several repositories, needs a status list you can read at a glance. An agent asked in a few words can read every pull request correctly and still answer with a wide table of raw fields: it shows raw merge states and leaves you to work out which pull request needs you. The rules are easy to get wrong: a bot's review is not a review, and a re-run check leaves its old failure behind. `pr-status` always reads GitHub again, applies the same rules through a tested script and prints the same list.
 
 ## Installation
 
@@ -46,7 +46,7 @@ Pull requests
 
 ## Limitations
 
-- GitHub only (github.com, or the host `gh` is signed in to).
+- GitHub only (github.com, or the host `gh` is signed in to). A URL is accepted only for github.com: elsewhere, use `owner/repo#N`.
 - Reads the first 100 reviews and checks of a pull request.
 - Read-only: it never comments, labels, approves, merges or closes.
 - GitHub does not say which checks are required: a failed check is reported as "not required" only when the pull request is still mergeable.

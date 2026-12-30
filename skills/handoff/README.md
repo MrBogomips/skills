@@ -64,9 +64,11 @@ This command writes the prompt to `<topic>-handoff.md` instead of copying it to 
 
 ## Inputs and outputs
 
-- **Default:** Copies the prompt to the clipboard without writing any files.
+It reads your files, git and, when the work has a folder in `changes/<name>/`, its `status.md`, whose path goes into the prompt.
+
+- **Default, when the recipient can reach everything:** Copies the prompt to the clipboard without writing any files. If you don't say who it is for and something is only on your machine, it asks.
 - **`--file` (or no working clipboard tool):** Writes `<topic>-handoff.md` in the current directory, or in the location specified by your project's rules.
-- **Zip:** Writes `<topic>-handoff.zip` in the current directory with `HANDOFF.md` inside, and copies a one-line instruction to the clipboard telling the recipient to extract the archive and follow `HANDOFF.md`.
+- **Zip (also without options, when a recipient elsewhere would miss some files):** Writes `<topic>-handoff.zip` in the current directory with `HANDOFF.md` inside, and copies a one-line instruction to the clipboard telling the recipient to extract the archive and follow `HANDOFF.md`.
 
 `handoff` never overwrites existing files and never commits its output.
 

@@ -1,0 +1,35 @@
+---
+// What else bogoskills does in a day: three doors to its own page.
+import { ARROW } from "@mrbogomips/components/line";
+import { box, dot, GHOST, path, route, run, stop } from "@mrbogomips/components/line/drawing";
+import { pageOf } from "../home/links";
+import type { Lang } from "../home/text";
+import { mapOf } from "../method/map";
+import { MODS } from "./texts";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { skillLink } = mapOf(lang);
+const t = MODS[lang].doors;
+const DAY = pageOf(lang, "a-day/");
+const doors = [
+  { href: "#questions", name: t.names.questions, skills: "maieutic",
+    draw: path("M-20 40H60") + run([[60, 40], [60, 14], [150, 14]], 14, GHOST) + run([[60, 40], [60, 66], [150, 66]], 14, GHOST) + path("M60 40H200") + stop(60, 40, 11) + dot(130, 40, 9) },
+  { href: "#relay", name: t.names.relay, skills: "pause, handoff",
+    draw: path(route([[-20, 58], [54, 58]], 14)) + box(54, 38, 40, 40) + path("M64 52h20M64 64h12", "ln ln--thin way__ink") + path(route([[94, 58], [130, 58], [130, 20], [200, 20]], 14)) + dot(164, 20, 9) },
+  { href: "#done", name: t.names.done, skills: "done",
+    draw: path("M-20 40H142") + [30, 68, 106].map((x) => stop(x, 40, 8)).join("") + stop(160, 40, 17) + dot(160, 40, 8) },
+];
+---
+
+<div class="doors">
+  <h3 id="same-day">{t.title}</h3>
+  <ul>
+    {doors.map(({ href, name, skills, draw }) => (
+      <li><a href={DAY + href}>
+        <svg viewBox="0 0 180 80" aria-hidden="true" set:html={draw} />
+        <b>{name}</b>
+      </a><p set:html={skills.split(", ").map(skillLink).join(" ")} /></li>
+    ))}
+  </ul>
+  <p class="more"><a class="btn btn--line" href={DAY}>{t.day}<Fragment set:html={ARROW} /></a></p>
+</div>

@@ -8,7 +8,7 @@ summary: Designs a solution with you from an idea or a draft, level by level, in
 
 ## Why
 
-Asked to design something together, an agent settles things for you: in our trials it built new scope ideas into the design or dismissed them without asking, put decision questions with no recommendation, and mixed big-picture and detail questions in one round. A short instruction in the prompt fixed part of this. With the skill, every run left new scope ideas to the person, gave a recommendation for each decision, and kept rounds to one level in all but 2 of 18 runs.
+Asked to design something together, an agent settles things for you. In our trials it built new scope ideas into the design or dismissed them without asking, asked for decisions without recommending an option, and mixed big-picture and detail questions in one round. A short instruction in the prompt fixed part of this. With the skill, new scope ideas were left to the person and every decision had a recommendation in all six runs that tested this; rounds kept to one level in 16 runs of 18, over four versions of the skill.
 
 ## Use cases
 
@@ -34,7 +34,7 @@ Asked to design something together, an agent settles things for you: in our tria
 npx skills add MrBogomips/skills --skill solution-shaping
 ```
 
-This command installs the same skill included in the `bogoskills` plugin, under the name `solution-shaping` instead of `bogoskills:solution-shaping`.
+This command installs the same skill that the `bogoskills` plugin includes, under the name `solution-shaping` instead of `bogoskills:solution-shaping`.
 
 ## Usage
 
@@ -44,7 +44,7 @@ Ask in your own words, or invoke `/bogoskills:solution-shaping` with the plugin 
 /bogoskills:solution-shaping a membership scheme for our 35-stall farmers' market
 ```
 
-It first asks about objectives and scope, or resumes a design already on disk, then compares two or three ways of getting there. Rounds come as numbered questions, in plain text or through the harness's question tool:
+The skill first asks about objectives and scope, or resumes a design already on disk. It then compares two or three ways of reaching the objectives. When the request, or a definition, stays ambiguous, it says so and proposes an interview with [`maieutic`](../maieutic/README.md) on that point; then the design goes on from where it was. Rounds come as numbered questions, in plain text or through the harness's question tool:
 
 ```markdown
 **Overview round 2.** We are on the overview; this round settles scope; next, the first component.
@@ -53,28 +53,31 @@ It first asks about objectives and scope, or resumes a design already on disk, t
 2. Fact: how many teachers work part-time?
 ```
 
-Say "you decide" to take a recommendation; a question you leave unanswered comes back later. To stop early, ask for the design now: when that is risky the skill says why and lets you choose; closing, it marks the unanswered items as assumed and recaps the main assumptions.
+Say "you decide" to take a recommendation; a question you leave unanswered comes back later. To stop early, ask for the design now. If that is risky, the skill says why and lets you choose. When it closes the design, it marks the unanswered items as assumed and recaps the main assumptions.
 
 ## Inputs and outputs
 
-Each design gets a work folder, `changes/<name>/`, holding `overview.md` (the problem, then the solution), one `component-<name>.md` per component, and `status.md` (the state of the work and the next step). A small design is `overview.md` and the few lines of its status. The overview and the component files are what you hand over. The folder goes where your project keeps working documents; otherwise the skill proposes a place once and records it. Without file access, it prints the files.
+The skill reads the material you point to and the facts it can look up. Each design gets a work folder, `changes/<name>/`, holding `overview.md` (problem and solution), one `component-<name>.md` per component, and `status.md` (state and next step). A small design is `overview.md` and the few lines of its status. The design cites what an interview settled in `maieutic`'s `decisions.md`.
 
-Before you approve, a fresh agent that knows nothing of the design reads it and says what it would have to guess (where your harness has subagents; a one-page design only when someone else will build it).
+The folder goes where your project keeps working documents, or in a place the skill proposes once and records. Without file access, the skill prints the files.
 
-A design in an older `work/<name>/` or `design-<name>/` folder is resumed where it is; for the layouts of version 4.2.0 or earlier, the skill offers once to move to the current names.
+A later session asks nothing the folder already answers. A design in an older `work/<name>/` or `design-<name>/` folder is resumed where it is.
+
+Before you approve the design, a fresh agent (`fresh-reader`, with the plugin) reads it knowing nothing else and says what it would have to guess, if your harness has subagents (for a one-page design, only when someone else will build it).
 
 ## Requirements
 
-- Model: Opus class. On a less capable model the skill warns you before going on: in our trials on Sonnet the design folder of a complex design ended with stale or contradicting items.
+- Model: Opus class. On a less capable model the skill warns you before going on: in our trials on Sonnet the design folder of a complex design ended with stale or contradictory items.
 
 ## Limitations
 
-It is not for challenging a plan already written (use `maieutic`), open-ended idea generation, or an implementation plan, and it offers a next step without taking it. The limit of five questions a round is not always held when sub-questions are counted. Resuming designs written by earlier versions has not been run against the trial scenarios yet, and the reading by a fresh agent was tried on one invented case.
+The skill is not for challenging a plan already written (use `maieutic`), for open-ended idea generation, or for writing an implementation plan. It offers a next step without taking it. Rounds are limited to five questions, but the limit is not always held when sub-questions are counted. Resuming designs written by earlier versions has not been run against the trial scenarios yet, and the reading by a fresh agent was tried on one invented case.
 
 ## Related skills
 
-- **Alternative**: [`maieutic`](../maieutic/README.md): when the plan already exists and you want its open decisions settled in rounds of questions.
+- **Pairs with**: [`maieutic`](../maieutic/README.md): when the request or a definition stays ambiguous, it settles that point; also to challenge a plan already written.
 - **Pairs with**: [`work-plan`](../work-plan/README.md): turns the approved design into a plan.
-- **Pairs with**: [`gemini-web-research`](../../bogostudio/skills/gemini-web-research/README.md): when a component of the design needs facts from the web, each checked against the page it came from.
+- **Pairs with**: [`domain-research`](../domain-research/README.md): finds the facts when the solution leans on something nobody here knows.
+- **Pairs with**: [`feasibility-trial`](../feasibility-trial/README.md): tries what only a trial can tell, before the design rests on it.
 - **Workflow**: [Design, stress-test, hand over](../../README.md#design-stress-test-hand-over): shape the design, then stress-test it and hand it over.
 - **Workflow**: [Design, plan and build](../../README.md#design-plan-and-build): shape the design that the plan starts from.

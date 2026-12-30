@@ -12,7 +12,7 @@ const RADIUS = 20;
 /** The marks around the line: the ways not taken, the checks. */
 const SMALL = 9;
 
-export type PlaceId = "plan" | "break" | "hands" | "done";
+export type PlaceId = "design" | "plan" | "work" | "done";
 
 export interface Stretch {
   readonly id: PlaceId;
@@ -28,8 +28,11 @@ export interface Stretch {
 /** Points on the level, from left to right. */
 const level = (...xs: readonly number[]): Point[] => xs.map((x) => [x, LEVEL]);
 const [TOP, HIGH, LOW] = [18, 34, 156];
-/** The ends of the line on both sides of a pause, and of a parcel. */
-const [HELD, RESUMED] = [128, 188];
+/** Where the first turn round ends: with the plan, the line runs through. */
+const TURN = 150;
+/** The steps of a plan: the uncertain one first, and larger. */
+const [FIRST_STEP, STEPS] = [84, [172, 242]];
+/** The record of the work, which joins one session to the next. */
 const PARCEL = { x: 138, side: 44 };
 /** Where the answers part. */
 const FORK = 110;
@@ -39,8 +42,8 @@ const SHORT = 132;
 
 export const STRETCHES: readonly Stretch[] = [
   {
-    // The same road twice: on, back, and on again.
-    id: "plan",
+    // The same road twice: on, back, and on again. With the skill, the other ways are seen before the first step.
+    id: "design",
     astray: [[[0, LEVEL], [244, LEVEL], [244, 61], [64, 61], [64, TOP], [288, TOP], [288, LEVEL], [WIDTH, LEVEL]]],
     straight: [level(0, 80, 80, 160, 160, 240, 240, WIDTH)],
     only: {
@@ -50,19 +53,19 @@ export const STRETCHES: readonly Stretch[] = [
     },
   },
   {
-    // Turning round and round with nobody there; with the skill, it is held between two bars.
-    id: "break",
+    // Round and round, until the doubt that was left for last; with the skill, one step after the other.
+    id: "plan",
     astray: [
-      [[0, LEVEL], [96, LEVEL], [96, HIGH], [52, HIGH], [52, LOW], [174, LOW], [174, HIGH], [130, HIGH], [130, LEVEL], [150, LEVEL]],
-      [[150, LEVEL], [252, LEVEL], [252, HIGH], [208, HIGH], [208, LOW], [290, LOW], [290, LEVEL], [WIDTH, LEVEL]],
+      [[0, LEVEL], [96, LEVEL], [96, HIGH], [52, HIGH], [52, LOW], [174, LOW], [174, HIGH], [130, HIGH], [130, LEVEL], [TURN, LEVEL]],
+      [[TURN, LEVEL], [252, LEVEL], [252, HIGH], [208, HIGH], [208, LOW], [290, LOW], [290, LEVEL], [WIDTH, LEVEL]],
     ],
-    straight: [level(0, 26, 26, 52, 52, 78, 78, 104, 104, HELD), level(RESUMED, 222, 222, 256, 256, 290, 290, WIDTH)],
-    gap: { astray: [[150, LEVEL], [150, LEVEL]], straight: [[HELD, LEVEL], [RESUMED, LEVEL]] },
-    only: { astray: "", straight: path(`M${HELD} 68V140M${RESUMED} 68V140`) },
+    straight: [level(0, 26, 26, 52, 52, 78, 78, 104, 104, TURN), level(TURN, 192, 192, 234, 234, 276, 276, WIDTH)],
+    gap: { astray: [[TURN, LEVEL], [TURN, LEVEL]], straight: [[TURN, LEVEL], [TURN, LEVEL]] },
+    only: { astray: "", straight: stop(FIRST_STEP, LEVEL, 16) + STEPS.map((x) => stop(x, LEVEL, SMALL)).join("") },
   },
   {
-    // The line breaks off, and another starts further back; with the skill, a parcel joins them.
-    id: "hands",
+    // The line breaks off, and another starts further back; with the skill, the record of the work joins them.
+    id: "work",
     astray: [level(0, 192), [[66, 180], [276, 180], [276, LEVEL], [WIDTH, LEVEL]]],
     straight: [level(0, PARCEL.x), level(PARCEL.x + PARCEL.side, 276, 276, WIDTH)],
     gap: {

@@ -1,0 +1,643 @@
+{
+  "relations": {
+    "creates": "può far nascere il file, quando non c’è",
+    "updates": "cambia un file che c’è già",
+    "reads": "usa il file senza cambiarlo"
+  },
+  "places": {
+    "work": "la cartella di lavoro, `changes/<nome>/`",
+    "project": "il progetto",
+    "session": "una cartella temporanea o quella corrente, o dove dicono le regole del progetto"
+  },
+  "groups": {
+    "method": "Dal design alla chiusura",
+    "screens": "Le schermate, da un altro plugin",
+    "session": "Sessioni e istruzioni",
+    "authoring": "Creare skill"
+  },
+  "artifacts": {
+    "status": {
+      "path": "status.md",
+      "where": "work",
+      "says": "a che punto è il lavoro, che cosa viene dopo e che cosa leggere"
+    },
+    "overview": {
+      "path": "overview.md",
+      "where": "work",
+      "says": "il problema e la soluzione in una pagina, ogni voce segnata come ipotesi o decisa"
+    },
+    "component": {
+      "path": "component-<nome>.md",
+      "where": "work",
+      "says": "un componente della soluzione: il suo confine e le scelte interne"
+    },
+    "decisions": {
+      "path": "decisions.md",
+      "where": "work",
+      "says": "che cosa si è deciso, scartato e lasciato aperto in un’intervista, ogni voce con il motivo"
+    },
+    "research": {
+      "path": "research-<tema>.md",
+      "where": "work",
+      "says": "domande e risposte, ogni fatto con la fonte, la data e che cosa cambia",
+      "unchanged": "i fatti più recenti vanno in un file nuovo, che cita questo"
+    },
+    "trial": {
+      "path": "trial-<dubbio>.md",
+      "where": "work",
+      "says": "la soglia scritta prima, i risultati e l’esito"
+    },
+    "mockup": {
+      "path": "mockup/",
+      "where": "work",
+      "says": "le schermate da approvare: una pagina cliccabile, un’immagine per stato, `states.md`"
+    },
+    "plan": {
+      "path": "plan.md",
+      "where": "work",
+      "says": "gli incrementi, le attività di quello in corso con la prova, i vincoli"
+    },
+    "progress": {
+      "path": "progress.md",
+      "where": "work",
+      "says": "una riga per ogni attività finita, con il commit e la prova, e le scelte fatte"
+    },
+    "archive": {
+      "path": "changes/archive/",
+      "where": "project",
+      "says": "i lavori finiti, interi; non si modificano più",
+      "unchanged": "non si modifica più: un lavoro che riprende ha una cartella nuova",
+      "readers": "chi vuole sapere perché una cosa è stata fatta così"
+    },
+    "docs": {
+      "path": "docs/",
+      "where": "project",
+      "says": "ciò che resta dopo il lavoro: come si comporta il prodotto, il suo dominio, le decisioni durevoli",
+      "origin": "il progetto, se già ne tiene una"
+    },
+    "instructions": {
+      "path": "AGENTS.md",
+      "where": "project",
+      "says": "i file di istruzioni del progetto, compresi `CLAUDE.md` e quelli nelle sottocartelle",
+      "origin": "la persona, il comando /init del suo agente, o la prima skill che deve annotarci un posto"
+    },
+    "dod": {
+      "path": "DoD.md",
+      "where": "project",
+      "says": "che cosa vuol dire «fatto» in questo progetto, e che cosa fare a quel punto"
+    },
+    "code": {
+      "path": "codice e commit",
+      "where": "project",
+      "says": "il prodotto, con i suoi test e la sua storia",
+      "origin": "il progetto"
+    },
+    "pr": {
+      "path": "pull request",
+      "where": "project",
+      "says": "la modifica in revisione, con commenti e controlli",
+      "origin": "la persona, o il suo agente"
+    },
+    "prototype": {
+      "path": "<flusso>/index.html",
+      "where": "project",
+      "says": "una pagina grigia usa e getta che risolve una domanda, con il suo verbale"
+    },
+    "skill-file": {
+      "path": "SKILL.md",
+      "where": "project",
+      "says": "una skill, con i suoi riferimenti e script"
+    },
+    "skill-readme-file": {
+      "path": "README.md",
+      "where": "project",
+      "says": "la pagina pubblica del progetto, di un plugin o di una skill",
+      "origin": "il progetto, per la sua pagina"
+    },
+    "baseline": {
+      "path": "baseline.md",
+      "where": "project",
+      "says": "come se la cavano agenti nuovi senza la skill, o chi ha approvato la procedura, e l’esito"
+    },
+    "dropped": {
+      "path": "dropped.md",
+      "where": "project",
+      "says": "una riga per ogni idea di skill scartata",
+      "readers": "chi ha di nuovo la stessa idea"
+    },
+    "audit": {
+      "path": "rapporto di audit",
+      "where": "session",
+      "says": "un giudizio per ogni skill di una raccolta",
+      "unchanged": "fotografa le skill com’erano quel giorno",
+      "readers": "la persona, per scegliere su quali skill lavorare"
+    },
+    "checkpoint": {
+      "path": "pause-checkpoint.md",
+      "where": "session",
+      "says": "dove si è fermata la sessione e come riavviare ciò che girava",
+      "unchanged": "è temporaneo, e si elimina quando si riordina la sessione"
+    },
+    "handoff-file": {
+      "path": "<tema>-handoff.md",
+      "where": "session",
+      "says": "il prompt per chi continua: copiato negli appunti, in un file o in uno zip",
+      "unchanged": "non si sovrascrive: uno nuovo prende un numero",
+      "readers": "la sessione o il collega che continua"
+    }
+  },
+  "skills": {
+    "method-guide": {
+      "plugin": "bogoskills",
+      "group": "method",
+      "says": "Indica da quale skill partire e quali lavori sono aperti",
+      "starts": "il plugin, all’inizio di una sessione di Claude Code; oppure una domanda come «dove eravamo?»",
+      "reads": {
+        "status": "nome, stato e prossimo passo di ogni lavoro aperto",
+        "instructions": "dove sono le cartelle di lavoro, e se la guida è spenta"
+      },
+      "creates": {},
+      "updates": {},
+      "calls": {},
+      "next": {
+        "solution-shaping": "qualcosa di nuovo, ancora poco chiaro",
+        "domain-research": "un dominio, uno strumento o un modello che si conosce poco",
+        "maieutic": "una decisione da mettere in discussione",
+        "feasibility-trial": "un dubbio che può far cadere il design",
+        "ui-prototype": "i passi di un flusso, ancora da decidere",
+        "ui-mockup": "schermate da approvare",
+        "work-plan": "un design approvato",
+        "work-execution": "un piano approvato, un lavoro aperto, commenti di revisione",
+        "root-cause": "un difetto, un test che fallisce, qualsiasi sorpresa",
+        "done": "«è finito?», la chiusura",
+        "pause": "una sosta",
+        "handoff": "il passaggio a qualcun altro"
+      }
+    },
+    "domain-research": {
+      "plugin": "bogoskills",
+      "group": "method",
+      "says": "Risponde alle domande da cui dipende un design, ogni fatto con la fonte",
+      "starts": "la persona, o l’agente prima di basarsi su qualcosa che si conosce poco; la propone `solution-shaping`",
+      "reads": {
+        "instructions": "dove sono le cartelle di lavoro",
+        "decisions": "ciò che è deciso non si riapre",
+        "docs": "che cosa il progetto sa già del dominio",
+        "research": "quelle precedenti: si ricontrolla solo ciò che invecchia",
+        "trial": "che cosa è già stato misurato"
+      },
+      "creates": {
+        "research": "un file per tema",
+        "status": "insieme a una cartella di lavoro nuova"
+      },
+      "updates": {
+        "status": "aggiunge il nuovo file alla riga Read",
+        "instructions": "se non dice dove tenere le cartelle di lavoro, lo chiede e lo aggiunge"
+      },
+      "calls": {},
+      "next": {
+        "feasibility-trial": "una domanda a cui nessuna pagina risponde",
+        "solution-shaping": "i fatti su cui poggia il design"
+      }
+    },
+    "solution-shaping": {
+      "plugin": "bogoskills",
+      "group": "method",
+      "says": "Progetta la soluzione insieme alla persona, dagli obiettivi ai componenti",
+      "starts": "la persona; la guida la indica quando non è ancora chiaro che cosa costruire; `work-plan` e `work-execution` le rimandano un design che manca o non regge più, `maieutic` una decisione che lo cambia",
+      "reads": {
+        "instructions": "dove sono le cartelle di lavoro",
+        "status": "per riprendere dalla riga Now",
+        "overview": "per riprendere",
+        "component": "per riprendere",
+        "code": "un fatto che può trovare da sé non si chiede",
+        "decisions": "le risposte già date",
+        "research": "i fatti trovati",
+        "trial": "gli esiti"
+      },
+      "creates": {
+        "overview": "dopo le prime risposte",
+        "component": "uno per ogni componente approfondito",
+        "status": "se il lavoro non ne ha uno"
+      },
+      "updates": {
+        "overview": "dopo ogni giro che lo riguarda, e dopo un’intervista",
+        "component": "dopo ogni giro che lo riguarda, e dopo un’intervista",
+        "status": "lo stato dei componenti, le domande aperte sull’ambito, approved dopo il sì",
+        "instructions": "se non dice dove tenere le cartelle di lavoro, lo chiede e lo aggiunge"
+      },
+      "calls": {
+        "maieutic": "la richiesta o un obiettivo restano ambigui",
+        "domain-research": "la soluzione si appoggia a qualcosa che qui nessuno conosce",
+        "feasibility-trial": "solo una prova può dirlo, e un no farebbe cadere il design"
+      },
+      "next": {
+        "work-plan": "il design è approvato",
+        "maieutic": "una decisione da mettere alla prova"
+      }
+    },
+    "maieutic": {
+      "plugin": "bogoskills",
+      "group": "method",
+      "says": "Intervista la persona sulle decisioni aperte e annota che cosa ne esce",
+      "starts": "la persona, che vuole domande scomode; oppure la propone `solution-shaping`",
+      "reads": {
+        "status": "se il design è ancora in corso",
+        "overview": "ciò che si mette in discussione",
+        "component": "ciò che si mette in discussione",
+        "plan": "ciò che si mette in discussione",
+        "instructions": "non chiede ciò che è già stabilito lì",
+        "docs": "le decisioni già registrate",
+        "decisions": "un registro precedente si continua, e le sue voci restano",
+        "code": "un fatto che può trovare da sé non si chiede",
+        "pr": "quando è ciò che si mette in discussione"
+      },
+      "creates": {
+        "decisions": "un registro per tutto il lavoro; altrove, `<tema>-decisions.md`"
+      },
+      "updates": {
+        "decisions": "dopo ogni giro; le voci già scritte restano",
+        "status": "solo la riga Read, per un registro nuovo"
+      },
+      "calls": {},
+      "next": {
+        "solution-shaping": "le risposte tornano nel design",
+        "work-plan": "un piano di realizzazione",
+        "handoff": "continua qualcun altro"
+      }
+    },
+    "feasibility-trial": {
+      "plugin": "bogoskills",
+      "group": "method",
+      "says": "Risolve un dubbio con una prova usa e getta",
+      "starts": "la persona, o l’agente quando una scelta si basa su qualcosa di mai provato; la propone `solution-shaping`",
+      "reads": {
+        "instructions": "dove sono le cartelle di lavoro",
+        "overview": "la soglia, quando la dà il design",
+        "plan": "Passes if e If not, parola per parola"
+      },
+      "creates": {
+        "trial": "un file per dubbio, a partire dal criterio; il codice si butta",
+        "status": "insieme a una cartella di lavoro nuova"
+      },
+      "updates": {
+        "trial": "i risultati e l’esito; il criterio non cambia più",
+        "status": "aggiunge il nuovo file alla riga Read",
+        "instructions": "se non dice dove tenere le cartelle di lavoro, lo chiede e lo aggiunge"
+      },
+      "calls": {},
+      "next": {
+        "solution-shaping": "che cosa cambia nel design",
+        "work-plan": "il codice da tenere diventa un’attività"
+      }
+    },
+    "ui-prototype": {
+      "plugin": "ui-skills",
+      "group": "screens",
+      "says": "Risolve una domanda su un flusso con una pagina grigia cliccabile",
+      "starts": "la persona, o l’agente quando i passi di un flusso sono da decidere",
+      "reads": {
+        "prototype": "una domanda ancora aperta si continua"
+      },
+      "creates": {
+        "prototype": "una cartella per domanda, da cancellare quando arrivano le schermate vere"
+      },
+      "updates": {
+        "prototype": "finché la domanda è aperta, poi l’esito nel suo verbale"
+      },
+      "calls": {},
+      "next": {
+        "ui-mockup": "i passi sono decisi: ora l’aspetto vero"
+      }
+    },
+    "ui-mockup": {
+      "plugin": "ui-skills",
+      "group": "screens",
+      "says": "Disegna le schermate com’è il prodotto, da approvare prima del codice",
+      "starts": "la persona, o l’agente quando le schermate aspettano un sì",
+      "reads": {
+        "overview": "che cosa devono fare le schermate",
+        "plan": "quando c’è",
+        "code": "componenti, stili e testi del prodotto",
+        "instructions": "dove sono le cartelle di lavoro"
+      },
+      "creates": {
+        "mockup": "la pagina, e un’immagine per ogni stato",
+        "status": "se il lavoro non ne ha uno"
+      },
+      "updates": {
+        "mockup": "ciò che la persona fa cambiare, e chi ha approvato",
+        "status": "tiene aggiornato il passo in corso"
+      },
+      "calls": {},
+      "next": {
+        "work-plan": "il piano parte dalle immagini approvate"
+      }
+    },
+    "work-plan": {
+      "plugin": "bogoskills",
+      "group": "method",
+      "says": "Trasforma un design approvato in un piano di circa una pagina",
+      "starts": "la persona, o l’agente quando il design è approvato; `work-execution` ci torna quando il piano non regge più",
+      "reads": {
+        "status": "se il design è approvato",
+        "overview": "punto per punto: ognuno ha un’attività, un incremento successivo o è escluso",
+        "component": "allo stesso modo",
+        "decisions": "i vincoli e la loro fonte",
+        "research": "i fatti trovati",
+        "trial": "gli esiti",
+        "mockup": "le schermate approvate",
+        "dod": "che cosa chiede il «fatto»",
+        "instructions": "le regole del progetto, a partire da un suo metodo",
+        "code": "per cercare da sé invece di chiedere"
+      },
+      "creates": {
+        "plan": "`Approved: no`, fino al sì",
+        "status": "se il lavoro non ne ha uno"
+      },
+      "updates": {
+        "plan": "la data del sì, sulla riga `Approved:`",
+        "status": "il passo in corso; approved, se il design aspettava lo stesso sì",
+        "instructions": "se non dice dove tenere le cartelle di lavoro, lo chiede e lo aggiunge"
+      },
+      "calls": {
+        "solution-shaping": "manca un design approvato"
+      },
+      "next": {
+        "feasibility-trial": "la prima attività è un dubbio, e il piano è approvato",
+        "work-execution": "il piano è approvato"
+      }
+    },
+    "work-execution": {
+      "plugin": "bogoskills",
+      "group": "method",
+      "says": "Porta a termine il piano approvato, un’attività provata alla volta",
+      "starts": "la persona: con il sì al piano, per riprendere un lavoro o per rispondere a una revisione",
+      "reads": {
+        "status": "a che punto è il lavoro",
+        "progress": "che cosa è già fatto",
+        "plan": "le attività e le loro prove",
+        "overview": "il revisore confronta la modifica con questo",
+        "component": "allo stesso modo",
+        "dod": "le regole del progetto, per il revisore",
+        "instructions": "prevalgono sulla skill",
+        "pr": "i commenti, ognuno verificato sul codice",
+        "code": "ha ragione git, se il registro dice altro",
+        "decisions": "le righe segnate Lasts, solo se `done` non è installata",
+        "research": "le righe segnate Lasts, solo se `done` non è installata",
+        "trial": "le righe segnate Lasts, solo se `done` non è installata"
+      },
+      "creates": {
+        "progress": "con la prima attività finita",
+        "code": "ciò che chiede ogni attività, con il suo controllo",
+        "pr": "se il progetto lavora così",
+        "docs": "ciò che resta, dopo un sì, solo se `done` non è installata"
+      },
+      "updates": {
+        "progress": "una riga per attività, e le scelte",
+        "code": "un commit per attività",
+        "pr": "la unisce, o corregge ciò che un commento ha trovato, come dice il progetto",
+        "status": "lo stato e la riga Now",
+        "plan": "le attività dell’incremento successivo",
+        "docs": "ciò che resta, dopo un sì, solo se `done` non è installata",
+        "instructions": "se non dice dove tenere le cartelle di lavoro, lo chiede e lo aggiunge"
+      },
+      "calls": {
+        "root-cause": "un controllo fallisce e la causa non è evidente",
+        "solution-shaping": "il design non regge",
+        "work-plan": "manca un piano approvato"
+      },
+      "next": {
+        "done": "tutto unito o accettato, e nessuna prova ancora da fare per la persona"
+      }
+    },
+    "root-cause": {
+      "plugin": "bogoskills",
+      "group": "method",
+      "says": "Trova perché qualcosa non funziona, poi corregge la causa e la cerca altrove",
+      "starts": "la persona o l’agente, prima di ogni correzione; la chiama `work-execution`",
+      "reads": {
+        "code": "log, storia e ogni punto con la stessa causa"
+      },
+      "creates": {
+        "progress": "se il lavoro aperto non ne ha ancora uno"
+      },
+      "updates": {
+        "code": "la correzione, con un test che prima falliva",
+        "progress": "una riga, se il difetto riguarda un lavoro aperto"
+      },
+      "calls": {},
+      "next": {
+        "work-execution": "si torna all’attività"
+      }
+    },
+    "done": {
+      "plugin": "bogoskills",
+      "group": "method",
+      "says": "Controlla con le prove se il lavoro è finito, poi riordina e archivia",
+      "starts": "la persona, che chiede se è finito; la propone `work-execution`",
+      "reads": {
+        "dod": "le condizioni, una per una",
+        "plan": "ogni attività fatta, tolta o rimandata",
+        "progress": "le prove, e ciò che resta aperto",
+        "status": "se si aspetta ancora una prova",
+        "overview": "che cosa conterà ancora",
+        "component": "allo stesso modo",
+        "decisions": "le righe segnate con Lasts, poi ciò che nessuno ha segnato",
+        "research": "allo stesso modo",
+        "trial": "gli esiti da conservare",
+        "docs": "che cosa dice già",
+        "instructions": "criteri di chiusura e regole di git",
+        "code": "ha ragione il codice, se differisce dal design",
+        "pr": "unita, approvata o ancora aperta",
+        "skill-readme-file": "che cosa dice già"
+      },
+      "creates": {
+        "dod": "dopo un sì: con `done init`, o se un controllo non lo trova",
+        "archive": "ci sposta tutta la cartella di lavoro, dopo un sì",
+        "docs": "un file nuovo, se nessuno tratta l’argomento, dopo un sì",
+        "pr": "per la documentazione e l’archivio, dopo un sì, dove il progetto lavora così"
+      },
+      "updates": {
+        "dod": "con `done init`, dopo un sì",
+        "docs": "ciò che resta e ciò che non è più vero, dopo un sì",
+        "status": "closed o abandoned, e dove è finita ogni cosa",
+        "skill-readme-file": "solo ciò che non è più vero, dopo un sì",
+        "code": "elimina i branch uniti, registra l’archivio con un commit",
+        "pr": "la unisce, se è approvata e autorizzata"
+      },
+      "calls": {
+        "handoff": "resta del lavoro"
+      },
+      "next": {}
+    },
+    "pause": {
+      "plugin": "bogoskills",
+      "group": "session",
+      "says": "Ferma ciò che gira e permette di riprendere più tardi la stessa sessione",
+      "starts": "la persona, prima di andare via e quando torna",
+      "reads": {
+        "checkpoint": "al ritorno",
+        "status": "il percorso, invece di ripeterlo",
+        "code": "branch e modifiche locali, da confrontare al ritorno"
+      },
+      "creates": {
+        "checkpoint": "fuori dal repository"
+      },
+      "updates": {},
+      "calls": {},
+      "next": {}
+    },
+    "handoff": {
+      "plugin": "bogoskills",
+      "group": "session",
+      "says": "Prepara il prompt per un’altra sessione o per un collega",
+      "starts": "la persona; la propongono `done` e `maieutic`",
+      "reads": {
+        "status": "il percorso va nel prompt",
+        "code": "ciò che il destinatario non può raggiungere viaggia come patch o in uno zip",
+        "instructions": "dove mettere il file"
+      },
+      "creates": {
+        "handoff-file": "niente esce dal computer senza un controllo dei dati riservati"
+      },
+      "updates": {
+        "code": "pubblica i commit locali, dopo un sì"
+      },
+      "calls": {},
+      "next": {}
+    },
+    "pr-status": {
+      "plugin": "bogoskills",
+      "group": "session",
+      "says": "Mostra lo stato delle pull request, una riga per ciascuna",
+      "starts": "solo la persona, chiamandola per nome",
+      "reads": {
+        "pr": "da GitHub, in quel momento",
+        "instructions": "nomi e ordine dei repository"
+      },
+      "creates": {},
+      "updates": {},
+      "calls": {},
+      "next": {}
+    },
+    "tldr": {
+      "plugin": "bogoskills",
+      "group": "session",
+      "says": "Riassume una risposta in pochi punti, e poi quelle lunghe che seguono",
+      "starts": "solo la persona: `/tldr`, TLDR o «in short»",
+      "reads": {},
+      "creates": {},
+      "updates": {},
+      "calls": {},
+      "next": {}
+    },
+    "optimize-agents-md": {
+      "plugin": "bogoskills",
+      "group": "session",
+      "says": "Alleggerisce i file di istruzioni senza cambiare ciò che dicono",
+      "starts": "la persona, quando il file è troppo lungo",
+      "reads": {
+        "instructions": "tutti, con quanto pesa ciascuno",
+        "skill-file": "per trovare doppioni e conflitti",
+        "code": "per trovare righe non più vere",
+        "skill-readme-file": "per vedere che cosa dice già"
+      },
+      "creates": {
+        "instructions": "un file per una cartella, o un solo `AGENTS.md` per tutti gli agenti, se accettato",
+        "docs": "i dettagli che servono solo ad alcune attività, se approvati",
+        "skill-file": "per una vera procedura, se approvata"
+      },
+      "updates": {
+        "instructions": "solo le modifiche approvate",
+        "skill-file": "quando alcune righe stanno meglio in una skill"
+      },
+      "calls": {},
+      "next": {}
+    },
+    "skill-new": {
+      "plugin": "bogoskills",
+      "group": "authoring",
+      "says": "Decide con una prova se una skill nuova deve esistere, o distilla una procedura; poi la fa scrivere",
+      "starts": "la persona, o l’agente, ogni volta che c’è da creare una skill",
+      "reads": {
+        "instructions": "dove vanno le skill e le prove",
+        "skill-file": "se ce n’è già una che fa quel lavoro"
+      },
+      "creates": {
+        "baseline": "le prove senza la skill; per una procedura, la sua approvazione",
+        "dropped": "con la prima idea scartata",
+        "skill-file": "dopo il via libera, se la persona non salta la prova"
+      },
+      "updates": {
+        "baseline": "le prove con la skill, accanto a quelle senza",
+        "dropped": "una riga per ogni idea scartata",
+        "skill-file": "se una svolge già la procedura"
+      },
+      "calls": {
+        "skill-check": "la skill è scritta",
+        "skill-readme": "la sua pagina pubblica"
+      },
+      "next": {}
+    },
+    "skill-check": {
+      "plugin": "bogoskills",
+      "group": "authoring",
+      "says": "Controlla una skill o un plugin con il regolamento",
+      "starts": "la persona; `skill-new` la esegue alla fine, `skill-audit` la propone",
+      "reads": {
+        "skill-readme-file": "gli errori si elencano, non si correggono",
+        "skill-file": "regola per regola",
+        "baseline": "una skill nuova deve avere il suo esito",
+        "instructions": "come si distribuiscono le skill"
+      },
+      "creates": {},
+      "updates": {
+        "skill-file": "solo le segnalazioni approvate con il loro ID"
+      },
+      "calls": {},
+      "next": {
+        "skill-new": "una skill nuova non ha un esito registrato",
+        "skill-readme": "gli errori sono nel README"
+      }
+    },
+    "skill-audit": {
+      "plugin": "bogoskills",
+      "group": "authoring",
+      "says": "Dà un giudizio a ogni skill di una raccolta",
+      "starts": "la persona",
+      "reads": {
+        "skill-file": "tutte, a gruppi",
+        "baseline": "gli esiti registrati",
+        "instructions": "come si distribuiscono le skill"
+      },
+      "creates": {
+        "audit": "e non cambia altro"
+      },
+      "updates": {},
+      "calls": {},
+      "next": {
+        "skill-check": "sulle skill da migliorare"
+      }
+    },
+    "skill-readme": {
+      "plugin": "bogoskills",
+      "group": "authoring",
+      "says": "Controlla e prepara il README pubblico di una skill o di un plugin",
+      "starts": "la persona, o `skill-new` alla fine",
+      "reads": {
+        "skill-file": "con script e test, è la fonte di ogni affermazione",
+        "skill-readme-file": "resta ciò che è ancora vero e serve a chi legge",
+        "instructions": "come si rivedono i documenti"
+      },
+      "creates": {
+        "skill-readme-file": "come bozza fuori dal plugin; va al suo posto solo a richiesta"
+      },
+      "updates": {
+        "skill-readme-file": "solo se richiesto, dopo aver letto la bozza"
+      },
+      "calls": {},
+      "next": {}
+    }
+  }
+}

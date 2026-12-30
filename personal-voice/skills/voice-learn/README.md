@@ -36,7 +36,7 @@ The edits you make to a draft show your voice better than any description, yet t
 
 **Context:** Claude wrote `q3-summary.md` for your team, and you revised it in your editor.
 
-**Action:** Tell Claude: "I edited q3-summary.md, have a look."
+**Action:** Tell Claude: "I edited `q3-summary.md`, have a look."
 
 **Result:** Observations capturing your style changes, such as the closing you chose, without modifying the file itself.
 
@@ -50,7 +50,7 @@ After recording, you see a single line:
 Voice profile: recorded 2 observations — global › languages/en.md (new), project › glossary.md (+1 evidence).
 ```
 
-When enough observations are pending, or the last maintenance is old, a second line suggests running [`voice-maintain`](../voice-maintain/README.md). When you say you are done for the session, and a personal-voice skill was used in it, `voice-learn` records any revision it missed, prints a recap of at most two lines, and offers maintenance when it is due.
+When enough observations are pending, or the last maintenance is old, a second line suggests running [`voice-maintain`](../voice-maintain/README.md). When you say you are done for the session, and a skill of `personal-voice` was used in it, `voice-learn` records any revision it missed, prints a recap of at most two lines, and offers maintenance when it is due.
 
 The first time a project-specific term comes up, the skill offers to create a project store and explains what keeping it personal or versioning it entails.
 
@@ -76,4 +76,5 @@ The `personal-voice` plugin with [`store_dir`](../../README.md#configuration) co
 ## Related skills
 
 - **Pairs with**: [`voice-maintain`](../voice-maintain/README.md): turns the observations it recorded into approved rules.
+- **Pairs with**: [`voice-write`](../voice-write/README.md): writes the drafts whose revisions it records.
 - **Workflow**: [Write in your voice and keep it current](../../../README.md#write-in-your-voice-and-keep-it-current): record how you revised a text written for you.

@@ -1,0 +1,35 @@
+---
+// The home by modules: the choice of a job, one module for each plugin, and what works in another agent.
+import "@mrbogomips/components/styles/line/figure.css";
+import "@mrbogomips/components/styles/line/controls.css";
+import "@mrbogomips/components/styles/line/command.css";
+import "../home/sections.css";
+import "../home/opening.css";
+import "../home/rest.css";
+import "./mods.css";
+import type { Lang } from "../home/text";
+import Choose from "./Choose.astro";
+import Desk from "./Desk.astro";
+import Doors from "./Doors.astro";
+import Elsewhere from "./Elsewhere.astro";
+import Module from "./Module.astro";
+import Retro from "./Retro.astro";
+import Trip from "./Trip.astro";
+import Voice from "./Voice.astro";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<div class="bleed home mods">
+  <Choose lang={lang} />
+  <Module lang={lang} plugin="bogoskills" tone="ground"><Trip lang={lang} /><Doors lang={lang} slot="more" /></Module>
+  <Module lang={lang} plugin="bogostudio" tone="tint"><Desk lang={lang} /></Module>
+  <Module lang={lang} plugin="kaizen" tone="wall"><Retro lang={lang} /></Module>
+  <Module lang={lang} plugin="personal-voice" tone="ground"><Voice lang={lang} /></Module>
+  <Elsewhere lang={lang} />
+</div>
+
+<script>
+  import { initMods } from "./play";
+  initMods();
+</script>

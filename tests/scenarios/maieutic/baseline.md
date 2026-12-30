@@ -17,3 +17,6 @@ log for the whole work, named on the `Read:` line of `status.md`. The interview 
 One invented case was run headless (Sonnet, two interviews of one round on the same design, in separate sessions): the
 second went on from Q8 in the same log, kept the seven entries of the first and added its topic to the `Reviewed:` line;
 `status.md` changed only in its `Read:` line, the design not at all.
+
+5.6.0: an interview proposed by `solution-shaping` keeps to the point it names and then goes back to the design without
+asking again. Tried in the round trip recorded in `tests/scenarios/solution-shaping/baseline.md`.

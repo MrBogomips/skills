@@ -1,0 +1,63 @@
+---
+// The same relations, one node at a time: what goes in on the left, what comes out on the right, the skills around it below.
+// Every node is on the page: the script shows the one of the address, and without it they are all there, one after the other.
+import "@mrbogomips/components/styles/line/controls.css";
+import "./method.css";
+import "./graph.css";
+import type { Lang } from "../home/text";
+import { fileId, mapOf, skillId, type Use } from "./map";
+import { METHOD } from "./texts";
+import Uses from "./Uses.astro";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { artifacts, groups, instead, places, rich, skillHref, skills: all, table, who } = mapOf(lang);
+const { graph: t, uses } = METHOD[lang];
+type Pair = readonly [string, string];
+interface Item { readonly href: string; readonly name: string; readonly why: string; readonly kind: "sk" | "af" }
+/** A column of links under its title, or what to say when there is none. A file may have both. */
+interface Links { readonly title: string; readonly items: readonly Item[]; readonly note?: string }
+const skills = Object.entries(all), files = Object.entries(artifacts);
+const skillList = (pairs: readonly Pair[]): Item[] => pairs.map(([name, why]) => ({ href: `#${skillId(name)}`, name, why, kind: "sk" }));
+const fileList = (notes: Readonly<Record<string, string>>): Item[] => Object.entries(notes).map(([id, why]) => ({ href: `#${fileId(id)}`, name: artifacts[id]!.path, why, kind: "af" }));
+const ofSkill = (name: string, use: Use): Links => { const items = fileList(all[name]![use]); return { title: uses.names[use], items, note: items.length > 0 ? undefined : uses.none[use] }; };
+const ofFile = (id: string, use: Use): Links => ({ title: uses.by[use], items: skillList(who(use, id)), note: instead(use, id) });
+const nodes = [
+  ...skills.map(([name, s]) => ({ id: skillId(name), name, kind: "sk", says: `${s.says}.`, more: `${t.startedBy} ${s.starts}.`,
+    page: s.plugin === "bogoskills" ? { href: skillHref(name), text: t.page } : { href: `${table}#${skillId(name)}`, text: `${t.otherPlugin} ${s.plugin}` },
+    left: [ofSkill(name, "reads")], right: [ofSkill(name, "creates"), ofSkill(name, "updates")],
+    around: ([[t.around.calledBy, who("calls", name)], [t.around.after, who("next", name)], [t.around.calls, Object.entries(s.calls)], [t.around.next, Object.entries(s.next)]] as const).map(([title, pairs]): Links => ({ title, items: skillList(pairs) })).filter(({ items }) => items.length > 0) })),
+  ...files.map(([id, a]) => ({ id: fileId(id), name: a.path, kind: "af", says: `${a.says[0]!.toUpperCase()}${a.says.slice(1)}.`, more: `${t.isIn} ${places[a.where]}.`, page: { href: `${table}#${fileId(id)}`, text: t.inTable },
+    left: [ofFile(id, "creates"), ofFile(id, "updates")], right: [ofFile(id, "reads")], around: [] as Links[] })),
+];
+/** Every node by its group or its place: the way in, which works without the script too. */
+const lists = [
+  ...Object.entries(groups).map(([group, title]) => ({ title, nodes: skills.filter(([, s]) => s.group === group).map(([name]) => ({ href: `#${skillId(name)}`, name, kind: "sk" })) })),
+  ...Object.entries(places).map(([where, title]) => ({ title: `${t.file}: ${title}`, nodes: files.filter(([, a]) => a.where === where).map(([id, a]) => ({ href: `#${fileId(id)}`, name: a.path, kind: "af" })) })),
+];
+const item = ({ href, name, why, kind }: Item): string => `<li><a class="${kind}" href="${href}" translate="no">${name.replace(/</g, "&lt;")}</a><span>${rich(why)}</span></li>`;
+const links = ({ title, items, note }: Links): string => `<p class="links__name">${title}</p>${items.length > 0 ? `<ul>${items.map(item).join("")}</ul>` : ""}${note ? `<p>${rich(note)}</p>` : ""}`;
+---
+<div class="method graph not-content" data-graph data-first={skillId("solution-shaping")}>
+  <Uses lang={lang} />
+  <div class="graph__bar" data-pagefind-ignore>
+    <details class="graph__all" data-all>
+      <summary>{t.begin}</summary>
+      <div class="graph__names">{lists.map(({ title, nodes }) => <div><p class="links__name" set:html={rich(title)} /><ul>{nodes.map(({ href, name, kind }) => <li><a class={kind} href={href} translate="no">{name}</a></li>)}</ul></div>)}</div>
+    </details>
+    <nav class="js-only" data-parity-ignore aria-label={t.trail}><ol data-trail></ol></nav>
+  </div>
+  {nodes.map(({ id, name, kind, says, more, page, left, right, around }) => (
+    <section class={`node node--${kind}`} id={id} aria-labelledby={`${id}-name`} data-node data-name={name} data-parity-panel>
+      <div class="node__side node__side--in" data-column>{left.map((column) => <div class="links" set:html={links(column)} />)}</div>
+      <div class="node__self"><p class="node__kind">{kind === "sk" ? t.skill : t.file}</p><h2 id={`${id}-name`} tabindex="-1" translate="no">{name}</h2><p set:html={rich(says)} /><p class="node__more" set:html={rich(more)} /><a href={page.href}>{page.text}</a></div>
+      <div class="node__side node__side--out" data-column>{right.map((column) => <div class="links" set:html={links(column)} />)}</div>
+      {around.length > 0 && <div class="node__around">{around.map((column) => <div class="links" data-column set:html={links(column)} />)}</div>}
+    </section>
+  ))}
+  <p class="graph__keys js-only" data-parity-ignore>{t.keys}</p>
+  <p class="graph__table"><a href={table}>{t.table}</a></p>
+</div>
+<script>
+  import { initGraph } from "./play-graph";
+  initGraph();
+</script>

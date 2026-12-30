@@ -12,8 +12,8 @@ skill then fixes only the findings you name and checks again.
 
 Asked to check and fix a skill before publishing it, an agent without this skill rewrote it at once:
 it changed the script's behavior, missed a test folder inside the skill and cited no evidence.
-skill-check reports first, backs every finding with a rule and a line, and edits only what you approve.
-A validator and an independent read-only reviewer find the problems, so the agent that fixes is not the
+`skill-check` reports first, backs every finding with a rule and a line, and edits only what you approve.
+A validator and an independent read-only reviewer (`rulebook-reviewer`) find the problems, so the agent that fixes is not the
 only one judging.
 
 ## Usage
@@ -28,8 +28,14 @@ only one judging.
   skill reads your project's instruction files to tell, and asks when they don't say.
 - Answer the report with IDs (`F1 F3`) or `all`. "ok" is not an approval: the skill asks again.
 
-Run on a skill with three planted problems, the first report listed all three as F1 to F3 with
+On a skill with three planted problems, the first report listed all three as F1 to F3 with
 `path:line`, and no file changed until the answer `F1 F3`.
+
+## Inputs and outputs
+
+It reads the skill or plugin with its scripts and references, the rulebook, the outcome recorded for a new skill
+(`baseline.md`) and your project's instruction files. The report stays in the conversation. The only files
+it changes are those of the findings you approve.
 
 ## Requirements
 
@@ -47,4 +53,5 @@ recommended: see the [plugin README](../README.md#recommended-tools).
 
 - **Alternative**: [`skill-audit`](../skill-audit/README.md): for a whole folder of skills, with a keep, improve, merge or retire verdict for each.
 - **Pairs with**: [`skill-new`](../skill-new/README.md): decides whether a skill should exist and gets it written; `skill-check` then checks it.
+- **Pairs with**: [`skill-readme`](../skill-readme/README.md): fixes the README errors that the check lists.
 - **Workflow**: [Create a new skill](../../README.md#create-a-new-skill): check the new skill against the rulebook.

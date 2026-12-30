@@ -12,9 +12,10 @@
     "dev": "node scripts/prepare.mjs && astro dev",
     "build": "node scripts/prepare.mjs && astro build --force",
     "preview": "astro preview",
-    "test": "node --test check.test.mjs scripts/prepare.test.mjs scripts/i18n.test.mjs src/lib/sequences.test.mjs src/components/home/verdict.test.mjs",
+    "test": "node --test check.test.mjs check-dist.test.mjs src/lib/names.test.mjs src/lib/relations.test.mjs src/lib/texts.test.mjs scripts/prepare.test.mjs scripts/i18n.test.mjs src/components/home/verdict.test.mjs",
     "i18n:status": "node scripts/i18n.mjs status",
     "check:sources": "node check.mjs",
+    "check:dist": "node check-dist.mjs dist",
     "check:static": "mrbogomips-seo check:static dist --site skills --redirects redirects.json",
     "check:browser": "mrbogomips-seo check:browser dist --site skills --redirects redirects.json",
     "check:previews": "mrbogomips-seo check:previews dist --site skills"

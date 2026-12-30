@@ -1,0 +1,19 @@
+---
+// The files of a piece of work, each with the skills that create it.
+import type { Lang } from "../home/text";
+import { mapOf } from "./map";
+import { METHOD } from "./texts";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { artifacts, fileLink, rich, skillLink, who } = mapOf(lang);
+const { uses, folder } = METHOD[lang];
+const files = Object.entries(artifacts).filter(([, { where }]) => where === "work");
+---
+<div class="folder">
+  <p class="folder__name" translate="no">{folder.name}</p>
+  <ul>
+    {files.map(([id, { says }]) => (
+      <li><Fragment set:html={fileLink(id)} /><p set:html={rich(says)} /><p class="folder__who"><span>{uses.by.creates}</span> <Fragment set:html={who("creates", id).map(([name]) => skillLink(name)).join(" ")} /></p></li>
+    ))}
+  </ul>
+</div>

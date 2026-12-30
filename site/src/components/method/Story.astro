@@ -1,0 +1,81 @@
+---
+import "@mrbogomips/components/styles/line/figure.css";
+import "@mrbogomips/components/styles/line/controls.css";
+import "@mrbogomips/components/styles/line/command.css";
+import "../home/sections.css";
+import "../home/opening.css";
+import "../home/round.css";
+import "../home/relay.css";
+import "../home/verdict.css";
+import "../home/rest.css";
+import "../mods/mods.css";
+import "./method.css";
+import "./story.css";
+import Gate from "../home/Gate.astro";
+import Relay from "../home/Relay.astro";
+import Round from "../home/Round.astro";
+import Verdict from "../home/Verdict.astro";
+import type { Lang } from "../home/text";
+import { fileOf, mapOf } from "./map";
+import { DAY, METHOD } from "./texts";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { fileLink, rich, skillHref, skillLink } = mapOf(lang);
+const { archived: ARCHIVED, folder: FOLDER, parts: PARTS } = DAY[lang];
+const t = METHOD[lang].story;
+const all = PARTS.flatMap(({ moments }) => moments);
+const link = (name: string): string => fileLink(fileOf(name)!, name);
+const names = [...new Set(all.flatMap(({ adds = [] }) => adds))];
+const inFolder = names.filter((name) => !name.includes("/") && !/checkpoint|handoff/.test(name));
+const from = (name: string): number => all.findIndex(({ adds = [] }) => adds.includes(name));
+const touched = (name: string): string => all.flatMap(({ changes = [] }, i) => changes.includes(name) ? [i] : []).join(" ");
+const closed = from(ARCHIVED);
+let n = -1;
+---
+<div class="method story not-content" data-story>
+  <div class="story__two">
+    <div class="story__parts">
+      {PARTS.map(({ id, name, moments }) => (
+        <section aria-labelledby={id}>
+          <h2 id={id}>{name}</h2>
+          <ol class="hours">
+            {moments.map(({ at, name: title, skill, asks, going, says, adds = [], changes = [], try: demo }) => { n += 1; return (
+              <li class="hour" data-moment={n}>
+                <span class="hour__at">{at}</span>
+                <div>
+                  <h3 id={`moment-${n + 1}`}>{title}</h3>
+                  {asks && <blockquote><p set:html={asks.startsWith("/") ? `<a href="${skillHref(skill)}"><code translate="no">${asks}</code></a>` : `${t.quote[0]}${asks}${t.quote[1]}`} /></blockquote>}
+                  <p class="hour__skill"><span>{asks && !going ? t.starts : t.atWork}</span> <Fragment set:html={skillLink(skill)} /></p>
+                  <p class="hour__says" set:html={rich(says)} />
+                  {adds.length + changes.length > 0 && <ul class="hour__files">{adds.map((f) => <li><b>{t.appears}</b> <Fragment set:html={link(f)} /></li>)}{changes.map((f) => <li><span>{t.changes}</span> <Fragment set:html={link(f)} /></li>)}</ul>}
+                  {demo && <p class="hour__try"><a href={demo.href}>{demo.text}</a></p>}
+                </div>
+              </li>
+            ); })}
+          </ol>
+        </section>
+      ))}
+    </div>
+    <aside class="grows js-only" aria-hidden="true" data-tree data-closed={closed} data-parity-ignore>
+      <p class="grows__time" data-clock>{all[0]!.at}</p>
+      <p class="grows__name" data-folder data-open={FOLDER} data-archived={ARCHIVED}>{FOLDER}</p>
+      <ul>{inFolder.map((name) => <li data-from={from(name)} data-touched={touched(name)} data-new={t.isNew} data-changed={t.changes}>{name}</li>)}</ul>
+      <p class="grows__empty">{t.empty}</p>
+      <p class="grows__name grows__out">{t.outside}</p>
+      <ul>{names.filter((name) => !inFolder.includes(name) && name !== ARCHIVED).map((name) => <li data-from={from(name)} data-touched="" data-new={t.isNew}>{name}</li>)}</ul>
+    </aside>
+  </div>
+  <section aria-labelledby="try" class="story__try"><h2 id="try">{t.tryTitle}</h2><p class="lead" set:html={rich(t.tryLead)} /></section>
+</div>
+<div class="demos home mods not-content">
+  <div id="questions"><Round lang={lang} /></div>
+  <div id="relay"><Relay lang={lang} /></div>
+  <div id="done"><Verdict lang={lang} /></div>
+  <div id="gate"><Gate lang={lang} /></div>
+</div>
+<script>
+  import { initHome } from "../home/play";
+  import { initStory } from "./play-story";
+  initHome();
+  initStory();
+</script>

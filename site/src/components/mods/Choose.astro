@@ -1,0 +1,43 @@
+---
+// The opening: four jobs, four lines, one plugin each. The commands below follow the choice.
+import { ARROW } from "@mrbogomips/components/line";
+import Command from "@mrbogomips/components/line/Command.astro";
+import { dot } from "@mrbogomips/components/line/drawing";
+import { COMMANDS } from "../home/links";
+import type { Lang } from "../home/text";
+import { MODS } from "./texts";
+import { WAY, WAYS } from "./ways";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { opening: t, plugins: PLUGINS } = MODS[lang];
+---
+
+<section class="choose on-wall" aria-labelledby="_top">
+  <div class="wrap">
+    <div class="choose__head">
+      <h1 class="opening__title" id="_top" data-page-title>{t.title}</h1>
+      <p>{t.lead}</p>
+    </div>
+    <div data-choose>
+      <p class="choose__ask" id="choose-ask">{t.ask}</p>
+      <ul class="choose__ways" aria-labelledby="choose-ask">
+        {PLUGINS.map(({ id, job }, i) => (
+          <li class:list={["way-row", i === 0 && "is-on"]} data-way-row={id}>
+            <button type="button" data-choice={id} aria-pressed={String(i === 0)}><b>{job}</b><span translate="no">{id}</span></button>
+            <svg class="way-row__draw" viewBox={`0 0 ${WAY.width} ${WAY.height}`} aria-hidden="true" set:html={WAYS[id].body + `<path class="way" data-path d="${WAYS[id].d}"/>` + dot(0, WAY.level, 11).replace("/>", ' data-dot opacity="0"/>')} />
+          </li>
+        ))}
+      </ul>
+      <div class="choose__do">
+        <Command lang={lang} command={COMMANDS.marketplace} />
+        {PLUGINS.map(({ id }, i) => (
+          <div class:list={["choose__one", i === 0 && "is-on"]} data-chosen={id} data-parity-panel>
+            <Command lang={lang} command={COMMANDS.plugin(id)} />
+            <a class="btn btn--chalk" href={`#${id}`}>{t.see}<Fragment set:html={ARROW} /></a>
+          </div>
+        ))}
+      </div>
+      <p class="choose__note"><a href="#other-agents">{t.others}</a></p>
+    </div>
+  </div>
+</section>

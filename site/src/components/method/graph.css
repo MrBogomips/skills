@@ -1,0 +1,60 @@
+/* One node, with what goes in, what comes out and the skills around it. */
+.graph { scroll-margin-top: 5.5rem; }
+html:not(.js) .graph .js-only { display: none; }
+.graph__bar { display: flex; flex-wrap: wrap; gap: .8rem 2rem; align-items: center; padding-bottom: 1.2rem; border-bottom: 1px solid var(--rule); }
+.graph__all summary { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .3rem 1.1rem; border: 1.5px solid var(--ink); border-radius: var(--r-press); font-weight: 600; font-size: .9375rem; cursor: pointer; list-style: none; }
+.graph__all summary::-webkit-details-marker { display: none; }
+.graph__all summary::after { content: ""; width: .5rem; height: .5rem; margin-top: -.25rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.graph__all[open] { flex-basis: 100%; }
+.graph__all[open] summary { background: var(--ink); color: var(--ground); }
+.graph__names { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem 2rem; margin-top: 1.4rem; }
+.graph__names .links__name { margin-bottom: .6rem; font-weight: 600; font-size: .9375rem; }
+.graph__names ul { display: flex; flex-wrap: wrap; gap: .5rem .6rem; }
+.graph__names :is(.sk, .af) { font-size: .84375rem; }
+.graph__bar ol { display: flex; flex-wrap: wrap; gap: .2rem .3rem; font: 400 .8125rem/1.6 var(--font-code); }
+.graph__bar nav li + li::before { content: "→"; margin-right: .3rem; color: var(--ink-3); }
+.graph__bar nav a { color: var(--ink-2); }
+.graph__bar nav [aria-current] { color: var(--ink); font-weight: 600; text-decoration: none; }
+.method.graph > .node { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.method.graph > .node[hidden] { display: none; }
+.node__self { position: relative; padding: 1.3rem 1.4rem 1.4rem; background: var(--ink); color: var(--ground); align-self: start; }
+.node--af .node__self { background: var(--ground-3); color: var(--ink); border: .25rem solid var(--ink); border-top-right-radius: 1.6rem; }
+.prose .method .node__self h2 { margin: .1rem 0 .7rem; font: 600 1.25rem/1.25 var(--font-code); letter-spacing: -.02em; color: inherit; overflow-wrap: anywhere; outline-offset: .3rem; }
+.prose .method .node__self h2:focus:not(:focus-visible) { outline: none; }
+.prose .method .node__self p { font-size: .9375rem; line-height: 1.5; color: inherit; }
+.prose .method .node__self .node__kind { font-size: .8125rem; opacity: .8; }
+.prose .method .node__self .node__more { margin: .6rem 0 .9rem; font-size: .875rem; opacity: .85; }
+.node__self a { font-size: .9375rem; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.node__side { display: grid; gap: 1.4rem; align-content: start; }
+.prose .method .links .links__name { color: var(--ink); margin-bottom: .6rem; font: 600 .9375rem/1.3 var(--font-text); }
+.links ul { display: grid; gap: .65rem; }
+.links li { position: relative; display: grid; gap: .15rem; justify-items: start; }
+.links li > span, .prose .method .links > p { font-size: .84375rem; line-height: 1.4; color: var(--ink-2); }
+.prose .method .links > p { color: var(--ink-3); }
+.links :is(.sk, .af) { font-size: .84375rem; }
+.node__around { display: grid; gap: 1.5rem 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.prose .method :is(.graph__keys, .graph__table) { margin-top: 2rem; font-size: var(--fs-small); color: var(--ink-2); }
+.prose .method .graph__table { margin-top: .6rem; }
+@container method (min-width: 34rem) { .node__around { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
+@container method (min-width: 52rem) {
+  .method.graph > .node { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 3.4rem; min-height: 24rem; }
+  .node__around { grid-column: 1 / -1; }
+  /* the lines: each file on a stub, the stubs on a rail, the rail on the node */
+  .node__side { position: relative; }
+  .node__side::before { content: ""; position: absolute; top: 3rem; width: 1.7rem; height: .45rem; background: var(--ink); }
+  .node__side--in::before { left: calc(100% + 1.7rem); } .node__side--out::before { right: calc(100% + 1.7rem); }
+  .node__side--in { padding-right: 0; }
+  .node__side .links { position: relative; }
+  .node__side::after { content: ""; position: absolute; top: 0; bottom: 0; width: .45rem; background: var(--ink); }
+  .node__side--in::after { left: calc(100% + 1.45rem); } .node__side--out::after { right: calc(100% + 1.45rem); }
+  .node__side li::before { content: ""; position: absolute; top: .55rem; height: .22rem; background: var(--ink); width: 1.45rem; }
+  .prose .method .node__side li::before { content: ""; margin: 0; }
+  .node__side--in li::before { left: 100%; } .node__side--out li::before { right: calc(100% + .35rem); width: 1.2rem; }
+  .node__side:not(:has(li))::after, .node__side:not(:has(li))::before { opacity: .25; }
+}
+.node__self .sk { background: var(--ground); color: var(--ink); text-decoration: none; }
+.links li > span :is(.sk, .af) { font-size: .75rem; }
+@container method (min-width: 52rem) { .node__side--in :is(.links, li) { justify-items: end; text-align: right; } .node__side--in li::before { left: calc(100% + .3rem); width: 1.2rem; } }
+@container method (max-width: 51.99rem) { .node__self { order: -1; } }
+@media (pointer: coarse) { .prose .method .graph__keys { display: none; } }
+.prose .method .links > ul + p { margin-top: .65rem; }

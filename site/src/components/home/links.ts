@@ -2,7 +2,7 @@
 import type { Lang } from "./text";
 
 const BASE = "/skills/";
-export const REPOSITORY = "MrBogomips/skills";
+const REPOSITORY = "MrBogomips/skills";
 const GITHUB = `https://github.com/${REPOSITORY}`;
 
 /** A page of the site, in the page's language. */
@@ -14,7 +14,6 @@ export const OUTCOMES = `${GITHUB}/tree/main/tests/scenarios`;
 
 export const COMMANDS = {
   any: `npx skills add ${REPOSITORY}`,
-  one: `npx skills add ${REPOSITORY} --skill done`,
   marketplace: "/plugin marketplace add MrBogomips/claude-plugins",
   plugin: (name: string): string => `/plugin install ${name}@mrbogomips`,
 } as const;

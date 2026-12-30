@@ -9,6 +9,7 @@ import { catalog, sidebar } from "../src/lib/catalog.mjs";
 import {
   fenceLanguages,
   installPage,
+  linkNames,
   metaDescription,
   parseReadme,
   pluginPage,
@@ -17,6 +18,7 @@ import {
   scanFences,
   skillPage,
   skillTitle,
+  usesSection,
   workflowAnchors,
   workflowsPage,
   writePages,
@@ -59,6 +61,10 @@ Small skills for daily work.
 |---|---|
 | [\`done\`](done/README.md) | Checks a session. |
 | [\`pause\`](pause/README.md) | Pauses a session. |
+
+## Installation
+
+Run it.
 
 ## License
 
@@ -277,3 +283,36 @@ test("writes the workflows page only when the repository README has the section"
     });
   }
 });
+
+const LEADS = (name) => ({ done: "plugins/skills/done/", "status.md": "map/#file-status" })[name];
+
+test("links the first mention of a name in each section, and only that one", () => {
+  const text = "`done` and `done`.\n\n## `done` here\n\n`done`, `status.md`, `other`.\n\n#### Deeper\n\n`done`\n\n### Next\n\n`done`\n\n```text\n`done`\n```";
+  assert.equal(linkNames(text, "plugins/skills/pause/", LEADS),
+    "[`done`](../done/) and `done`.\n\n## `done` here\n\n[`done`](../done/), [`status.md`](../../../map/#file-status), `other`.\n\n#### Deeper\n\n`done`\n\n### Next\n\n[`done`](../done/)\n\n```text\n`done`\n```");
+});
+
+test("a name already linked in its section is not linked again, and a link's own code is left alone", () =>
+  assert.equal(linkNames("See [`done`](x/) and `done`; [the `status.md` file](y/).", "a/", LEADS), "See [`done`](x/) and `done`; [the `status.md` file](y/)."));
+
+const MAP = {
+  artifacts: { status: { path: "status.md" }, code: { path: "code and commits" } },
+  skills: { done: { plugin: "skills", starts: "the person", creates: {}, updates: { status: "Now line" }, reads: { status: "where it is", code: "facts" }, calls: {}, next: { tldr: "to sum up" } }, tldr: { plugin: "skills", starts: "the person", creates: {}, updates: {}, reads: {}, calls: {}, next: {} } },
+};
+
+test("says who starts a skill and what it does to each file, leaving out what it does to none", () => {
+  const text = usesSection("done", MAP, "plugins/skills/done/", "en");
+  assert.match(text, /- \*\*Started by\*\*: the person\.\n- \*\*Updates\*\*:\n  - \[`status\.md`\]\(\.\.\/\.\.\/\.\.\/map\/#file-status\): Now line\n- \*\*Reads\*\*:/);
+  assert.match(text, /- \*\*Leads to\*\*:\n  - `tldr`: to sum up/);
+  assert.doesNotMatch(text, /\*\*Calls\*\*/);
+  assert.doesNotMatch(text, /\*\*Creates\*\*/);
+  assert.match(usesSection("tldr", MAP, "plugins/skills/tldr/", "it"), /Non crea, non aggiorna e non legge nessun file\./);
+});
+
+test("refuses a link to a heading that is not there, in the same README or in another", () =>
+  withRepo({ "skills/pause/references/init.md": "# init\n", "skills/done/README.md": README.replace("#usage", "#use"), "skills/pause/README.md": README.replace("README.md#installation", "README.md#install") }, (root) => {
+    const [plugin] = catalog(root, PLUGINS);
+    const context = { root, pages: new Map([["skills/README.md", "plugins/skills/"]]), dates: () => ({}) };
+    assert.throws(() => skillPage(plugin, plugin.skills[0], context), /skills\/done\/README\.md: link to #use, a heading the page does not have/);
+    assert.throws(() => skillPage(plugin, plugin.skills[1], context), /skills\/pause\/README\.md: link to skills\/README\.md#install, a heading/);
+  }));

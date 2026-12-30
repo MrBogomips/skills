@@ -78,7 +78,7 @@ top="$P"; P="$top/packages/web"; run; check "the line of the repository holds in
 rm "$top/AGENTS.md"; run; has "a session in a subfolder sees the work of the repository" "- work/a (in progress): x"
 
 project super; echo '{"enabledPlugins":{"superpowers@official":true}}' > "$C/settings.json"; run
-has "steps back when superpowers is on" "superpowers is enabled"
+has "steps back when superpowers is on" "another enabled plugin shows its own guide"
 hasnt "and shows no guide" "How work is done here."
 check "and says so in one line" "$(printf '%s\n' "$OUT" | wc -l | tr -d ' ')" -eq 1
 mkdir -p "$P/.claude"; echo '{"enabledPlugins":{"superpowers@official":false}}' > "$P/.claude/settings.local.json"; run
@@ -86,7 +86,7 @@ has "a project that turns superpowers off gets the guide" "How work is done here
 rm "$P/.claude/settings.local.json"; echo '{"enabledPlugins":{"superpowers@official":false}}' > "$P/.claude/settings.json"; run
 has "also in its shared settings" "How work is done here."
 echo '{"enabledPlugins":{"superpowers@other":false}}' > "$P/.claude/settings.json"; run
-has "superpowers of another marketplace is another plugin" "superpowers is enabled"
+has "superpowers of another marketplace is another plugin" "another enabled plugin shows its own guide"
 
 project works
 work drafts/changes/seeds "in progress" "task 1.2; next: 1.3" 202601030000

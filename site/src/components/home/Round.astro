@@ -4,6 +4,7 @@ import { ARROW } from "@mrbogomips/components/line";
 import { path } from "@mrbogomips/components/line/drawing";
 import Head from "./Head.astro";
 import { GAP, joint, JOINT_HEIGHT, laneOf } from "./lanes";
+import { mapOf } from "../method/map";
 import { skillPageOf } from "./links";
 import { HOME, type Lang } from "./text";
 
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const { fileLink, rich } = mapOf(lang);
 const t = HOME[lang].round;
 /** The bold of the log's Markdown. */
 const entry = (text: string): string => `- ${text}`.replace(/\*\*(.+?)\*\*/, "<b>**$1**</b>");
@@ -19,7 +21,7 @@ const entry = (text: string): string => `- ${text}`.replace(/\*\*(.+?)\*\*/, "<b
 
 <section class="part round" aria-labelledby="round-title">
   <div class="wrap">
-    <Head id="round-title" title={t.title} text={t.text} />
+    <Head lang={lang} id="round-title" title={t.title} text={t.text} />
     <div data-round>
       <div class="round__hint js-only" data-parity-ignore>
         <button class="toggle" type="button" role="switch" aria-checked="false" data-hard><span class="toggle__track" aria-hidden="true"></span>{t.hard}</button>
@@ -58,7 +60,7 @@ const entry = (text: string): string => `- ${text}`.replace(/\*\*(.+?)\*\*/, "<b
         ))}
       </ol>
     </div>
-    <p class="round__file">{t.file} <code translate="no">{HOME[lang].opening.places[0]!.leaves}</code></p>
-    <p class="more"><a href={skillPageOf(lang, "maieutic")}>{t.more}<Fragment set:html={ARROW} /></a> <a href={skillPageOf(lang, "solution-shaping")}>{t.shape}<Fragment set:html={ARROW} /></a></p>
+    <p class="round__file">{t.file} <Fragment set:html={fileLink("decisions", t.log)} /></p>
+    <p class="more"><a href={skillPageOf(lang, "maieutic")}>{t.more}<Fragment set:html={ARROW} /></a> <span set:html={rich(t.shape)} /></p>
   </div>
 </section>

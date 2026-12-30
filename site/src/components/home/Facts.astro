@@ -1,12 +1,17 @@
 ---
 // Short facts side by side, each under a rule.
+import { mapOf } from "../method/map";
+import type { Lang } from "./text";
+
 interface Props {
+  lang: Lang;
   facts: readonly { readonly name: string; readonly says: string }[];
 }
 
-const { facts } = Astro.props;
+const { lang, facts } = Astro.props;
+const { rich } = mapOf(lang);
 ---
 
 <dl class="facts">
-  {facts.map(({ name, says }) => <div><dt>{name}</dt><dd>{says}</dd></div>)}
+  {facts.map(({ name, says }) => <div><dt>{name}</dt><dd><Fragment set:html={rich(says)} /></dd></div>)}
 </dl>

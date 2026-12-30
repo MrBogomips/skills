@@ -1,0 +1,148 @@
+/* The pages of the method: as wide as the sidebar allows, with the text at its own measure. */
+:root[data-has-sidebar]:has(.method) { --docs-content: 66rem; }
+.method { container: method / inline-size; font-size: var(--fs-body); }
+.prose .method :is(h2, h3, h4, p, ol, ul, li, dl, dd) { margin: 0; }
+.prose .method :is(ol, ul) { padding: 0; list-style: none; }
+.prose .method li::before, .prose .method li::marker { content: none; }
+.prose .method h2 { font: 400 var(--fs-display-2)/1.05 var(--font-display); font-size: clamp(1.9rem, 3vw, 2.6rem); letter-spacing: -.03em; }
+.method > section { margin-top: clamp(3.5rem, 7vw, 6rem); scroll-margin-top: 6rem; }
+.method h2 { scroll-margin-top: 6rem; }
+.prose .method .lead { margin-top: 1rem; max-width: 46rem; font-size: 1.1875rem; line-height: 1.55; color: var(--ink-2); }
+.method .two { display: grid; gap: 1.25rem 3rem; margin-top: 2rem; }
+.method .two p, .method .aside-line { color: var(--ink-2); max-width: 34rem; }
+.method .two b { color: var(--ink); font-weight: 600; }
+.prose .method .aside-line { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); max-width: none; }
+@container method (min-width: 44rem) { .method .two { grid-template-columns: 1fr 1fr; } }
+.prose .method .more { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+
+/* The four parts, on one line. */
+.legs ol { display: grid; }
+.legs li { position: relative; padding: 0 0 1.4rem 2.4rem; }
+.legs li::after { content: ""; position: absolute; left: .5rem; top: 1rem; bottom: -.6rem; width: .5rem; background: var(--ink); }
+.legs li:last-child::after { display: none; }
+.prose .method .legs li::before { content: ""; position: absolute; z-index: 1; left: 0; top: .1rem; width: 1.5rem; height: 1.5rem; margin: 0; border: .3rem solid var(--ink); border-radius: 50%; background: var(--ground); }
+.legs a { display: grid; text-decoration: none; }
+.legs b { font: 500 var(--fs-h3)/1.25 var(--font-display); }
+.legs span { color: var(--ink-2); font-size: var(--fs-small); }
+.legs a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+@container method (min-width: 44rem) {
+  .legs ol { grid-template-columns: repeat(4, 1fr); }
+  .legs li { padding: 2.5rem 1rem 0 0; }
+  .legs li::after, .legs li:last-child::after { display: block; left: 0; right: 0; top: .6rem; bottom: auto; width: auto; height: .5rem; }
+}
+
+/* ---------- a scene ---------- */
+.scene { margin-top: 2rem; }
+.prose .method .scene__ask { font-weight: 600; margin-bottom: .7rem; }
+.drawing { position: relative; display: none; --fw: 10; }
+.drawing > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.drawing .lbl { position: absolute; display: grid; gap: .1rem; transform: translateX(-50%); text-align: center; font-size: .9375rem; line-height: 1.3; }
+.drawing .lbl--up { transform: translate(-50%, -100%); }
+.drawing .lbl--left { transform: none; text-align: left; }
+.drawing .lbl b { font-weight: 600; }
+.drawing .lbl span { font-size: .84375rem; color: var(--ink-2); }
+.scene [data-on] { transition: opacity var(--t-state); }
+.js .scene [data-on] { opacity: .5; }
+.scene[data-case="fail"] [data-on="fail"], .scene[data-case="halt"] [data-on="halt"], .scene[data-case="ask"] [data-on="ask"], .scene[data-case="review"] [data-on="review"] { opacity: 1; }
+.scene[data-case="fail"] path[data-on="fail"], .scene[data-case="halt"] path[data-on="halt"], .scene[data-case="ask"] path[data-on="ask"], .scene[data-case="review"] path[data-on="review"] { stroke: var(--ink); stroke-dasharray: none; stroke-width: 6; }
+@container method (min-width: 58rem) { .drawing { display: block; } .scene__list { display: none; } }
+.scene--tandem { position: relative; }
+.pick--cases { border-radius: 1.6rem; }
+
+/* ---------- a line with stops ---------- */
+.track { display: grid; }
+.stop { position: relative; min-width: 0; padding: 0 0 1.5rem 2.5rem; }
+.stop::after { content: ""; position: absolute; left: .45rem; top: .9rem; bottom: -.4rem; width: .45rem; background: var(--ink); }
+.stop:last-child::after { display: none; }
+.prose .method .stop::before { content: ""; position: absolute; z-index: 1; left: .1rem; top: .2rem; width: 1.15rem; height: 1.15rem; margin: 0; border: .25rem solid var(--ink); border-radius: 50%; background: var(--ground); }
+.prose .method .stop--yes::before { left: -.15rem; top: 0; width: 1.65rem; height: 1.65rem; border-width: .25rem; background: radial-gradient(circle, var(--ink) 0 .3rem, var(--ground) .34rem); }
+.prose .method .stop--doubt::before { border-style: dotted; border-color: var(--ink); }
+.prose .method .stop--halt::before { left: .1rem; border-radius: 0; background: var(--ink); }
+.stop--halt::after { background: none; border-left: .3rem dotted var(--ink-3); width: 0; left: .55rem; }
+.prose .method .stop .stop__name { margin-top: 0; color: var(--ink); font: 600 1rem/1.35 var(--font-text); letter-spacing: 0; }
+.prose .method .stop p { margin-top: .2rem; font-size: .9375rem; line-height: 1.5; color: var(--ink-2); max-width: 30rem; }
+.prose .method .stop__files { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem; }
+@container method (min-width: 58rem) {
+  .track { grid-template-columns: repeat(var(--stops), minmax(0, 1fr)); }
+  .stop { padding: 2.4rem 1.4rem 0 0; }
+  .stop::after { left: 0; right: 0; top: .55rem; bottom: auto; width: auto; height: .45rem; }
+  .stop:last-child::after { display: block; right: calc(100% - 1rem); }
+  .stop--halt::after { left: 0; width: auto; height: 0; border-left: 0; border-top: .3rem dotted var(--ink-3); top: .65rem; }
+  .prose .method .stop:first-child::before { left: 0; }
+  .js [data-doubt="off"] .track:has([data-only-doubt]) { grid-template-columns: repeat(calc(var(--stops) - 1), minmax(0, 1fr)); }
+}
+.js [data-doubt="off"] [data-only-doubt] { display: none; }
+.prose .method > section > .track { margin-top: 2.25rem; }
+
+/* ---------- the size of the work ---------- */
+.sizes { display: grid; gap: .5rem; margin-bottom: 1rem; }
+.sizes button { display: grid; gap: .1rem; align-content: start; padding: .7rem 1.1rem .8rem; border: 1.5px solid var(--rule-2); border-radius: 1.4rem; text-align: left; transition: background var(--t-press), color var(--t-press); }
+.sizes button b { font-weight: 600; }
+.sizes button span { font-size: var(--fs-small); color: var(--ink-2); line-height: 1.35; }
+.sizes button:hover { border-color: var(--ink); }
+.sizes [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.sizes [aria-pressed="true"] span { color: inherit; opacity: .8; }
+@container method (min-width: 34rem) { .sizes { grid-template-columns: 1fr 1fr; } }
+@container method (min-width: 58rem) { .sizes { grid-template-columns: repeat(4, 1fr); } }
+html:not(.js) :is(.sizes, .pick--cases) { display: none; }
+.js [data-plan]:is([data-size="small"], [data-size="own"]) :is([data-doubt-switch], [data-sheet-plan]) { display: none; }
+.js [data-plan] .variant, .js [data-cycle] .case { display: none; }
+.js [data-size="small"] [data-variant="small"], .js [data-size="medium"] [data-variant="medium"], .js [data-size="large"] [data-variant="large"], .js [data-size="own"] [data-variant="own"],
+.js [data-case="ok"] [data-variant="ok"], .js [data-case="fail"] [data-variant="fail"], .js [data-case="halt"] [data-variant="halt"], .js [data-case="ask"] [data-variant="ask"], .js [data-case="review"] [data-variant="review"] { display: block; }
+.variant { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+.variant__head { margin-bottom: 1.9rem; }
+.prose .method :is(.variant, .case, .after) h3 { font: 500 1.5rem/1.2 var(--font-display); }
+.prose .method .variant__head p { margin-top: .4rem; max-width: 44rem; color: var(--ink-2); }
+
+/* The plan, with what each line is for in the margin. */
+.sheet-of { display: grid; gap: 1.5rem 2.5rem; margin-top: 2.5rem; }
+.paper { min-width: 0; padding: 1.4rem 1.5rem 1.6rem 2.9rem; background: var(--ground-3); border: 1px solid var(--rule-2); }
+.prose .method .paper p { position: relative; margin-top: .45rem; font: 400 .875rem/1.6 var(--font-code); color: var(--ink-2); }
+.prose .method .paper p b { color: var(--ink); font-weight: 600; }
+.prose .method .paper .md-h { margin-top: 1.1rem; color: var(--ink); font-weight: 600; }
+.prose .method .paper .paper__name { margin: 0 0 1rem -1.4rem; }
+.paper [data-n]::before { content: attr(data-n); position: absolute; left: -2.15rem; top: .1rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--ink); color: var(--ground); font: 600 .75rem/1.3rem var(--font-text); text-align: center; }
+.margin { display: grid; gap: .8rem; align-content: start; }
+.prose .method .margin li { position: relative; padding-left: 2.1rem; font-size: .9375rem; line-height: 1.5; color: var(--ink-2); }
+.prose .method .margin li::before { content: attr(value); position: absolute; left: 0; top: .05rem; width: 1.3rem; height: 1.3rem; margin: 0; border-radius: 50%; background: var(--ink); color: var(--ground); font: 600 .75rem/1.3rem var(--font-text); text-align: center; }
+.prose .method .sheet-of__limit { font-size: var(--fs-small); color: var(--ink-2); }
+@container method (min-width: 58rem) { .sheet-of { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .sheet-of__limit { grid-column: 1; } }
+
+/* ---------- the work, round after round ---------- */
+.cases { margin-top: 1.5rem; }
+.case { padding: 1.4rem 1.5rem 1.5rem; background: var(--ground-2); }
+.case + .case { margin-top: 1rem; }
+.prose .method .case p { margin-top: .5rem; max-width: 48rem; }
+.prose .method .case .case__writes { color: var(--ink-2); font-size: var(--fs-small); margin-top: .8rem; }
+.after { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+.prose .method .after .track { margin-top: 1.75rem; }
+.rounds { margin-top: 1.5rem; }
+.round-of { position: relative; margin: .4rem 0 1.4rem; padding: 1rem 1rem .1rem 1.1rem; border: .3rem solid var(--ink-3); border-radius: 1.6rem; }
+.prose .method .round-of > p { margin-bottom: .9rem; font-weight: 600; }
+.round-of > p::before { content: "↻ "; }
+.scene--cycle { display: flex; flex-direction: column; align-items: stretch; }
+.scene--cycle .pick--cases { align-self: start; }
+@container method (max-width: 57.99rem) { .scene--cycle .rounds { order: 1; } .js .scene--cycle .pick--cases { display: grid; align-self: stretch; border-radius: 1.4rem; } .pick--cases button { text-align: left; } }
+
+/* ---------- the folder ---------- */
+.folder { margin-top: 2rem; padding: 1.3rem 1.5rem .6rem; background: var(--ground-2); }
+.prose .method .folder__name { font: 500 1rem/1.4 var(--font-code); }
+.folder li { display: grid; gap: .3rem 1.5rem; padding: .8rem 0 .85rem; border-top: 1px solid var(--rule-2); }
+.folder ul { margin-top: 1rem !important; }
+.folder li > a { justify-self: start; align-self: start; }
+.prose .method .folder__who { font-size: var(--fs-small); color: var(--ink-2); }
+@container method (min-width: 44rem) { .folder li { grid-template-columns: 13.5rem minmax(0, 1fr) 12rem; } }
+
+/* ---------- a case and what it calls for; the three verbs ---------- */
+.pairs { margin-top: 1.75rem; }
+.pairs :is(th, td) { padding: .75rem 1.5rem .8rem 0; vertical-align: top; text-align: left; white-space: normal; }
+.prose .method .pairs :is(th, td) { border: 0; border-bottom: 1px solid var(--rule); }
+.prose .method .pairs thead th { border-bottom-color: var(--ink); }
+.pairs tbody th { width: 42%; font-weight: 500; color: var(--ink); }
+.pairs + .two { margin-top: 2.25rem; }
+.uses { display: grid; gap: .5rem 2rem; margin-bottom: 1.75rem !important; padding: 1rem 1.25rem 1.1rem; background: var(--ground-2); }
+.uses dt { font-weight: 600; }
+.uses dd { font-size: .9375rem; line-height: 1.45; color: var(--ink-2); }
+@container method (min-width: 44rem) { .uses { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container method (max-width: 33.99rem) { .pairs :is(tr, th, td) { display: block; } .pairs thead { display: none; } .prose .method .pairs :is(th, td) { width: auto; border: 0; padding: .1rem 0; } .pairs tr { padding: .8rem 0; border-top: 1px solid var(--rule); } }
+.prose .method .more .btn { white-space: normal; }

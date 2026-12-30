@@ -8,7 +8,7 @@ summary: Translates text and Markdown files with Google Gemini into any language
 
 ## Why
 
-Translations from a general-purpose agent often read like translations, with borrowed syntax, literal idioms, and a drifting form of address. This skill delegates the work to Gemini, which ranks among the strongest models in independent machine-translation evaluations. It sends a translator's brief with register profiles and per-language notes, then automatically checks that code, links, placeholders, headings, and tables come through unchanged. Because every call is billed to your key, the skill runs only when you ask for a Gemini translation.
+Translations from a general-purpose agent often read like translations, with borrowed syntax, literal idioms, and a drifting form of address. This skill delegates the work to Gemini with a translator's brief, register profiles and per-language notes, then automatically checks that code, URLs, placeholders, headings, and tables come through unchanged. Because every call is billed to your key, the skill runs only when you ask for a Gemini translation.
 
 ## Installation
 
@@ -48,7 +48,7 @@ One setting persists between runs: the environment variable `GEMINI_TRANSLATE_MO
 
 - Every call is billed: long files are split into chunks of about 24,000 characters (one call per chunk), and `--review` doubles the call count.
 - Detailed language notes are included for Italian only; other languages use the general rules and register profiles. Add a file under `references/languages/` to cover another language.
-- The structure check can flag legitimate changes, such as a `$1` price written as `1 $`.
+- The structure check compares web addresses, not relative link targets such as `docs/setup.md`: check those yourself. It can also flag legitimate changes, such as a `$1` price written as `1 $`.
 
 ## Options
 

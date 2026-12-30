@@ -11,7 +11,7 @@ with another, retire), its reason and its top findings, and the count per verdic
 ## Why
 
 Checking skills one at a time does not show which two answer the same requests, which ones have
-fallen behind the rules, or which ones the model and the harness now do natively. skill-audit judges
+fallen behind the rules, or which ones the model and the harness now do natively. `skill-audit` judges
 the whole set at once, first on whether each skill still adds value over native features, flags merge
 candidates across the collection, and gives each verdict a reason that stands on its own. Every
 decision stays with you: it edits nothing, and offers `skill-check` for the skills worth improving.
@@ -34,7 +34,8 @@ skill marked improve, one at a time.
 
 ## Inputs and outputs
 
-The report is a Markdown file saved where your project's instruction files put working documents,
+It reads every skill in the folder, the outcomes recorded for them (`baseline.md`) and your project's instruction
+files; the review is done by the read-only agent `rulebook-reviewer`. The report is a Markdown file saved where your project's instruction files put working documents,
 otherwise in the session scratchpad, otherwise in the system temporary folder. It is never written
 inside a skill folder.
 
@@ -53,3 +54,4 @@ recommended: see the [plugin README](../README.md#recommended-tools).
 ## Related skills
 
 - **Alternative**: [`skill-check`](../skill-check/README.md): for one skill or plugin, with findings you approve by ID and then fixes.
+- **Pairs with**: [`skill-readme`](../skill-readme/README.md): checks the READMEs, which the audit does not review.

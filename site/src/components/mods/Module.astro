@@ -1,0 +1,51 @@
+---
+// One plugin of the home: the problem, the scene (the slot), the method in four steps, how to begin.
+import { ARROW } from "@mrbogomips/components/line";
+import Command from "@mrbogomips/components/line/Command.astro";
+import { COMMANDS, pageOf } from "../home/links";
+import type { Lang } from "../home/text";
+import { mapOf, PLUGINS } from "../method/map";
+import type { PluginId } from "./text.it";
+import { MODS, pluginOf } from "./texts";
+
+interface Props {
+  lang: Lang;
+  plugin: PluginId;
+  tone: "ground" | "tint" | "wall";
+}
+
+const { lang, plugin, tone } = Astro.props;
+const { rich } = mapOf(lang);
+const t = MODS[lang].module;
+const { version } = PLUGINS.find(({ id }) => id === plugin)!;
+const { title, problem, method, first, then, needs, docs } = pluginOf(lang, plugin);
+---
+
+<section class:list={["part", "mod", `mod--${tone}`, tone === "wall" && "on-wall"]} id={plugin} aria-labelledby={`${plugin}-title`}>
+  <div class="wrap">
+    <p class="mod__name"><a href={pageOf(lang, `plugins/${plugin}/`)} translate="no">{plugin}</a> <small>v{version}</small></p>
+    <div class="part__head">
+      <h2 id={`${plugin}-title`}>{title}</h2>
+      <p set:html={rich(problem)} />
+    </div>
+    <slot />
+    <div class="mod__foot">
+      <div class="mod__method">
+        <h3 id={`${plugin}-method`}>{t.method}</h3>
+        <ol>
+          {method.map(({ name, says }) => <li><b>{name}</b><p set:html={rich(says)} /></li>)}
+        </ol>
+      </div>
+      <div class="begin on-wall">
+        <h3 id={`${plugin}-begin`}>{t.begin}</h3>
+        <ol>
+          <li><p>{t.install}</p><Command lang={lang} command={COMMANDS.marketplace} /><Command lang={lang} command={COMMANDS.plugin(plugin)} /></li>
+          <li><p>{t.write}</p><Command lang={lang} command={first} /><p class="begin__then" set:html={rich(then)} /></li>
+          <li><p>{docs.map(({ name, path }) => <a href={pageOf(lang, path)}>{name}<Fragment set:html={ARROW} /></a>)}</p></li>
+        </ol>
+        <p class="begin__needs" set:html={rich(needs)} />
+      </div>
+    </div>
+    <slot name="more" />
+  </div>
+</section>

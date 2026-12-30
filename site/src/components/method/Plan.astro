@@ -1,0 +1,35 @@
+---
+// work-plan: the reader says how large the work is, and the way to the first task changes.
+import type { Lang } from "../home/text";
+import { mapOf } from "./map";
+import { METHOD } from "./texts";
+import Track from "./Track.astro";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { rich, fileLink } = mapOf(lang);
+const t = METHOD[lang].plan;
+const FIRST = "large";
+/** The notes that stand beside a line shown only with the doubt. */
+const doubtful = new Set(t.sheet.flatMap(({ n, doubt }) => n && doubt ? [n] : []));
+---
+<div class="scene" data-plan data-size={FIRST} data-doubt="on">
+  <p class="scene__ask" id="size-ask">{t.ask}</p>
+  <div class="sizes" data-parity-ignore role="group" aria-labelledby="size-ask">
+    {t.sizes.map(({ id, name, hint }) => <button type="button" data-pick={id} aria-pressed={String(id === FIRST)}><b>{name}</b><span>{hint}</span></button>)}
+  </div>
+  <button class="toggle js-only" data-parity-ignore type="button" role="switch" aria-checked="true" data-doubt-switch><span class="toggle__track" aria-hidden="true"></span>{t.doubt}</button>
+  {t.sizes.map(({ id, name, title, says, stops }) => (
+    <section class="variant" data-variant={id} data-parity-panel aria-label={name}>
+      <div class="variant__head"><h3 id={`size-${id}`}>{title}</h3><p set:html={rich(says)} /></div>
+      <Track lang={lang} stops={stops} label={title} />
+    </section>
+  ))}
+  <div class="sheet-of" data-sheet-plan>
+    <div class="paper paper--plan">
+      <p class="paper__name"><Fragment set:html={fileLink("plan")} /></p>
+      {t.sheet.map(({ head, n, doubt, text }) => head ? <p class="md-h">{head}</p> : <p data-n={n} data-only-doubt={doubt ? "" : undefined} set:html={rich(text!)} />)}
+    </div>
+    <ol class="margin">{t.margin.map((note, i) => <li value={i + 1} data-only-doubt={doubtful.has(i + 1) ? "" : undefined}>{note}</li>)}</ol>
+    <p class="sheet-of__limit">{t.limit}</p>
+  </div>
+</div>

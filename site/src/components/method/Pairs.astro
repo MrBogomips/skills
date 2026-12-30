@@ -1,0 +1,12 @@
+---
+// A case and what it calls for, row by row.
+import type { Lang } from "../home/text";
+import { mapOf } from "./map";
+interface Props { lang: Lang; heads: readonly [string, string]; rows: readonly (readonly [string, string])[] }
+const { lang, heads, rows } = Astro.props;
+const { rich } = mapOf(lang);
+---
+<table class="pairs">
+  <thead><tr>{heads.map((head) => <th>{head}</th>)}</tr></thead>
+  <tbody>{rows.map(([name, says]) => <tr><th scope="row" set:html={rich(name)} /><td set:html={rich(says)} /></tr>)}</tbody>
+</table>

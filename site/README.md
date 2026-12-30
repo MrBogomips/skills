@@ -49,7 +49,8 @@ pnpm check:previews
 
 `check.mjs` adds what the gates do not see: every hand-written page exists in both languages, Italian pages
 link Italian pages, every link to an anchor finds it, every old address in `redirects.json` leads to a page of
-its own language, and no source carries AI attribution.
+its own language, and no source carries AI attribution. `check-dist.mjs` (`pnpm check:dist`, after the build) reads the built pages: every
+one is reached by links from Documentation in its own language, and every link to a place in a page finds it.
 
 ## Generated pages
 
@@ -69,7 +70,12 @@ when a skill folder has no README, the table and the folders disagree, a README 
 missing file.
 
 In a generated page, the README's H1 gives way to the page title, links between READMEs become links between
-pages, other relative links point to the file on GitHub, and a bare code fence gets the language `text`. The
+pages, other relative links point to the file on GitHub, and a bare code fence gets the language `text`. A link to a
+missing heading fails the build. In every section the first mention of a skill, a plugin or an agent, in code, becomes
+a link to its page, and on the pages of `bogoskills` that of a file of the method leads to the map
+(`src/lib/names.mjs` holds the names): do not write these links in the READMEs, except in `Related skills`. The page of
+each skill of `bogoskills` gets a section with who starts it, the files it creates, updates and reads and the skills it
+calls and leads to, from the skill map; `<!-- site:guide -->` in a README is replaced by the guide of `method-guide`. The
 `summary:` becomes the meta description, cut at a word boundary when it is longer than the 160 characters the
 gates allow; the page dates come from the README's git history. To change one, edit the README.
 
@@ -115,6 +121,10 @@ the terms of the hand-written Italian home page; translate the example prompts a
 The 404 page stays English only: GitHub Pages serves only the root `404.html`, and an Italian 404 would end up
 in the sitemap and break the `hreflang` check.
 
+The texts of the hand-written pages are in two files each, one for each language, with the same shape: a unit
+test fails when one has a text, a name or a file the other has not. Italian is the source of `src/components/method/` and
+`src/components/mods/`; `src/components/home/text.ts` holds both languages.
+
 ## Layout
 
 | Path | What it holds |
@@ -122,33 +132,52 @@ in the sitemap and break the `hreflang` check.
 | `astro.config.mjs` | One call to the harness's `defineSiteConfig`: title, value proposition, navigation, sidebar |
 | `src/content/docs/` | The hand-written pages in MDX, English at the root and Italian under `it/` |
 | `src/lib/catalog.mjs` | The plugins, their skills and the sidebar |
-| `src/lib/sequences.mjs` | What the home page takes from the READMEs: the workflows, the skills outside them, the versions |
-| `src/components/home/` | The home page (see [The home page](#the-home-page)) |
+| `src/lib/names.mjs` | The names a page links, and where each leads |
+| `src/lib/relations.mjs` | The skills' relations, for the documentation check of the site kit (`docs-check.json`) |
+| `src/components/mods/` | The home page, one module for each plugin (see [The home page](#the-home-page)) |
+| `src/components/method/` | Documentation, the day, the method, the table and the map (see [The pages of the method](#the-pages-of-the-method)) |
+| `src/components/home/` | The four moments to try on the page of the day, and what the other two folders share |
 | `redirects.json` | The addresses of pages that moved, each with its new one: the build writes a redirect for each |
 | `scripts/prepare.mjs` | Writes the generated pages before each build, in English and from fresh translations in Italian |
 | `scripts/i18n.mjs` | The translations' freshness, and the export and import of pages to translate |
-| `i18n/it/` | The Italian translations of the generated pages |
+| `i18n/it/` | The Italian translations of the generated pages, and of the skill map |
 
 ## The home page
 
-`index.mdx` and `it/index.mdx` hold only the front matter; the page is `src/components/home/Home.astro`, one
-component and one style sheet for each part, with every word of both languages in `text.ts`:
+`index.mdx` and `it/index.mdx` hold only the front matter; the page is `src/components/mods/Home.astro`: the choice of a job,
+then one module for each plugin (`Module.astro`: the problem, a scene, the method in four steps, how to begin), then what
+works in another agent. The words are in `text.it.ts` and `text.en.ts`.
 
 | Part | What the reader can do | Drawn by | Moved by |
 | --- | --- | --- | --- |
-| `Opening` | Switch on the skill for each place where a session goes astray | `day.ts` | `play-day.ts` |
-| `Round` (`maieutic`) | Answer three questions and read the log | `lanes.ts` | `play-round.ts` |
-| `Relay` (`pause`, `handoff`) | Choose who goes on and see what they get | `fan.ts` | `play-relay.ts` |
-| `Verdict` (`done`) | Change what the skill finds and read its report | `stops.ts`, `verdict.ts` | `play-verdict.ts` |
-| `Sequences` | Choose a job and follow its skills | CSS | `play-sequences.ts` |
-| `Gate` | Nothing: two ideas go through the trial | `Gate.astro` | `play-gate.ts` |
-| `Start` | Copy a command | CSS | the harness |
+| `Choose` | Choose a job and copy the command of its plugin | `ways.ts` | `play.ts` |
+| `Trip` (`bogoskills`) | Switch on the skill for each step of a piece of work, where it goes astray without | `../home/day.ts` | `../home/play-day.ts` |
+| `Desk` (`bogostudio`) | Follow an article from one model to the other | `desk.ts` | `play.ts` |
+| `Retro` (`kaizen`) | Answer the proposals and see what the next session does | `retro.ts` | `play.ts` |
+| `Voice` (`personal-voice`) | Go through two revisions, the approval and the next draft | `voice.ts` | `play.ts` |
 
+## The pages of the method
+
+The pages are in MDX with the front matter and an opening line; the rest is in `src/components/method/`.
+
+| Page | Component | Written from |
+| --- | --- | --- |
+| `documentation/` | `Index` | The catalog, the skill map and one line for each skill of the other plugins |
+| `a-day/` | `Story`, then `Round`, `Relay`, `Verdict` and `Gate` of `../home/` | `day.*.ts`: one invented day |
+| `method/` | `Method`: `Tandem`, `Plan`, `Cycle`, `Close`, `Folder` | `text.*.ts` and the skill map |
+| `skills-and-files/` | `Recap` | The skill map |
+| `map/` | `Graph` | The skill map |
+
+- The skill map is `skills/method-guide/references/skill-map.json`, with its Italian twin in `i18n/it/skill-map.json`:
+  who starts each skill, what it creates, updates and reads, what it calls and what comes next.
+  `tests/validate.sh` keeps the two in step with each other and with the skills.
+- In a text, a name in backquotes becomes a link: a skill or a plugin to its page, a file of the method to the map.
+  `names.css` gives the two their look, on every page of the site.
 - Without scripts every text is in the page: the states a script hides carry `data-parity-panel`, which the
   browser gate compares.
-- The sequences, the skills on their own and the versions come from the READMEs and the
-  `plugin.json` files at build time. The samples in `text.ts` follow the skills by hand: when `done`, `handoff`,
-  `maieutic` or `pause` change what they write or decide, update `text.ts`, and `verdict.ts` with its test.
+- The numbers of skills and the versions come from the repository at build time. The samples and the drawings follow the
+  skills by hand: when a skill changes what it writes or decides, update the texts, and `verdict.ts` with its test for
+  `done`. A skill added to another plugin needs a line in `index.skills` of both texts: the build fails until it has one.
 - Colours, type and spaces are the harness's tokens. Some names are taken: `.day`, `.night` and `.room` are
   token classes, and `data-verdict` belongs to the harness's diagrams.
 
@@ -162,6 +191,7 @@ name under `it/`.
   the anchor, so they survive a change of wording.
 - **Links** between pages are absolute paths with the base: `/skills/install/` in English, `/skills/it/install/`
   in Italian, the generated pages included.
+- **Reach**: a new page is linked from Documentation (`index` in the texts of `method/`) and listed in the sidebar.
 - Use fenced code blocks with a language (`text` for plain output).
 
 Tone: a colleague explaining the tools. Technical and exact, saying why as well as what; no marketing filler,

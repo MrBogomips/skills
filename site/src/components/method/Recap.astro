@@ -1,0 +1,75 @@
+---
+// Every skill with what it creates, updates and reads, and every file with who does it: skill-map.json as two tables.
+import "@mrbogomips/components/styles/line/controls.css";
+import "./method.css";
+import "./recap.css";
+import type { Lang } from "../home/text";
+import { fileId, mapOf, skillId, USES, type Use } from "./map";
+import { METHOD } from "./texts";
+import Uses from "./Uses.astro";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { artifacts, fileLink, groups, instead, map, places, rich, skillHref, skills, who } = mapOf(lang);
+const { recap: t, uses } = METHOD[lang];
+const GUIDE = "method-guide";
+const row = (name: string): string => `<a class="sk" href="#${skillId(name)}" translate="no">${name}</a>`;
+const chips = (html: readonly string[], none: string): string => html.length > 0 ? `<span class="chips">${html.join(" ")}</span>` : `<span class="none">${none}</span>`;
+const before = (name: string): string[] => [...new Set([...who("calls", name), ...who("next", name)].map(([other]) => other))].filter((other) => other !== GUIDE);
+const after = (name: string): string[] => [...new Set([...Object.keys(skills[name]!.calls), ...Object.keys(skills[name]!.next)])];
+const files = (name: string, use: Use): string => chips(Object.keys(skills[name]![use]).map((id) => fileLink(id)), uses.none[use]);
+/** Who does it, and what the map says of a file no skill does it to. */
+const doers = (use: Use, id: string): string => {
+  const names = who(use, id).map(([name]) => row(name));
+  const note = instead(use, id);
+  return [names.length > 0 ? chips(names, "") : "", note ? `<span class="none">${rich(note)}</span>` : ""].join("");
+};
+const byGroup = Object.entries(groups).map(([group, title]) => ({ group, title, names: Object.keys(skills).filter((name) => skills[name]!.group === group) }));
+const byPlace = Object.entries(places).map(([where, title]) => ({ where, title, ids: Object.keys(artifacts).filter((id) => artifacts[id]!.where === where) }));
+---
+<div class="method recap not-content">
+  <Uses lang={lang} />
+  <nav class="jump" aria-label={t.jump}>{byGroup.map(({ group, title }) => <a href={`#group-${group}`}>{title}</a>)}<a href="#files">{t.files}</a></nav>
+  {byGroup.map(({ group, title, names }) => (
+    <section aria-labelledby={`group-${group}`}>
+      <h2 id={`group-${group}`}>{title}</h2>
+      {group === "method" && <p class="lead" set:html={rich(t.method)} />}
+      {group === "screens" && <p class="lead" set:html={rich(t.screens)} />}
+      <table>
+        <thead><tr><th>{t.skill}</th><th>{t.starts}</th><th>{t.linked}</th>{USES.map((use) => <th>{uses.names[use]}</th>)}</tr></thead>
+        <tbody>
+          {names.map((name) => (
+            <tr id={skillId(name)}>
+              <th scope="row"><a class="sk" href={skills[name]!.plugin === "bogoskills" ? skillHref(name) : `${map}#${skillId(name)}`} translate="no">{name}</a><p>{skills[name]!.says}.</p><a class="to-map" href={`${map}#${skillId(name)}`}>{t.onMap}</a></th>
+              <td data-label={t.starts}><p set:html={rich(skills[name]!.starts)} /></td>
+              <td data-label={t.linked}>
+                <p class="turn"><b>{t.from}</b> <Fragment set:html={chips(before(name).map(row), uses.alone.from)} /></p>
+                <p class="turn"><b>{t.to}</b> {name === GUIDE ? <span>{t.guideTo} <Fragment set:html={chips(["pause", "handoff"].map(row), "")} /></span> : <Fragment set:html={chips(after(name).map(row), uses.alone.to)} />}</p>
+              </td>
+              {USES.map((use) => <td data-label={uses.names[use]} set:html={files(name, use)} />)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+  <section aria-labelledby="files">
+    <h2 id="files">{t.files}</h2>
+    <p class="lead">{t.filesLead}</p>
+    {byPlace.map(({ where, title, ids }) => (
+      <Fragment>
+        <h3 class="recap__place" id={`in-${where}`}>{t.place} <Fragment set:html={rich(title)} /></h3>
+        <table class="recap__files">
+          <thead><tr><th>{t.file}</th>{USES.map((use) => <th>{uses.by[use]}</th>)}</tr></thead>
+          <tbody>
+            {ids.map((id) => (
+              <tr id={fileId(id)}>
+                <th scope="row"><Fragment set:html={fileLink(id)} /><p set:html={rich(artifacts[id]!.says)} /></th>
+                {USES.map((use) => <td data-label={uses.by[use]} set:html={doers(use, id)} />)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Fragment>
+    ))}
+  </section>
+</div>

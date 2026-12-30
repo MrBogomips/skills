@@ -1,0 +1,32 @@
+.jump { display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
+.jump a { padding: .4rem .95rem; border: 1px solid var(--rule-2); border-radius: 99px; font-size: var(--fs-small); font-weight: 500; text-decoration: none; }
+.jump a:hover { border-color: var(--ink); }
+.recap table { margin-top: 1.5rem; table-layout: fixed; font-size: .9375rem; }
+.recap :is(th, td) { padding: .85rem .9rem .95rem 0; white-space: normal; }
+.recap thead th { padding-block: .5rem; }
+.recap tbody th { width: 22%; border-bottom: 1px solid var(--rule); color: var(--ink); font-weight: 400; vertical-align: top; }
+.recap table:not(.recap__files) thead th:nth-child(1) { width: 21%; } .recap table:not(.recap__files) thead th:nth-child(2) { width: 15%; }
+.recap table:not(.recap__files) thead th:nth-child(3) { width: 18%; } .recap table:not(.recap__files) thead th:nth-child(4) { width: 17%; }
+.recap__files thead th:first-child { width: 31%; }
+.prose .method.recap :is(th, td) p { font-size: .9375rem; line-height: 1.45; color: var(--ink-2); margin-top: .35rem; }
+.prose .method.recap td > p:first-child { margin-top: 0; }
+.to-map { display: inline-block; margin-top: .4rem; font-size: .84375rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.recap .chips :is(.sk, .af) { font-size: .75rem; }
+.none { color: var(--ink-3); font-size: .875rem; }
+.turn > b { display: block; margin-bottom: .2rem; font-size: .8125rem; font-weight: 600; color: var(--ink); }
+.turn + .turn { margin-top: .7rem !important; }
+.recap tr { scroll-margin-top: 6rem; }
+.recap tr:target { background: var(--tint); box-shadow: -.8rem 0 0 var(--tint), .8rem 0 0 var(--tint); }
+.prose .method .recap__place { margin-top: 2.5rem; font: 600 1rem/1.4 var(--font-text); }
+@container method (max-width: 57.99rem) {
+  .recap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .recap :is(table, tbody, tr, th, td) { display: block; }
+  .recap tbody th { width: auto; }
+  .recap tr { padding: 1.1rem 0; border-top: 2px solid var(--ink); }
+  .recap tbody :is(th, td) { padding: 0; border: 0; }
+  .recap td { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: .6rem; margin-top: .75rem; }
+  .recap td::before { content: attr(data-label); font-size: .84375rem; font-weight: 600; line-height: 1.6; }
+  .recap td > * { grid-column: 2; } .recap td::before { grid-row: 1 / span 3; }
+}
+.chips + .none { display: block; margin-top: .45rem; }

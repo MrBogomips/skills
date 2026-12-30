@@ -30,7 +30,7 @@ Invoke `/bogostudio:ghost-writer` with the plugin in Claude Code, or `/ghost-wri
 /bogostudio:ghost-writer an article for a trade magazine on language models in code review
 ```
 
-It starts by asking you everything you have on the piece. Answer in shorthand, and by number when it lists questions or candidate material ("1 yes, 3 skip", "keep 2 4, cut 5"). Once the draft is written, tell it what to change rather than editing the file yourself: it carries each preference over to the parts not yet written.
+It starts by asking you everything you have on the piece. Answer in shorthand, and by number when it lists questions or candidate material ("1 yes, 3 skip", "keep 2 4, cut 5"). While it drafts, tell it what to change rather than editing the file yourself: it carries each preference over to the parts not yet written.
 
 ## Inputs and outputs
 
@@ -51,5 +51,5 @@ It handles one short piece in a session. It is not for books or other work that 
 - **Pairs with**: [`voice-write`](../../../personal-voice/skills/voice-write/README.md): keeps the piece in your tone and lexicon, from your approved voice profile.
 - **Pairs with**: [`editorial-review`](../editorial-review/README.md): has the finished draft revised by a second model.
 - **Pairs with**: [`image-gen`](../image-gen/README.md): draws the cover or the illustrations of the piece.
-- **Pairs with**: [`gemini-web-research`](../gemini-web-research/README.md): researches the facts the piece cites, each checked against the page it came from.
+- **Pairs with**: [`gemini-web-research`](../gemini-web-research/README.md): researches the facts the piece cites, each checked against the pages read.
 - **Workflow**: [Write and publish an article](../../../README.md#write-and-publish-an-article): from the research to the translated piece.

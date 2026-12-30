@@ -1,16 +1,16 @@
 ---
 source: "skills/tldr/README.md"
-sourceHash: "8bf3c46ef03f1112"
-summary: "Riassume una risposta in un formato fisso, dando priorità a ciò che richiede attenzione, e può mantenerlo attivo come footer nelle risposte lunghe successive."
+sourceHash: "1b9ba99339e1fdfb"
+summary: "Riassume una risposta in un formato fisso, con ciò che richiede attenzione per primo, poi aggiunge un riassunto come footer alle risposte lunghe successive finché non la fermi."
 ---
 
 # tldr
 
-`tldr` condensa una risposta in pochi punti elenco con etichetta, sempre nello stesso formato. Una volta invocata, aggiunge il footer TLDR anche alle risposte lunghe successive, finché non chiedi di disattivarlo.
+`tldr` condensa una risposta in pochi punti con etichetta, sempre nello stesso formato. Una volta avviata, aggiunge un footer nello stesso formato anche alle risposte lunghe successive, finché non le dici di smettere.
 
 ## Perché
 
-Qualsiasi modello sa riassumere su richiesta, ma un semplice "TLDR" produce ogni volta un risultato diverso: da tre a quattro volte più lungo del necessario, in ordine cronologico, a volte in un'altra lingua e con un footer che oscilla tra una riga di prosa e un elenco. Per ottenere sempre lo stesso formato serve un'istruzione lunga. `tldr` la incapsula: pochi punti elenco con etichetta, prima ciò che richiede attenzione, una distinzione netta tra ciò che è proposto, fatto e verificato, sempre nella lingua della conversazione. Il lavoro svolto e la risposta completa restano invariati.
+Qualsiasi modello sa riassumere se glielo chiedi, ma a un semplice «TLDR» risponde ogni volta in una forma diversa: il riassunto è tre o quattro volte più lungo del necessario, in ordine cronologico, a volte in un'altra lingua, con un footer che passa da una riga di prosa a un elenco. Per avere ogni volta lo stesso formato serve un'istruzione lunga. `tldr` sta al posto di quell'istruzione: produce pochi punti con etichetta, nella lingua della conversazione, mette per primo ciò che richiede la tua attenzione e tiene distinto ciò che è proposto, ciò che è fatto e ciò che è verificato. Il lavoro e la risposta completa restano invariati.
 
 ## Installazione
 
@@ -22,7 +22,7 @@ Questo comando installa la stessa skill inclusa nel plugin `bogoskills`, con il 
 
 ## Uso
 
-Invia `TLDR`, `TL;DR`, "in breve", `/tldr` o `$tldr` come prompt a sé stante (oppure `/bogoskills:tldr` se usi il plugin in Claude Code). Così l'agente riassume la risposta precedente:
+Invia `TLDR`, `TL;DR`, «in breve», `/tldr` o `$tldr` come prompt a sé stante (oppure `/bogoskills:tldr` se usi il plugin in Claude Code). Ottieni il riassunto della risposta precedente:
 
 ```markdown
 **TLDR**
@@ -33,7 +33,7 @@ Invia `TLDR`, `TL;DR`, "in breve", `/tldr` o `$tldr` come prompt a sé stante (o
 - **Caution:** Final deletion is irreversible.
 ```
 
-- Se invece vuoi riassumere un altro messaggio o argomento, indicalo.
-- Ogni invocazione attiva anche il footer TLDR per il resto della conversazione, a meno che tu non la limiti (ad esempio, "solo per questa volta"). Le risposte brevi, gli aggiornamenti sull'avanzamento e le chiamate agli strumenti non lo includono.
-- Invia "Basta TLDR" per disattivare il footer.
-- Altri modi di chiedere un riassunto (come "riassumi questo") non attivano la skill: l'agente risponde a modo suo.
+- Per riassumere invece un altro messaggio o un argomento, indicalo.
+- Ogni invocazione attiva anche il footer TLDR per il resto della conversazione, a meno che tu non la limiti (ad esempio «solo per questa volta»). Le risposte brevi, gli aggiornamenti sull'avanzamento e le chiamate agli strumenti non hanno footer.
+- Invia «Basta TLDR» per disattivare il footer.
+- Altri modi di chiedere un riassunto («riassumi questo») non avviano la skill: l'agente risponde a modo suo.

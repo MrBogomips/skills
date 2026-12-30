@@ -10,7 +10,7 @@ summary: Slims down and restructures a project's AGENTS.md and CLAUDE.md without
 
 Over time, instruction files accumulate history, rules already covered by a skill, and details for a single folder that still load on every run. Trimming them by hand risks dropping a rule.
 
-This skill measures how many lines and bytes each harness loads at startup, before and after. It proposes every change as a diff for you to approve, then checks that no line was dropped without approval. If the file is already lean, it says so and proposes no changes.
+This skill measures how many lines and bytes each harness loads at startup, before and after. It proposes every change as a diff for you to approve, then checks that no line was dropped without approval. If the file is already lean, it says so and proposes only fixes for stale or conflicting lines.
 
 ## How
 
@@ -44,11 +44,14 @@ To preview the report without modifying files, run:
 
 Each run produces a single report containing the questions only you can answer, the lines and bytes each harness loads at startup before and after, and the numbered changes with their diffs. Without `--check`, the skill then applies only the changes you approve.
 
+## Inputs and outputs
+
+It reads every instruction file of the project (`AGENTS.md`, `CLAUDE.md`, nested files, `.claude/rules/`), the project's `README.md` and skills, and the code its lines name. After your approval it changes the instruction files, and it can move lines into nested instruction files, on-demand documents (where your project keeps them, otherwise a place it proposes, such as `docs/agents/`), or a new or existing skill. The report stays in the conversation.
+
 ## Requirements
 
 - Model: Sonnet class or above, effort high or above; a less capable model does not do this job well enough.
-
-Requires an agent harness with shell and file access, bash, and the standard BSD or GNU tools. The skill uses git when present.
+- An agent with shell and file access (what this page calls a harness, such as Claude Code or Codex), bash, and the standard BSD or GNU tools. The skill uses git when present.
 
 ## Limitations
 

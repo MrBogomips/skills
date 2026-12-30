@@ -23,7 +23,7 @@
 - [ ] Each plugin README says correctly whether its skills install alone
 - [ ] Every generated page of the site has a fresh Italian translation: `cd site && node scripts/i18n.mjs status --strict`
 - [ ] When a README or an Italian translation of the site changed:
-  - [ ] the translation was made with the `bogostudio:gemini-translate` skill and imported with `node scripts/i18n.mjs import`
+  - [ ] the translation was made by agents that follow the `bogostudio:ghost-writer` skill from one shared brief and glossary, or with `bogostudio:gemini-translate`, and imported with `node scripts/i18n.mjs import`
   - [ ] the Italian text passed an editorial review with the `bogostudio:editorial-review` skill
 - [ ] Skills in `skills/` follow the portability rules of `AGENTS.md`, and the plugin-only ones are marked and named as such
 - [ ] Plugin folders follow the Plugins section of `AGENTS.md`

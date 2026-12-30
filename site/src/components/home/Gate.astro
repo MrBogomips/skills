@@ -4,7 +4,8 @@ import { ARROW } from "@mrbogomips/components/line";
 import { dot, GHOST, path, route, stop } from "@mrbogomips/components/line/drawing";
 import Facts from "./Facts.astro";
 import Head from "./Head.astro";
-import { OUTCOMES, skillPageOf } from "./links";
+import { mapOf } from "../method/map";
+import { OUTCOMES } from "./links";
 import { HOME, type Lang } from "./text";
 
 interface Props {
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const { skillLink } = mapOf(lang);
 const t = HOME[lang].gate;
 /** The trial stands on the line; the way out goes down, dotted. */
 const [X, Y, OUT, FAR] = [150, 26, 96, 2400];
@@ -23,7 +25,7 @@ const drawing = path(`M${-FAR} ${Y}H${FAR}`) + path(route([[X, Y + 34], [X, OUT]
 
 <section class="part gate" aria-labelledby="gate-title">
   <div class="wrap">
-    <Head id="gate-title" title={t.title} text={t.text} />
+    <Head lang={lang} id="gate-title" title={t.title} text={t.text} />
     <div class="trial" data-gate>
       <svg class="trial__draw" viewBox="0 0 640 120" aria-hidden="true" set:html={drawing} />
       <p class="trial__idea">{t.idea}</p>
@@ -33,9 +35,9 @@ const drawing = path(`M${-FAR} ${Y}H${FAR}`) + path(route([[X, Y + 34], [X, OUT]
     </div>
     <div class="gate__in">
     <div class="proofs">
-      {t.proofs.map(({ figure, says, skill, plugin }) => <p><b>{figure}</b><span>{says} <a href={skillPageOf(lang, skill, plugin)} translate="no">{skill}</a>.</span></p>)}
+      {t.proofs.map(({ figure, says, skill }) => <p><b>{figure}</b><span>{says} <Fragment set:html={skillLink(skill)} />.</span></p>)}
     </div>
-    <Facts facts={t.facts} />
+    <Facts lang={lang} facts={t.facts} />
     </div>
     <p class="more"><a href={OUTCOMES}>{t.record}<Fragment set:html={ARROW} /></a></p>
   </div>

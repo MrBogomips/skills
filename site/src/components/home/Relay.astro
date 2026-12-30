@@ -35,7 +35,7 @@ const drawing = (shape: FanShape): string => {
 
 <section class="part relay" aria-labelledby="relay-title">
   <div class="wrap">
-    <Head id="relay-title" title={t.title} text={t.text} />
+    <Head lang={lang} id="relay-title" title={t.title} text={t.text} />
     <div class="relay__in" data-relay data-carries={t.panels[shown].load}>
       <p class="relay__who" id="relay-who">{t.who}</p>
       <div class="relay__fan" aria-hidden="true">
@@ -59,7 +59,7 @@ const drawing = (shape: FanShape): string => {
         ))}
       </div>
     </div>
-    <Facts facts={t.facts} />
+    <Facts lang={lang} facts={t.facts} />
     <p class="more"><a href={skillPageOf(lang, "pause")}>{t.pause}<Fragment set:html={ARROW} /></a> <a href={skillPageOf(lang, "handoff")}>{t.handoff}<Fragment set:html={ARROW} /></a></p>
   </div>
 </section>

@@ -32,7 +32,7 @@ Text drafted by an agent carries the habits of its model: stock openers, bullet 
 
 The editor is not a subagent of your session and not your agent in another role. The skill starts a separate agent CLI installed on your machine, in an empty workspace with its tools denied, and replaces that CLI's coding prompt with an editor's prompt. A model briefed as an editor, outside your project's instructions and tools, reads the text as a reader would rather than as the writer did.
 
-For you, the isolation is only as tight as each CLI allows: what still gets through is reported as a warning on every run (see [Limitations](#limitations)). The run spends the quota of the account behind the CLI you pick.
+For you, the isolation is only as tight as each CLI allows: what still gets through is reported the first time you use each CLI (see [Limitations](#limitations)). The run spends the quota of the account behind the CLI you pick.
 
 ## Installation
 
@@ -70,7 +70,7 @@ Add `--print-prompt` to read the command and the whole editor prompt without run
 Settings persist in two JSON files, changed only through the script, never by hand:
 
 - User file: `~/.config/editorial-review/config.json` (under `$XDG_CONFIG_HOME` when set, or the path in `EDITORIAL_REVIEW_CONFIG`).
-- Project file: the nearest `.editorial-review.json` from the working directory up to the git root. It is written at the git root, or in the working directory outside a repository: commit it or not, as you prefer.
+- Project file: the nearest `.editorial-review.json` from the working directory up to the git root. A new one is written at the git root, or in the working directory outside a repository: commit it or not, as you prefer.
 
 ```bash
 python3 <skill-dir>/scripts/editorial_review.py config                                   # values, origins, file paths
@@ -94,7 +94,7 @@ Resolution order, highest first: a flag of the run, `EDITORIAL_REVIEW_HARNESS` (
 
 - Isolation is partial and reported as warnings: codex loads your user `AGENTS.md`, Claude Code passes your account e-mail, agy keeps the conversation in its history.
 - The harness is never switched automatically, and a failed run is not retried with another one.
-- Texts over 150,000 characters are refused: split them by section. With agy, the editor's prompt and the text together must also stay under 120,000 bytes; Claude Code and codex have no such limit.
+- Texts over 150,000 characters are refused: split them by section. With agy, the text must also stay under about 120,000 bytes (with `--allow-degraded`, the editor's prompt counts too); Claude Code and codex have no such limit.
 - Language notes ship for Italian and English; language detection covers only those two.
 - The checks catch changed code, links and placeholders, not a dropped sentence: read the editor's notes and your diff.
 
@@ -124,6 +124,6 @@ Options of a single run of `scripts/editorial_review.py`. Without a flag, the ru
 ## Related skills
 
 - **Alternative**: [`gemini-translate`](../gemini-translate/README.md): when you want a faithful translation of the same text, not a revision.
-- **Pairs with**: [`ghost-writer`](../ghost-writer/README.md): has the piece a ghost-writer session drafted revised by a second model.
+- **Pairs with**: [`ghost-writer`](../ghost-writer/README.md): has the piece a `ghost-writer` session drafted revised by a second model.
 - **Pairs with**: [`voice-write`](../../../personal-voice/skills/voice-write/README.md): has a text written in your voice revised by a model with other habits.
 - **Workflow**: [Write and publish an article](../../../README.md#write-and-publish-an-article): revise the draft, and later the translation.

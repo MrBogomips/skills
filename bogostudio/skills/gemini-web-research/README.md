@@ -30,7 +30,11 @@ Ask your agent to research a topic with Gemini or `agy`, or invoke the skill dir
 /bogostudio:gemini-web-research <what you want to know>
 ```
 
-Your agent splits the request into questions (one per worker) and scales the research to match the difficulty. A round takes 3 to 6 minutes. You get a synthesis linking each fact to the page it came from, along with a plain statement of what remains unconfirmed.
+Your agent splits the request into questions (one per worker) and scales the research to match the difficulty. A round takes 3 to 6 minutes; a hard question takes two rounds, and a gap can add another. You get a synthesis linking each fact to the page it came from, along with a plain statement of what remains unconfirmed.
+
+## Inputs and outputs
+
+It needs your question, and nothing else from your files. It leaves no file in your project: the answer, with a link for each fact, is in the conversation, and what the workers collected stays in a temporary folder of the system.
 
 ## Requirements
 
@@ -53,5 +57,4 @@ One setting persists between runs: the environment variable `GEMINI_RESEARCH_MOD
 
 - **Alternative**: [`domain-research`](../../../skills/domain-research/README.md): when a design has to choose, and each fact needs its consequence and the constraints of the tool, with no Gemini.
 - **Pairs with**: [`ghost-writer`](../ghost-writer/README.md): turns the researched facts into an article or essay you publish as your own.
-- **Pairs with**: [`solution-shaping`](../../../skills/solution-shaping/README.md): uses the facts in a design worked out level by level.
 - **Workflow**: [Write and publish an article](../../../README.md#write-and-publish-an-article): gather and check the facts before the brief.

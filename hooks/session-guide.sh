@@ -175,7 +175,7 @@ clean() {
 ROOT="$(project_root)" && cd "$ROOT" || problem "the project folder cannot be read"
 guide_is_off && exit 0
 if superpowers_enabled; then
-    echo "bogoskills: the method guide is not shown because superpowers is enabled and has its own."
+    echo "bogoskills: the method guide and the open work are not shown, because another enabled plugin shows its own guide."
     exit 0
 fi
 [ -r "$GUIDE" ] || problem "skills/method-guide/SKILL.md is missing"

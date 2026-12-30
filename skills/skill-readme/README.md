@@ -12,7 +12,7 @@ component in draft mode.
 
 A handwritten README drifts from the code, while an unchecked draft from a model invents commands or
 repeats the entire `SKILL.md`. This skill keeps each README concise and accurate: a script checks
-structure and size, and a separate reviewer verifies each statement against the component's files.
+structure and size, and a separate reviewer (the agent `readme-reviewer`) verifies each statement against the component's files.
 It keeps the existing content a reader needs and lists what it cuts in the notes. Each skill README
 also points to the related skills of its repository, across plugins, and the check finds the
 relations that are missing or one-way.
@@ -53,11 +53,16 @@ mirror lines to add to the other skills' READMEs, listed in the notes for your a
 
 `check` is read-only. `draft` writes to the output folder and never overwrites an existing README;
 the skill applies a draft only when you ask. Without a plugin or skill folder, the skill uses the
-plugin in the working directory. Without an output folder, drafts go to `readme-drafts/<plugin name>/`
-in the session's temporary directory, each README at its path in the plugin, with `review-notes.md`
-beside them. Check mode writes nothing and gives the notes in the reply.
+plugin in the working directory.
 
 See [references/contract.md](references/contract.md) for the required README sections.
+
+## Inputs and outputs
+
+It reads the manifest, each `SKILL.md` with its references, scripts and tests, and the READMEs that exist. `check`
+writes nothing: the notes are in the reply. `draft` leaves the drafts in the output folder, by default
+`readme-drafts/<plugin name>/` in the session's temporary directory, each README at its path in the plugin, with
+`review-notes.md` beside them. When you ask to apply a draft, it replaces the `README.md` of the component.
 
 ## Requirements
 
@@ -72,4 +77,6 @@ The `bogoskills` plugin and Python 3.9 or later as `python3`.
 ## Related skills
 
 - **Pairs with**: [`skill-new`](../skill-new/README.md): gets the skill written whose README you then draft.
+- **Pairs with**: [`skill-check`](../skill-check/README.md): checks the skill itself, and lists the errors of its README.
+- **Pairs with**: [`skill-audit`](../skill-audit/README.md): judges the skills of a collection, not their READMEs.
 - **Workflow**: [Create a new skill](../../README.md#create-a-new-skill): draft the README of the new skill.

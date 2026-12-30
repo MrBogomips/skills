@@ -1,5 +1,5 @@
 ---
-summary: Summarizes a reply in one fixed format, attention first, and can keep it as a footer on later long replies.
+summary: Summarizes a reply in one fixed format, attention first, then adds it as a footer to later long replies until you stop it.
 ---
 
 # tldr
