@@ -290,3 +290,9 @@ No regression: F5a, with sub-questions counted, had failed in 15 of 18 earlier r
 that the plan written after the approval was long for a small script (5 increments, 18 tasks): the simulated person
 had asked for it, and it was written without `work-plan`. D and F stopped at the turn limit before the final approval.
 Scenarios A, B and C, and the resuming of an older layout, were not rerun.
+
+### An offer added in step 3 (2026-12-30)
+
+Step 3 offers `domain-research` or `feasibility-trial` when the solution leans on something nobody knows or has tried.
+E and F were rerun once on Opus with the offer in its first wording, one sentence in the list of the overview: the same
+verdicts as above, F5a the only failure. The final wording, a paragraph of its own, was not rerun.

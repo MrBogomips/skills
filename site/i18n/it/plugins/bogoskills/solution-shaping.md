@@ -1,6 +1,6 @@
 ---
 source: "skills/solution-shaping/README.md"
-sourceHash: "919035cc7eb1cc16"
+sourceHash: "83dd6050f6fd7892"
 summary: "Progetta con te una soluzione a partire da un'idea o da una bozza, un livello alla volta, in file su disco; il perimetro e le decisioni restano tuoi."
 ---
 
@@ -59,11 +59,11 @@ Rispondi «decidi tu» per accettare una raccomandazione; le domande che lasci s
 
 ## Input e output
 
-La skill assegna a ogni progetto una cartella di lavoro, `work/<name>/`, che contiene `overview.md` (prima il problema, poi la soluzione), un file `component-<name>.md` per ciascun componente e `status.md` (lo stato dei lavori, le questioni aperte sul perimetro e il passo successivo). Un progetto piccolo comprende solo `overview.md` e poche righe di stato. La panoramica e i file dei componenti sono il materiale da consegnare. La skill salva la cartella dove il progetto conserva i documenti di lavoro; altrimenti propone una posizione una sola volta e la memorizza. Senza accesso ai file, stampa il contenuto direttamente nella conversazione.
+La skill assegna a ogni progetto una cartella di lavoro, `changes/<name>/`, che contiene `overview.md` (prima il problema, poi la soluzione), un file `component-<name>.md` per ciascun componente e `status.md` (lo stato dei lavori e il passo successivo). Un progetto piccolo comprende solo `overview.md` e poche righe di stato. La panoramica e i file dei componenti sono il materiale da consegnare. La skill salva la cartella dove il progetto conserva i documenti di lavoro; altrimenti propone una posizione una sola volta e la memorizza. Senza accesso ai file, stampa il contenuto dei file.
 
 Prima della tua approvazione, se l'harness dispone di subagenti, un agente nuovo che non sa nulla del progetto lo legge e segnala ciò che dovrebbe indovinare (per i progetti di una sola pagina, solo quando la realizzazione sarà affidata ad altri).
 
-Se un progetto è in una cartella `design-<name>/`, la skill lo riprende dove si trova; per le strutture della versione 4.2.0 o precedenti, propone una sola volta di passare ai nomi attuali.
+Se un progetto è in una cartella `work/<name>/` o `design-<name>/`, la skill lo riprende dove si trova; per le strutture della versione 4.2.0 o precedenti, propone una sola volta di passare ai nomi attuali.
 
 ## Requisiti
 

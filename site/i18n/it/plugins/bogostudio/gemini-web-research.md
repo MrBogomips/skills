@@ -1,6 +1,6 @@
 ---
 source: "bogostudio/skills/gemini-web-research/README.md"
-sourceHash: "65a45397e2deaac8"
+sourceHash: "d4ccf92faac50d52"
 summary: "Delega la ricerca web a worker Gemini in parallelo tramite la CLI agy e restituisce una risposta con ogni fatto verificato sulle pagine lette dai worker."
 ---
 
@@ -53,6 +53,7 @@ Una sola impostazione resta valida tra un'esecuzione e l'altra: la variabile d'a
 
 ## Skill correlate
 
+- **Alternativa**: [`domain-research`](../../../skills/domain-research/README.md): quando un progetto impone una scelta e per ogni fatto servono la conseguenza e i vincoli dello strumento, senza Gemini.
 - **Si combina con**: [`ghost-writer`](../ghost-writer/README.md): trasforma i fatti raccolti in un articolo o saggio da pubblicare a tuo nome.
 - **Si combina con**: [`solution-shaping`](../../../skills/solution-shaping/README.md): usa i fatti raccolti in un progetto elaborato livello per livello.
 - **Workflow**: [Scrivere e pubblicare un articolo](../../../README.md#write-and-publish-an-article): raccogliere e verificare i fatti prima del brief.

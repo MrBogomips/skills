@@ -40,6 +40,8 @@ skill() { mkdir -p "$1"; touch "$1/SKILL.md"; }
 project plain; run
 has "shows the guide" "How work is done here."
 has "keeps the lines of its own skills" "-> work-plan"
+has "shows domain-research" "-> domain-research, before the design"
+has "shows feasibility-trial" "-> feasibility-trial"
 hasnt "drops the lines of skills not installed" "ui-mockup"
 hasnt "says nothing of open work when there is none" "Open work in"
 check "exits 0" "$RC" -eq 0
@@ -54,12 +56,14 @@ check "the guide is under $MAX_GUIDE characters" "$size" -lt "$MAX_GUIDE"
 
 project skills
 skill "$C/skills/ui-prototype"; skill "$P/.claude/skills/ui-mockup"
-skill "$C/plugins/cache/m/on/1.0.0/skills/root-cause"; skill "$C/plugins/cache/m/off/1.0.0/skills/domain-research"
-echo '{ "enabledPlugins": { "on@m": true, "off@m": false } }' > "$C/settings.json"; run
+skill "$C/plugins/cache/m/on/1.0.0/skills/root-cause"
+echo '{ "enabledPlugins": { "on@m": true } }' > "$C/settings.json"; run
 has "keeps a skill of the user" "-> ui-prototype"
 has "keeps a skill of the project" "-> ui-mockup"
 has "keeps a skill of an enabled plugin" "-> root-cause"
-hasnt "drops a skill of a disabled plugin" "-> domain-research"
+project disabled; skill "$C/plugins/cache/m/off/1.0.0/skills/root-cause"
+echo '{ "enabledPlugins": { "off@m": false } }' > "$C/settings.json"; run
+hasnt "drops a skill of a disabled plugin" "-> root-cause"
 
 project off; work work/a "in progress" "x" 202601010000
 off "a line of AGENTS.md turns it all off" AGENTS.md 'Bogoskills guide: off'
@@ -84,11 +88,15 @@ echo '{"enabledPlugins":{"superpowers@other":false}}' > "$P/.claude/settings.jso
 has "superpowers of another marketplace is another plugin" "superpowers is enabled"
 
 project works
-work drafts/work/seeds "in progress" "task 1.2; next: 1.3" 202601030000
+work drafts/changes/seeds "in progress" "task 1.2; next: 1.3" 202601030000
+work changes/labels "in design" "scope of the labels" 202601021200
 work work/scanner "approved" "the plan; next: task 1.1" 202601020000
 work work/done-one "closed" "nothing" 202601040000
 work work/dropped "abandoned: too costly" "nothing" 202601040000
 work work/archive/2026-01-old "in progress" "old" 202601040000
+work changes/archive/2026-02-older "in progress" "older" 202601040000
+work changes/closed-one "closed" "nothing" 202601040000
+work changes/labels/notes "in progress" "deeper" 202601040000
 work "work/with space" "in design" "scope" 202601010000
 mkdir -p "$P/design-market" "$P/src/network"
 printf '# Market\n\n**Now:** component stalls\n' > "$P/design-market/status.md"
@@ -96,18 +104,22 @@ touch -t 202512010000 "$P/design-market/status.md"; echo "State: no" > "$P/src/n
 work work/seeds/notes "in progress" "deeper" 202601040000
 for d in node_modules/x vendor/y .claude/worktrees/z; do work "$d/work/copy" "in progress" "copy" 202601040000; done
 work a/b/c/work/deep "in progress" "five folders down" 202511010000; run
-has "lists a work folder with its state and Now line" "- drafts/work/seeds (in progress): task 1.2; next: 1.3"
+has "lists a work folder with its state and Now line" "- drafts/changes/seeds (in progress): task 1.2; next: 1.3"
+has "lists one in the root" "- changes/labels (in design): scope of the labels"
+has "lists an older work folder" "- work/scanner (approved): the plan; next: task 1.1"
 has "lists a folder whose name has a space" "- work/with space (in design): scope"
 has "lists an older design folder" "- design-market (no state): component stalls"
 hasnt "leaves out closed work" "done-one"
+hasnt "in changes/ too" "closed-one"
 hasnt "leaves out abandoned work" "dropped"
 hasnt "leaves out the archive" "2026-01-old"
+hasnt "and the one of changes/" "2026-02-older"
 hasnt "leaves out other status files" "network"
 hasnt "leaves out files deeper in a work folder" "deeper"
 hasnt "leaves out dependencies and worktrees" "copy"
 has "looks five folders down" "- a/b/c/work/deep (in progress)"
-order="$(printf '%s\n' "$OUT" | grep -oE '(seeds|scanner|space|market|deep) \(' | tr -d ' (\n')"
-check "lists the most recent first" "$order" = "seedsscannerspacemarketdeep"
+order="$(printf '%s\n' "$OUT" | grep -oE '(seeds|labels|scanner|space|market|deep) \(' | tr -d ' (\n')"
+check "lists the most recent first" "$order" = "seedslabelsscannerspacemarketdeep"
 
 # The place of the project says nothing about its work.
 project placed; P="$P/work/build"; mkdir -p "$P"; echo "State: x" > "$P/status.md"; work work/a "in progress" "x" 202601010000; run

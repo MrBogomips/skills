@@ -23,9 +23,10 @@ the first surprise; the ones that held fit on a page.
 
 ## The work folder
 
-A piece of work keeps all its documents in one folder, `work/<name>/` (a short name, lowercase with
+A piece of work keeps all its documents in one folder, `changes/<name>/` (a short name, lowercase with
 hyphens), so that any session can pick it up. Only the files the work needs exist, and each fact lives in
-one of them.
+one of them. What holds beyond the piece of work belongs in `docs/`; `drafts/` is only for loose texts that are
+not ready yet.
 
 | File | Holds | Written by |
 |---|---|---|
@@ -48,16 +49,20 @@ Read: overview.md, decisions.md, plan.md
 `approved` means that the user approved the design; the plan has its own `Approved:` line. Abandoned work gives
 the reason on the **Now** line.
 
-- **Where it goes**: always `<place>/work/<name>/`, where `<place>` is the one the project's instruction files
-  give to working documents. If they name `drafts/`, the folder is `drafts/work/<name>/`, never
-  `drafts/<name>/`: the `work/` level is how other sessions and tools find it. The one exception is a
-  specification framework (OpenSpec, Spec Kit): there it is the folder of its change, holding only the files
-  it admits. With no place given, propose one, once, and record the answer in the instruction file. When the
-  project keeps such documents out of git, the ignored folder it names for them; with none, the session's
-  temporary folder, telling the user that it can be lost and that other sessions do not see it.
-- `work/archive/` holds finished work, moved there with the user's yes: never resume it or edit it.
-- A `design-<name>/` folder is the older form of a work folder, where the decisions may be in
-  `<topic>-decisions.md`: use it as it is, and write the other files of the work into it.
+- **Where it goes**: always `<place>/changes/<name>/`, where `<place>` is the one the project's instruction files
+  give to working documents. If they name `drafts/`, the folder is `drafts/changes/<name>/`, never
+  `drafts/<name>/`: the `changes/` level is how other sessions and tools find it. If the place they name is
+  itself a `changes/` or a `work/` folder, add no level: `<place>/<name>/`. With no place given, propose
+  `changes/` in the root of the project, once, and record the answer in the instruction file.
+- **Exceptions**: with a specification framework (OpenSpec, Spec Kit) it is the folder of its change, holding
+  only the files it admits. When the project keeps such documents out of git, it is the ignored folder it names
+  for them; with none, the session's temporary folder, telling the user that it can be lost and that other
+  sessions do not see it.
+- `changes/archive/<YYYY-MM>-<name>/` holds finished work, moved there with the user's yes: never resume it or
+  edit it.
+- **Older folders**, `work/<name>/` and `design-<name>/` (where the decisions may be in `<topic>-decisions.md`):
+  go on with one where it is, write the other files of the work into it, and never move it to `changes/`. Its
+  archive is the `archive/` folder beside it.
 
 ## Steps
 
@@ -70,7 +75,8 @@ the reason on the **Now** line.
    say so and stop.
 2. **Put the uncertain part first.** Ask what could sink the plan: an assumption nobody has tried, a tool
    that may not do it, a measure that may not be reached. That is the first task, with **Passes if** and
-   **If not** written before it is tried. What depends on its outcome is not detailed yet.
+   **If not** written before it is tried (once the plan is approved, `feasibility-trial` can
+   carry it out: name it in the task). What depends on its outcome is not detailed yet.
 3. **Divide into increments.** Each one leaves something the user can really use, even if the work stopped
    there, and has a **Done when** that a person can observe. One that cannot be used alone is merged into
    another. Say in a line why they come in this order.

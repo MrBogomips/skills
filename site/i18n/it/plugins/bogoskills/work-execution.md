@@ -1,6 +1,6 @@
 ---
 source: "skills/work-execution/README.md"
-sourceHash: "49b1bccd8132ca0d"
+sourceHash: "df723e02be17d248"
 summary: "Porta a termine un piano approvato, un'attività verificata alla volta, con una revisione indipendente di ogni incremento e un registro da cui qualsiasi sessione può ripartire."
 ---
 
@@ -32,7 +32,7 @@ L'incremento successivo parte da solo quando rientra nel piano approvato e il su
 
 ## Input e output
 
-Legge `plan.md` e il design nella cartella di lavoro, `work/<name>/` (o in una cartella `design-<name>/` di una versione precedente). Lì scrive `progress.md`: una riga per ogni attività completata, con il commit e la prova, oltre alle scelte tecniche con le rispettive motivazioni. Aggiunge a `plan.md` le attività di ogni incremento successivo e mantiene aggiornato `status.md`.
+Legge `plan.md` e il design nella cartella di lavoro, `changes/<name>/` (o in una cartella `work/<name>/` o `design-<name>/` di una versione precedente). Lì scrive `progress.md`: una riga per ogni attività completata, con il commit e la prova, oltre alle scelte tecniche con le rispettive motivazioni. Aggiunge a `plan.md` le attività di ogni incremento successivo e mantiene aggiornato `status.md`.
 
 ## Requisiti
 

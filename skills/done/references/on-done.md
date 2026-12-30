@@ -52,8 +52,8 @@ Branches under `merged_branches` that are not this session's: list them in the f
 
 ## 5. Work folder
 
-Condition: the session's work has a folder of its own, `work/<name>/` or an older `design-<name>/`, and one of
-these holds:
+Condition: the session's work has a folder of its own, `changes/<name>/` or an older `work/<name>/` or
+`design-<name>/`, and one of these holds:
 
 - it has a `plan.md`, every increment is delivered, the work is merged (or accepted, where nothing is merged)
   and the **Now** line awaits no trial of the user;
@@ -71,8 +71,8 @@ not "closable", until it is archived or the user says no.
    branch by the project's rules: a commit there, or a branch with a pull request. A yes already
    in the request covers the move, not the list: show it and ask before anything moves, unless it is empty.
 3. After the yes: copy what was agreed; set `State: closed`, or `State: abandoned` with the reason on the
-   **Now** line; move the whole folder to `archive/<YYYY-MM>-<name>/` beside it (for `work/<name>/`, that is
-   `work/archive/`), never over an existing one; commit only these files.
+   **Now** line; move the whole folder to `archive/<YYYY-MM>-<name>/` beside it (`changes/archive/` for
+   `changes/<name>/`, `work/archive/` for `work/<name>/`), never over an existing one; commit only these files.
 4. Report again the verdict, this action, the banner and the session title. "Closable" needs the archive to be
    on the integration branch, and pushed when there is a remote.
 

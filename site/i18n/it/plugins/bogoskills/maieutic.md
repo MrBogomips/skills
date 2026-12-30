@@ -1,6 +1,6 @@
 ---
 source: "skills/maieutic/README.md"
-sourceHash: "b933ba186aa7206e"
+sourceHash: "5118f7469d7827ed"
 summary: "Ti intervista su un piano o una decisione in brevi cicli di domande con risposta consigliata e registra cosa hai deciso e cosa hai scartato."
 ---
 
@@ -39,7 +39,7 @@ Nel piano non cambia nulla finché non confermi che il quadro è condiviso.
 
 `maieutic` legge il piano in esame insieme alle decisioni già registrate nel progetto: `AGENTS.md`, `CLAUDE.md`, gli ADR e le specifiche di eventuali framework spec-driven in uso. Scrive un registro con le sezioni **Decided** e **Discarded**, più una sezione **Open** se qualcosa rimane in sospeso. Il progetto e il piano restano intatti.
 
-Se esiste una cartella di lavoro dedicata, come quella creata da [`solution-shaping`](../solution-shaping/README.md), il registro è `work/<name>/decisions.md`, uno solo per tutto il lavoro, e `status.md` lo riporta tra i file da leggere. Negli altri casi è `<topic>-decisions.md`, salvato nella cartella del materiale (per esempio la cartella delle modifiche di un framework spec-driven), se il proprietario della cartella consente file aggiuntivi. Se non c'è una cartella simile, il file va dove le istruzioni del progetto collocano i documenti di lavoro, oppure nello scratchpad della sessione o nella directory temporanea di sistema, senza mai creare una nuova cartella nel repository.
+Se esiste una cartella di lavoro dedicata, come quella creata da [`solution-shaping`](../solution-shaping/README.md), il registro è `changes/<name>/decisions.md`, uno solo per tutto il lavoro, e `status.md` lo riporta tra i file da leggere. Negli altri casi è `<topic>-decisions.md`, salvato nella cartella del materiale (per esempio la cartella delle modifiche di un framework spec-driven), se il proprietario della cartella consente file aggiuntivi. Se non c'è una cartella simile, il file va dove le istruzioni del progetto collocano i documenti di lavoro, oppure nello scratchpad della sessione o nella directory temporanea di sistema, senza mai creare una nuova cartella nel repository.
 
 ## Requisiti
 

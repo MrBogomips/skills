@@ -28,7 +28,7 @@ You can also ask in your own words ("plan this", "break this into tasks"). For m
 
 ## Inputs and outputs
 
-It reads the design in the work folder, `work/<name>/` (or an older `design-<name>/` folder), with its decisions, research and trials, and the project's instructions and `DoD.md`. It writes `plan.md` and updates `status.md` there. The folder goes where your project keeps working documents; if the project does not say, the skill proposes a place once and records your answer in the instruction file.
+It reads the design in the work folder, `changes/<name>/` (or an older `work/<name>/` or `design-<name>/` folder), with its decisions, research and trials, and the project's instructions and `DoD.md`. It writes `plan.md` and updates `status.md` there. The folder goes where your project keeps working documents; if the project does not say, the skill proposes a place once and records your answer in the instruction file.
 
 ## Requirements
 
@@ -44,4 +44,5 @@ A model of Opus class.
 
 - **Pairs with**: [`solution-shaping`](../solution-shaping/README.md): designs the solution that the plan starts from.
 - **Pairs with**: [`work-execution`](../work-execution/README.md): carries out the plan once you approve it.
+- **Pairs with**: [`feasibility-trial`](../feasibility-trial/README.md): tries the doubt the plan puts first.
 - **Workflow**: [Design, plan and build](../../README.md#design-plan-and-build): turn the approved design into increments.

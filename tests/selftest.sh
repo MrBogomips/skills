@@ -281,22 +281,27 @@ expect_pass "same work folder section in two skills" "$d"
 printf '\n## The work folder\n\nAnother folder.\n' >> "$d/skills/gamma/SKILL.md"
 expect_fail "work folder section that differs" "$d" "WORK FOLDER skills/gamma/SKILL.md"
 d="$(new_repo worknone)"; write_plugin "$d"; write_skill "$d" alpha; write_skill "$d" method-guide
-printf '\nLook in `work/<name>/`.\n' >> "$d/skills/method-guide/SKILL.md"
+printf '\nLook in `changes/<name>/`.\n' >> "$d/skills/method-guide/SKILL.md"
 expect_pass "method-guide names the work folder without describing it" "$d"
-printf '\nWrite `work/<name>/notes.md`.\n' >> "$d/skills/alpha/SKILL.md"
+printf '\nWrite `changes/<name>/notes.md`.\n' >> "$d/skills/alpha/SKILL.md"
 expect_fail "work folder named and not described" "$d" "WORK FOLDER skills/alpha/SKILL.md"
 d="$(new_repo workread)"; write_plugin "$d"; write_skill "$d" alpha; write_skill "$d" done
-printf '\n## The work folder\n\n`work/<name>/` holds `progress.md`.\n' >> "$d/skills/alpha/SKILL.md"
-printf '\nRead `work/<name>/progress.md`.\n' >> "$d/skills/done/SKILL.md"
+printf '\n## The work folder\n\n`changes/<name>/` holds `progress.md`.\n' >> "$d/skills/alpha/SKILL.md"
+printf '\nRead `changes/<name>/progress.md`.\n' >> "$d/skills/done/SKILL.md"
 expect_pass "a reader names a file of the work folder" "$d"
-printf '\nRead `work/<name>/log.md`.\n' >> "$d/skills/done/SKILL.md"
+printf '\nRead `changes/<name>/log.md`.\n' >> "$d/skills/done/SKILL.md"
 expect_fail "a reader names a file the folder does not have" "$d" "WORK FOLDER skills/done"
+d="$(new_repo workold)"; write_plugin "$d"; write_skill "$d" alpha; printf '\nLook in `work/<name>/`.\n' >> "$d/skills/alpha/SKILL.md"
+expect_fail "the older name of the folder, without the section" "$d" "WORK FOLDER skills/alpha/SKILL.md"
+d="$(new_repo workown2)"; write_plugin "$d"; write_skill "$d" domain-research; write_skill "$d" feasibility-trial
+expect_fail "domain-research without the section" "$d" "WORK FOLDER skills/domain-research/SKILL.md: has no section"
+expect_fail "feasibility-trial without the section" "$d" "WORK FOLDER skills/feasibility-trial/SKILL.md: has no section"
 d="$(new_repo workown)"; write_plugin "$d"; write_skill "$d" work-plan
 expect_fail "an owner of the folder without the section" "$d" "WORK FOLDER skills/work-plan/SKILL.md: has no section"
 awk '/^## / { on = ($0 == "## The work folder") } on' "$TESTS_DIR/../skills/work-plan/SKILL.md" > "$WORK/folder.md"
 cat "$WORK/folder.md" >> "$d/skills/work-plan/SKILL.md"
 expect_pass "an owner of the folder with the section" "$d"
-for change in 's/`plan.md`/`steps.md`/' 's/closed | abandoned/done | dropped/' 's,work/archive/,work/old/,'; do
+for change in 's/`plan.md`/`steps.md`/' 's/closed | abandoned/done | dropped/' 's,changes/archive/,changes/old/,'; do
     d="$(new_repo "workterm$RANDOM")"; write_plugin "$d"; write_skill "$d" work-plan
     sed "$change" "$WORK/folder.md" >> "$d/skills/work-plan/SKILL.md"
     expect_fail "a term of the folder renamed: $change" "$d" "which other skills or the hook use"

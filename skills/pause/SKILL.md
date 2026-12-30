@@ -35,7 +35,7 @@ Never commit, stash, reset or otherwise change the user's repository: the workin
    directory when the harness has no scratchpad, never inside the repository. Keep it short:
    - paused at (date and time), goal of the work;
    - done, in progress, next steps in order; for work with a folder of its own, the path of its
-     `work/<name>/status.md` and only what the folder does not say yet;
+     `changes/<name>/status.md` and only what the folder does not say yet;
    - stopped tasks and how to restart each;
    - open questions and pending decisions;
    - git state when in a repository: branch, `git rev-parse --short HEAD`, `git status --short`.
