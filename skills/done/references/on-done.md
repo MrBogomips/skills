@@ -68,9 +68,8 @@ not "closable", until it is archived or the user says no.
    documentation, decisions that are hard to reverse and deserve an ADR, open points for the issues or the
    roadmap. Name each with the place it would go to.
 2. Ask, in the final question, for one yes that covers the list, the move and how it reaches the integration
-   branch by the project's rules: a commit there, or a branch with a pull request.
-   A yes to archiving that is already in the request covers the move, not the list: when the list is not empty,
-   show it and ask about it before anything moves; when it is empty, say so and go on.
+   branch by the project's rules: a commit there, or a branch with a pull request. A yes already
+   in the request covers the move, not the list: show it and ask before anything moves, unless it is empty.
 3. After the yes: copy what was agreed; set `State: closed`, or `State: abandoned` with the reason on the
    **Now** line; move the whole folder to `archive/<YYYY-MM>-<name>/` beside it (for `work/<name>/`, that is
    `work/archive/`), never over an existing one; commit only these files.
