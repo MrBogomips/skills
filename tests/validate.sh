@@ -284,7 +284,7 @@ check_relations
 FOLDER_OWNERS=" solution-shaping domain-research feasibility-trial work-plan work-execution "
 FOLDER_TERMS=('`status.md`' '`overview.md`' '`decisions.md`' '`plan.md`' '`progress.md`' '`changes/archive/<YYYY-MM>-<name>/`'
     '`work/<name>/`' '`design-<name>/`'
-    'State: in design | approved | in progress | closed | abandoned' '**Now**:' 'Read:')
+    'State: in design | approved | in progress | closed | abandoned' '**Now**:' 'Read:' '`Lasts -> docs/<area>.md`')
 FOLDER_READERS=" method-guide maieutic done pause handoff "
 work_folder() { awk '/^## / { inside = ($0 ~ /^## The work folder[ \t]*$/) } inside' "$1"; }
 
@@ -326,6 +326,13 @@ check_work_folder() {
 }
 
 check_work_folder
+
+# The mark of what outlives a piece of work has one form, because `done` searches for it.
+if [[ -d "$ROOT/skills" ]]; then
+    while IFS= read -r line; do
+        [[ -n "$line" ]] && error "LASTS ${line#"$ROOT"/}: the mark is written 'Lasts -> <file>'"
+    done <<< "$(grep -rnE --include='*.md' 'Lasts' "$ROOT/skills" | sed 's/Lasts -> *//g; s/`Lasts ->`//g' | grep 'Lasts' | cut -d: -f1,2)"
+fi
 
 if [[ $ERRORS -gt 0 ]]; then
     echo "FAILED: $ERRORS error(s)"

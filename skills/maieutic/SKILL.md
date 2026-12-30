@@ -125,7 +125,10 @@ A Markdown file. Its name and place depend on what is under review:
 - **A piece of work with its own work folder**, `changes/<name>/` or an older `work/<name>/` (the design,
   the plan and the state of the work, recognized by its `status.md` or `overview.md`): `decisions.md` in that
   folder (`changes/<name>/decisions.md`), one log for the whole work. If it is there, whatever its topic, add to
-  it: go on with its IDs, never rewrite or drop its entries, and put the new topic on its `Reviewed:` line. A new log is added to the `Read:` line of `status.md`.
+  it: go on with its IDs, never rewrite or drop its entries, and put the new topic on its `Reviewed:` line. A
+  new log is added to the `Read:` line of `status.md`. In this log, a decision hard to reverse, or that says how
+  the product behaves, and that holds after the work is over ends with `Lasts -> docs/<area>.md`, naming the file where the project keeps, or would keep, that
+  subject; most entries have no such mark.
 - **Other material in a folder of its own**, made by another skill or workflow (an older `design-<name>/`
   folder, a spec-driven framework's change folder): `<topic>-decisions.md` in that folder, unless the skill or
   framework that owns it does not allow extra files there.
@@ -134,8 +137,8 @@ A Markdown file. Its name and place depend on what is under review:
   directory when the harness has none.
 
 Elsewhere, if a log on the same topic is already there, resume it and go on with its IDs. Apart from that
-`Read:` line, never edit the other files of a folder that holds the log: they stay authoritative, and a decision that contradicts one
-of them is offered as an update at the [Ending](#ending).
+`Read:` line, never edit the other files of a folder that holds the log: they stay authoritative, and a
+decision that contradicts one of them is offered as an update at the [Ending](#ending).
 
 Never create a folder in the repository for it. Create it before round 1 and rewrite it after every answered
 round, so it survives a compaction of the conversation.

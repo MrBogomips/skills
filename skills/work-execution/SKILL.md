@@ -29,8 +29,8 @@ files), stop and say so: that one leads. The project's instruction files prevail
 
 A piece of work keeps all its documents in one folder, `changes/<name>/` (a short name, lowercase with
 hyphens), so that any session can pick it up. Only the files the work needs exist, and each fact lives in
-one of them. What holds beyond the piece of work belongs in `docs/`; `drafts/` is only for loose texts that are
-not ready yet.
+one of them. What holds beyond the piece of work goes to `docs/` when it is closed (**What lasts**, below);
+`drafts/` is only for loose texts that are not ready yet.
 
 | File | Holds | Written by |
 |---|---|---|
@@ -62,6 +62,10 @@ the reason on the **Now** line.
   only the files it admits. When the project keeps such documents out of git, it is the ignored folder it names
   for them; with none, the session's temporary folder, telling the user that it can be lost and that other
   sessions do not see it.
+- **What lasts**: a decision or a fact that will still matter when this work is over gets a mark at the end of its
+  line (in a table, of its last cell), `Lasts -> docs/<area>.md`, naming the file where the project keeps, or would
+  keep, that subject. It is for how the product behaves, the facts of its domain and the decisions hard to
+  reverse: most lines have none. `done` collects the marks when the work is closed.
 - `changes/archive/<YYYY-MM>-<name>/` holds finished work, moved there with the user's yes: never resume it or
   edit it.
 - **Older folders**, `work/<name>/` and `design-<name>/` (where the decisions may be in `<topic>-decisions.md`):
@@ -99,7 +103,8 @@ Steps 2 to 5 repeat for each task; 6 and 7 close each increment; 8 closes the wo
    which files each one owns and what they exchange. Never two agents on the same files. Without subagents, or
    when in doubt, go in sequence.
 5. **Decide and go on.** Make technical choices yourself and note each one that was a real choice under
-   **Choices** in `progress.md`, with its reason. When a constraint of the plan forces a workaround that will
+   **Choices** in `progress.md`, with its reason. Note there too each point where what you
+   build differs from the design, and mark what lasts (**What lasts**, above). When a constraint of the plan forces a workaround that will
    stay in the code, note it there as a decision to confirm. Stop for the user only when a step cannot be
    undone, leaves the project (publishing, sending, spending, installing a release), or changes a decision of
    theirs. If the design itself does not hold, stop the work, say what showed it and go back to
@@ -117,7 +122,8 @@ Steps 2 to 5 repeat for each task; 6 and 7 close each increment; 8 closes the wo
    says nothing, leave the branch ready and ask. The work
    stays `in progress`, with what is awaited on the **Now** line, until it is merged, or the user has accepted
    it, and no trial of theirs is still to be done. Then propose `done`, which closes and archives it; without
-   `done`, set `State: closed` yourself, in a commit of its own.
+   `done`, show the user the lines marked `Lasts ->`, offer to bring them into the documentation, then set
+   `State: closed` yourself, in a commit of its own.
 
 **The next increment** starts from step 1 without asking when it is in the approved plan and its scope has not
 changed, unless the project's instruction files say otherwise. Work that stops before the end leaves the reason

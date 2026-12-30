@@ -64,22 +64,22 @@ Otherwise the folder stays where it is: `SKIPPED`, naming what is left (the next
 design not built yet). A folder ready to be archived is something that can still change: the verdict is DONE,
 not "closable", until it is archived or the user says no.
 
-1. Read the folder and list what should outlive it: facts about the domain that belong in the project's
-   documentation, decisions that are hard to reverse and deserve an ADR, open points for the issues or the
-   roadmap. Name each with the place it would go to.
-2. Ask, in the final question, for one yes that covers the list, the move and how it reaches the integration
-   branch by the project's rules: a commit there, or a branch with a pull request. A yes already
-   in the request covers the move, not the list: show it and ask before anything moves, unless it is empty.
-3. After the yes: copy what was agreed; set `State: closed`, or `State: abandoned` with the reason on the
-   **Now** line; move the whole folder to `archive/<YYYY-MM>-<name>/` beside it (`changes/archive/` for
-   `changes/<name>/`, `work/archive/` for `work/<name>/`), never over an existing one; commit only these files.
+1. Prepare what should outlive the folder: follow [lasting-docs.md](lasting-docs.md).
+2. Ask, in the final question, for one yes that covers the changes to the documentation, the move and how they
+   reach the integration branch by the project's rules: a commit there, or a branch with a pull request. "Close
+   the session" is not that yes. A request that already names the archive covers the move, not the changes: show
+   them and ask before anything moves, unless there are none.
+3. After the yes: write the changes and, in `status.md`, where each item went; set `State: closed`, or `State:
+   abandoned` with the reason on the **Now** line; move the whole folder to `archive/<YYYY-MM>-<name>/` beside it
+   (`changes/archive/` for `changes/<name>/`), never over an existing one; commit only these files. In a
+   specification framework, propose its own archive step instead of the move, and leave its specifications to it.
 4. Report again the verdict, this action, the banner and the session title. "Closable" needs the archive to be
    on the integration branch, and pushed when there is a remote.
 
 An archived folder is never edited or resumed: work that starts again gets a new folder that names the old one.
-A folder that git does not track is moved in the same way, with no commit. When it would be lost with its
-worktree or its temporary directory, say so and ask where to keep it: the ignored folder of the main checkout, or
-nowhere, which deletes it and is said in those words.
+A folder that git does not track moves with no commit; the changes to the documentation still get theirs. When it
+would be lost with its worktree or temporary directory, say so and ask where to keep it: the ignored folder of
+the main checkout, or nowhere, which deletes it, after what lasts is saved, and is said in those words.
 
 ## 6. Project commands
 

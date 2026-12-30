@@ -1,6 +1,6 @@
 ---
 source: "skills/README.md"
-sourceHash: "5237c2afad2113be"
+sourceHash: "c1c8c2d59be51898"
 summary: "Skill di uso generale per agenti di coding: passaggio di consegne, sospensione e chiusura delle sessioni, ricerca, progetti, piani ed esecuzione, file di istruzioni, creazione e verifica di skill."
 ---
 
@@ -19,7 +19,7 @@ Le skill per creare skill rispondono a una domanda che gli strumenti di creazion
 | Skill | Cosa fa |
 |---|---|
 | [`handoff`](handoff/README.md) | Scrive un prompt che permette a un'altra sessione o a un collega di proseguire un'attività, con una patch o uno zip per i file a cui non ha accesso. |
-| [`done`](done/README.md) | Verifica con prove concrete se il lavoro della sessione soddisfa la Definition of Done e poi rimuove i file temporanei e i branch già uniti. |
+| [`done`](done/README.md) | Verifica con prove concrete se il lavoro della sessione soddisfa la Definition of Done poi rimuove i file temporanei e i branch già uniti e archivia il lavoro finito. |
 | [`pause`](pause/README.md) | Ferma le attività in background e salva un checkpoint per interrompere il lavoro e riprenderlo più tardi nella stessa sessione. |
 | [`tldr`](tldr/README.md) | Riassume una risposta in un formato fisso e, su richiesta, mantiene lo stesso piè di pagina nelle risposte lunghe successive. |
 | [`pr-status`](pr-status/README.md) | Stampa lo stato in tempo reale di più pull request, una per riga con un'emoji di stato, leggendolo da GitHub quando la invochi. |

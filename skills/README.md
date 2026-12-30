@@ -17,7 +17,7 @@ The authoring skills answer a question the authoring tools leave out: whether a 
 | Skill | What it does |
 |---|---|
 | [`handoff`](handoff/README.md) | Writes a prompt that lets another session or a colleague continue a task, with a patch or zip for files they cannot access. |
-| [`done`](done/README.md) | Verifies with evidence whether the session's work meets its Definition of Done, then cleans up temporary files and merged branches. |
+| [`done`](done/README.md) | Verifies with evidence whether the session's work meets its Definition of Done, then cleans up temporary files and merged branches and archives finished work. |
 | [`pause`](pause/README.md) | Stops background work and writes a checkpoint so you can leave and resume later in the same session. |
 | [`tldr`](tldr/README.md) | Summarizes a reply in a fixed format and optionally keeps the same footer on later long replies. |
 | [`pr-status`](pr-status/README.md) | Prints the live status of several pull requests, one line each with a status emoji, read from GitHub when you invoke it. |

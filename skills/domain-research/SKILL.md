@@ -25,8 +25,8 @@ it: most first experiments ask what a page already answers.
 
 A piece of work keeps all its documents in one folder, `changes/<name>/` (a short name, lowercase with
 hyphens), so that any session can pick it up. Only the files the work needs exist, and each fact lives in
-one of them. What holds beyond the piece of work belongs in `docs/`; `drafts/` is only for loose texts that are
-not ready yet.
+one of them. What holds beyond the piece of work goes to `docs/` when it is closed (**What lasts**, below);
+`drafts/` is only for loose texts that are not ready yet.
 
 | File | Holds | Written by |
 |---|---|---|
@@ -58,6 +58,10 @@ the reason on the **Now** line.
   only the files it admits. When the project keeps such documents out of git, it is the ignored folder it names
   for them; with none, the session's temporary folder, telling the user that it can be lost and that other
   sessions do not see it.
+- **What lasts**: a decision or a fact that will still matter when this work is over gets a mark at the end of its
+  line (in a table, of its last cell), `Lasts -> docs/<area>.md`, naming the file where the project keeps, or would
+  keep, that subject. It is for how the product behaves, the facts of its domain and the decisions hard to
+  reverse: most lines have none. `done` collects the marks when the work is closed.
 - `changes/archive/<YYYY-MM>-<name>/` holds finished work, moved there with the user's yes: never resume it or
   edit it.
 - **Older folders**, `work/<name>/` and `design-<name>/` (where the decisions may be in `<topic>-decisions.md`):
@@ -91,6 +95,7 @@ change in them is written in the file and told to the user.
    | `our trial` | it was measured in this project |
    | `deduced` | you concluded it; so is every fact without a source |
 5. **Say what it changes for this work**, beside each fact. A fact with no consequence is taken out.
+   One that holds beyond this work gets the mark of **What lasts**, above.
 6. **Check the constraints** of each tool, model or data set that is still a candidate: license, terms of use,
    cost, data that leaves the machine. The license is the one on its official page or repository, read before
    anything is downloaded or installed.
@@ -122,7 +127,7 @@ read says how it does on worn labels: that is to try before the design relies on
 | # | Fact | Label, source, date | What it changes |
 |---|---|---|---|
 | F1 | Code 128 is decoded on the device | read, <https://scankit.example/docs/formats>, 2026-03-14 | no connection needed at the desk |
-| F2 | Our labels are Code 128 | read, decisions.md D2, 2026-03-14 | F1 covers them |
+| F2 | Our labels are Code 128 | read, decisions.md D2, 2026-03-14 | F1 covers them. Lasts -> docs/labels.md |
 
 ## Constraints
 | Candidate | License | Terms, cost | Data that leaves |
