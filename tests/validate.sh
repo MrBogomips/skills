@@ -282,7 +282,8 @@ check_relations
 # FOLDER_OWNERS must have it. FOLDER_READERS use the folder without describing it: every file of the folder they
 # name must be in the section, which must keep the terms that they and hooks/session-guide.sh rely on.
 FOLDER_OWNERS=" solution-shaping domain-research feasibility-trial work-plan work-execution "
-FOLDER_TERMS=('`status.md`' '`overview.md`' '`decisions.md`' '`plan.md`' '`progress.md`' '`work/archive/`' '`design-<name>/`'
+FOLDER_TERMS=('`status.md`' '`overview.md`' '`decisions.md`' '`plan.md`' '`progress.md`' '`changes/archive/<YYYY-MM>-<name>/`'
+    '`work/<name>/`' '`design-<name>/`'
     'State: in design | approved | in progress | closed | abandoned' '**Now**:' 'Read:')
 FOLDER_READERS=" method-guide maieutic done pause handoff "
 work_folder() { awk '/^## / { inside = ($0 ~ /^## The work folder[ \t]*$/) } inside' "$1"; }
@@ -296,8 +297,8 @@ check_work_folder() {
         if [[ -z "$text" ]]; then
             if [[ "$FOLDER_OWNERS" == *" $skill "* ]]; then
                 error "WORK FOLDER ${file#"$ROOT"/}: has no section 'The work folder'"
-            elif [[ "$FOLDER_READERS" != *" $skill "* ]] && grep -qF 'work/<name>/' "$file"; then
-                error "WORK FOLDER ${file#"$ROOT"/}: names work/<name>/ and has no section 'The work folder'"
+            elif [[ "$FOLDER_READERS" != *" $skill "* ]] && grep -qE '(changes|work)/<name>/' "$file"; then
+                error "WORK FOLDER ${file#"$ROOT"/}: names the folder of a piece of work and has no section 'The work folder'"
             fi
             continue
         fi
@@ -316,10 +317,10 @@ check_work_folder() {
     [[ -n "$expected" ]] || return 0
     for skill in $FOLDER_READERS; do
         [[ -d "$ROOT/skills/$skill" ]] || continue
-        for name in $(grep -rhoE 'work/<name>/[A-Za-z0-9<>./-]+[A-Za-z0-9>]' "$ROOT/skills/$skill" | sort -u); do
-            name="${name#work/<name>/}"
+        for name in $(grep -rhoE '(changes|work)/<name>/[A-Za-z0-9<>./-]+[A-Za-z0-9>]' "$ROOT/skills/$skill" | sort -u); do
+            name="${name#*/<name>/}"
             [[ "$expected" == *"\`$name\`"* ]] ||
-                error "WORK FOLDER skills/$skill: names work/<name>/$name, which is not in the section of $first"
+                error "WORK FOLDER skills/$skill: names $name in the work folder, which is not in the section of $first"
         done
     done
 }

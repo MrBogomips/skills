@@ -28,7 +28,7 @@ You can also ask in your own words ("try it before we build on it", "which of th
 
 ## Inputs and outputs
 
-It reads the design and the plan in the work folder, `work/<name>/`, and takes the threshold from them; when they have none, it sets one and marks it as its own. It writes `trial-<doubt>.md` there: the criterion with its date, the cases, the results, the outcome (holds, does not hold, something else is needed) and what is needed to repeat the trial. It adds the file to the list in `status.md` and does not change the design or the plan: it tells you what should change. With no work folder yet, it creates one where your project keeps working documents; if the project does not say where, it proposes a place once and records your answer.
+It reads the design and the plan in the work folder, `changes/<name>/`, and takes the threshold from them; when they have none, it sets one and marks it as its own. It writes `trial-<doubt>.md` there: the criterion with its date, the cases, the results, the outcome (holds, does not hold, something else is needed) and what is needed to repeat the trial. It adds the file to the list in `status.md` and does not change the design or the plan: it tells you what should change. With no work folder yet, it creates one where your project keeps working documents; if the project does not say where, it proposes a place once and records your answer.
 
 ## Requirements
 

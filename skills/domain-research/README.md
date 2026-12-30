@@ -28,7 +28,7 @@ You can also ask in your own words ("read up on this first", "check the license 
 
 ## Inputs and outputs
 
-It reads the project's decisions, documents and earlier research, then the web. It writes `research-<topic>.md` in the work folder, `work/<name>/`: the answer, the questions with their outcome (answered, to try, to ask), the facts, the constraints (license, terms, cost, data that leaves the machine) and the pages it could not read. It adds the file to the list in `status.md` and does not change the design: it tells you what should change. With no work folder yet, it creates one where your project keeps working documents; if the project does not say where, it proposes a place once and records your answer.
+It reads the project's decisions, documents and earlier research, then the web. It writes `research-<topic>.md` in the work folder, `changes/<name>/`: the answer, the questions with their outcome (answered, to try, to ask), the facts, the constraints (license, terms, cost, data that leaves the machine) and the pages it could not read. It adds the file to the list in `status.md` and does not change the design: it tells you what should change. With no work folder yet, it creates one where your project keeps working documents; if the project does not say where, it proposes a place once and records your answer.
 
 ## Requirements
 

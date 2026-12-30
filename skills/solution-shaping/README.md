@@ -57,11 +57,11 @@ Say "you decide" to take a recommendation; a question you leave unanswered comes
 
 ## Inputs and outputs
 
-Each design gets a work folder, `work/<name>/`, holding `overview.md` (the problem, then the solution), one `component-<name>.md` per component, and `status.md` (the state of the work, the open scope questions, the next step). A small design is `overview.md` and the few lines of its status. The overview and the component files are what you hand over. The folder goes where your project keeps working documents; otherwise the skill proposes a place once and records it. Without file access, it prints the files in the conversation.
+Each design gets a work folder, `changes/<name>/`, holding `overview.md` (the problem, then the solution), one `component-<name>.md` per component, and `status.md` (the state of the work and the next step). A small design is `overview.md` and the few lines of its status. The overview and the component files are what you hand over. The folder goes where your project keeps working documents; otherwise the skill proposes a place once and records it. Without file access, it prints the files.
 
 Before you approve, a fresh agent that knows nothing of the design reads it and says what it would have to guess (where your harness has subagents; a one-page design only when someone else will build it).
 
-A design in a `design-<name>/` folder is resumed where it is; for the layouts of version 4.2.0 or earlier, the skill offers once to move to the current names.
+A design in an older `work/<name>/` or `design-<name>/` folder is resumed where it is; for the layouts of version 4.2.0 or earlier, the skill offers once to move to the current names.
 
 ## Requirements
 

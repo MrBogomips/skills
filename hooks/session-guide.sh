@@ -3,7 +3,7 @@
 #
 # - The guide is the "The guide" section of skills/method-guide/SKILL.md, without the lines whose skill
 #   is not installed.
-# - The open work is every work/<name>/status.md and older design-<name>/status.md of the project.
+# - The open work is every changes/<name>/status.md of the project, and the older work/<name>/ and design-<name>/.
 # - "Bogoskills guide: off" on a line of AGENTS.md or CLAUDE.md turns it all off; with superpowers
 #   enabled, whose own guide would give other orders, it says so in one line.
 # Reads only, never blocks the session: on any failure it prints one line and exits 0.
@@ -117,7 +117,7 @@ find_status() {
     find . -maxdepth "$MAX_DEPTH" \
         \( -name .git -o -name node_modules -o -name vendor -o -name archive -o -name worktrees -o -name .worktrees \
            -o -name .venv -o -name venv -o -name dist -o -name build -o -name target \) -prune -o \
-        -type f -name status.md \( -path '*/work/*/status.md' -o -path '*/design-*/status.md' \) \
+        -type f -name status.md \( -path '*/changes/*/status.md' -o -path '*/work/*/status.md' -o -path '*/design-*/status.md' \) \
         -exec stat "$@" {} + > "$out" &
     search=$!
     ( sleep "$SCAN_SECONDS"; kill "$search" ) >/dev/null </dev/null &
@@ -143,10 +143,10 @@ print_open_work() {
     list="$(mktemp "${TMPDIR:-/tmp}/bogoskills.XXXXXX")" || return
     find_status "$list" || complete=0
     while read -r _ file; do
-        # Only <work>/<name>/status.md and design-<name>/status.md: no deeper file of the same name.
+        # Only changes/<name>/, work/<name>/ and design-<name>/: no deeper file of the same name.
         name="${file%/status.md}"; name="${name#./}"
         case "/$(dirname "$name")" in
-            */work) ;;
+            */changes|*/work) ;;
             *) case "${name##*/}" in design-*) ;; *) continue ;; esac ;;
         esac
         IFS="$(printf '\t')" read -r state now <<EOF

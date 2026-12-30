@@ -122,10 +122,10 @@ On top of everything above:
 
 A Markdown file. Its name and place depend on what is under review:
 
-- **A piece of work with its own work folder**, `work/<name>/` (the design, the plan and the state of the work,
-  recognized by its `status.md` or `overview.md`): `work/<name>/decisions.md`, one log for the whole work. If it
-  is there, whatever its topic, add to it: go on with its IDs, never rewrite or drop its entries, and put the
-  new topic on its `Reviewed:` line. A new log is added to the `Read:` line of `status.md`.
+- **A piece of work with its own work folder**, `changes/<name>/` or an older `work/<name>/` (the design,
+  the plan and the state of the work, recognized by its `status.md` or `overview.md`): `decisions.md` in that
+  folder (`changes/<name>/decisions.md`), one log for the whole work. If it is there, whatever its topic, add to
+  it: go on with its IDs, never rewrite or drop its entries, and put the new topic on its `Reviewed:` line. A new log is added to the `Read:` line of `status.md`.
 - **Other material in a folder of its own**, made by another skill or workflow (an older `design-<name>/`
   folder, a spec-driven framework's change folder): `<topic>-decisions.md` in that folder, unless the skill or
   framework that owns it does not allow extra files there.

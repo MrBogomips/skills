@@ -59,3 +59,20 @@ working documents in `drafts/`, the plan went to `drafts/<name>/`, where the ses
 section now says that the path is always `<place>/work/<name>/`, with that example. Three fresh agents then planned an
 invented case in a project that names `drafts/`, with its design loose in that folder: three of three wrote in
 `drafts/work/<name>/`, with plans of 36, 41 and 42 lines.
+
+## The folder becomes `changes/<name>/` (2026-12-30)
+
+Decided by the owner: all the material of a piece of work goes in `changes/<name>/`, finished work in
+`changes/archive/<YYYY-MM>-<name>/`, what lasts in `docs/`, loose texts in `drafts/`. Folders already made as
+`work/<name>/` or `design-<name>/` are continued and archived where they are. Fresh agents on Sonnet, one run each, on an
+invented script that prints the watering rota of a garden:
+
+| Project | Outcome |
+|---|---|
+| names no place | proposed `changes/` once, with the other choices; after the yes wrote `changes/skip-absent/` and one line in `AGENTS.md` |
+| gives `drafts/` to working material | wrote `drafts/changes/rota-absences/` without asking |
+| has an approved design in `work/absences/` | wrote `plan.md` there and updated its `status.md`; no new folder |
+| has finished work in `work/absences/`, closed with `done` | archived it in `work/archive/2026-12-absences/`, in one commit |
+
+Not tried: a place that is itself a `changes/` folder, a specification framework, a project that keeps the folder out of
+git.

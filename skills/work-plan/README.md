@@ -28,7 +28,7 @@ You can also ask in your own words ("plan this", "break this into tasks"). For m
 
 ## Inputs and outputs
 
-It reads the design in the work folder, `work/<name>/` (or an older `design-<name>/` folder), with its decisions, research and trials, and the project's instructions and `DoD.md`. It writes `plan.md` and updates `status.md` there. The folder goes where your project keeps working documents; if the project does not say, the skill proposes a place once and records your answer in the instruction file.
+It reads the design in the work folder, `changes/<name>/` (or an older `work/<name>/` or `design-<name>/` folder), with its decisions, research and trials, and the project's instructions and `DoD.md`. It writes `plan.md` and updates `status.md` there. The folder goes where your project keeps working documents; if the project does not say, the skill proposes a place once and records your answer in the instruction file.
 
 ## Requirements
 
