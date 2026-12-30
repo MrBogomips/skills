@@ -279,22 +279,33 @@ check_relations
 # --- The work folder ------------------------------------------------------------
 # The skills that read or write a work folder each describe it in a "## The work folder" section, since
 # a skill cannot read another one's files. The sections are one contract, so they must be identical.
-# The skills in FOLDER_READERS touch one or two of its files and leave the contract out: every file of the folder
-# they name must be one of the contract's.
+# FOLDER_OWNERS must have it. FOLDER_READERS use the folder without describing it: every file of the folder they
+# name must be in the section, which must keep the terms that they and hooks/session-guide.sh rely on.
+FOLDER_OWNERS=" solution-shaping work-plan work-execution "
+FOLDER_TERMS=('`status.md`' '`overview.md`' '`decisions.md`' '`plan.md`' '`progress.md`' '`work/archive/`' '`design-<name>/`'
+    'State: in design | approved | in progress | closed | abandoned' '**Now**:' 'Read:')
 FOLDER_READERS=" method-guide maieutic done pause handoff "
 work_folder() { awk '/^## / { inside = ($0 ~ /^## The work folder[ \t]*$/) } inside' "$1"; }
 
 check_work_folder() {
-    local file skill first="" expected="" text name
+    local file skill first="" expected="" text name term
     for file in "$ROOT"/skills/*/SKILL.md; do
         [[ -f "$file" ]] || continue
         skill="$(basename "$(dirname "$file")")"
         text="$(work_folder "$file")"
         if [[ -z "$text" ]]; then
-            if [[ "$FOLDER_READERS" != *" $skill "* ]] && grep -qF 'work/<name>/' "$file"; then
+            if [[ "$FOLDER_OWNERS" == *" $skill "* ]]; then
+                error "WORK FOLDER ${file#"$ROOT"/}: has no section 'The work folder'"
+            elif [[ "$FOLDER_READERS" != *" $skill "* ]] && grep -qF 'work/<name>/' "$file"; then
                 error "WORK FOLDER ${file#"$ROOT"/}: names work/<name>/ and has no section 'The work folder'"
             fi
             continue
+        fi
+        if [[ "$FOLDER_OWNERS" == *" $skill "* ]]; then
+            for term in "${FOLDER_TERMS[@]}"; do
+                [[ "$text" == *"$term"* ]] ||
+                    error "WORK FOLDER ${file#"$ROOT"/}: its section 'The work folder' lacks $term, which other skills or the hook use"
+            done
         fi
         if [[ -z "$first" ]]; then
             first="${file#"$ROOT"/}"; expected="$text"
@@ -305,7 +316,7 @@ check_work_folder() {
     [[ -n "$expected" ]] || return 0
     for skill in $FOLDER_READERS; do
         [[ -d "$ROOT/skills/$skill" ]] || continue
-        for name in $(grep -rhoE 'work/<name>/[A-Za-z0-9<>-]+\.md' "$ROOT/skills/$skill" | sort -u); do
+        for name in $(grep -rhoE 'work/<name>/[A-Za-z0-9<>./-]+[A-Za-z0-9>]' "$ROOT/skills/$skill" | sort -u); do
             name="${name#work/<name>/}"
             [[ "$expected" == *"\`$name\`"* ]] ||
                 error "WORK FOLDER skills/$skill: names work/<name>/$name, which is not in the section of $first"

@@ -101,17 +101,18 @@ Steps 2 to 5 repeat for each task; 6 and 7 close each increment; 8 closes the wo
    `solution-shaping`.
 6. **Have it reviewed** at the end of each increment by a fresh agent that did not write the code and cannot
    change it: follow `references/review.md`. Verify each finding against the code before touching anything,
-   and say so when one is wrong. Close the critical and serious
-   ones, note the minor ones. At most three rounds: if a serious defect is still there, ask the user.
+   and say so when one is wrong. Close the critical and serious ones, note the minor ones. At most three
+   rounds: if a serious defect is still there, ask the user.
 7. **Try the real thing**: run the product as its user would, beyond the automated tests, with a difficult
    case among the easy ones. For a defect, find the cause before the fix, and add the check that would have
    caught it.
 8. **Deliver**, in a short message: what works now, what was **not** checked, what is needed from the user.
    Decisions to confirm come numbered, not among the notes: each workaround a constraint forced, with what it
    costs and what you would do without the constraint. Merge or open the pull request as the project says; if it
-   says nothing, leave the branch ready and ask. Set `State: closed` only when the work is merged, or the user
-   has accepted it, and no trial of theirs is still to be done; until then it stays `in progress`, and the
-   **Now** line says what is awaited. Then propose `done`.
+   says nothing, leave the branch ready and ask. The work
+   stays `in progress`, with what is awaited on the **Now** line, until it is merged, or the user has accepted
+   it, and no trial of theirs is still to be done. Then propose `done`, which closes and archives it; without
+   `done`, set `State: closed` yourself, in a commit of its own.
 
 **The next increment** starts from step 1 without asking when it is in the approved plan and its scope has not
 changed, unless the project's instruction files say otherwise. Work that stops before the end leaves the reason

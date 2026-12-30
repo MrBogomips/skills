@@ -123,7 +123,9 @@ On top of everything above:
 A Markdown file. Its name and place depend on what is under review:
 
 - **A piece of work with its own work folder**, `work/<name>/` (the design, the plan and the state of the work,
-  recognized by its `status.md` or `overview.md`): `work/<name>/decisions.md`.
+  recognized by its `status.md` or `overview.md`): `work/<name>/decisions.md`, one log for the whole work. If it
+  is there, whatever its topic, add to it: go on with its IDs, never rewrite or drop its entries, and put the
+  new topic on its `Reviewed:` line. A new log is added to the `Read:` line of `status.md`.
 - **Other material in a folder of its own**, made by another skill or workflow (an older `design-<name>/`
   folder, a spec-driven framework's change folder): `<topic>-decisions.md` in that folder, unless the skill or
   framework that owns it does not allow extra files there.
@@ -131,8 +133,8 @@ A Markdown file. Its name and place depend on what is under review:
   files place working documents or drafts; otherwise in the session scratchpad, or in the system temporary
   directory when the harness has none.
 
-If a log on the same topic is already there, under either name, resume it and go on with its IDs. Never edit
-the other files of a folder that holds the log: they stay authoritative, and a decision that contradicts one
+Elsewhere, if a log on the same topic is already there, resume it and go on with its IDs. Apart from that
+`Read:` line, never edit the other files of a folder that holds the log: they stay authoritative, and a decision that contradicts one
 of them is offered as an update at the [Ending](#ending).
 
 Never create a folder in the repository for it. Create it before round 1 and rewrite it after every answered

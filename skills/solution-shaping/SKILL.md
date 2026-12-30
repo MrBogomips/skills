@@ -24,9 +24,9 @@ specification and not an implementation plan.
 
 Its files go in a work folder, described below. This skill writes:
 
-- `overview.md`: the problem and the solution as a whole (step 2). It holds the items to decide and those
+- `overview.md`: the problem and the solution as a whole (step 3). It holds the items to decide and those
   decided, not a summary.
-- `component-<name>.md`: one per component worked out (step 4).
+- `component-<name>.md`: one per component worked out (step 5).
 - `status.md`: after its first four lines, the working status of each component and the open scope questions.
   They stay out of the other files, so that the files handed over carry no state of the work. Here the **Now**
   line names the current component and the next question.
@@ -37,7 +37,7 @@ in a file goes into the next print of it. Talk in the user's language.
 
 Before anything else, look for existing `work/<name>/` and `design-<name>/` folders where the project keeps
 them: if the request matches one, read it, the decisions, research and trials included, and resume from its
-**Now** line (a one-pass design has none: resume from `overview.md`); if several could match, ask which. A new
+**Now** line (from `overview.md` when there is no `status.md`); if several could match, ask which. A new
 design gets a new folder, whose path you tell the user; never write into another design's folder. A folder with
 `frame.md` or a single design file and no `overview.md` is in the older layout: see **Older layout** at the end.
 
@@ -120,8 +120,8 @@ A round looks like this:
 
 0. **Small design: one pass.** When the request is one component with clear objectives and scope (a script,
    a single form, a small procedure), skip the overview rounds and the components: ask one round at most,
-   then write the design in `overview.md` alone, with no `status.md`; steps 6, 8, 9 and 10 then apply to
-   `overview.md` only. If the answers reveal several components or open objectives, go to step 1.
+   then write the design in `overview.md` alone, with the first four lines of `status.md` and nothing else in
+   it; steps 6, 8, 9 and 10 then apply to `overview.md` only. If the answers reveal several components or open objectives, go to step 1.
 1. **Objectives first.** Before any component, ask about the objectives, who benefits and the value
    expected, and what is in and out of scope. Do not propose a structure, a solution or a phasing before the
    user has answered: offered first, it anchors the user and hides the objectives that would change it. When
@@ -149,14 +149,14 @@ A round looks like this:
    decisions and cites overview items by ID, never restating them. Working statuses, open scope questions
    and the **Now** line live only in `status.md`: no status headers, no summaries of the overview elsewhere.
 4. **Choose a component.** If the overview shows no real uncertainty, say so and let the user choose a
-   one-pass design; then remove `status.md`. Otherwise propose the component to work on first, the one whose
+   one-pass design; then only the first four lines of `status.md` stay. Otherwise propose the component to work on first, the one whose
    answer most tests the overview, and say why; the user decides. A component that lowers no risk is
    marked *coarse is enough* in the overview and is not worked out.
 5. **Work out one component** in rounds about that component only. Decide its **boundary** (what the
    overview and the other components read from it) and every internal choice that is costly to change
    later, marked and reasoned as step 3 says. Leave the cheap internal choices open, each with the condition
    that reopens it; do not work them out.
-6. **After every answered round**, before sending the next, rewrite the file the round was about and
+6. **After every answered round**, the first included, before sending the next, write or rewrite the file the round was about and
    `status.md`, so the work folder alone is enough to resume in a new session. Replace the **Now** line;
    never add a second one. Resuming, read the work folder first and ask nothing it already answers.
 7. **Close a component** when its boundary is decided, no costly question is left, and the user has
@@ -185,7 +185,7 @@ A round looks like this:
 
    What the user already answered, write where it is missing; what nobody decided becomes a question of a
    last round, or an *assumed* item when it is cheap to change. A misunderstanding of what is to be built is
-   fixed in the overview. One reading is enough. Without subagents, say that nobody else has read the design.
+   fixed in the overview. Then run the check of step 8 again on what changed; one reading is enough. Without subagents, say that nobody else has read the design.
    A one-page design is read this way only when someone else will build it.
 10. **End** when every component to work out is *done*, and the user accepts what is still open. Move each
     open scope question the user accepts into the overview as an *assumed* item or an open risk, so that the
@@ -195,8 +195,9 @@ A round looks like this:
 **Early close.** When the user asks to skip the rounds and have the design now, weigh what closing now
 risks; if the risk is real, say why in two or three lines and let the user choose. Closing early, write the
 design with every item the user did not answer marked *assumed*, move the open scope questions into the
-overview as step 10 says, run the check of step 8, then recap the assumptions: the 5 that matter most, one line
-each, and the number of the others.
+overview as step 10 says, run the check of step 8 and the reading of step 9 (its questions become assumptions,
+not another round), then recap the assumptions: the 5 that matter most, one line each, and the number of the
+others. Ask for approval as step 10 says.
 
 ## Older layout
 
@@ -206,7 +207,7 @@ design. Look for it too before starting a new design. Resume such a folder from 
 frame as the overview, the parts as components and a single file as a one-pass `overview.md`. Offer once to
 move it to the current layout: rename `frame.md` to `overview.md`, each `part-<name>.md` to
 `component-<name>.md` and a single file to `overview.md`, and move the working statuses, the open scope
-questions and the **Now** line into `status.md`; the folder keeps its name. If the user declines, write "older
-layout kept" on the **Now** line and do not offer again; keep the old names, name new components
-`part-<name>.md`, and wherever this text says `status.md`, use the parts list, the open scope questions and
-the **Now** line of `frame.md`.
+questions and the **Now** line into a `status.md` with its first four lines; the folder keeps its name. If the
+user declines, write "older layout kept" on the **Now** line and do not offer again; keep the old names, name
+new components `part-<name>.md`, and wherever this text says `status.md`, use the parts list, the open scope
+questions and the **Now** line of `frame.md`, with the `State:` line above it.
