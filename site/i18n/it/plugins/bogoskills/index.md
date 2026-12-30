@@ -1,25 +1,25 @@
 ---
 source: "skills/README.md"
-sourceHash: "c1c8c2d59be51898"
-summary: "Skill di uso generale per agenti di coding: passaggio di consegne, sospensione e chiusura delle sessioni, ricerca, progetti, piani ed esecuzione, file di istruzioni, creazione e verifica di skill."
+sourceHash: "71031743a03a96bb"
+summary: "Skill di uso generale per agenti di coding: passaggio di consegne, pausa e chiusura delle sessioni, ricerca, progetti, piani ed esecuzione, debug, file di istruzioni, creazione e verifica di skill."
 ---
 
 # bogoskills
 
-Skill per il lavoro quotidiano con gli agenti di coding. Puoi usarle per mettere in pausa e chiudere le sessioni, fare il passaggio di consegne, seguire le pull request, documentare e mettere alla prova ciò su cui poggia un progetto, portarlo al piano e alla consegna, vagliare una decisione e snellire i file di istruzioni. Altre quattro creano, verificano e revisionano skill e relativi README.
+Skill per il lavoro quotidiano con gli agenti di coding. Puoi usarle per mettere in pausa e chiudere le sessioni, fare il passaggio di consegne, seguire le pull request, documentare e mettere alla prova ciò su cui poggia un progetto, portarlo al piano e alla consegna, trovare la causa dei difetti, vagliare una decisione e snellire i file di istruzioni. Altre quattro creano, verificano e revisionano skill e i relativi README.
 
 ## Perché
 
 Lavorare con gli agenti ripropone in ogni progetto le stesse incombenze: passare un compito senza perdere il contesto, verificare con prove concrete che il lavoro sia concluso, mantenere `AGENTS.md` conciso e condiviso tra gli strumenti e portare un lavoro dal progetto alla consegna senza disperderne le decisioni. Quasi tutte le skill si occupano di una di queste attività. La maggior parte funziona in qualsiasi agente compatibile con il formato [Agent Skills](https://agentskills.io).
 
-Le skill per creare skill rispondono a una domanda che gli strumenti di creazione tralasciano: se una skill debba esistere. Impongono un filtro sul valore effettivo prima di scriverla e verificano il risultato rispetto a regole fisse, con script e un revisore indipendente in sola lettura. Il regolamento e il contratto per i README seguono scelte precise: usarli significa adottarli.
+Le skill per creare skill rispondono a una domanda che gli strumenti di creazione tralasciano: se una skill debba esistere. Impongono un filtro sul valore effettivo prima di scriverla e verificano il risultato rispetto a regole fisse, con script e un revisore indipendente in sola lettura. Il regolamento di scrittura e il contratto per i README seguono scelte precise: usarli significa adottarli.
 
 ## Componenti inclusi
 
 | Skill | Cosa fa |
 |---|---|
 | [`handoff`](handoff/README.md) | Scrive un prompt che permette a un'altra sessione o a un collega di proseguire un'attività, con una patch o uno zip per i file a cui non ha accesso. |
-| [`done`](done/README.md) | Verifica con prove concrete se il lavoro della sessione soddisfa la Definition of Done poi rimuove i file temporanei e i branch già uniti e archivia il lavoro finito. |
+| [`done`](done/README.md) | Verifica con prove concrete se il lavoro della sessione soddisfa la Definition of Done, poi rimuove file temporanei e branch già uniti e archivia il lavoro finito. |
 | [`pause`](pause/README.md) | Ferma le attività in background e salva un checkpoint per interrompere il lavoro e riprenderlo più tardi nella stessa sessione. |
 | [`tldr`](tldr/README.md) | Riassume una risposta in un formato fisso e, su richiesta, mantiene lo stesso piè di pagina nelle risposte lunghe successive. |
 | [`pr-status`](pr-status/README.md) | Stampa lo stato in tempo reale di più pull request, una per riga con un'emoji di stato, leggendolo da GitHub quando la invochi. |
@@ -29,6 +29,7 @@ Le skill per creare skill rispondono a una domanda che gli strumenti di creazion
 | [`feasibility-trial`](feasibility-trial/README.md) | Mette alla prova un dubbio che potrebbe far cadere un progetto, con codice usa e getta e una soglia fissata in anticipo. |
 | [`work-plan`](work-plan/README.md) | Trasforma un progetto approvato in un piano breve: incrementi utilizzabili uno per uno, la parte incerta per prima. |
 | [`work-execution`](work-execution/README.md) | Porta a termine un piano approvato un'attività alla volta, con una prova per ciascuna e una revisione indipendente di ogni incremento. |
+| [`root-cause`](root-cause/README.md) | Trova perché qualcosa non funziona prima di fare modifiche, poi corregge la causa dove nasce e la cerca altrove. |
 | [`method-guide`](method-guide/README.md) | Indica da quale skill partire, quando ti viene chiesta una decisione e quali sono i lavori aperti. |
 | [`optimize-agents-md`](optimize-agents-md/README.md) | Snellisce e ristruttura `AGENTS.md` e `CLAUDE.md` senza alterare le istruzioni per gli agenti. |
 | [`skill-new`](skill-new/README.md) | Stabilisce con prove pratiche se una nuova skill debba esistere, oppure distilla una tua procedura, e poi fa scrivere la skill. |
@@ -56,7 +57,7 @@ Le skill per creare skill rispondono a una domanda che gli strumenti di creazion
 
 Il plugin installa tutte le skill; puoi invocarle con `/bogoskills:<name>`.
 
-**Skill autonome: sì, tranne quattro.** Puoi installare singolarmente tutte le altre skill in qualsiasi agente supportato dalla CLI [`skills`](https://github.com/vercel-labs/skills) (richiede Node.js 22.20 o versione successiva): mantengono tutte le funzionalità e le invochi con il solo nome, senza il prefisso `bogoskills:`. `skill-new`, `skill-check`, `skill-audit` e `skill-readme` sono invece distribuite solo con il plugin: ne usano gli script, il regolamento e gli agenti, perciò la CLI non le elenca. Senza il plugin, all'avvio della sessione non compare alcuna guida e `work-execution` affida la revisione a un subagente generico.
+**Skill autonome: sì, tranne quattro.** Puoi installare singolarmente tutte le altre skill in qualsiasi agente compatibile con la CLI [`skills`](https://github.com/vercel-labs/skills) (richiede Node.js 22.20 o versione successiva): mantengono tutte le funzionalità e le invochi con il solo nome, senza il prefisso `bogoskills:`. `skill-new`, `skill-check`, `skill-audit` e `skill-readme` sono invece distribuite solo con il plugin: ne usano gli script, il regolamento e gli agenti, perciò la CLI non le elenca. Senza il plugin, all'avvio della sessione non compare alcuna guida e `work-execution` affida la revisione a un subagente generico.
 
 ```bash
 npx skills add MrBogomips/skills --skill <name>

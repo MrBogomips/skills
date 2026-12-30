@@ -1,10 +1,10 @@
 ---
-summary: "General-purpose skills for coding agents: handing off, pausing and closing sessions, research, designs, plans and their execution, instruction files, and creating and checking skills."
+summary: "General-purpose skills for coding agents: handing off, pausing and closing sessions, research, designs, plans and their execution, debugging, instruction files, and creating and checking skills."
 ---
 
 # bogoskills
 
-Skills for daily work with coding agents. They pause, close and hand off sessions, follow pull requests, research and try what a design rests on, take it to a plan and to delivery, stress-test a decision and slim down instruction files. Four more create, check and audit skills and their READMEs.
+Skills for daily work with coding agents. They pause, close and hand off sessions, follow pull requests, research and try what a design rests on, take it to a plan and to delivery, find the cause of defects, stress-test a decision and slim down instruction files. Four more create, check and audit skills and their READMEs.
 
 ## Why
 
@@ -27,6 +27,7 @@ The authoring skills answer a question the authoring tools leave out: whether a 
 | [`feasibility-trial`](feasibility-trial/README.md) | Tries a doubt that could sink a design, with throwaway code and a threshold written beforehand. |
 | [`work-plan`](work-plan/README.md) | Turns an approved design into a short plan: increments usable one by one, the uncertain part first. |
 | [`work-execution`](work-execution/README.md) | Carries an approved plan to the end, one proven task at a time, with an independent review of each increment. |
+| [`root-cause`](root-cause/README.md) | Finds why something fails before anything is changed, then fixes the cause where it starts and looks for it elsewhere. |
 | [`method-guide`](method-guide/README.md) | Says which skill to start from, when you are asked, and what work is open. |
 | [`optimize-agents-md`](optimize-agents-md/README.md) | Slims down and restructures `AGENTS.md` and `CLAUDE.md` without changing what they tell agents. |
 | [`skill-new`](skill-new/README.md) | Decides by trial whether a new skill should exist, or distils a procedure of your own, then gets it written. |
