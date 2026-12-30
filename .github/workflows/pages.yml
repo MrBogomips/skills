@@ -103,6 +103,9 @@ jobs:
       - name: Check the sources again, generated pages included
         run: node check.mjs
 
+      - name: Every page is reached from Documentation, and every anchor exists
+        run: pnpm check:dist
+
       # A merge commit whose content equals the head of its pull request, where this workflow
       # passed, was already checked in full there: the browser and link-preview checks are not run
       # again, so a flaky check cannot hold back a deploy. Squash merges, pull requests not up to date

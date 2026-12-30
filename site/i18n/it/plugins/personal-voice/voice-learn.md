@@ -1,50 +1,50 @@
 ---
 source: "personal-voice/skills/voice-learn/README.md"
-sourceHash: "d00e30adb1dc99c8"
-summary: "Registra come scrivi, a partire dalle revisioni delle bozze di Claude e dai testi scritti in autonomia, salvando nel profilo di voce osservazioni in attesa che tu le riveda."
+sourceHash: "c9c3c702f524d9d5"
+summary: "Registra come scrivi, ricavandolo dalle revisioni che fai alle bozze di Claude e dai testi scritti da te, in osservazioni che restano nel profilo di voce in attesa della tua revisione."
 ---
 
 # voice-learn
 
-`voice-learn` registra come scrivi. Confronta le bozze di Claude con le versioni che hai poi usato, prende nota delle correzioni dirette come "Non scrivo mai 'altresì'" e legge i testi che hai scritto senza IA. Ogni abitudine diventa un'osservazione nel profilo di voce, in attesa che tu la riveda. Registra senza chiedere e non modifica mai nessuna regola.
+`voice-learn` registra come scrivi. Confronta le bozze di Claude con le versioni che hai davvero usato, prende nota delle correzioni dirette come «Non scrivo mai "altresì"» e legge i testi che hai scritto senza IA. Ogni abitudine diventa un'osservazione nel tuo profilo di voce, in attesa della tua revisione. Registra senza chiedere e non cambia mai una regola.
 
 ## Perché
 
-Le modifiche che fai a una bozza rivelano la tua voce meglio di qualsiasi descrizione, ma vanno perse non appena invii il testo. `voice-learn` le conserva senza interrompere il lavoro e indica in una sola riga cosa ha registrato.
+Le modifiche che fai a una bozza mostrano la tua voce meglio di qualsiasi descrizione, eppure vanno perse appena invii il testo. `voice-learn` le conserva senza interrompere il tuo lavoro e dice in una sola riga che cosa ha registrato.
 
-- Registra solo lo stile (tono, scelta delle parole, punteggiatura, struttura e abitudini degli LLM che elimini), mai correzioni di fatti, cifre, date, nomi o ambito.
-- Contano solo le tue modifiche. Gli interventi di Claude sul tuo testo, come la correzione di bozze o la riscrittura, non diventano mai tue preferenze.
-- Niente di quello che `voice-learn` impara da un testo personale entra in un archivio di progetto.
+- Registra solo lo stile (tono, scelta delle parole, punteggiatura, struttura e le abitudini degli LLM che togli), mai le correzioni a fatti, cifre, date, nomi o ambito.
+- Contano solo le tue modifiche. Quelle che Claude fa al tuo testo, per esempio quando ne corregge i refusi o lo riscrive, non diventano mai tue preferenze.
+- Nulla di ciò che impara da un testo personale entra in un archivio di progetto.
 
 ## Casi d'uso
 
-### Avviare il profilo da testi scritti da te
+### Avviare il profilo con testi scritti da te
 
-**Contesto:** Il profilo è vuoto e hai alcune email scritte da te senza IA.
+**Contesto:** il tuo profilo è vuoto e hai delle email scritte senza IA.
 
-**Azione:** Incollale e scrivi: "Ecco tre email che ho scritto di persona a clienti, senza IA. Usale per imparare il mio stile."
+**Azione:** incollale e scrivi: «Ecco tre email che ho scritto io a dei clienti, senza IA. Impara il mio stile da queste.»
 
-**Risultato:** Un'osservazione per ogni abitudine comune alle email, con tutte e tre citate come riscontro, più brevi estratti salvati in `exemplars/` nell'archivio globale.
+**Risultato:** un'osservazione per ogni abitudine comune alle email, con tutte e tre citate come prova, più brevi estratti salvati in `exemplars/` nel tuo archivio globale.
 
-### Correggere una parola una sola volta
+### Correggere una parola una volta sola
 
-**Contesto:** La nota di Claude per i colleghi contiene "inoltre", una parola che non usi mai.
+**Contesto:** la nota di Claude ai tuoi colleghi contiene «inoltre», una parola che non usi mai.
 
-**Azione:** Rispondi: "Non scrivere 'inoltre', non lo uso mai."
+**Azione:** rispondi: «Non scrivere "inoltre", non lo uso mai.»
 
-**Risultato:** Una sola riga che indica la nuova osservazione e il file di destinazione nel profilo, seguita dal testo corretto.
+**Risultato:** una sola riga che indica la nuova osservazione e il file del profilo a cui è destinata, seguita dal testo corretto.
 
 ### Imparare da un file che hai modificato
 
-**Contesto:** Claude ha scritto `q3-summary.md` per il team e tu l'hai rivisto nell'editor.
+**Contesto:** Claude ha scritto `q3-summary.md` per il tuo team e tu l'hai rivisto nel tuo editor.
 
-**Azione:** Di' a Claude: "Ho modificato q3-summary.md, dagli un'occhiata."
+**Azione:** di' a Claude: «Ho modificato `q3-summary.md`, dagli un'occhiata.»
 
-**Risultato:** Osservazioni che registrano i tuoi interventi di stile, come la formula di chiusura che hai scelto, senza modificare il file.
+**Risultato:** osservazioni che colgono le tue modifiche di stile, come la chiusura che hai scelto. Il file resta intatto.
 
 ## Uso
 
-Claude carica automaticamente `personal-voice:voice-learn` quando rivedi un testo che ha scritto durante la sessione: incolla la versione che hai inviato, modifica il file e avvisa Claude, oppure indica una correzione diretta. Puoi anche condividere testi scritti da te senza IA (incollati o come file) e chiedere a Claude di usarli per imparare il tuo stile. La skill non accetta argomenti.
+Claude carica automaticamente `personal-voice:voice-learn` quando rivedi un testo che ha scritto durante la sessione: incolla la versione che hai inviato, modifica il file e avvisa Claude, oppure indica direttamente una correzione. Puoi anche condividere testi che hai scritto senza IA (incollati o come file) e chiedere a Claude di imparare da quelli il tuo stile. La skill non accetta argomenti.
 
 Dopo la registrazione vedi una sola riga:
 
@@ -52,30 +52,31 @@ Dopo la registrazione vedi una sola riga:
 Voice profile: recorded 2 observations — global › languages/en.md (new), project › glossary.md (+1 evidence).
 ```
 
-Quando ci sono abbastanza osservazioni in attesa di verifica, o l'ultima manutenzione risale a tempo fa, una seconda riga suggerisce di eseguire [`voice-maintain`](../voice-maintain/README.md). Quando dici di aver finito con la sessione, se in quella sessione è stata usata una skill di personal-voice, `voice-learn` registra eventuali revisioni tralasciate, mostra un riepilogo di al massimo due righe e propone la manutenzione quando è il momento.
+Quando le osservazioni in attesa sono abbastanza, o l'ultima manutenzione risale a molto tempo fa, una seconda riga suggerisce di eseguire [`voice-maintain`](../voice-maintain/README.md). Se nella sessione è stata usata una skill di `personal-voice`, quando dici di aver finito `voice-learn` registra le revisioni che le erano sfuggite, stampa un riepilogo di due righe al massimo e propone la manutenzione quando è il momento.
 
-La prima volta che compare un termine specifico del progetto, la skill propone di creare un archivio di progetto e spiega cosa comporta tenerlo personale o versionarlo.
+La prima volta che compare un termine specifico del progetto, la skill propone di creare un archivio di progetto e spiega che cosa comporta tenerlo personale o versionarlo.
 
 ## Input e output
 
-- **Richiede:** Per una revisione, sia la bozza sia la tua versione (puoi partire dalla bozza generata nella sessione corrente oppure fornire entrambe le versioni). Per i tuoi testi, materiale scritto da te senza IA.
-- **Produce:** Osservazioni in `observations.md` (nell'archivio globale o nella cartella `.personal-voice/` del progetto), estratti dei tuoi testi in `exemplars/` nell'archivio globale e una nuova cartella `.personal-voice/` creata solo dopo la tua conferma. Un archivio di progetto personale in un repository git aggiunge anche una riga `.personal-voice/` al file di esclusione del repository, una modifica che richiede il permesso.
+- **Le serve:** per una revisione, sia la bozza sia la tua versione (la bozza può venire da questa sessione, oppure fornisci tu entrambe le versioni). Per i tuoi testi, materiale che hai scritto senza IA.
+- **Lascia:** osservazioni in `observations.md` (nell'archivio globale o nella `.personal-voice/` del progetto), estratti dei tuoi testi in `exemplars/` nell'archivio globale e una nuova cartella `.personal-voice/`, creata solo dopo la tua conferma. Se l'archivio di progetto è personale e si trova in un repository git, la skill aggiunge anche una riga `.personal-voice/` al file di esclusione del repository, una modifica per cui ti viene chiesto il permesso.
 
-Questi file sono descritti nella pagina sul [formato dell'archivio](../../shared/store-format.md).
+Questi file sono descritti nel [formato dell'archivio](../../shared/store-format.md).
 
 ## Requisiti
 
-Il plugin `personal-voice` con [`store_dir`](../../README.md#configuration) configurato. Finché `store_dir` non è impostato, `voice-learn` spiega come configurarlo e non scrive nulla.
+Il plugin `personal-voice` con [`store_dir`](../../README.md#configuration) configurata. Finché `store_dir` non è impostata, `voice-learn` spiega come configurarla e non scrive nulla.
 
 ## Limiti
 
-- `voice-learn` impara solo durante una sessione di Claude Code. Non rileva le revisioni fatte in seguito, come le modifiche a un'email già inviata, a meno che tu non fornisca entrambe le versioni.
-- Senza la bozza originale, `voice-learn` non fa confronti e non registra nulla da quel testo.
+- `voice-learn` impara solo dentro una sessione di Claude Code. Le revisioni che fai dopo, come le modifiche a un'email già inviata, non vengono colte a meno che tu non dia entrambe le versioni.
+- Senza la bozza originale, `voice-learn` non fa alcun confronto e non registra nulla da quel testo.
 - Un testo nato come bozza dell'IA conta come revisione, non come testo scritto da te.
-- `voice-learn` ignora ogni modifica per cui non è chiaro se riguardi lo stile o il contenuto.
-- Gli estratti non includono mai nomi di clienti o di progetti. Se un testo non contiene passaggi privi di questi nomi, `voice-learn` registra le osservazioni ma non salva nessun estratto.
+- Ogni modifica che potrebbe riguardare tanto lo stile quanto il contenuto viene saltata.
+- Gli estratti non contengono mai nomi di clienti o di progetti. Se tutti i passaggi di un testo ne contengono, `voice-learn` registra le osservazioni ma non salva alcun estratto.
 
 ## Skill correlate
 
-- **Si combina con**: [`voice-maintain`](../voice-maintain/README.md): trasforma le osservazioni registrate in regole approvate.
+- **Si combina con**: [`voice-maintain`](../voice-maintain/README.md): trasforma in regole approvate le osservazioni che `voice-learn` ha registrato.
+- **Si combina con**: [`voice-write`](../voice-write/README.md): scrive le bozze di cui `voice-learn` registra le revisioni.
 - **Workflow**: [Scrivere con la propria voce e mantenerla aggiornata](../../../README.md#write-in-your-voice-and-keep-it-current): registrare come hai rivisto un testo scritto per te.

@@ -1,0 +1,19 @@
+---
+// A drawing with its words on it: the lines are SVG, the labels are text of the page, so that a name in them can be a link.
+// It is shown where it fits; elsewhere the page shows the list that says the same.
+import type { Lang } from "../home/text";
+import { mapOf } from "./map";
+import type { Word } from "./types";
+export interface Label extends Word { readonly x: number; readonly y: number; readonly w: number; readonly align?: "left" | "center"; readonly up?: boolean; readonly on?: string }
+interface Props { lang: Lang; width: number; height: number; body: string; labels: readonly Label[] }
+const { lang, width, height, body, labels } = Astro.props;
+const { rich } = mapOf(lang);
+---
+<div class="drawing" style={`aspect-ratio:${width}/${height}`}>
+  <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" set:html={body} />
+  {labels.map(({ x, y, w, text, small, align = "center", up, on }) => (
+    <div class:list={["lbl", `lbl--${align}`, up && "lbl--up"]} data-on={on} style={`left:${(x / width) * 100}%;top:${(y / height) * 100}%;width:${(w / width) * 100}%`}>
+      <b set:html={rich(text)} />{small && <span set:html={rich(small)} />}
+    </div>
+  ))}
+</div>

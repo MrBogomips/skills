@@ -327,6 +327,71 @@ check_work_folder() {
 
 check_work_folder
 
+# --- The map of the skills --------------------------------------------------------
+# skills/method-guide/references/skill-map.json says what every skill creates, updates, reads and calls. The site builds
+# its table and its map from it. It must list the skills there are, point only at things it lists, and say
+# nothing that the skill does not: the files and the skills it gives to one must be named in that skill's folder.
+SKILL_MAP="$ROOT/skills/method-guide/references/skill-map.json"
+# What the two languages have in common: every key, no text.
+MAP_SHAPE='{a: (.artifacts | map_values({where} + (with_entries(select(.key | IN("origin","unchanged","readers"))) | map_values(type)))), s: (.skills | map_values({plugin, group} + with_entries(select(.value | type == "object")) | map_values(if type == "object" then keys else . end)))}'
+
+check_skill_map() {
+    local listed skill relation target word map line found
+    [[ -f "$SKILL_MAP" ]] || return 0
+    jq -e . "$SKILL_MAP" >/dev/null 2>&1 || { error "SKILL MAP is not valid JSON"; return; }
+    listed="$(jq -r '.skills | to_entries[] | select(.value.plugin == "bogoskills") | .key' "$SKILL_MAP")"
+    for skill in $listed; do
+        [[ -f "$ROOT/skills/$skill/SKILL.md" ]] || error "SKILL MAP lists $skill, which is not in skills/"
+    done
+    for skill in "$ROOT"/skills/*/; do
+        skill="$(basename "$skill")"
+        printf '%s\n' "$listed" | grep -Fqx "$skill" || error "SKILL MAP lacks the skill $skill"
+    done
+    while IFS="$TAB" read -r skill relation target; do
+        [[ -n "$skill" ]] && error "SKILL MAP $skill: $relation names '$target', which the map does not list"
+    done < <(jq -r '. as $m | .skills | to_entries[] | .key as $s | .value
+        | (("reads","creates","updates") as $r | (.[$r] // {}) | keys[] | select($m.artifacts[.] == null) | [$s, $r, .]),
+          (("calls","next") as $r | (.[$r] // {}) | keys[] | select($m.skills[.] == null) | [$s, $r, .]) | @tsv' "$SKILL_MAP")
+    # A file is looked for by its name up to a placeholder ("research-" for research-<topic>.md), or by another name the map
+    # gives it ("the design" for overview.md); a skill it calls, by its name.
+    while IFS="$TAB" read -r skill relation target word; do
+        [[ -d "$ROOT/skills/$skill" ]] || continue
+        grep -rqiE --exclude=skill-map.json -- "$word" "$ROOT/skills/$skill" ||
+            error "SKILL MAP $skill: $relation names '$target', and nothing in skills/$skill names it ($word)"
+    done < <(jq -r '. as $m | .skills | to_entries[] | select(.value.plugin == "bogoskills") | .key as $s | .value
+        | (("reads","creates","updates") as $r | (.[$r] // {}) | keys[] as $a | ($m.artifacts[$a].path // "") as $p
+            | select($p | test("^[A-Za-z][A-Za-z-]*(<[a-z]+>)?[.]md$|^[a-z]+(/[a-z]+)*/$")) | [$s, $r, $a, ([($p | sub("<.*"; "") | gsub("[.]"; "[.]"))] + ($m.artifacts[$a].named // []) | join("|"))]),
+          ((.calls // {}) | keys[] | [$s, "calls", ., .]) | @tsv' "$SKILL_MAP")
+    # Nothing in the map is left without an answer: a file no skill creates says where it comes from ("origin"), one no
+    # skill updates says why ("unchanged"), one no skill reads says who does ("readers"). And a note says what its group
+    # says: a skill that only updates a file does not create it, and the contrary.
+    for map in "$SKILL_MAP" "$ROOT/site/i18n/it/skill-map.json"; do
+        [[ -f "$map" ]] || continue
+        found="$(jq -r '. as $m
+            | (.artifacts | keys[] as $a
+                | (["creates","origin","no skill creates it, and no origin is given"],
+                   ["updates","unchanged","no skill updates it, and nothing says why"],
+                   ["reads","readers","no skill reads it, and nothing says who does"]) as [$r, $else, $says]
+                | select(([$m.skills[] | .[$r] // {} | has($a)] | any | not) and (($m.artifacts[$a][$else] // "") == ""))
+                | "\($a): \($says)"),
+              (.skills | to_entries[] | .key as $s | .value | (.creates // {}) as $c | (.updates // {}) as $u
+                | ($u | to_entries[] | .key as $k | select(($c | has($k) | not) and (.value | test("\\bcreat|\\bcrea(no|to|ta|ti|te|re)?\\b|when missing|se manca"; "i")))
+                    | "\($s) only updates \($k), and its note says that it creates it"),
+                  ($c | to_entries[] | .key as $k | select(($u | has($k) | not) and (.value | test("\\bupdat|rewrit|aggiorna|riscri"; "i")))
+                    | "\($s) only creates \($k), and its note says that it updates it"))' "$map")" || error "SKILL MAP ${map#"$ROOT"/}: could not be checked"
+        while IFS= read -r line; do
+            [[ -n "$line" ]] && error "SKILL MAP ${map#"$ROOT"/}: $line"
+        done <<< "$found"
+    done
+    if [[ -f "$ROOT/site/i18n/it/skill-map.json" ]]; then
+        found="$(jq -S "$MAP_SHAPE" "$SKILL_MAP")"
+        [[ -n "$found" && "$found" == "$(jq -S "$MAP_SHAPE" "$ROOT/site/i18n/it/skill-map.json")" ]] ||
+            error "SKILL MAP and site/i18n/it/skill-map.json do not hold the same skills, files and relations"
+    fi
+}
+
+check_skill_map
+
 # The mark of what outlives a piece of work has one form, because `done` searches for it.
 if [[ -d "$ROOT/skills" ]]; then
     while IFS= read -r line; do

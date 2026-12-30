@@ -1,0 +1,29 @@
+---
+// solution-shaping and maieutic: the design goes down to the questions while something is ambiguous, and comes back with the answers.
+import { dot, GHOST, path, route, stop, type Point } from "@mrbogomips/components/line/drawing";
+import type { Lang } from "../home/text";
+import Drawing, { type Label } from "./Drawing.astro";
+import { METHOD } from "./texts";
+import Track from "./Track.astro";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { words, stops, label } = METHOD[lang].shape;
+const [UP, LOW] = [96, 236];
+const [IN, BACK] = [310, 600];
+const way: Point[] = [[-20, UP], [IN, UP], [IN, LOW], [BACK, LOW], [BACK, UP], [1080, UP]];
+const body = path(`M${IN} ${UP}H${BACK}`, GHOST) + path(route(way, 26)) + [[100, UP], [235, UP], [455, LOW], [685, UP], [795, UP], [900, UP]].map(([x, y]) => stop(x!, y!, 11)).join("") + stop(1000, UP, 18) + dot(1000, UP, 9);
+const labels: Label[] = [
+  { x: 100, y: UP - 24, w: 150, up: true, ...words.goals! },
+  { x: 235, y: UP - 24, w: 120, up: true, ...words.unclear! },
+  { x: 455, y: UP - 18, w: 250, up: true, ...words.clear! },
+  { x: 455, y: LOW + 24, w: 290, ...words.rounds! },
+  { x: 685, y: UP + 26, w: 140, ...words.back! },
+  { x: 795, y: UP - 24, w: 150, up: true, ...words.ways! },
+  { x: 900, y: UP + 26, w: 120, ...words.parts! },
+  { x: 1000, y: UP - 32, w: 110, up: true, ...words.yes! },
+];
+---
+<div class="scene scene--tandem">
+  <Drawing lang={lang} width={1060} height={340} body={body} labels={labels} />
+  <div class="scene__list"><Track lang={lang} stops={stops} label={label} /></div>
+</div>

@@ -10,7 +10,7 @@ summary: Pauses agentic work so that nothing runs or spends tokens while you are
 
 Leaving a session mid-task has two costs. Loops, scheduled wakeups, and background agents keep spending tokens while nobody is watching. After a long pause, the prompt cache also expires, so the first turn back re-reads the whole context at full price.
 
-`pause` stops anything that would run unattended and records how to restart it. It also has you compact while the cache is still warm, so resuming is cheap. Your working tree stays untouched.
+`pause` stops anything that would run unattended and records how to restart it. What is about to finish it lets finish, and before stopping something you set up for another task it asks. It also has you compact while the cache is still warm, so resuming is cheap. Your working tree stays untouched.
 
 ## Installation
 
@@ -28,11 +28,11 @@ This installs the same skill included in the `bogoskills` plugin, under the name
 
 You can also trigger it in plain language, such as "pause" or "I must go". The agent lists what it stopped, the checkpoint path, and a `/compact` command to run if the context is large. After that, it does no further work.
 
-When you return, say "resume". The agent reads the checkpoint, reports what changed in the repository while you were away, restarts what it stopped, and continues from the next step.
+When you return to this session, say "resume". The agent reads the checkpoint, reports what changed in the repository while you were away, restarts what it stopped, and continues from the next step.
 
 ## Inputs and outputs
 
-The checkpoint is written to `pause-checkpoint.md` in the session scratchpad or the system temporary directory, never inside the repository.
+The checkpoint is written to `pause-checkpoint.md` in the session's temporary folder (the scratchpad) or the system's, never inside the repository. When the work has a folder in `changes/<name>/`, the checkpoint gives the path of its `status.md` and adds only what is not there.
 
 ## Requirements
 
@@ -40,7 +40,7 @@ The checkpoint is written to `pause-checkpoint.md` in the session scratchpad or 
 
 ## Limitations
 
-- Work can resume only in the same session. To move it to another session or person, use `handoff`.
+- Work can resume only in the same session. A new session tomorrow needs no `pause` when the work has a folder in `changes/<name>/`: it goes on from there. To pass the work to another person, or without such a folder, use `handoff`.
 - An agent cannot run `/compact` itself; you run the command it gives you.
 - When you resume, loops, crons, and other scheduled tasks are re-created only after you confirm.
 

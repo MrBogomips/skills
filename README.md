@@ -1,6 +1,6 @@
 # skills
 
-A way of working with coding agents, from the design to the close, and other general-purpose skills that I found useful in daily work and want to share.
+A way of working with coding agents, from design to close, and other general-purpose skills that I found useful in daily work and want to share.
 
 Each skill lives in a directory with a `SKILL.md` that follows the [Agent Skills](https://agentskills.io) format, so most of them work with any coding agent that supports skills.
 
@@ -8,7 +8,7 @@ Each skill lives in a directory with a `SKILL.md` that follows the [Agent Skills
 
 This repository holds four Claude Code plugins, which you install and switch on and off separately:
 
-- **`bogoskills`**, the skills in `skills/`: how a piece of work goes from the design to the plan, the work and the close, what keeps sessions, decisions and instruction files in order, and the [authoring skills](#authoring-skills). It also brings what a skill cannot carry by itself: a guide with the open work, shown when a session starts, and read-only reviewer agents.
+- **`bogoskills`**, the skills in `skills/`: they take a piece of work from the design through the plan and the work to the close, and keep sessions, decisions and instruction files in order. The authoring skills ([`skill-new`](skills/skill-new/README.md) and three more) are here too. The plugin also brings what a skill cannot carry by itself: a guide with the open work, shown when a new session starts, and read-only reviewer agents.
 - **`bogostudio`**: texts, research and images, mostly through other models.
 - **`kaizen`** and **`personal-voice`**: retrospectives on a session, and texts in your own voice.
 
@@ -20,18 +20,24 @@ All plugins are available from the `mrbogomips` marketplace, which lists my plug
 
 ### Claude Code, as a plugin
 
-Add the marketplace once, then install `bogoskills`: all the skills in `skills/`, the guide shown when a session starts and the reviewer agents.
+Add the marketplace once, then install `bogoskills`: all the skills in `skills/`, the guide shown when a new session starts and the reviewer agents.
 
 ```text
 /plugin marketplace add MrBogomips/claude-plugins
 /plugin install bogoskills@mrbogomips
 ```
 
-Invoke its skills as `/bogoskills:<name>` (for example, `/bogoskills:done`). The other plugins install the same way, as `/plugin install <plugin>@mrbogomips`: see [Plugins](#plugins).
+Type these commands in a session; in a terminal they are `claude plugin marketplace add …` and `claude plugin install …`.
+
+Invoke the plugin's skills as `/bogoskills:<name>` (for example, `/bogoskills:done`). The other plugins install the same way, as `/plugin install <plugin>@mrbogomips`: see [Plugins](#plugins).
+
+The guide says which skill to start from and lists the open work. It is shown when a session starts, is cleared or is compacted, but not when an old one is resumed. When it recognizes an enabled plugin that shows a guide of its own, it is reduced to a single line that says so, without the open work. The line `Bogoskills guide: off` in a project's `AGENTS.md` or `CLAUDE.md` turns it off there.
+
+A skill's page may ask for a model of a certain class. From the least to the most capable they are Haiku, Sonnet, Opus and Fable; `/model` shows which one the session uses, and changes it.
 
 Up to version 4 the plugin was called `skills`, and the authoring skills were a plugin of their own, `skill-maker`. The marketplace maps both old names to `bogoskills`, so Claude Code moves an existing install to it at the next marketplace update. The skills keep their names and only the prefix changes: `/skills:done` is now `/bogoskills:done`, and `/skill-maker:skill-check` is `/bogoskills:skill-check`.
 
-**Five skills moved to another plugin in 5.0.0**: `ghost-writer`, `editorial-review`, `gemini-translate`, `gemini-web-research` and `image-gen` are now in [`bogostudio`](bogostudio/README.md). An update from `skills` does not bring them along: install that plugin to get them back, as `/bogostudio:<name>`:
+**Five skills moved to another plugin in 5.0.0**: `ghost-writer`, `editorial-review`, `gemini-translate`, `gemini-web-research` and `image-gen` are now in [`bogostudio`](bogostudio/README.md). An update from `skills` does not bring them along. To get them back, as `/bogostudio:<name>`, install that plugin:
 
 ```text
 /plugin install bogostudio@mrbogomips
@@ -53,20 +59,20 @@ These commands install the skills alone: no guide at session start, no reviewer 
 
 | Skill | What it does |
 |---|---|
-| [`method-guide`](skills/method-guide/SKILL.md) | Says which skill to start from, when you are asked, and what work is open. The Claude Code plugin shows it when a session starts; the line `Bogoskills guide: off` in a project's `AGENTS.md` turns that off. |
-| [`domain-research`](skills/domain-research/SKILL.md) | Answers the questions a design raises about a domain, a tool or a model, the authors' own sources first. Each fact has a label (read, reported, our trial, deduced), a date and what it changes; each question ends as answered, to try or to ask. |
-| [`solution-shaping`](skills/solution-shaping/SKILL.md) | Shapes a solution with you one level at a time: first a one-page overview of objectives, value, scope, constraints and components, drawn out of you, then one component at a time worked out only as far as the other components need. Each round stays on one level, asks at most five questions with a recommended answer, and parks new scope ideas for you to decide. Compares two or three ways before splitting the solution, and, where subagents exist, has a fresh agent read the result before you approve it. The design lives in an overview and one file per component, with a status file so a new session can pick it up (a small design is one file). |
-| [`feasibility-trial`](skills/feasibility-trial/SKILL.md) | Tries a doubt that could sink a design, with throwaway code: threshold written beforehand, hard cases, a comparison with what is used today. Says whether it holds, what changes and what was not proved. |
+| [`method-guide`](skills/method-guide/SKILL.md) | Says which skill to start from, when you are asked for a decision, and what work is open. The Claude Code plugin shows it when a session starts; the line `Bogoskills guide: off` in a project's `AGENTS.md` or `CLAUDE.md` turns that off. |
+| [`domain-research`](skills/domain-research/SKILL.md) | Answers the questions a design raises about a domain, a tool or a model, starting with the authors' own sources. Each fact has a label (read, reported, our trial, deduced), a date and what it changes; each question ends as answered, to try or to ask. |
+| [`solution-shaping`](skills/solution-shaping/SKILL.md) | Shapes a solution with you one level at a time: first a one-page overview of objectives, value, scope, constraints and components, drawn out of you, then the components one at a time, each worked out only as far as the others need. Each round stays on one level, asks at most five questions with a recommended answer, and parks new scope ideas for you to decide. Compares two or three approaches before splitting the solution, and, where subagents exist, has a fresh agent read the result before you approve it. The design lives in an overview and one file per component, with a status file so a new session can pick it up (a small design is one file). |
+| [`feasibility-trial`](skills/feasibility-trial/SKILL.md) | Tests a doubt that could sink a design, with throwaway code: threshold written beforehand, hard cases, a comparison with what is used today. Says whether it holds, what changes and what was not proved. |
 | [`work-plan`](skills/work-plan/SKILL.md) | Turns an approved design into a plan of about a page: increments usable one by one, the uncertain part first, each task with its proof. Stops for your approval. |
 | [`work-execution`](skills/work-execution/SKILL.md) | Carries an approved plan to the end: a commit and a proof for each task, an independent review of each increment, a trial of the real product. Stops mainly for what cannot be undone, leaves the project or changes a decision of yours. |
 | [`root-cause`](skills/root-cause/SKILL.md) | Finds why something fails before anything is changed: reproduces it, traces it to where it starts, tries one hypothesis at a time. Then fixes the cause where it starts and looks for it elsewhere, with a test that failed first. Measures tests that fail now and then, and makes no blind fix when a defect cannot be reproduced. |
-| [`done`](skills/done/SKILL.md) | Verifies with evidence whether a work session meets its Definition of Done, then cleans up temporary files, merged branches (local and remote), the local integration branch, and the session title. Reads the Definition of Done from the `DoD.md` at the repository root or the project instructions, or falls back to a generic default. If anything blocks completion, the verdict is `NOT DONE`, with the next action for each failed condition. Offers to archive the folder of a finished or abandoned piece of work, after bringing what lasts into the documentation. |
+| [`done`](skills/done/SKILL.md) | Verifies with evidence whether a work session meets its Definition of Done, then removes temporary files and merged branches (local and remote), brings the local integration branch up to date and marks the session title. Reads the Definition of Done from the `DoD.md` at the repository root or the project instructions, or falls back to a generic default. If anything blocks completion, the verdict is `NOT DONE`, with the next action for each failed condition. Offers to archive the folder of a finished or abandoned piece of work, after bringing what lasts into the documentation. |
 | [`maieutic`](skills/maieutic/SKILL.md) | Interviews you about a plan, design, or decision in short rounds of up to five questions, each with a recommended answer, until every decision is settled. Looks up the facts it can find and asks you for decisions and for facts only you know. Keeps a log of what was decided and what was explicitly discarded, each with a short rationale. A hard mode plays devil's advocate and ends with a pre-mortem. |
-| [`pause`](skills/pause/SKILL.md) | Pauses agentic work safely so you can resume it hours later in the same session. Stops anything that would run or wake up while you are away (subagents, background commands, loops), writes a short checkpoint, and gives you a `/compact` command to run while the prompt cache is still warm so resuming stays cheap. Say "resume" to pick up where you left off. |
+| [`pause`](skills/pause/SKILL.md) | Pauses agentic work safely so you can resume it hours later in the same session. Stops anything that would run or wake up while you are away (subagents, background commands, loops), writes a short checkpoint, and, when the context is large, gives you a `/compact` command to run while the prompt cache is still warm so resuming stays cheap. Say "resume" to pick up where you left off. |
 | [`handoff`](skills/handoff/SKILL.md) | Prepares a handoff prompt so another agent session or a colleague can pick up the work. Copies the prompt to the clipboard by default (`--file` writes `<topic>-handoff.md`). When the recipient cannot access some of the material, it adds the changes to the prompt, or builds `<topic>-handoff.zip` with a patch and the missing files. Asks you to confirm sensitive data before anything leaves the machine. |
 | [`pr-status`](skills/pr-status/SKILL.md) | Prints the live status of the pull requests you are working on, one line each: a status emoji (merged, closed, blocked, failed check, draft, not reviewed, in progress), the repository, the number, the status in words and the URL. Reads GitHub with `gh` at that moment through a tested script. Runs only when you invoke it. |
-| [`tldr`](skills/tldr/SKILL.md) | Summarizes a reply in a fixed format: a few labelled bullets, what needs your attention first. Runs when you invoke it or type `TLDR`, `TL;DR` or "in short"; then adds the same footer to later long replies until you say "stop TLDR". |
-| [`optimize-agents-md`](skills/optimize-agents-md/SKILL.md) | Slims down and restructures `CLAUDE.md` / `AGENTS.md` without changing what they tell agents. Drops repository history (git already tracks it), resolves overlaps and conflicts with the project's skills, keeps the root file under the size the tools recommend, and moves details needed only for specific tasks or directories into nested or on-demand files that Claude Code, Codex, and other agents can all load. Every change is a diff you approve. |
+| [`tldr`](skills/tldr/SKILL.md) | Summarizes a reply in a fixed format: a few labelled bullets, what needs your attention first. Runs when you invoke it or type `TLDR`, `TL;DR` or "in short"; then adds the same summary as a footer to later long replies until you say "stop TLDR". |
+| [`optimize-agents-md`](skills/optimize-agents-md/SKILL.md) | Slims down and restructures `CLAUDE.md` / `AGENTS.md` without changing what they tell agents. Drops repository history (git already tracks it), resolves overlaps and conflicts with the project's skills, measures the root file against the size the tools recommend, and moves details needed only for specific tasks or directories into nested or on-demand files that Claude Code, Codex, and other agents can all load. Every change is a diff you approve. |
 
 ### Authoring skills
 
@@ -89,8 +95,8 @@ Opinionated tools for creating and maintaining quality skills and plugins agains
 
 | Plugin | What it does | Skills installable alone? |
 |---|---|---|
-| [`bogostudio`](bogostudio/README.md) | Texts, research and images, mostly through other models and agent CLIs: short pieces written with a ghost writer's method (`ghost-writer`), revision by a second editor (`editorial-review`), translation (`gemini-translate`), web research with every fact checked against its page (`gemini-web-research`) and images (`image-gen`). | **Yes**: `npx skills add MrBogomips/skills/bogostudio`, with nothing lost. |
-| [`kaizen`](kaizen/README.md) | Session retrospective: links a session's errors, rework, and ambiguities to the skills, rules, `CLAUDE.md`, memory, hooks, and settings behind them, and applies only reviewed fixes you authorize. A Stop hook offers it when a session has friction. | **Yes, with limitations**: `npx skills add MrBogomips/skills/kaizen` installs the `kaizen` skill; run it with `/kaizen`. There is no Stop hook offer, and the review runs through a general-purpose subagent. |
+| [`bogostudio`](bogostudio/README.md) | Texts, research and images, mostly through other models and agent CLIs: short pieces written with a ghost writer's method (`ghost-writer`), revision by a second editor (`editorial-review`), translation (`gemini-translate`), web research with every fact checked against the pages read (`gemini-web-research`) and images (`image-gen`). | **Yes**: `npx skills add MrBogomips/skills/bogostudio`, with nothing lost. |
+| [`kaizen`](kaizen/README.md) | Session retrospective: links a session's errors, rework, and ambiguities to the skills, rules, `CLAUDE.md`, memory, hooks, and settings behind them, and applies only reviewed fixes you authorize. A Stop hook offers it when a session has friction. | **Yes, with limitations**: `npx skills add MrBogomips/skills/kaizen` installs the `kaizen` skill; run it with `/kaizen`, as with the plugin. There is no Stop hook offer, and the review runs through a general-purpose subagent. |
 | [`personal-voice`](personal-voice/README.md) | Writes documents, emails, and messages in your tone and lexicon (`voice-write`), learns from your revisions and your own texts (`voice-learn`), and maintains the profile with per-item approval (`voice-maintain`). | **No**: plugin only. The skills share the plugin's store format and its `store_dir` setting. |
 
 Install a plugin from the `mrbogomips` marketplace:
@@ -100,29 +106,32 @@ Install a plugin from the `mrbogomips` marketplace:
 /plugin install <plugin>@mrbogomips
 ```
 
-Invoke a plugin's skills as `/<plugin>:<skill>` (for example, `/personal-voice:voice-write`).
+Invoke a plugin's skills as `/<plugin>:<skill>` (for example, `/personal-voice:voice-write`). `kaizen` answers to both `/kaizen:kaizen` and `/kaizen`.
 
 ## Workflows
 
-Skills that work well in sequence, across plugins. Every step is optional: skip the ones you do not need. Each skill's README lists its alternatives and the skills it pairs with under **Related skills**.
+Skills that work well in sequence, across plugins. Every step is optional: skip the ones you do not need. A skill's README lists its alternatives and the skills it pairs with under **Related skills**, when it has any.
 
 ### Design, plan and build
 
+[`method-guide`](skills/method-guide/README.md) says which of these steps to start from.
+
 1. [`domain-research`](skills/domain-research/README.md): the facts on a domain, a tool or a model you do not know well.
-2. [`solution-shaping`](skills/solution-shaping/README.md): the design, with your approval.
-3. [`feasibility-trial`](skills/feasibility-trial/README.md): a doubt that could sink the design, tried before you build on it; it can also be the first task of the plan.
-4. [`work-plan`](skills/work-plan/README.md): the increments and their proofs, with your approval.
-5. [`work-execution`](skills/work-execution/README.md): the work, task by task, with a review of each increment; a check that fails with no evident cause goes to `root-cause` first. At the end, after your yes, `done` brings what lasts into the documentation and archives the folder of the work.
+2. [`solution-shaping`](skills/solution-shaping/README.md): the design, with your approval. A request that stays ambiguous goes through [`maieutic`](skills/maieutic/README.md) before the design goes on.
+3. [`feasibility-trial`](skills/feasibility-trial/README.md): a doubt that could sink the design, tested before you build on it; it can also be the first task of the plan.
+4. [`work-plan`](skills/work-plan/README.md): the increments and their proofs, with your approval. When the design is one page, one approval covers both.
+5. [`work-execution`](skills/work-execution/README.md): the work, task by task, with a review of each increment; a check that fails with no evident cause goes to [`root-cause`](skills/root-cause/README.md) first.
+6. [`done`](skills/done/README.md): the check at the end. Once you agree, it brings what lasts into the documentation and archives the folder of the work.
 
 ### Design, stress-test, hand over
 
 1. [`solution-shaping`](skills/solution-shaping/README.md): the design, worked out with you level by level.
-2. [`maieutic`](skills/maieutic/README.md) in hard mode: its decisions challenged, ending with a pre-mortem.
+2. [`maieutic`](skills/maieutic/README.md) in hard mode: the design's decisions challenged, ending with a pre-mortem (it has failed: why?).
 3. [`handoff`](skills/handoff/README.md): the design passed to whoever builds it.
 
 ### Write and publish an article
 
-1. [`gemini-web-research`](bogostudio/skills/gemini-web-research/README.md): gather the facts, each checked against the page it came from.
+1. [`gemini-web-research`](bogostudio/skills/gemini-web-research/README.md): gather the facts, each checked against the pages read.
 2. [`ghost-writer`](bogostudio/skills/ghost-writer/README.md): brief, outline and draft, with a reader test; [`voice-write`](personal-voice/skills/voice-write/README.md) keeps it in your voice.
 3. [`image-gen`](bogostudio/skills/image-gen/README.md): the cover or the illustrations.
 4. [`editorial-review`](bogostudio/skills/editorial-review/README.md): a second model revises the draft.

@@ -1,0 +1,28 @@
+---
+// done: the conditions, the verdict, and what a yes puts away.
+import { dot, GHOST, path, route, stop } from "@mrbogomips/components/line/drawing";
+import type { Lang } from "../home/text";
+import Drawing, { type Label } from "./Drawing.astro";
+import { METHOD } from "./texts";
+import Track from "./Track.astro";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { words, stops, label } = METHOD[lang].close;
+const [UP, LOW] = [96, 210];
+const [FORK, YES, END] = [235, 610, 985];
+const body = path(route([[FORK, UP], [FORK, LOW], [305, LOW]], 24), GHOST) + path(route([[YES + 60, UP], [YES + 60, LOW], [860, LOW], [860, UP]], 24)) + path(`M-20 ${UP}H1080`)
+  + [[110, UP], [395, UP], [765, UP], [765, LOW]].map(([x, y]) => stop(x!, y!, 11)).join("") + stop(305, LOW, 11, "st st--ghost") + stop(YES, UP, 18) + dot(YES, UP, 9) + stop(END, UP, 17);
+const labels: Label[] = [
+  { x: 110, y: UP - 24, w: 190, up: true, ...words.conditions! },
+  { x: 305, y: LOW + 24, w: 200, ...words.notDone! },
+  { x: 395, y: UP - 24, w: 190, up: true, ...words.done! },
+  { x: YES, y: UP - 32, w: 170, up: true, ...words.yes! },
+  { x: 765, y: UP - 24, w: 130, up: true, ...words.lasts! },
+  { x: 765, y: LOW + 24, w: 200, ...words.rest! },
+  { x: END, y: UP - 30, w: 150, up: true, ...words.closable! },
+];
+---
+<div class="scene">
+  <Drawing lang={lang} width={1060} height={290} body={body} labels={labels} />
+  <div class="scene__list"><Track lang={lang} stops={stops} label={label} /></div>
+</div>

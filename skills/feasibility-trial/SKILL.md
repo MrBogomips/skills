@@ -34,6 +34,7 @@ one of them. What holds beyond the piece of work goes to `docs/` when it is clos
 | `overview.md`, `component-<name>.md` | the design | `solution-shaping` |
 | `decisions.md` | what was decided, discarded and left open | `maieutic` |
 | `research-<topic>.md`, `trial-<doubt>.md` | facts with their source; the outcome of a trial | whoever looked or tried |
+| `mockup/` | the screens to approve, one image for each state | `ui-mockup` |
 | `plan.md` | the increments and their tasks | `work-plan` |
 | `progress.md` | one line per finished task | `work-execution` |
 

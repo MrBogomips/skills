@@ -38,6 +38,7 @@ one of them. What holds beyond the piece of work goes to `docs/` when it is clos
 | `overview.md`, `component-<name>.md` | the design | `solution-shaping` |
 | `decisions.md` | what was decided, discarded and left open | `maieutic` |
 | `research-<topic>.md`, `trial-<doubt>.md` | facts with their source; the outcome of a trial | whoever looked or tried |
+| `mockup/` | the screens to approve, one image for each state | `ui-mockup` |
 | `plan.md` | the increments and their tasks | `work-plan` |
 | `progress.md` | one line per finished task | `work-execution` |
 
@@ -96,7 +97,7 @@ Steps 2 to 5 repeat for each task; 6 and 7 close each increment; 8 closes the wo
    | Task | State | Commit | Proof |
    |---|---|---|---|
    | 1.2 | done | 4f1c2aa | 40 packets of drawer A listed; 6 tests pass |
-   | 1.3 | blocked: the count needs D7 | | |
+   | 1.3 | blocked: the count needs Q7 | | |
    ```
 
    The line names a commit, so it is written after it and travels with the next one; the last goes in a commit of

@@ -81,6 +81,12 @@ function headings(markdown) {
 /** The id the site gives a heading, as Astro does: the text without Markdown and HTML, slugged. */
 const plain = (text) => text.replace(/<[^>]+>/g, "").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*_]/g, "");
 
+/** The ids of a Markdown text: those its headings take, and the anchors written in it. */
+export function headingIds(markdown) {
+  const slugger = new GithubSlugger();
+  return new Set([...headings(markdown).map(({ text }) => slugger.slug(plain(text))), ...[...markdown.matchAll(/<a id="([^"]+)"/g)].map((m) => m[1])]);
+}
+
 /**
  * The translated Markdown with each heading anchored by the id of its English heading, so the
  * links the READMEs make to `#installation` and the like still land. Fails when the two texts do

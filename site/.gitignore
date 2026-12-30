@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 # Written by scripts/prepare.mjs from the repository's READMEs and their translations on every build.
+.relations.json
 src/content/docs/install.md
 src/content/docs/workflows.md
 src/content/docs/plugins/

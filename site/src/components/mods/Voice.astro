@@ -1,0 +1,39 @@
+---
+// personal-voice at work: two revisions, an approval, and the draft that follows.
+import type { Lang } from "../home/text";
+import { MODS, pieces } from "./texts";
+import { drawVoice, SHAPES, type VoiceShape } from "./voice";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = MODS[lang].voice;
+---
+
+<div class="voice" data-voice data-step="0">
+  <div class="voice__steps"><div class="pick" role="group" aria-label={t.label}>
+    {t.steps.map((name, i) => <button type="button" data-go={i} aria-pressed={String(i === 0)}>{name}</button>)}
+  </div></div>
+  {(["wide", "narrow"] as VoiceShape[]).map((shape) => (
+    <svg class={`voice__draw voice__draw--${shape}`} data-shape={shape} viewBox={`0 0 ${SHAPES[shape].width} ${SHAPES[shape].height}`} style={`--fw:${SHAPES[shape].weight}`} aria-hidden="true" set:html={drawVoice(shape, t.marks)} />
+  ))}
+  <p class="voice__key"><span class="voice__key-author">{t.author}</span><span class="voice__key-draft">{t.draft}</span></p>
+  <div class="voice__in">
+    <div class="voice__mails">
+      {t.mails.map(({ name, lines, reply }, i) => (
+        <article class:list={["mail", i === 0 && "is-on"]} data-mail={i} data-parity-panel>
+          <p class="paper__name">{name}</p>
+          {lines.map((line) => <p set:html={pieces(line)} />)}
+          {reply && <p class="mail__reply" translate="no">&gt; {reply}</p>}
+        </article>
+      ))}
+    </div>
+    <div class="profile">
+      <p class="paper__name" translate="no">{t.profile}</p>
+      <ul>
+        {t.traits.map((name) => <li><b>{name}</b><span class="profile__states">{t.states.map((state, i) => <span class:list={[i === 0 && "is-on"]} data-state={i} data-parity-panel>{state}</span>)}</span></li>)}
+      </ul>
+      <div class="profile__notice" aria-live="polite">
+        {t.notices.map((notice, i) => <p class:list={[i === 0 && "is-on"]} data-notice={i} data-parity-panel>{notice}</p>)}
+      </div>
+    </div>
+  </div>
+</div>

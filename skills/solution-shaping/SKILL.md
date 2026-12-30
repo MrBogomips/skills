@@ -31,7 +31,12 @@ Its files go in a work folder, described below. This skill writes:
   They stay out of the other files, so that the files handed over carry no state of the work. Here the **Now**
   line names the current component and the next question.
 
-The overview and the component files are what the user hands over. With no file access, print the files a
+`decisions.md` is not written here: it is `maieutic`'s. A choice the user makes in these rounds is an item
+*decided* in the overview or in its component. A choice settled in an interview is an entry of `decisions.md`: the
+item says the choice itself, not only its subject ("a loan lasts three months, decisions.md Q2"), while the reason and
+the options set aside stay there.
+
+The overview and the component files, with `decisions.md` when they cite it, are what the user hands over. With no file access, print the files a
 round changed each time a component closes, at the end, and at an early close; what this text says to write
 in a file goes into the next print of it. Talk in the user's language.
 
@@ -54,6 +59,7 @@ one of them. What holds beyond the piece of work goes to `docs/` when it is clos
 | `overview.md`, `component-<name>.md` | the design | `solution-shaping` |
 | `decisions.md` | what was decided, discarded and left open | `maieutic` |
 | `research-<topic>.md`, `trial-<doubt>.md` | facts with their source; the outcome of a trial | whoever looked or tried |
+| `mockup/` | the screens to approve, one image for each state | `ui-mockup` |
 | `plan.md` | the increments and their tasks | `work-plan` |
 | `progress.md` | one line per finished task | `work-execution` |
 
@@ -138,6 +144,17 @@ A round looks like this:
    user has answered: offered first, it anchors the user and hides the objectives that would change it. When
    a design document already exists, ask the user whether it becomes the overview or a component before
    changing it.
+
+   **When it stays ambiguous, propose `maieutic`.** The signs: the request can be read in ways that lead to different
+   solutions; or, after a round about it, an objective, a term or the scope is still not settled, because the
+   answers contradict each other or the user cannot say. This holds in every later step too, for a definition that
+   does not settle. Say in one line what is ambiguous and propose an interview on that point alone; the user
+   decides. On a no, go on in rounds, with that item *assumed*, and do not propose it again for that point. On a
+   yes, bring the files up to date (create the work folder with `overview.md` and `status.md` when there is none
+   yet), name the point on the **Now** line, and leave the questions to `maieutic`. When it ends, come back to the
+   step you left without asking again: read the log it wrote, mark *decided* the items the user answered there, each
+   citing its entry, and keep *assumed* what it leaves open and every entry marked *Default*, which is not an
+   answer. Without that skill, ask about that point in a round of its own.
 2. **Compare the ways.** With the objectives answered, put two or three ways of reaching them that really
    differ, buying or changing nothing included when they are real: for each, a line on how it works, what it
    gives, what it costs and what it gives up. Recommend one and say what would change your mind; the user
@@ -158,7 +175,7 @@ A round looks like this:
    *in progress*, *done*), and the open scope questions.
    Give every item, in the overview and in the component files, an ID and a mark, *assumed* or *decided*. An
    item is *decided* only when the user answered that item: confirming the overview as a whole leaves the
-   rest *assumed*. A decided item that was a real choice carries one line of reason, and the option set
+   rest *assumed*. A decided item that was a real choice, unless it cites `decisions.md`, carries one line of reason, and the option set
    aside when there was one; one that will outlive the work also carries the mark of **What lasts**, above.
    **Each fact lives in one place.** A component file holds only that component's boundary and internal
    decisions and cites overview items by ID, never restating them. Working statuses, open scope questions
@@ -191,7 +208,7 @@ A round looks like this:
    change nothing. Give it this prompt and no explanation of the design:
 
    ```text
-   Read <paths of overview.md and the component files>. You must build from them tomorrow, with nobody to
+   Read <paths of overview.md, the component files and decisions.md when they cite it>. You must build from them tomorrow, with nobody to
    ask. Read nothing the documents do not name, and change nothing. Say, in this order: what is to be built
    and for whom, in three sentences; what you would have to guess, the costliest first, with the passage
    (file:line) and what you would have assumed; the passages that contradict each other. Do not judge

@@ -1,0 +1,42 @@
+---
+// What works in another agent, plugin by plugin. The number of skills is counted from the repository.
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { ARROW } from "@mrbogomips/components/line";
+import Command from "@mrbogomips/components/line/Command.astro";
+import { COMMANDS, pageOf } from "../home/links";
+import type { Lang } from "../home/text";
+import { mapOf, PLUGINS } from "../method/map";
+import { MODS } from "./texts";
+import type { PluginId } from "./text.it";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { rich } = mapOf(lang);
+const t = MODS[lang].elsewhere;
+/** The skills marked `internal: true` need the plugin's own files, and the skills command leaves them out. */
+const alone = (dir: string): boolean => !/^ +internal: true$/m.test(readFileSync(resolve(process.cwd(), "..", dir, "SKILL.md"), "utf8"));
+const COMMAND: Record<PluginId, string> = { bogoskills: COMMANDS.any, bogostudio: `${COMMANDS.any}/bogostudio`, kaizen: `${COMMANDS.any}/kaizen`, "personal-voice": "" };
+const rows = PLUGINS.map(({ id, skills }) => ({
+  id, command: COMMAND[id as PluginId],
+  says: t.says[id as PluginId].replace("{alone}", String(skills.filter(({ dir }) => alone(dir)).length)).replace("{all}", String(skills.length)),
+}));
+---
+
+<section class="part elsewhere on-wall" id="other-agents" aria-labelledby="other-agents-title">
+  <div class="wrap">
+    <div class="part__head">
+      <h2 id="other-agents-title">{t.title}</h2>
+      <p>{t.lead}</p>
+    </div>
+    <ul class="elsewhere__rows">
+      {rows.map(({ id, command, says }) => (
+        <li><h3 id={`other-agents-${id}`} translate="no">{id}</h3><p set:html={rich(says)} />{command && <Command lang={lang} command={command} />}</li>
+      ))}
+    </ul>
+    <div class="start__end">
+      <a class="btn btn--chalk" href={pageOf(lang, "install/")}>{t.install}<Fragment set:html={ARROW} /></a>
+      <a class="btn btn--chalkline" href={pageOf(lang, "workflows/")}>{t.workflows}</a>
+      <p set:html={rich(t.needs)} />
+    </div>
+  </div>
+</section>

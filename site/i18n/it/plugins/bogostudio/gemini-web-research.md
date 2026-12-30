@@ -1,20 +1,20 @@
 ---
 source: "bogostudio/skills/gemini-web-research/README.md"
-sourceHash: "d4ccf92faac50d52"
-summary: "Delega la ricerca web a worker Gemini in parallelo tramite la CLI agy e restituisce una risposta con ogni fatto verificato sulle pagine lette dai worker."
+sourceHash: "af43905dae2b92de"
+summary: "Delega la ricerca web a worker Gemini in parallelo tramite la CLI agy e restituisce una risposta in cui ogni fatto è stato verificato sulle pagine lette dai worker."
 ---
 
 # gemini-web-research
 
-`gemini-web-research` delega la ricerca web approfondita a worker Gemini in parallelo tramite la CLI `agy`. Ogni worker fa ricerche, legge le pagine e documenta ogni affermazione con una citazione testuale. Uno script verifica poi ciascuna citazione sulle pagine effettivamente lette dal worker, e l'agente scrive la risposta usando le affermazioni che superano il controllo.
+`gemini-web-research` delega le ricerche web impegnative a worker Gemini in parallelo tramite la CLI `agy`. Ogni worker cerca, legge le pagine e sostiene ogni affermazione con una citazione testuale. Uno script verifica ciascuna citazione sulle pagine che il worker ha davvero letto, e il tuo agente scrive la risposta con le affermazioni che superano il controllo.
 
 ## Perché
 
-Quando gli chiedi di fare una ricerca, un modello può citare una pagina che non ha mai aperto o riportare un passaggio che non c'è. Con questa skill, un'affermazione vale come fatto solo se la citazione corrispondente compare in una pagina letta dal worker. Tutto il resto viene segnalato come pista o riportato come non confermato, e la risposta chiarisce che cosa resta aperto.
+Quando gli chiedi una ricerca, un modello può citare una pagina che non ha mai aperto o una frase che lì non c'è. Con questa skill un'affermazione vale come fatto solo se la sua citazione si trova in una pagina letta dal worker. Tutto il resto viene segnalato come pista o riportato come non confermato, e la risposta dice chiaramente che cosa resta aperto.
 
 ## Come funziona
 
-La ricerca non gira nel contesto del tuo agente né pesa sul suo consumo. Ogni richiesta avvia in parallelo diversi job `agy` indipendenti, di più per una domanda più difficile, e la verifica è affidata a uno script anziché al giudizio del modello. Le tue domande arrivano a Gemini tramite il tuo account agy e ne consumano la quota, non quella del tuo agente. Un ciclo richiede di solito dai 3 ai 6 minuti e può arrivare a 20, quindi l'agente lo esegue in background quando l'harness lo consente.
+La ricerca non gira nel contesto del tuo agente e non pesa sul suo consumo. Ogni richiesta avvia in parallelo più job `agy` indipendenti, il cui numero cresce con la difficoltà della domanda, e la verifica la fa uno script, non il giudizio del modello. Le tue domande vanno a Gemini tramite il tuo account agy e ne consumano la quota, non quella del tuo agente. Un giro richiede di solito da 3 a 6 minuti e può arrivare a 20, quindi il tuo agente lo esegue in background dove l'harness lo consente.
 
 ## Installazione
 
@@ -22,38 +22,41 @@ La ricerca non gira nel contesto del tuo agente né pesa sul suo consumo. Ogni r
 npx skills add MrBogomips/skills/bogostudio --skill gemini-web-research
 ```
 
-Il comando installa la stessa skill inclusa nel plugin `bogostudio`, con il nome `gemini-web-research` anziché `bogostudio:gemini-web-research`.
+Questo comando installa la stessa skill inclusa nel plugin `bogostudio`, con il nome `gemini-web-research` invece di `bogostudio:gemini-web-research`.
 
 ## Uso
 
-Chiedi all'agente di fare una ricerca su un argomento con Gemini o `agy`, oppure richiama direttamente la skill. Per le normali richieste di ricerca non si attiva.
+Chiedi al tuo agente una ricerca su un argomento con Gemini o `agy`, oppure richiama direttamente la skill. Per le normali richieste di ricerca non si avvia.
 
 ```text
 /bogostudio:gemini-web-research <what you want to know>
 ```
 
-L'agente suddivide la richiesta in domande (una per worker) e adatta l'ampiezza della ricerca alla difficoltà. Un'esecuzione richiede dai 3 ai 6 minuti. Il risultato è una sintesi che collega ogni fatto alla pagina di origine e segnala con chiarezza ciò che resta non confermato.
+Il tuo agente divide la richiesta in domande (una per worker) e commisura la ricerca alla difficoltà. Un giro richiede da 3 a 6 minuti; una domanda difficile richiede due giri, e una lacuna può aggiungerne un altro. Ricevi una sintesi che collega ogni fatto alla pagina da cui viene e dice chiaramente che cosa resta non confermato.
+
+## Input e output
+
+Alla skill basta la tua domanda; dai tuoi file non le serve nulla. Non lascia file nel tuo progetto: la risposta, con un link per ogni fatto, è nella conversazione, e ciò che i worker hanno raccolto resta in una cartella temporanea del sistema.
 
 ## Requisiti
 
-- Modello: classe Sonnet o superiore, effort medio o superiore; un modello di fascia inferiore non è all'altezza del compito.
-- La CLI `agy` (Google Antigravity), installata e autenticata.
+- Modello: classe Sonnet o superiore, effort medio o superiore; un modello meno capace non fa questo lavoro abbastanza bene.
+- La CLI `agy` (Google Antigravity), installata e con l'accesso già fatto.
 - Python 3.9 o successivo (solo libreria standard).
 - Accesso alla rete.
 
 ## Configurazione
 
-Una sola impostazione resta valida tra un'esecuzione e l'altra: la variabile d'ambiente `GEMINI_RESEARCH_MODEL` imposta il modello dei worker, per impostazione predefinita `gemini-4-hydrogen-high`. Usa uno degli ID di `agy models`.
+Una sola impostazione resta valida tra un'esecuzione e l'altra: la variabile d'ambiente `GEMINI_RESEARCH_MODEL`, che stabilisce il modello dei worker (valore predefinito: `gemini-4-hydrogen-high`). Usa uno degli ID di `agy models`.
 
 ## Limiti
 
-- La skill non è pensata per ricerche rapide o di tutti i giorni e si attiva solo quando nomini Gemini o `agy`.
-- I worker girano come agente `agy` personalizzato che non carica nessuna delle tue skill, plugin, regole o server MCP. Serve `agy` 1.3.4 o successivo; con una versione precedente il ciclo stampa `Isolation: off` e i worker caricano la tua configurazione di `agy`. Il prompt di sistema di `agy` e la cronologia della conversazione restano comunque.
-- Se un server MCP configurato in `agy` non riesce a connettersi, blocca tutti i worker. La skill lo segnala e si interrompe, così puoi decidere se sistemare `agy` o rimuovere quel server.
+- La skill non serve per le ricerche rapide o di tutti i giorni, e si avvia solo quando nomini Gemini o `agy`.
+- I worker girano come agente `agy` personalizzato, che non carica le tue skill, i tuoi plugin, le tue regole né i tuoi server MCP. Per questo isolamento serve `agy` 1.3.4 o successivo; con una versione precedente il giro stampa `Isolation: off` e i worker caricano la tua configurazione di `agy`. Il prompt di sistema di `agy` e la sua cronologia della conversazione restano in entrambi i casi.
+- Se un server MCP configurato in `agy` non riesce a connettersi, blocca tutti i worker. La skill indica il server e si ferma, così decidi tu se sistemare `agy` o togliere quel server.
 
 ## Skill correlate
 
-- **Alternativa**: [`domain-research`](../../../skills/domain-research/README.md): quando un progetto impone una scelta e per ogni fatto servono la conseguenza e i vincoli dello strumento, senza Gemini.
-- **Si combina con**: [`ghost-writer`](../ghost-writer/README.md): trasforma i fatti raccolti in un articolo o saggio da pubblicare a tuo nome.
-- **Si combina con**: [`solution-shaping`](../../../skills/solution-shaping/README.md): usa i fatti raccolti in un progetto elaborato livello per livello.
+- **Alternativa**: [`domain-research`](../../../skills/domain-research/README.md): quando nel design devi fare una scelta e di ogni fatto ti servono la conseguenza e i vincoli dello strumento, senza Gemini.
+- **Si combina con**: [`ghost-writer`](../ghost-writer/README.md): trasforma i fatti raccolti in un articolo o in un saggio che pubblichi a tuo nome.
 - **Workflow**: [Scrivere e pubblicare un articolo](../../../README.md#write-and-publish-an-article): raccogliere e verificare i fatti prima del brief.

@@ -1,0 +1,18 @@
+---
+// A stretch of the method as a line with stops: across on a wide page, down on a narrow one.
+import type { Lang } from "../home/text";
+import { mapOf } from "./map";
+import type { Stop } from "./types";
+interface Props { lang: Lang; stops: readonly Stop[]; label: string }
+const { lang, stops, label } = Astro.props;
+const { rich } = mapOf(lang);
+---
+<ol class="track" aria-label={label} style={`--stops:${stops.length}`}>
+  {stops.map(({ name, says, kind, files = [], doubt }) => (
+    <li class:list={["stop", kind && `stop--${kind}`]} data-only-doubt={doubt ? "" : undefined}>
+      <p class="stop__name" set:html={rich(name)} />
+      <p set:html={rich(says)} />
+      {files.length > 0 && <p class="stop__files" set:html={files.map((f) => rich("`" + f + "`")).join(" ")} />}
+    </li>
+  ))}
+</ol>

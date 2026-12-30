@@ -14,9 +14,9 @@ After a go, the skill is written with only what the runs or the sheet call for, 
 ## Why
 
 Asked to create a skill, an agent wrote one at once in nine runs out of nine, on three ideas whose right
-answer was a drop, no script or a thin skill: none tried the task without the skill first. skill-creator
-and plugin-dev help write and test a skill, and neither asks whether it should exist. skill-new puts that
-question first and answers it with runs, with drop as the default outcome.
+answer was a drop, no script or a thin skill: none tried the task without the skill first. A skill
+that was never needed still costs context in every session. `skill-new` first asks whether it should exist, and
+answers with runs, with drop as the default outcome.
 
 A procedure only you know, such as a monthly report with its checks or the publication of a video, is
 the exception: no model could pass that trial. There the value is that every run follows the same steps,
@@ -43,7 +43,7 @@ and that the procedure changes only when you decide.
 The outcome is recorded with your project's test material, where its instruction files say or where you
 agree: by default a go or reshape at the top of `tests/scenarios/<skill>/baseline.md`, and a drop as one
 line in `tests/scenarios/dropped.md`. For an operating procedure, `baseline.md` holds the approved sheet. After a go, the new skill is written where your project keeps its
-skills.
+skills. When a skill of yours already carries out the procedure, that one is updated.
 
 ## Requirements
 

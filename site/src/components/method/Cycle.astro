@@ -1,0 +1,45 @@
+---
+// work-execution: what happens at each task, at each increment, and when something goes wrong.
+import type { Lang } from "../home/text";
+import { body, H, W } from "./cycle";
+import Drawing, { type Label } from "./Drawing.astro";
+import { mapOf } from "./map";
+import { METHOD } from "./texts";
+import Track from "./Track.astro";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { rich } = mapOf(lang);
+const t = METHOD[lang].build;
+const { words } = t;
+const labels: Label[] = [
+  { x: 84, y: 352, w: 150, up: true, ...words.resume! },
+  { x: 262, y: 218, w: 124, ...words.check! },
+  { x: 375, y: 172, w: 200, up: true, ...words.work! },
+  { x: 488, y: 218, w: 110, ...words.proof! },
+  { x: 582, y: 262, w: 142, align: "left", ...words.commit! },
+  { x: 375, y: 400, w: 300, ...words.task! },
+  { x: 776, y: 404, w: 112, ...words.review! },
+  { x: 893, y: 404, w: 104, ...words.real! },
+  { x: 545, y: 536, w: 460, ...words.increment! },
+  { x: 1006, y: 346, w: 110, up: true, ...words.delivery! },
+  { x: 375, y: 42, w: 300, up: true, on: "fail", ...words.cause! },
+  { x: 286, y: 322, w: 160, on: "halt", ...words.redesign! },
+  { x: 464, y: 322, w: 160, on: "ask", ...words.person! },
+  { x: 780, y: 258, w: 170, up: true, on: "review", ...words.three! },
+];
+---
+<div class="scene scene--cycle" data-cycle data-case="ok">
+  <p class="scene__ask" id="cycle-ask">{t.ask}</p>
+  <div class="pick pick--cases" data-parity-ignore role="group" aria-labelledby="cycle-ask">{t.cases.map(({ id, name }) => <button type="button" data-pick={id} aria-pressed={String(id === "ok")}>{name}</button>)}</div>
+  <Drawing lang={lang} width={W} height={H} body={body} labels={labels} />
+  <div class="scene__list rounds">
+    <Track lang={lang} stops={[t.resume]} label={t.begin} />
+    <div class="round-of"><p>{t.eachTask}</p><Track lang={lang} stops={t.task} label={t.eachTask} /></div>
+    <div class="round-of"><p>{t.eachIncrement}</p><Track lang={lang} stops={t.increment} label={t.eachIncrement} /></div>
+    <Track lang={lang} stops={[t.delivery]} label={t.end} />
+  </div>
+  <div class="cases" aria-live="polite">
+    {t.cases.map(({ id, title, says, writes }) => <div class="case" data-variant={id} data-parity-panel><h3 id={`case-${id}`}>{title}</h3><p set:html={rich(says)} /><p class="case__writes" set:html={rich(writes)} /></div>)}
+  </div>
+</div>
+<div class="after"><h3 id="outside">{t.outsideTitle}</h3><Track lang={lang} stops={t.outside} label={t.outsideLabel} /></div>

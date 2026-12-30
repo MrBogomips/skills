@@ -47,4 +47,5 @@ private material, which then ran the type check and the app's 720 tests again: t
 | `State: closed` written before the user's own trial | error of the skill | closed only when merged or accepted, with no trial of the user still to be done; until then the **Now** line says what is awaited |
 | a constraint of the plan led to a contorted solution, declared only among the notes | rule missing from the sheet | a workaround that stays in the code is delivered as a numbered decision to confirm |
 
-The corrected text has not been replayed, and the skill has not been tried on a second case.
+The corrected text has not been replayed on this case. A second one, small, was carried out on Opus with 5.4.0: the
+absences of a rota, from a plan of 34 lines (`tests/scenarios/work-plan/baseline.md`).

@@ -17,6 +17,10 @@ checks proposed edits to instruction files, skills, and agents before you see th
 retrospective never starts on its own; it runs only when you invoke `/kaizen`, accept the offer, or
 ask for it.
 
+## How
+
+It starts from what happened, never from a reading of the files. Each finding goes from an incident of the session to the line that caused it, and each proposal shows the text before and after. A reviewer that did not write them checks the proposals that change instruction files, skills or agents. You name the items to apply; files that do not belong to the project get advice only.
+
 ## Included components
 
 | Skill | What it does |
@@ -26,7 +30,7 @@ ask for it.
 ## Agents
 
 - `kaizen-reviewer`: reviews proposed edits to instruction files, skills, and agents before you see
-  them (read-only).
+  them (read-only). Started by [`kaizen`](skills/kaizen/README.md).
 
 ## Hooks
 
@@ -35,9 +39,9 @@ ask for it.
 
 ## Installation
 
-```bash
-claude plugin marketplace add MrBogomips/claude-plugins
-claude plugin install kaizen@mrbogomips
+```text
+/plugin marketplace add MrBogomips/claude-plugins
+/plugin install kaizen@mrbogomips
 ```
 
 You can also install the `kaizen` skill on its own; see the
@@ -57,7 +61,7 @@ At the end of a working session in your project, run:
 /kaizen
 ```
 
-You get a recap in the chat listing each proposed fix with its related incident and before-and-after
+`/kaizen:kaizen` starts the same skill. You get a recap in the chat listing each proposed fix with its related incident and before-and-after
 text, or a single line stating there is nothing to review. No files change until you reply with the
 item IDs.
 

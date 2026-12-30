@@ -1,0 +1,50 @@
+---
+// bogoskills at work: a piece of work as one line, going astray in four places, a switch at each, and the files each leaves.
+import { dot, path } from "@mrbogomips/components/line/drawing";
+import { fileOf, mapOf } from "../method/map";
+import { DOT, HEIGHT, LEVEL, linesAt, STRETCHES, WIDTH } from "../home/day";
+import { HOME, type Lang } from "../home/text";
+import { MODS } from "./texts";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { fileLink, rich, skillHref } = mapOf(lang);
+
+const t = HOME[lang].trip;
+const own = MODS[lang].trip;
+const FAR = 2400;
+const stretches = STRETCHES.map((stretch, i) => ({
+  ...t.places[i]!,
+  id: stretch.id,
+  body: path(`M${-FAR} ${LEVEL}H0`, "ln trip__before") + (stretch.id === "done" ? "" : path(`M${WIDTH} ${LEVEL}H${WIDTH + FAR}`, "ln trip__after"))
+    + linesAt(stretch, 0).map((d) => path(d, "ln", "data-line")).join("")
+    + `<g class="trip__astray">${stretch.only.astray}</g><g class="trip__straight">${stretch.only.straight}</g>`
+    + dot(0, LEVEL, DOT).replace("/>", ` data-dot${i > 0 ? ' opacity="0"' : ""}/>`),
+}));
+---
+
+<div class="trip trip--mod" data-day>
+  <ol class="trip__places">
+    {stretches.map(({ id, name, skill, astray, straight, body }) => (
+      <li class="place" data-stretch={id}>
+        <svg class="place__draw" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true" set:html={body} />
+        <h3 class="place__name" id={`place-${id}`}>{name}</h3>
+        <button class="toggle" type="button" role="switch" aria-checked="false" data-switch translate="no"><span class="toggle__track" aria-hidden="true"></span>{skill}</button>
+        <a class="place__page" href={skillHref(skill)}>{own.read} {skill}</a>
+        <div class="place__says">
+          <p class="place__astray" data-astray>{astray}</p>
+          <div class="place__straight" data-straight>
+            <p>{straight}</p>
+            <ul class="leaves">{own.files[id]!.map(([file, what]) => <li><Fragment set:html={fileLink(fileOf(file)!, file)} /> {what}</li>)}</ul>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="trip__foot js-only" data-parity-ignore>
+    <button class="tool" type="button" data-pause aria-label={t.pause} data-pause-label={t.pause} data-play-label={t.play}>
+      <svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path class="ico__pause" d="M7 4.5v11M13 4.5v11" /><path class="ico__play" d="M6.5 4.5 15 10l-8.5 5.5z" /></svg>
+    </button>
+    <button class="btn btn--line btn--s" type="button" data-all data-on={t.allOn} data-off={t.allOff}>{t.allOn}</button>
+    <p set:html={rich(own.note)} />
+  </div>
+</div>

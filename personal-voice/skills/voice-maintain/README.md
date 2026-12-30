@@ -73,10 +73,11 @@ The `personal-voice` plugin with its [`store_dir`](../../README.md#configuration
 ## Limitations
 
 - `voice-maintain` never runs on its own.
-- It operates only on the current project's store. To scope a rule to another project, run it in
+- Of the project stores, it reaches only the current one. To scope a rule to another project, run it in
   that project.
 - It does not commit changes. After switching a store to versioned, commit the files yourself;
-  files already committed remain in Git history when you switch back to personal.
+  when you switch back to personal, files already committed stay in Git history, and stay tracked
+  until you ask for `git rm -r --cached .personal-voice`.
 
 ## Related skills
 

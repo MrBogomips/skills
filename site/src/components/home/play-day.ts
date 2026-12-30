@@ -67,8 +67,8 @@ export function initDay(host: HTMLElement): void {
     everything.textContent = parts.every((other) => other.on) ? everything.dataset.off! : everything.dataset.on!;
   };
   const sayFor = (part: Part): void => {
-    one("[data-astray]", part.item)!.setAttribute("aria-hidden", String(part.on));
-    one("[data-straight]", part.item)!.setAttribute("aria-hidden", String(!part.on));
+    one("[data-astray]", part.item)!.inert = part.on;
+    one("[data-straight]", part.item)!.inert = !part.on;
   };
 
   const enter = (next: number): void => {

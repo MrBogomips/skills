@@ -1,0 +1,42 @@
+---
+// kaizen at work: three stumbles of a session, and what the next one does after each answer.
+import type { Lang } from "../home/text";
+import { mapOf } from "../method/map";
+import { BEAT, FIRST_ANSWER, FIXES, next, stumble, type Answer } from "./retro";
+import { MODS } from "./texts";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { rich } = mapOf(lang);
+const t = MODS[lang].retro;
+const COMMANDS: readonly (readonly [Answer, string])[] = [["ok", "ok"], ["one", "apply A1a"], ["both", "apply A1a, A2a"]];
+const fixed = FIXES[FIRST_ANSWER];
+---
+
+<div class="retro" data-retro>
+  <p class="retro__label">{t.session}</p>
+  <ol class="beats">
+    {t.incidents.map(({ id, what, file, before, after, advice }, i) => (
+      <li class:list={["beat", fixed[i] && "is-fixed"]} data-beat>
+        <svg viewBox={`0 0 ${BEAT.width} ${BEAT.height}`} aria-hidden="true" set:html={stumble()} />
+        <div class="beat__card">
+          <h3 id={`incident-${id.toLowerCase()}`}>{what}</h3>
+          <p class="beat__file"><b translate="no">{id}</b> <code translate="no">{file}</code></p>
+          {advice
+            ? <p class="beat__advice" set:html={rich(advice)} />
+            : <p class="beat__diff" translate="no"><del>- {before}</del><ins>+ {after}</ins></p>}
+        </div>
+        <svg class="beat__next" viewBox={`0 0 ${BEAT.width} ${BEAT.height}`} aria-hidden="true" set:html={next(fixed[i] ? 1 : 0)} />
+        <p class="beat__then"><span class="beat__yes" data-parity-panel>{t.straight}</span><span class="beat__no" data-parity-panel>{t.stumbles}</span></p>
+      </li>
+    ))}
+  </ol>
+  <div class="reply">
+    <p id="reply-label">{t.reply}</p>
+    <div class="pick" role="group" aria-labelledby="reply-label">
+      {COMMANDS.map(([id, text]) => <button type="button" translate="no" data-answer={id} aria-pressed={String(id === FIRST_ANSWER)}>{text}</button>)}
+    </div>
+    <div class="reply__says" aria-live="polite">
+      {COMMANDS.map(([id]) => <p class:list={[id === FIRST_ANSWER && "is-on"]} data-says={id} data-parity-panel set:html={rich(t.answers[id])} />)}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,66 @@
+---
+// bogostudio at work: who does each step of an article, what is checked when it comes back, and what happens when something does not hold.
+import { path, stop } from "@mrbogomips/components/line/drawing";
+import type { Lang } from "../home/text";
+import { mapOf } from "../method/map";
+import { CELL, cell, FIRST_STATION, STATIONS } from "./desk";
+import { MODS, pieces } from "./texts";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { rich, skillLink } = mapOf(lang);
+const t = MODS[lang].desk;
+const cover = path("M-40 176H150", "ln") + path("M150 176V96H262V176", "ln") + path("M262 112h26v40h-26", "ln ln--thin") + path("M262 176H520", "ln")
+  + path("M182 72c0-14 14-14 14-28M216 72c0-14 14-14 14-28", "ln ln--thin") + stop(378, 176, 13) + path("M378 163v-50", "ln ln--thin") + path("M352 113h52l-10-34h-32z", "ln ln--thin");
+---
+
+<div class="desk" data-desk>
+  <div class="desk__rails">
+    <p class="desk__rail desk__rail--up" aria-hidden="true">{t.session}</p>
+    <p class="desk__rail desk__rail--down" aria-hidden="true">{t.other}</p>
+    <ul class="stations" aria-label={t.label}>
+      {STATIONS.map(({ id }, i) => (
+        <li class:list={["station", i === FIRST_STATION && "is-on"]} data-station={id}>
+          <svg viewBox={`0 0 ${CELL.width} ${CELL.height}`} aria-hidden="true" set:html={cell(i)} />
+          <button class="station__name" type="button" aria-pressed={String(i === FIRST_STATION)}>{t.stations[id].name}</button>
+        </li>
+      ))}
+    </ul>
+  </div>
+  {STATIONS.map(({ id, skill }, i) => (
+    <div class:list={["desk__in", i === FIRST_STATION && "is-on"]} data-sheet={id} data-parity-panel role="group" aria-label={t.stations[id].name}>
+      <div class="paper">
+        {id === "research" && <>
+          <p class="paper__name">{t.research.name}</p>
+          <p><b class="ok">{t.research.found[0]}</b> {t.research.found[1]}</p>
+          <p class="paper__quote">{t.research.quote} <code translate="no">{t.research.source}</code></p>
+          <p><b class="not">{t.research.lead[0]}</b> {t.research.lead[1]}</p>
+          <p class="paper__quote">{t.research.leadWhy}</p>
+          <p><b class="not">{t.research.open[0]}</b> {t.research.open[1]}</p>
+        </>}
+        {id === "draft" && <>
+          <p class="paper__name">{t.draft.name}</p>
+          <dl>{t.draft.brief.map(([name, says]) => <div><dt>{name}</dt><dd>{says}</dd></div>)}</dl>
+          <p>{t.draft.text}</p>
+        </>}
+        {id === "cover" && <>
+          <p class="paper__name" translate="no">{t.cover.name}</p>
+          <svg class="paper__cover" viewBox="0 0 480 220" role="img" aria-label={t.cover.alt} set:html={cover} />
+        </>}
+        {id === "review" && <>
+          <p class="paper__name" translate="no">{t.review.name}</p>
+          {t.review.lines.map((line) => <p class="paper__text" set:html={pieces(line)} />)}
+        </>}
+        {id === "translation" && <>
+          <p class="paper__name" translate="no">{t.translation.name}</p>
+          {t.translation.lines.map((line) => <p class="paper__text" lang={t.translation.lang} set:html={pieces(line)} />)}
+        </>}
+      </div>
+      <dl class="desk__note">
+        <div><dt>{t.who}</dt><dd set:html={rich(t.stations[id].who)} /></div>
+        <div><dt>{t.check}</dt><dd>{t.stations[id].check}</dd></div>
+        <div><dt>{t.else}</dt><dd>{t.stations[id].else}</dd></div>
+        <div class="desk__skill"><Fragment set:html={skillLink(skill)} /></div>
+      </dl>
+    </div>
+  ))}
+</div>

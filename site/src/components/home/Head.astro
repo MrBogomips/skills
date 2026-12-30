@@ -1,15 +1,20 @@
 ---
 // The title of a part, with what it says beside it.
+import { mapOf } from "../method/map";
+import type { Lang } from "./text";
+
 interface Props {
+  lang: Lang;
   id: string;
   title: string;
   text: string;
 }
 
-const { id, title, text } = Astro.props;
+const { lang, id, title, text } = Astro.props;
+const { rich } = mapOf(lang);
 ---
 
 <div class="part__head">
   <h2 id={id}>{title}</h2>
-  <p>{text}</p>
+  <p set:html={rich(text)} />
 </div>

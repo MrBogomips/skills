@@ -21,6 +21,10 @@ time, and nothing learns from those revisions.
   yourself.
 - Client and project terms stay in a project store, separate from your personal profile.
 
+## How
+
+The profile grows in a cycle. [`voice-write`](skills/voice-write/README.md) drafts with the rules you approved, you correct the draft, [`voice-learn`](skills/voice-learn/README.md) records how, and [`voice-maintain`](skills/voice-maintain/README.md) proposes a habit as a rule once two texts show it. Recording asks nothing; changing a rule always waits for you.
+
 ## Included components
 
 | Skill | What it does |
@@ -33,9 +37,9 @@ time, and nothing learns from those revisions.
 
 Install `personal-voice` as a Claude Code plugin from the `mrbogomips` marketplace:
 
-```bash
-claude plugin marketplace add MrBogomips/claude-plugins
-claude plugin install personal-voice@mrbogomips
+```text
+/plugin marketplace add MrBogomips/claude-plugins
+/plugin install personal-voice@mrbogomips
 ```
 
 **Standalone skills: no, plugin only.** Install the plugin as a whole. The skills share the
@@ -72,8 +76,7 @@ To avoid permission prompts for the store, see [Permissions](#permissions).
 
 ## Limitations
 
-- Studies of style personalization report modest gains, and informal registers are the hardest to
-  match.
+- Expect the drafts to come closer to your voice, not to match it; informal registers are the hardest.
 - The profile starts empty and grows slowly; giving `voice-learn` a few texts you wrote yourself
   is the quickest way to get started.
 
@@ -100,13 +103,14 @@ To stop these prompts, add the following allow rules to your user settings
 `~/path/to/voice-store/**` instead. The `Read` rule lets the skills read the global store outside
 your projects, and the `Edit` rules cover writes to both the global store and project stores.
 
-Creating a project store in a git repository edits `.git/info/exclude`. Because Claude Code
+Creating a personal project store in a git repository, or switching one between personal and
+versioned, edits `.git/info/exclude`. Because Claude Code
 protects `.git/`, that edit always prompts for permission regardless of your allow rules.
 
 ## Privacy
 
 The global store holds excerpts of your own writing and notes on how you write. It stays in the
-directory you choose, and the plugin never sends it anywhere. Its pending observations record the
+directory you choose; what a skill reads from it enters your Claude session, like any file Claude reads. Its pending observations record the
 path of the project where a text was written, so maintenance can tell projects apart; that path is
 never written to a project store.
 

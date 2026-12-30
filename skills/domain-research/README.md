@@ -8,7 +8,7 @@ summary: Answers the questions a design raises about a domain, a tool or a model
 
 ## Why
 
-In a long research report, a page that was read, a forum post and a guess can look the same, and much of it may change nothing. Here every question names the choice it decides, every fact carries a label (read, reported, our trial, deduced) and its consequence, and a page that could not be read is listed as such. Reading first also spares experiments whose answer was already on a page.
+In a long research report, a page that was read, a forum post and a guess can look the same, and much of it may change nothing. Here every question names the choice it decides, every fact carries a label (read, reported, our trial, deduced) and its consequence, and a page that could not be read is listed as such. Reading first also saves you experiments whose answer was already on a page.
 
 ## Installation
 
@@ -16,7 +16,7 @@ In a long research report, a page that was read, a forum post and a guess can lo
 npx skills add MrBogomips/skills --skill domain-research
 ```
 
-This installs the same skill included in the `bogoskills` plugin, under the name `domain-research` instead of `bogoskills:domain-research`.
+This installs the same skill that the `bogoskills` plugin includes, under the name `domain-research` instead of `bogoskills:domain-research`.
 
 ## Usage
 
@@ -28,7 +28,11 @@ You can also ask in your own words ("read up on this first", "check the license 
 
 ## Inputs and outputs
 
-It reads the project's decisions, documents and earlier research, then the web. It writes `research-<topic>.md` in the work folder, `changes/<name>/`: the answer, the questions with their outcome (answered, to try, to ask), the facts, the constraints (license, terms, cost, data that leaves the machine) and the pages it could not read. It adds the file to the list in `status.md` and does not change the design: it tells you what should change. With no work folder yet, it creates one where your project keeps working documents; if the project does not say where, it proposes a place once and records your answer.
+It reads the project's decisions, documents and earlier research and trials, then the web.
+
+It writes `research-<topic>.md` in the work folder, `changes/<name>/`. The file holds the answer, the questions with their outcome (answered, to try, to ask), the facts, the constraints (license, terms, cost, data that leaves the machine) and the pages it could not read. It also adds the file to the list in `status.md`. It does not change the design: it tells you what should change.
+
+If there is no work folder yet, it creates one where your project keeps working documents. If the project does not say where that is, it proposes a place once and records your answer.
 
 ## Requirements
 
@@ -44,6 +48,7 @@ It reads the project's decisions, documents and earlier research, then the web. 
 
 ## Related skills
 
-- **Alternative**: [`gemini-web-research`](../../bogostudio/skills/gemini-web-research/README.md): when you ask for Gemini: broad web research by parallel workers, with every claim checked against its page.
+- **Alternative**: [`gemini-web-research`](../../bogostudio/skills/gemini-web-research/README.md): when you ask for Gemini: broad web research by parallel workers, with every claim checked against the pages read.
+- **Pairs with**: [`solution-shaping`](../solution-shaping/README.md): takes the facts into the design.
 - **Pairs with**: [`feasibility-trial`](../feasibility-trial/README.md): settles what no page can answer.
 - **Workflow**: [Design, plan and build](../../README.md#design-plan-and-build): find out what the design has to rest on.

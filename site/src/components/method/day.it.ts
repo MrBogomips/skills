@@ -1,0 +1,31 @@
+// A day with the method, in Italian: the source of the English one.
+import type { Part } from "./types";
+export interface Day { readonly folder: string; readonly archived: string; readonly parts: readonly Part[] }
+const OUT = "changes/archive/2026-12-etichette-sacchetti/";
+export const DAY: Day = {
+  folder: "changes/etichette-sacchetti/",
+  archived: OUT,
+  parts: [
+  { id: "morning", name: "La mattina: capire che cosa serve", moments: [
+    { at: "8:40", name: "Si apre la sessione", skill: "method-guide", says: "Prima ancora che qualcuno scriva, l’agente riceve la guida, con le skill da cui partire, e l’elenco dei lavori aperti. Ce n’è uno, il nuovo listino. Oggi però serve altro." },
+    { at: "8:50", name: "L’idea", skill: "solution-shaping", asks: "Vorrei stampare le etichette dei sacchetti direttamente dal gestionale.", says: "Niente codice: prima gli obiettivi. Chi stampa oggi? Che cosa va storto? Sono fatti che solo la persona conosce, e si chiedono senza suggerire la risposta. Ne nasce una prima pagina del design.", adds: ["overview.md", "status.md"] },
+    { at: "9:20", name: "Una parola che ne nasconde due", skill: "maieutic", asks: "Sull’etichetta ci va il peso.", says: "Quale, quello dichiarato o quello della bilancia? La richiesta è ambigua, e l’agente propone un’intervista su quel punto. Dopo un sì arriva un giro di tre domande insieme, ognuna con una risposta consigliata: quale peso, in che unità, con o senza il sacchetto. Si decide: quello della bilancia, in grammi interi, tolta la tara.", adds: ["decisions.md"], changes: ["status.md"], try: { href: "#questions", text: "Provare le domande" } },
+    { at: "9:45", name: "Un fatto che nessuno conosce", skill: "domain-research", asks: "La bilancia ha una presa USB, ma non so che cosa manda.", says: "Si cerca nel manuale del produttore. Il peso arriva in chilogrammi, con la virgola. Ogni fatto porta la fonte e la data.", adds: ["research-bilance.md"], changes: ["status.md"] },
+    { at: "10:00", name: "La strada, e il pezzo più incerto", skill: "solution-shaping", says: "Due strade a confronto: stampare sul cartone o su etichette adesive. Si sceglie la prima. Poi un giro di domande solo sulla stampa, il componente più incerto. Alla fine un agente che non ne sa niente rilegge tutto e segnala i punti in cui dovrebbe tirare a indovinare.", adds: ["component-stampa.md"], changes: ["overview.md", "status.md"] },
+    { at: "10:20", name: "Il primo sì", skill: "solution-shaping", going: true, asks: "Va bene così, approvo il design.", says: "L’approvazione si chiede solo adesso, dopo la rilettura; ciò che resta un’ipotesi è segnato come ipotesi. Da qui in poi si sa che cosa costruire.", changes: ["status.md"] },
+    { at: "10:30", name: "Il piano, e il secondo sì", skill: "work-plan", asks: "Prepara il piano.", says: "Una pagina: due incrementi, il primo in dettaglio. In cima c’è il dubbio più grosso, la stampante sul cartone, con la soglia da raggiungere. Finché non arriva il secondo sì, non parte niente. Quando arriva, alle 10:50, al posto di «no» va la data.", adds: ["plan.md"], changes: ["status.md"] },
+  ] },
+  { id: "work", name: "Il lavoro: una cosa alla volta", moments: [
+    { at: "11:00", name: "La prova del dubbio", skill: "feasibility-trial", says: "Venti sacchetti veri, uno script da buttare. Diciannove etichette su venti restano leggibili dopo lo sfregamento: ne bastavano diciotto. Si continua come previsto.", adds: ["trial-stampante.md"], changes: ["status.md"] },
+    { at: "11:20", name: "Il primo incremento", skill: "work-execution", says: "La prima riga del registro è la prova della stampante. Poi, per ogni attività: un controllo che fallisce, il lavoro, la prova, un commit. Un secondo agente rivede tutto, poi si etichettano dieci sacchetti di fila. L’incremento successivo parte senza chiedere conferma: è nel piano approvato.", adds: ["progress.md"], changes: ["plan.md", "status.md"] },
+    { at: "12:45", name: "La pausa", skill: "pause", asks: "/bogoskills:pause", says: "Il punto esatto a cui si è arrivati finisce in un file fuori dal progetto, con i comandi per riavviare ciò che girava. Alle 14, nella stessa sessione, basta scrivere «riprendi»: si controlla che cosa è cambiato nel frattempo.", adds: ["pause-checkpoint.md"], try: { href: "#relay", text: "Vedere chi riprende, e come" } },
+    { at: "14:20", name: "Tutti i sacchetti pesano zero", skill: "root-cause", asks: "La bilancia segna 0,250 e sull’etichetta esce 0 g.", says: "Prima la causa: la virgola tronca il numero. Un test lo mostra, la correzione va dove si legge il peso. Lo stesso errore c’era nella lettura della tara: si corregge anche quello, con un commit a parte.", changes: ["progress.md"] },
+  ] },
+  { id: "evening", name: "La sera: chiudere bene", moments: [
+    { at: "15:30", name: "Il secondo incremento", skill: "work-execution", says: "La revisione trova un difetto grave, che viene corretto; il secondo giro è pulito. Venti pesate vere, tutte giuste. La pull request si apre, come vuole il progetto. Il messaggio di consegna dice che cosa funziona e che cosa non è stato provato.", changes: ["progress.md", "status.md"] },
+    { at: "16:10", name: "Due commenti", skill: "work-execution", asks: "Rispondi ai commenti sulla pull request.", says: "Il primo è giusto: manca l’avviso quando la bilancia è spenta. Test, correzione, un commit. Il secondo no: il caso è già coperto, e la risposta cita il test che lo dimostra.", changes: ["progress.md"] },
+    { at: "16:45", name: "È finito?", skill: "done", asks: "Ho unito la pull request. Abbiamo finito?", says: "Ogni condizione ha la sua prova, e il branch già unito si elimina. Poi una proposta: nove righe nella documentazione, l’intera cartella di lavoro in archivio. Con un sì il lavoro si chiude.", adds: ["docs/etichette.md", OUT], changes: ["status.md"], try: { href: "#done", text: "Provare i tre verdetti" } },
+    { at: "17:10", name: "Il listino passa di mano", skill: "handoff", asks: "Il listino lo continua un collega, domani, dal suo computer. Scrivi il passaggio in un file.", says: "Un prompt completo: che cosa è deciso, che cosa manca, da dove cominciare. Prima di farlo uscire dal computer si controlla che non ci siano dati riservati.", adds: ["listino-prezzi-handoff.md"] },
+  ] },
+  ],
+};

@@ -1,0 +1,10 @@
+{
+  "neverWords": ["maieutic", "tldr", "bogoskills", "bogostudio"],
+  "otherProducts": [
+    { "name": "superpowers", "allow": [] },
+    { "name": "OpenSpec", "allow": ["method/", "plugins/bogoskills/method-guide/"] },
+    { "name": "Spec Kit", "allow": ["method/", "plugins/bogoskills/method-guide/"] }
+  ],
+  "relations": ".relations.json",
+  "product": ["../skills/*/SKILL.md", "../bogostudio/skills/*/SKILL.md", "../kaizen/skills/*/SKILL.md", "../personal-voice/skills/*/SKILL.md"]
+}

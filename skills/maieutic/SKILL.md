@@ -38,6 +38,8 @@ Ask in the user's language. Do not act on the plan until the user confirms a sha
 
 1. **Read what is under review**: the file, PR, issue or message the user points to. If it is only an idea in
    the conversation, restate it in two or three sentences and let the user correct it.
+   When the interview comes from `solution-shaping`, what is under review is the ambiguous point it named (the **Now**
+   line of `status.md`): leave the rest of the design alone.
 2. **Read what is already decided**: the project's instruction files (`AGENTS.md`, `CLAUDE.md`), recorded
    decisions (ADRs), and the specs of any spec-driven framework in use. Never ask what they already settle. A
    conflict between the plan and one of them becomes a first-round question that quotes the source.
@@ -139,6 +141,7 @@ A Markdown file. Its name and place depend on what is under review:
 Elsewhere, if a log on the same topic is already there, resume it and go on with its IDs. Apart from that
 `Read:` line, never edit the other files of a folder that holds the log: they stay authoritative, and a
 decision that contradicts one of them is offered as an update at the [Ending](#ending).
+A design in progress is brought up to date by `solution-shaping`, which cites the decisions by their IDs.
 
 Never create a folder in the repository for it. Create it before round 1 and rewrite it after every answered
 round, so it survives a compaction of the conversation.
@@ -171,8 +174,11 @@ The session ends when the frontier is empty (after the pre-mortem in hard mode) 
 1. Write the final log and give a short summary: counts of decided, discarded and open items, the most
    consequential decisions, and the log's path.
 2. Ask the user to confirm the shared understanding. Until they do, change nothing.
-3. Offer the next step without doing it: a revised plan, an implementation plan, a spec in the project's
-   framework, an ADR for a decision that deserves one, an update to any source a decision overrides, or a
-   handoff if someone else continues. When the reviewed material has a folder of its own, also offer a link to
+3. When the interview came from `solution-shaping`, go back to it now, without asking again: name the items of the
+   design that the decisions settle, and offer an update to any source outside the design that one of them
+   overrides. In every other case offer the next step without doing it: with a design in progress (an
+   `overview.md`, and `State: in design`), `solution-shaping` to bring it up to date; and
+   a revised plan, an implementation plan, a spec in the project's framework, an ADR for a decision that deserves
+   one, an update to any source a decision overrides, or a handoff if someone else continues. When the reviewed material has a folder of its own, also offer a link to
    the log from that folder's main document, or, when the log could not go there, to carry the decisions into
    the owner's own files through its workflow.

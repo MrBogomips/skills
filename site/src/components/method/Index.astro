@@ -1,0 +1,42 @@
+---
+// The way into the documentation: from here every page of the site is one click away.
+import "@mrbogomips/components/styles/line/controls.css";
+import "./method.css";
+import "./index.css";
+import { pageOf } from "../home/links";
+import type { Lang } from "../home/text";
+import { mapOf, PLUGINS } from "./map";
+import { METHOD } from "./texts";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { groups, skillHref, skills } = mapOf(lang);
+const t = METHOD[lang].index;
+const says = (name: string): string => {
+  const text = skills[name]?.says ?? t.skills[name];
+  if (!text) throw new Error(`documentation: no line for ${name}: add it to index.skills in method/text.${lang}.ts`);
+  return text;
+};
+/** The skills of bogoskills by group, those of the other plugins in one list. */
+const plugins = PLUGINS.map(({ id, skills: shipped }) => {
+  const names = shipped.map(({ name }) => name);
+  const mapped = Object.entries(groups).map(([group, title]) => ({ title, names: names.filter((name) => skills[name]?.group === group) })).filter((group) => group.names.length > 0);
+  return { id, groups: [...mapped, { title: "", names: names.filter((name) => !skills[name]) }].filter((group) => group.names.length > 0) };
+});
+---
+<div class="method index not-content">
+  <ul class="doorway">{t.doors.map(({ name, path, says: what, time }) => <li><a href={pageOf(lang, path)}><small>{time}</small><b>{name}</b><span>{what}</span></a></li>)}</ul>
+  <section aria-labelledby="look-up"><h2 id="look-up">{t.lookupTitle}</h2>
+    <ul class="rows">{t.lookup.map(({ name, path, says: what }) => <li><a href={pageOf(lang, path)}>{name}</a><span>{what}</span></li>)}</ul>
+  </section>
+  <section aria-labelledby="plugins"><h2 id="plugins">{t.pluginsTitle}</h2>
+    {plugins.map(({ id, groups: parts }) => (
+      <div class="plug">
+        <h3 id={`plugin-${id}`}><a href={pageOf(lang, `plugins/${id}/`)} translate="no">{id}</a> <span>{t.plugins[id]}</span></h3>
+        {parts.map(({ title, names }) => <div class="plug__group">{title && <p class="plug__name">{title}</p>}<ul class="rows">{names.map((name) => <li><a class="sk" href={skillHref(name)} translate="no">{name}</a><span>{says(name)}</span></li>)}</ul></div>)}
+      </div>
+    ))}
+  </section>
+  <section aria-labelledby="rest"><h2 id="rest">{t.restTitle}</h2>
+    <ul class="rows">{t.rest.map(({ name, path, says: what }) => <li><a href={pageOf(lang, path)}>{name}</a><span>{what}</span></li>)}</ul>
+  </section>
+</div>

@@ -9,8 +9,6 @@ export type Lang = "en" | "it";
 
 interface Named {
   readonly name: string;
-  /** The skill the sentence opens with, if any. */
-  readonly skill?: string;
   readonly says: string;
 }
 interface Place {
@@ -19,8 +17,6 @@ interface Place {
   readonly skill: string;
   readonly astray: string;
   readonly straight: string;
-  /** What the skill leaves behind. */
-  readonly leaves: string;
 }
 /** An answer, and the two lines it writes in the log. */
 interface Answer {
@@ -36,14 +32,6 @@ interface Question {
   readonly against: string;
   readonly answers: readonly [recommended: Answer, other: Answer];
 }
-/** A plugin of the pair: every skill it ships stands in one of the groups, or the build fails. */
-interface Trade {
-  readonly trade: string;
-  readonly says: string;
-  readonly groups: readonly { readonly name: string; readonly skills: readonly string[] }[];
-  readonly besides: string;
-  readonly more: string;
-}
 export interface Panel {
   readonly name: string;
   readonly load: FanLoad;
@@ -52,13 +40,8 @@ export interface Panel {
 }
 
 export interface HomeText {
-  readonly opening: {
-    title: string; lead: string; install: string; claude: string; others: string;
-    places: readonly Place[];
-    allOn: string; allOff: string; hint: string; pause: string; play: string;
-  };
-  readonly method: { title: string; text: string; folder: string; files: string; facts: readonly Named[]; guide: string };
-  readonly pair: { title: string; text: string; plugins: Record<"bogoskills" | "bogostudio", Trade> };
+  /** The stretches of a piece of work, in the module of bogoskills. */
+  readonly trip: { places: readonly Place[]; allOn: string; allOff: string; pause: string; play: string };
   readonly round: {
     title: string; text: string; hint: string; recommended: string; hard: string; against: string;
     questions: readonly Question[];
@@ -80,16 +63,10 @@ export interface HomeText {
     lines: Record<string, Record<string, string>>;
     more: string;
   };
-  readonly sequences: { title: string; text: string; pick: string; alone: string; all: string };
   readonly gate: {
     title: string; text: string; idea: string; trial: string; dropped: string; written: string;
-    proofs: readonly { figure: string; says: string; skill: string; plugin?: string }[];
+    proofs: readonly { figure: string; says: string; skill: string }[];
     facts: readonly Named[]; record: string;
-  };
-  readonly start: {
-    title: string; text: string; any: string; anySays: string; claude: string; claudeSays: string;
-    plugins: string; pluginSays: Record<"bogostudio" | "kaizen" | "personal-voice", string>;
-    guide: string; all: string; needs: string;
   };
 }
 
@@ -97,70 +74,21 @@ const RELAY_HEAD = "https://github.com/acme/invoice-parser";
 const BRANCH = "fix/bug22-date-format";
 
 const en: HomeText = {
-  opening: {
-    title: "From the idea to “done”, without the detours",
-    lead: "bogoskills gives a coding agent a way of working: the design, the plan, the work, the close, with your yes where it counts. A second plugin, bogostudio, is for texts, research and images.",
-    install: "Install",
-    claude: "In Claude Code, two lines:",
-    others: "Another agent, or one skill at a time",
+  trip: {
     places: [
-      { id: "design", name: "The design", skill: "solution-shaping", astray: "The agent builds what it has understood. The wrong turn comes out halfway, and the road is walked twice.", straight: "The solution is worked out with you, from its objectives down. Other ways are compared, and nothing is decided that you have not answered.", leaves: "overview.md" },
-      { id: "plan", name: "The plan", skill: "work-plan", astray: "Every page is in detail, and the doubt that could sink the work comes up last. Then it is round again.", straight: "About a page: the uncertain part first, then increments you can use one by one, each task with its proof. It waits for your yes.", leaves: "plan.md" },
-      { id: "work", name: "The work", skill: "work-execution", astray: "The session breaks off. The next one does not know what was finished, and starts again from further back.", straight: "Each task closes with a commit and a proof, each increment with an independent review. A new session goes on from the record.", leaves: "progress.md" },
-      { id: "done", name: "The “done”", skill: "done", astray: "The agent says it has finished, but the pull request is still a draft.", straight: "Each criterion is checked with a command or a file. What is missing is named. What lasts goes into the documentation, and the finished work into the archive.", leaves: "DONE, closable" },
+      { id: "design", name: "The design", skill: "solution-shaping", astray: "The agent builds what it has understood. The wrong turn comes out halfway, and the road is walked twice.", straight: "The solution is worked out with you, from its objectives down. Other ways are compared, and nothing is decided that you have not answered." },
+      { id: "plan", name: "The plan", skill: "work-plan", astray: "Every page is in detail, and the doubt that could sink the work comes up last. Then it is round again.", straight: "About a page: the uncertain part first, then increments you can use one by one, each task with its proof. It waits for your yes." },
+      { id: "work", name: "The work", skill: "work-execution", astray: "The session breaks off. The next one does not know what was finished, and starts again from further back.", straight: "Each task closes with a commit and a proof, each increment with an independent review. A new session goes on from the record." },
+      { id: "done", name: "The “done”", skill: "done", astray: "The agent says it has finished, but the pull request is still a draft.", straight: "Each criterion is checked with a command or a file. What is missing is named. What lasts goes into the documentation, and the finished work into the archive." },
     ],
     allOn: "Switch all on",
     allOff: "Switch all off",
-    hint: "The dot is the session. Switch a skill on, and it takes the shorter road.",
     pause: "Pause the scene",
     play: "Resume the scene",
   },
-  method: {
-    title: "One folder, two approvals",
-    text: "Small, clear work is simply done. The rest gets a folder that any session can pick up. You approve the design and the plan; from there the agent goes on to the end, and stops mainly for what cannot be undone, leaves the project or changes a decision of yours.",
-    folder: "The folder of a piece of work",
-    files: "changes/bag-labels/\n  status.md           where it stands\n  overview.md         the design\n  decisions.md        decided, discarded\n  research-scales.md  facts, with sources\n  trial-printer.md    a doubt, tried\n  plan.md             the increments\n  progress.md         done, with proof\n\nat the close\n  what lasts     ->   docs/\n  the folder     ->   changes/archive/",
-    facts: [
-      { name: "What nobody here knows yet", skill: "domain-research", says: "answers the questions the design raises, from the authors’ own sources first. Every fact says where it comes from." },
-      { name: "A doubt that could sink it", skill: "feasibility-trial", says: "tries it with throwaway code, against a threshold written before the first run." },
-      { name: "Something fails", skill: "root-cause", says: "finds the cause before any fix, then looks for the same cause elsewhere." },
-      { name: "The work is over", skill: "done", says: "brings what lasts from changes/ into docs/, then archives the folder, after your yes." },
-      { name: "A new session", skill: "method-guide", says: "opens each session with the open work and the skill to start from, where the plugin is installed." },
-      { name: "The project has its own way", says: "With OpenSpec, Spec Kit or a method of the project’s own, that one leads." },
-    ],
-    guide: "All about method-guide",
-  },
-  pair: {
-    title: "Two plugins, two trades",
-    text: "One is for building things with your agent, the other for what people will read and see. Each installs on its own, and neither needs the other.",
-    plugins: {
-      bogoskills: {
-        trade: "The work",
-        says: "How a piece of work goes from the idea to the archive, and what keeps a session in order.",
-        groups: [
-          { name: "The method", skills: ["domain-research", "solution-shaping", "feasibility-trial", "work-plan", "work-execution", "root-cause", "done", "method-guide"] },
-          { name: "Sessions and decisions", skills: ["maieutic", "pause", "handoff", "pr-status", "tldr"] },
-          { name: "Instructions and skills", skills: ["optimize-agents-md", "skill-new", "skill-check", "skill-audit", "skill-readme"] },
-        ],
-        besides: "Your agent does the work. The plugin adds a guide at the start of each session and four read-only reviewers.",
-        more: "All of bogoskills",
-      },
-      bogostudio: {
-        trade: "Texts, research, images",
-        says: "A piece written with you, then revised, translated and illustrated, and web research with every fact checked against its page.",
-        groups: [
-          { name: "Texts", skills: ["ghost-writer", "editorial-review", "gemini-translate"] },
-          { name: "Research", skills: ["gemini-web-research"] },
-          { name: "Images", skills: ["image-gen"] },
-        ],
-        besides: "Mostly other models do the work, through an agent CLI on your machine or the Gemini API.",
-        more: "All of bogostudio",
-      },
-    },
-  },
   round: {
     title: "The hard questions come before the code",
-    text: "maieutic reads the plan and the decisions on record, looks up the facts it can find, and asks only what is left: at most five questions a round, starting with the ones that cost most to get wrong.",
+    text: "`maieutic` reads the plan and the decisions on record, looks up the facts it can find, and asks only what is left: at most five questions a round, starting with the ones that cost most to get wrong.",
     hint: "Answer, and the line goes that way. In hard mode, each recommendation also gets the strongest case against it.",
     recommended: "Recommended",
     hard: "Hard mode",
@@ -190,14 +118,14 @@ const en: HomeText = {
     ],
     decided: "Decided",
     discarded: "Discarded",
-    file: "Written after each round to",
+    file: "Rewritten after each round, in",
     log: "queue-decisions.md",
     more: "All about maieutic",
-    shape: "No plan yet? solution-shaping works one out, from the objectives down",
+    shape: "No design yet? `solution-shaping` works one out, from the objectives down",
   },
   relay: {
     title: "Whoever goes on knows where it stopped",
-    text: "Coming back after lunch is one thing, passing the work to a colleague another. pause keeps the same session; handoff writes the prompt for someone else, and first checks what they can reach.",
+    text: "Coming back after lunch is one thing, passing the work to a colleague another. `pause` keeps the same session; `handoff` writes the prompt for someone else, and first checks what they can reach.",
     who: "Who goes on?",
     takers: [
       { name: "You, after lunch", says: "same session" },
@@ -217,8 +145,8 @@ const en: HomeText = {
       "cloud-loose": { name: "a prompt, in the clipboard", load: "full", body: "## State\nApply this diff on 6ca41db:\n\n--- a/invoice_parser/dates.py\n+++ b/invoice_parser/dates.py\n-    \"%m/%d/%Y\",\n+    \"%d/%m/%Y\",", says: "There is no way to attach a file, so the diff goes inside the prompt." },
     },
     facts: [
-      { name: "Secrets are caught first", says: "Before anything leaves the machine handoff looks for keys, personal data and confidential documents, and asks what to do with each." },
-      { name: "The repository is left alone", says: "No commit and no stash. handoff offers to push the commits that are missing, and does it only after a yes." },
+      { name: "Secrets are caught first", says: "Before anything leaves the machine, `handoff` looks for keys, personal data and confidential documents, and asks what to do with each." },
+      { name: "The repository is left alone", says: "No commit and no stash. `handoff` offers to push the commits that are missing, and does it only after a yes." },
       { name: "One topic, not the whole chat", says: "The prompt carries what serves the topic, every fact checked against the files and git." },
     ],
     pause: "All about pause",
@@ -226,7 +154,7 @@ const en: HomeText = {
   },
   verdict: {
     title: "“Done”, with the evidence beside it",
-    text: "done checks the session against the repository’s DoD.md or the project’s instructions, or against generic criteria when there are none. Then it tidies up, as far as the verdict allows, and offers to archive the folder of a finished piece of work.",
+    text: "`done` checks the session against the repository’s `DoD.md` or the project’s instructions, or against generic criteria when there are none. Then it tidies up, as far as the verdict allows, and offers to archive the folder of a finished piece of work.",
     finds: "What it finds",
     report: "What it answers, in short",
     facts: {
@@ -256,115 +184,42 @@ const en: HomeText = {
     },
     more: "All about done",
   },
-  sequences: {
-    title: "One skill leads to the next",
-    text: "A solution to build, an article to publish, a session to close: some jobs call for several skills in a row. Every step is optional.",
-    pick: "What is there to do?",
-    alone: "And some for any moment",
-    all: "All of bogoskills",
-  },
   gate: {
     title: "What the agent already does well needs no skill",
-    text: "A new skill starts from a trial. Its task goes to fresh agents without it: if they manage, the idea is dropped. If they fail, the way they fail says what the skill has to fix. The author’s own procedures, such as work-plan and work-execution, come from practice instead.",
+    text: "A new skill starts from a trial. Its task goes to fresh agents without it: if they manage, the idea is dropped. If the same mistake keeps coming back, it says what the skill has to fix. A procedure of someone’s own, as `work-plan` is for the author, comes from practice instead, and whoever uses it approves it.",
     idea: "an idea",
     trial: "the trial, without the skill",
     dropped: "the agent manages: dropped",
-    written: "it fails: the skill is written",
+    written: "it fails repeatedly: the skill can be written",
     proofs: [
-      { figure: "6 of 6", says: "runs without the skill wrote an article or a story straight away, choosing readers and length by themselves. These are settled first with", skill: "ghost-writer", plugin: "bogostudio" },
+      { figure: "6 of 6", says: "runs without the skill wrote an article or a story straight away, choosing readers and length by themselves. These are settled first with", skill: "ghost-writer" },
       { figure: "16 of 18", says: "design sessions kept every round of questions to one level, without mixing the big picture and the details; it was 4 of 6 with a short instruction instead. They used", skill: "solution-shaping" },
     ],
     facts: [
       { name: "Changes wait for a yes", says: "Skills that touch instruction files or other skills show each change first, and apply only the approved ones." },
-      { name: "Checks are scripts", says: "A quote is looked for in the page it comes from. Code, links and placeholders are compared before and after a translation." },
+      { name: "Checks are scripts", says: "A quote is looked for in the pages read. Code, links and placeholders are compared before and after a translation." },
       { name: "Nobody’s setup is assumed", says: "A skill is a folder of Markdown and small scripts, to read before installing. What it needs, it looks for when it runs." },
     ],
     record: "The outcome recorded for each skill, trials still to run included",
   },
-  start: {
-    title: "Two lines, and the next session knows the way",
-    text: "In Claude Code, install the plugin. In another agent the skills come one by one, or all together, without what only a plugin can add.",
-    any: "In another agent, or one skill at a time",
-    anySays: "The first command lets you choose skills and agents from a list, the second installs done alone. What stays out: the guide at the start of a session, the reviewers, and the four skills that create and check skills.",
-    claude: "In Claude Code, the plugin",
-    claudeSays: "The first line adds the marketplace, once for all the plugins. The second installs bogoskills whole: skills, guide and reviewers.",
-    plugins: "Three more plugins, for Claude Code",
-    pluginSays: {
-      "bogostudio": "Writes a piece with you, has it revised and translated, researches the web and draws, mostly through other models.",
-      "kaizen": "Goes back over a session, finds the instruction behind each mistake and corrects only what you name.",
-      "personal-voice": "Learns from your corrections how you write, then drafts messages and documents that way.",
-    },
-    guide: "Installation guide",
-    all: "Browse bogoskills",
-    needs: "MIT licence. The skills command needs Node.js 22.20 or later.",
-  },
 };
 
 const it: HomeText = {
-  opening: {
-    title: "Dall’idea al «fatto», senza giri a vuoto",
-    lead: "bogoskills dà all’agente un metodo di lavoro: progetto, piano, esecuzione, chiusura, con un sì di chi decide nei punti che contano. Un secondo plugin, bogostudio, si occupa di testi, ricerche e immagini.",
-    install: "Installa",
-    claude: "In Claude Code, due righe:",
-    others: "Un altro agente, o una skill alla volta",
+  trip: {
     places: [
-      { id: "design", name: "Il progetto", skill: "solution-shaping", astray: "L’agente costruisce quello che ha capito. L’errore viene fuori a metà strada, e un pezzo di lavoro è da rifare.", straight: "La soluzione si definisce insieme, a partire dagli obiettivi. Si confrontano più strade, e nessuna scelta passa senza una risposta.", leaves: "overview.md" },
-      { id: "plan", name: "Il piano", skill: "work-plan", astray: "Ogni pagina è piena di dettagli, e il dubbio che può far saltare tutto viene fuori per ultimo. E si ricomincia il giro.", straight: "Circa una pagina: prima la parte incerta, poi incrementi utilizzabili uno per uno, ogni attività con la sua prova. Per partire aspetta un sì.", leaves: "plan.md" },
-      { id: "work", name: "L’esecuzione", skill: "work-execution", astray: "La sessione si interrompe. Quella dopo non sa che cosa era finito e riparte da più indietro.", straight: "Ogni attività si chiude con un commit e una prova, ogni incremento con una revisione indipendente. Una nuova sessione riprende dal registro.", leaves: "progress.md" },
-      { id: "done", name: "Il «fatto»", skill: "done", astray: "L’agente dice di aver finito, ma la pull request è ancora una bozza.", straight: "Ogni criterio si verifica con un comando o un file. Il report dice che cosa manca. Ciò che resta valido va nella documentazione, il lavoro finito in archivio.", leaves: "DONE, closable" },
+      { id: "design", name: "Il design", skill: "solution-shaping", astray: "L’agente costruisce quello che ha capito. L’errore viene fuori a metà strada, e un pezzo di lavoro è da rifare.", straight: "La soluzione si definisce insieme, a partire dagli obiettivi. Si confrontano più strade, e nessuna scelta passa senza una risposta." },
+      { id: "plan", name: "Il piano", skill: "work-plan", astray: "Ogni pagina è piena di dettagli, e il dubbio che può far saltare tutto viene fuori per ultimo. E si ricomincia il giro.", straight: "Circa una pagina: prima la parte incerta, poi incrementi utilizzabili uno per uno, ogni attività con la sua prova. Per partire aspetta un sì." },
+      { id: "work", name: "L’esecuzione", skill: "work-execution", astray: "La sessione si interrompe. Quella dopo non sa che cosa era finito e riparte da più indietro.", straight: "Ogni attività si chiude con un commit e una prova, ogni incremento con una revisione indipendente. Una nuova sessione riprende dal registro." },
+      { id: "done", name: "Il «fatto»", skill: "done", astray: "L’agente dice di aver finito, ma la pull request è ancora una bozza.", straight: "Ogni criterio si verifica con un comando o un file. Il report dice che cosa manca. Ciò che resta valido va nella documentazione, il lavoro finito in archivio." },
     ],
     allOn: "Attiva tutte",
     allOff: "Disattiva tutte",
-    hint: "Il punto rappresenta la sessione. Attivando una skill, prende la strada più corta.",
     pause: "Ferma la scena",
     play: "Riprendi la scena",
   },
-  method: {
-    title: "Una cartella, due approvazioni",
-    text: "Un lavoro piccolo e chiaro si fa e basta. Gli altri hanno una cartella da cui qualsiasi sessione può ripartire. Si approvano il progetto e il piano; da lì l’agente va avanti fino in fondo e si ferma soprattutto per ciò che non si può annullare, ha effetti all’esterno o cambia una decisione già approvata.",
-    folder: "La cartella di lavoro",
-    files: "changes/etichette-sacchetti/\n  status.md           a che punto è\n  overview.md         il progetto\n  decisions.md        deciso, scartato\n  research-bilance.md i fatti, con le fonti\n  trial-stampante.md  un dubbio, provato\n  plan.md             gli incrementi\n  progress.md         fatto, con la prova\n\nalla chiusura\n  ciò che resta  ->   docs/\n  la cartella    ->   changes/archive/",
-    facts: [
-      { name: "Quello che ancora non si sa", skill: "domain-research", says: "risponde alle domande che nascono dal progetto, partendo dalle fonti originali. Di ogni fatto riporta la provenienza." },
-      { name: "Un dubbio che può far saltare tutto", skill: "feasibility-trial", says: "lo mette alla prova con codice usa e getta e una soglia scritta prima di cominciare." },
-      { name: "Qualcosa non funziona", skill: "root-cause", says: "trova la causa prima di correggere, poi cerca la stessa causa altrove." },
-      { name: "Il lavoro è finito", skill: "done", says: "porta ciò che resta valido da changes/ a docs/, poi archivia la cartella, dopo un sì." },
-      { name: "Una nuova sessione", skill: "method-guide", says: "apre ogni sessione con i lavori aperti e la skill da cui partire, dove è installato il plugin." },
-      { name: "Il repository ha già un suo metodo", says: "Con OpenSpec, Spec Kit o un altro metodo già in uso, comanda quello." },
-    ],
-    guide: "Tutto su method-guide",
-  },
-  pair: {
-    title: "Due plugin, due mestieri",
-    text: "Uno serve a costruire insieme all’agente, l’altro a preparare ciò che altri leggeranno e guarderanno. Si installano separatamente, e nessuno dei due ha bisogno dell’altro.",
-    plugins: {
-      bogoskills: {
-        trade: "Il lavoro",
-        says: "Come si porta un lavoro dall’idea all’archivio e che cosa tiene in ordine una sessione.",
-        groups: [
-          { name: "Il metodo", skills: ["domain-research", "solution-shaping", "feasibility-trial", "work-plan", "work-execution", "root-cause", "done", "method-guide"] },
-          { name: "Sessioni e decisioni", skills: ["maieutic", "pause", "handoff", "pr-status", "tldr"] },
-          { name: "Istruzioni e skill", skills: ["optimize-agents-md", "skill-new", "skill-check", "skill-audit", "skill-readme"] },
-        ],
-        besides: "A lavorare è l’agente di sempre. Il plugin aggiunge una guida all’inizio di ogni sessione e quattro revisori in sola lettura.",
-        more: "Tutto bogoskills",
-      },
-      bogostudio: {
-        trade: "Testi, ricerche, immagini",
-        says: "Un testo scritto insieme all’autore, poi rivisto, tradotto e illustrato, e ricerche sul web con ogni fatto verificato sulla pagina di origine.",
-        groups: [
-          { name: "Testi", skills: ["ghost-writer", "editorial-review", "gemini-translate"] },
-          { name: "Ricerche", skills: ["gemini-web-research"] },
-          { name: "Immagini", skills: ["image-gen"] },
-        ],
-        besides: "A lavorare sono per lo più altri modelli, tramite la CLI di un agente già installata o l’API di Gemini.",
-        more: "Tutto bogostudio",
-      },
-    },
-  },
   round: {
     title: "Le domande scomode, prima del codice",
-    text: "maieutic legge il piano e le decisioni già prese, cerca da sé ciò che può verificare e chiede solo il resto: al massimo cinque domande per volta, a partire da quelle in cui un errore costa di più.",
+    text: "`maieutic` legge il piano e le decisioni già prese, cerca da sé ciò che può verificare e chiede solo il resto: al massimo cinque domande per volta, a partire da quelle in cui un errore costa di più.",
     hint: "A ogni risposta la linea cambia strada. In modalità hard ogni consiglio è seguito dall’argomento più forte contro quella scelta.",
     recommended: "Consigliata",
     hard: "Modalità hard",
@@ -394,14 +249,14 @@ const it: HomeText = {
     ],
     decided: "Deciso",
     discarded: "Scartato",
-    file: "Scritto dopo ogni giro di domande in",
+    file: "Riscritto dopo ogni giro di domande in",
     log: "coda-decisions.md",
     more: "Tutto su maieutic",
-    shape: "Il piano ancora non c’è? solution-shaping lo costruisce partendo dagli obiettivi",
+    shape: "Il design ancora non c’è? `solution-shaping` lo costruisce partendo dagli obiettivi",
   },
   relay: {
     title: "Chi continua sa dove si era rimasti",
-    text: "Riprendere dopo pranzo è una cosa, passare il lavoro a un collega un’altra. pause conserva la stessa sessione; handoff prepara il prompt per qualcun altro, dopo aver controllato a che cosa può accedere.",
+    text: "Riprendere dopo pranzo è una cosa, passare il lavoro a un collega un’altra. `pause` conserva la stessa sessione; `handoff` prepara il prompt per qualcun altro, dopo aver controllato a che cosa può accedere.",
     who: "Chi continua?",
     takers: [
       { name: "La stessa persona", says: "stessa sessione" },
@@ -421,8 +276,8 @@ const it: HomeText = {
       "cloud-loose": { name: "un prompt, negli appunti", load: "full", body: "## Stato\nApplicare questo diff su 6ca41db:\n\n--- a/invoice_parser/dates.py\n+++ b/invoice_parser/dates.py\n-    \"%m/%d/%Y\",\n+    \"%d/%m/%Y\",", says: "Qui non si possono allegare file, perciò il diff finisce dentro il prompt." },
     },
     facts: [
-      { name: "Prima si cercano i segreti", says: "Se qualcosa deve lasciare il computer, handoff cerca chiavi, dati personali e documenti riservati, e chiede che cosa farne caso per caso." },
-      { name: "Il repository non si tocca", says: "Né commit né stash. Per i commit ancora locali handoff propone il push, e lo esegue solo dopo un sì." },
+      { name: "Prima si cercano i segreti", says: "Se qualcosa deve lasciare il computer, `handoff` cerca chiavi, dati personali e documenti riservati, e chiede che cosa farne caso per caso." },
+      { name: "Il repository non si tocca", says: "Né commit né stash. Per i commit ancora locali `handoff` propone il push, e lo esegue solo dopo un sì." },
       { name: "Un argomento, non tutta la chat", says: "Nel prompt entra ciò che serve a quell’argomento, e ogni dettaglio è verificato sui file e su git." },
     ],
     pause: "Tutto su pause",
@@ -430,7 +285,7 @@ const it: HomeText = {
   },
   verdict: {
     title: "«Fatto», prove alla mano",
-    text: "done confronta la sessione con il DoD.md del repository o le istruzioni del progetto, oppure con criteri generici se mancano. Poi mette in ordine nei limiti del verdetto e propone di archiviare la cartella di un lavoro finito.",
+    text: "`done` confronta la sessione con il `DoD.md` del repository o le istruzioni del progetto, oppure con criteri generici se mancano. Poi mette in ordine nei limiti del verdetto e propone di archiviare la cartella di un lavoro finito.",
     finds: "Che cosa trova",
     report: "Che cosa risponde, in breve",
     facts: {
@@ -460,47 +315,23 @@ const it: HomeText = {
     },
     more: "Tutto su done",
   },
-  sequences: {
-    title: "Una skill tira l’altra",
-    text: "Una soluzione da realizzare, un articolo da pubblicare, una sessione da chiudere: certi lavori richiedono più skill, una dopo l’altra. Nessun passaggio è obbligatorio.",
-    pick: "Che cosa c’è da fare?",
-    alone: "E alcune utili in ogni momento",
-    all: "Tutto bogoskills",
-  },
   gate: {
     title: "Se l’agente ci riesce già da solo, la skill non serve",
-    text: "Una nuova skill parte da una prova. Il compito viene dato ad agenti nuovi, senza la skill: se se la cavano, l’idea si scarta. Se sbagliano, il modo in cui sbagliano dice che cosa deve correggere la skill. Le procedure proprie dell’autore, come work-plan e work-execution, nascono invece dalla pratica.",
+    text: "Una nuova skill parte da una prova. Il compito viene dato ad agenti nuovi, senza la skill: se se la cavano, l’idea si scarta. Se lo stesso errore si ripete, dice che cosa deve correggere la skill. Una procedura propria di chi la chiede, come `work-plan` per l’autore, si ricava invece dalla pratica, e chi la usa la approva.",
     idea: "un’idea",
     trial: "la prova, senza la skill",
     dropped: "l’agente ci riesce: scartata",
-    written: "sbaglia: la skill si scrive",
+    written: "sbaglia più volte: la skill si può scrivere",
     proofs: [
-      { figure: "6 su 6", says: "prove senza la skill hanno prodotto subito l’articolo o il racconto, scegliendo da sole lettori e lunghezza. Sono le cose da concordare per prime, con", skill: "ghost-writer", plugin: "bogostudio" },
+      { figure: "6 su 6", says: "prove senza la skill hanno prodotto subito l’articolo o il racconto, scegliendo da sole lettori e lunghezza. Sono le cose da concordare per prime, con", skill: "ghost-writer" },
       { figure: "16 su 18", says: "sessioni di progettazione hanno mantenuto ogni giro di domande su un solo livello, senza mescolare quadro generale e dettagli; con una breve istruzione al suo posto erano 4 su 6. È il lavoro di", skill: "solution-shaping" },
     ],
     facts: [
       { name: "Prima di cambiare, chiedono", says: "Le skill che intervengono su file di istruzioni o su altre skill mostrano ogni modifica e applicano solo quelle approvate." },
-      { name: "I controlli li fanno gli script", says: "Una citazione viene cercata nella pagina da cui proviene. Codice, link e segnaposto si confrontano prima e dopo la traduzione." },
+      { name: "I controlli li fanno gli script", says: "Una citazione viene cercata nelle pagine lette. Codice, link e segnaposto si confrontano prima e dopo la traduzione." },
       { name: "Nessuna configurazione data per scontata", says: "Una skill è una cartella con file Markdown e piccoli script, da leggere prima di installarla. Quello che le serve lo cerca al momento dell’uso." },
     ],
     record: "L’esito registrato per ogni skill, comprese le prove ancora da fare",
-  },
-  start: {
-    title: "Due righe, e la prossima sessione sa già la strada",
-    text: "In Claude Code si installa il plugin. Con un altro agente le skill si prendono una per una, o tutte insieme, senza quello che solo un plugin può aggiungere.",
-    any: "Con un altro agente, o una skill alla volta",
-    anySays: "Il primo comando fa scegliere skill e agenti da un elenco, il secondo installa soltanto done. Restano fuori la guida all’inizio della sessione, i revisori e le quattro skill che creano e controllano skill.",
-    claude: "In Claude Code, il plugin",
-    claudeSays: "La prima riga aggiunge il marketplace, una volta sola per tutti i plugin. La seconda installa bogoskills per intero: skill, guida e revisori.",
-    plugins: "Altri tre plugin, per Claude Code",
-    pluginSays: {
-      "bogostudio": "Scrive un testo insieme al suo autore, lo fa rivedere e tradurre, cerca sul web e disegna, per lo più con altri modelli.",
-      "kaizen": "Ripercorre la sessione, risale all’istruzione dietro ogni errore e corregge solo ciò che viene indicato.",
-      "personal-voice": "Impara dalle correzioni come scrive una persona, poi prepara messaggi e documenti con lo stesso stile.",
-    },
-    guide: "Guida all’installazione",
-    all: "Sfoglia bogoskills",
-    needs: "Licenza MIT. Il comando skills richiede Node.js 22.20 o successivo.",
   },
 };
 

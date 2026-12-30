@@ -34,6 +34,7 @@ one of them. What holds beyond the piece of work goes to `docs/` when it is clos
 | `overview.md`, `component-<name>.md` | the design | `solution-shaping` |
 | `decisions.md` | what was decided, discarded and left open | `maieutic` |
 | `research-<topic>.md`, `trial-<doubt>.md` | facts with their source; the outcome of a trial | whoever looked or tried |
+| `mockup/` | the screens to approve, one image for each state | `ui-mockup` |
 | `plan.md` | the increments and their tasks | `work-plan` |
 | `progress.md` | one line per finished task | `work-execution` |
 
@@ -70,9 +71,10 @@ the reason on the **Now** line.
 
 ## Steps
 
-1. **Read** the design, the decisions, the research and the trials in the work folder, the project's
+1. **Read** the design, the decisions, the research, the trials and the screens (`mockup/`) in the work folder, the project's
    `DoD.md` and its instruction files. Look things up in the code; ask only what the files cannot answer.
-   Without a design the user approved, say so and stop: propose `solution-shaping`, or one page written
+   Screens nobody has approved are not a base for a
+   plan: say so and ask. Without a design the user approved, say so and stop: propose `solution-shaping`, or one page written
    together. The one exception is medium-sized work, whose design is a single `overview.md`: it may still be
    waiting for approval, and the design and the plan then go to the user together, for one yes. A project
    whose method has a plan of its own (such as the tasks file of a specification framework) follows that one:
@@ -127,7 +129,7 @@ Design: overview.md. First the label scanner: if it cannot read worn labels, the
 - 1.3 A loan lowers the count. Proof: a test of two loans of the last packet, the second refused.
 
 ## Constraints
-- At most 3 packets for each member (decisions.md, D4).
+- At most 3 packets for each member (decisions.md, Q4).
 
 ## Out
 - Reminders for late returns: left for later (overview.md, scope).

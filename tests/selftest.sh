@@ -312,6 +312,30 @@ for change in 's/`plan.md`/`steps.md`/' 's/closed | abandoned/done | dropped/' '
 done
 
 echo ""
+# the map of the skills
+write_map() { mkdir -p "$1/skills/method-guide/references"; printf '%s\n' "$2" > "$1/skills/method-guide/references/skill-map.json"; }
+map_repo() {
+    local dir; dir="$(new_repo "$1")"; write_plugin "$dir"; write_skill "$dir" method-guide; write_skill "$dir" alpha
+    echo 'Writes `plan.md`, then calls method-guide.' >> "$dir/skills/alpha/SKILL.md"; printf '%s\n' "$dir"
+}
+GOOD_MAP='{"artifacts":{"plan":{"path":"plan.md","readers":"the person"},"code":{"path":"code and commits","origin":"the project","unchanged":"x"}},"skills":{"method-guide":{"plugin":"bogoskills"},"other":{"plugin":"ui"},"alpha":{"plugin":"bogoskills","reads":{"code":"x"},"creates":{"plan":"until the yes"},"updates":{"plan":"after it"},"calls":{"method-guide":"x"},"next":{"other":"x"}}}}'
+d="$(map_repo map-good)"; write_map "$d" "$GOOD_MAP"; expect_pass "a skill map that agrees with the skills" "$d"
+d="$(map_repo map-lacks)"; write_map "$d" "$GOOD_MAP"; write_skill "$d" beta; expect_fail "a skill missing from the map" "$d" "SKILL MAP lacks the skill beta"
+d="$(map_repo map-gone)"; write_map "$d" "$(printf '%s' "$GOOD_MAP" | sed 's/"ui"/"bogoskills"/')"; expect_fail "a skill of the map that is gone" "$d" "SKILL MAP lists other"
+d="$(map_repo map-target)"; write_map "$d" "$(printf '%s' "$GOOD_MAP" | sed 's/"next":{"other"/"next":{"nobody"/')"; expect_fail "a relation to nothing" "$d" "SKILL MAP alpha: next names 'nobody'"
+d="$(map_repo map-says)"; write_map "$d" "${GOOD_MAP/plan.md/trial-<doubt>.md}"; expect_fail "a file the skill does not name" "$d" "SKILL MAP alpha: creates names 'plan'"
+write_map_it() { mkdir -p "$1/site/i18n/it"; printf '%s\n' "$2" > "$1/site/i18n/it/skill-map.json"; }
+d="$(map_repo map-origin)"; write_map "$d" "${GOOD_MAP/\"origin\":\"the project\",/}"; expect_fail "a file nobody creates" "$d" "code: no skill creates it"
+d="$(map_repo map-unchanged)"; write_map "$d" "${GOOD_MAP/,\"unchanged\":\"x\"/}"; expect_fail "a file nobody updates, without a reason" "$d" "code: no skill updates it"
+d="$(map_repo map-readers)"; write_map "$d" "${GOOD_MAP/,\"readers\":\"the person\"/}"; expect_fail "a file nobody reads" "$d" "plan: no skill reads it"
+d="$(map_repo map-creates)"; write_map "$d" "$(printf '%s' "$GOOD_MAP" | sed 's/"creates":{"plan":"until the yes"},"updates":{"plan":"after it"}/"updates":{"plan":"creates it; the state of each component"}/; s/"path":"plan.md"/"path":"plan.md","origin":"x"/')"; expect_fail "an update whose note says it creates" "$d" "alpha only updates plan, and its note says that it creates it"
+d="$(map_repo map-updates)"; write_map "$d" "$(printf '%s' "$GOOD_MAP" | sed 's/until the yes/rewritten after each round/; s/,"updates":{"plan":"after it"}//; s/"path":"plan.md"/"path":"plan.md","unchanged":"x"/')"; expect_fail "a creation whose note says it updates" "$d" "alpha only creates plan, and its note says that it updates it"
+d="$(map_repo map-it)"; write_map "$d" "$GOOD_MAP"; write_map_it "$d" "$GOOD_MAP"; expect_pass "the same map in Italian" "$d"
+d="$(map_repo map-it-creates)"; write_map "$d" "$(printf '%s' "$GOOD_MAP" | sed 's/"creates":{"plan":"until the yes"},//; s/"path":"plan.md"/"path":"plan.md","origin":"x"/')"; write_map_it "$d" "$(printf '%s' "$GOOD_MAP" | sed 's/"creates":{"plan":"until the yes"},"updates":{"plan":"after it"}/"updates":{"plan":"lo crea; lo stato dei componenti"}/; s/"path":"plan.md"/"path":"plan.md","origin":"x"/')"; expect_fail "the same mistake in Italian" "$d" "site/i18n/it/skill-map.json: alpha only updates plan"
+d="$(map_repo map-it-differs)"; write_map "$d" "$GOOD_MAP"; write_map_it "$d" "${GOOD_MAP/,\"next\":{\"other\":\"x\"\}/}"; expect_fail "an Italian map that lacks a relation" "$d" "do not hold the same skills"
+d="$(map_repo map-it-where)"; write_map "$d" "${GOOD_MAP/\"path\":\"plan.md\"/\"path\":\"plan.md\",\"where\":\"folder\"}"; write_map_it "$d" "${GOOD_MAP/\"path\":\"plan.md\"/\"path\":\"plan.md\",\"where\":\"docs\"}"; expect_fail "an Italian map that puts a file elsewhere" "$d" "do not hold the same skills"
+d="$(map_repo map-itself)"; write_map "$d" "$(printf '%s' "$GOOD_MAP" | sed 's/"method-guide":{"plugin":"bogoskills"}/"method-guide":{"plugin":"bogoskills","reads":{"plan":"x"}}/')"; expect_fail "a relation of method-guide that only the map names" "$d" "SKILL MAP method-guide: reads names 'plan'"
+
 if [[ $FAILURES -gt 0 ]]; then
     echo "selftest: $FAILURES case(s) failed"
     exit 1

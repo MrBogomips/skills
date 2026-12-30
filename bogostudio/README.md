@@ -4,18 +4,22 @@ summary: Ghost-writes texts, has them revised by a second model, translates them
 
 # bogostudio
 
-Skills for texts, research and images. They ghost-write a piece with you, have it revised by a second editor, translate it, research the web with every fact checked against its page, and generate or edit images. Most of them hand the work to another model, through an agent CLI on your machine or the Gemini API.
+Skills for texts, research and images. They ghost-write a piece with you, have it revised by a second editor, translate it, research the web with every fact checked against the pages read, and generate or edit images. Most of them hand the work to another model, through an agent CLI on your machine or the Gemini API.
 
 ## Why
 
 Some work is better done by a model other than the one you are talking to: a revision that does not share the writer's habits, research that does not fill your session, an image your agent cannot draw. Most of the skills here drive such a tool with a fixed procedure and check what comes back, instead of trusting it. They are a plugin of their own because most need tools, accounts and quotas that the other skills of this repository do not.
+
+## How
+
+The skills meet along one piece. [`gemini-web-research`](skills/gemini-web-research/README.md) gathers the facts, [`ghost-writer`](skills/ghost-writer/README.md) agrees with you on readers and length and drafts, [`image-gen`](skills/image-gen/README.md) makes the pictures, [`editorial-review`](skills/editorial-review/README.md) has the draft revised and [`gemini-translate`](skills/gemini-translate/README.md) carries it into another language. Each also works by itself. What leaves the session comes back to be checked: quotes against the pages read, code and links against the original.
 
 ## Included components
 
 | Skill | What it does |
 |---|---|
 | [`ghost-writer`](skills/ghost-writer/README.md) | Sets up a blog post, article or short story with you (brief, honest keep-or-cut advice, approved outline) before drafting it, then tests it on a fresh reader. |
-| [`editorial-review`](skills/editorial-review/README.md) | Has a text revised by a second editor, another model started as an editor through agy, Claude Code or codex, following your project's writing rules. |
+| [`editorial-review`](skills/editorial-review/README.md) | Has a text revised by a second editor, another model started as an editor through `agy`, Claude Code or `codex`, following your project's writing rules. |
 | [`gemini-translate`](skills/gemini-translate/README.md) | Translates text and files into any language, in the register you choose, with Google Gemini, keeping code and placeholders intact. |
 | [`gemini-web-research`](skills/gemini-web-research/README.md) | Delegates web research to parallel Gemini workers and checks every claim against the pages they read. |
 | [`image-gen`](skills/image-gen/README.md) | Generates or edits images through the `codex` CLI (Codex login quota) or, on request, the Google Gemini API with your own key. |
