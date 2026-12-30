@@ -69,7 +69,7 @@ A design in a `design-<name>/` folder is resumed where it is; for the layouts of
 
 ## Limitations
 
-It is not for challenging a plan already written (use `maieutic`), open-ended idea generation, or an implementation plan, and it offers a next step without taking it. The limit of five questions a round is not always held when sub-questions are counted. The split into overview, components and status, and the resuming of designs written by earlier versions, have not been run against the trial scenarios yet; the comparison of the ways and the reading by a fresh agent were tried on one invented case.
+It is not for challenging a plan already written (use `maieutic`), open-ended idea generation, or an implementation plan, and it offers a next step without taking it. The limit of five questions a round is not always held when sub-questions are counted. Resuming designs written by earlier versions has not been run against the trial scenarios yet, and the reading by a fresh agent was tried on one invented case.
 
 ## Related skills
 

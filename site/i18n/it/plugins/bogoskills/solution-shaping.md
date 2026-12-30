@@ -1,6 +1,6 @@
 ---
 source: "skills/solution-shaping/README.md"
-sourceHash: "e920e79f62504f4a"
+sourceHash: "919035cc7eb1cc16"
 summary: "Progetta con te una soluzione a partire da un'idea o da una bozza, un livello alla volta, in file su disco; il perimetro e le decisioni restano tuoi."
 ---
 
@@ -10,7 +10,7 @@ summary: "Progetta con te una soluzione a partire da un'idea o da una bozza, un 
 
 ## Perché
 
-Quando chiedi a un agente di progettare qualcosa con te, tende a decidere al posto tuo: nelle nostre prove ha incorporato nel progetto nuove idee sul perimetro o le ha scartate senza chiedere, ha fatto domande su decisioni senza proporre raccomandazioni e ha mescolato nello stesso turno domande generali e di dettaglio. Una breve istruzione nel prompt ha risolto parte del problema. Con la skill, in tutte le esecuzioni l'agente ha lasciato all'utente le nuove idee sul perimetro e ha proposto una raccomandazione per ogni decisione; in 16 esecuzioni su 18 ha mantenuto i turni su un solo livello.
+Quando chiedi a un agente di progettare qualcosa con te, tende a decidere al posto tuo: nelle nostre prove ha incorporato nel progetto nuove idee sul perimetro o le ha scartate senza chiedere, ha posto domande su decisioni senza proporre raccomandazioni e ha mescolato nello stesso turno domande generali e di dettaglio. Una breve istruzione nel prompt ha risolto parte del problema. Con la skill, in tutte le esecuzioni l'agente ha lasciato all'utente le nuove idee sul perimetro e ha proposto una raccomandazione per ogni decisione; in 16 esecuzioni su 18 ha mantenuto i turni su un solo livello.
 
 ## Casi d'uso
 
@@ -46,7 +46,7 @@ Fai la richiesta con parole tue, oppure invoca `/bogoskills:solution-shaping` tr
 /bogoskills:solution-shaping a membership scheme for our 35-stall farmers' market
 ```
 
-La skill inizia chiedendoti obiettivi e perimetro, oppure riprende un progetto già salvato su disco, poi confronta due o tre modi per arrivarci. Ogni turno propone domande numerate, in testo semplice o tramite lo strumento per le domande dell'ambiente di esecuzione:
+La skill inizia chiedendoti obiettivi e perimetro (oppure riprende un progetto già salvato su disco) e poi confronta due o tre modi per arrivarci. Ogni turno propone domande numerate, in testo semplice o tramite lo strumento per le domande dell'harness:
 
 ```markdown
 **Overview round 2.** We are on the overview; this round settles scope; next, the first component.
@@ -55,15 +55,15 @@ La skill inizia chiedendoti obiettivi e perimetro, oppure riprende un progetto g
 2. Fact: how many teachers work part-time?
 ```
 
-Rispondi «decidi tu» per accettare una raccomandazione; le domande che lasci senza risposta vengono riproposte più avanti. Per terminare in anticipo, chiedi subito il progetto: se farlo comporta rischi, la skill spiega perché e ti lascia scegliere; in chiusura, contrassegna i punti rimasti aperti come presupposti e riepiloga le ipotesi principali.
+Rispondi «decidi tu» per accettare una raccomandazione; le domande che lasci senza risposta vengono riproposte più avanti. Per terminare in anticipo, chiedi subito il progetto. Se farlo comporta rischi, la skill spiega perché e ti lascia scegliere; in chiusura contrassegna i punti rimasti aperti come presupposti e riepiloga le ipotesi principali.
 
 ## Input e output
 
-La skill assegna a ogni progetto una cartella di lavoro, `work/<name>/`, che contiene `overview.md` (prima il problema, poi la soluzione), un file `component-<name>.md` per ciascun componente e `status.md` (lo stato dei lavori, le questioni aperte sul perimetro, il passo successivo). Un progetto piccolo comprende solo `overview.md` e poche righe di stato. La panoramica e i file dei componenti sono il materiale da consegnare. La cartella viene salvata dove il progetto conserva i documenti di lavoro; altrimenti la skill propone una posizione una sola volta e la memorizza. Senza accesso ai file, stampa il contenuto direttamente nella conversazione.
+La skill assegna a ogni progetto una cartella di lavoro, `work/<name>/`, che contiene `overview.md` (prima il problema, poi la soluzione), un file `component-<name>.md` per ciascun componente e `status.md` (lo stato dei lavori, le questioni aperte sul perimetro e il passo successivo). Un progetto piccolo comprende solo `overview.md` e poche righe di stato. La panoramica e i file dei componenti sono il materiale da consegnare. La skill salva la cartella dove il progetto conserva i documenti di lavoro; altrimenti propone una posizione una sola volta e la memorizza. Senza accesso ai file, stampa il contenuto direttamente nella conversazione.
 
-Prima della tua approvazione, un agente nuovo che non sa nulla del progetto lo legge e segnala ciò che dovrebbe indovinare (dove l'harness dispone di subagenti; per i progetti di una sola pagina, solo quando la realizzazione sarà affidata ad altri).
+Prima della tua approvazione, se l'harness dispone di subagenti, un agente nuovo che non sa nulla del progetto lo legge e segnala ciò che dovrebbe indovinare (per i progetti di una sola pagina, solo quando la realizzazione sarà affidata ad altri).
 
-Un progetto in una cartella `design-<name>/` viene ripreso dove si trova; per le strutture della versione 4.2.0 o precedenti, la skill propone una sola volta di passare ai nomi attuali.
+Se un progetto è in una cartella `design-<name>/`, la skill lo riprende dove si trova; per le strutture della versione 4.2.0 o precedenti, propone una sola volta di passare ai nomi attuali.
 
 ## Requisiti
 
@@ -71,7 +71,7 @@ Un progetto in una cartella `design-<name>/` viene ripreso dove si trova; per le
 
 ## Limiti
 
-Non è pensata per mettere in discussione un piano già scritto (usa `maieutic`), generare idee a ruota libera o stendere un piano di implementazione. Propone un passo successivo senza eseguirlo. Se si contano le sottodomande, il limite di cinque domande per turno non viene sempre rispettato. La ripresa di progetti scritti con versioni precedenti e la suddivisione in panoramica, componenti e stato non sono ancora state verificate sugli scenari di prova; il confronto tra gli approcci e la lettura da parte di un agente nuovo sono stati provati su un unico caso inventato.
+Non è pensata per mettere in discussione un piano già scritto (usa `maieutic`), generare idee a ruota libera o stendere un piano di implementazione. Propone un passo successivo senza eseguirlo. Se si contano le sottodomande, il limite di cinque domande per turno non viene sempre rispettato. La ripresa di progetti scritti con versioni precedenti non è ancora stata testata sugli scenari di prova, mentre la lettura da parte di un agente nuovo è stata provata su un singolo caso inventato.
 
 ## Skill correlate
 

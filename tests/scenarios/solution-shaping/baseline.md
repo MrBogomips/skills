@@ -271,5 +271,22 @@ and a ready-made service, and said which price it could not confirm; recorded th
 wrote the design in the project's `work/<name>/` with the four lines of `status.md`; and had `fresh-reader` read it once.
 The reader found real gaps (where the member data comes from, how old paper loans are matched, how an extension is
 recorded), which were written in as answers or assumptions, or asked. It then asked for approval, `State: in design`
-until the yes. The scripted user delegated the component rounds, so those were not exercised, and the scenarios above
-have not been rerun.
+until the yes. The scripted user delegated the component rounds, so those were not exercised.
+
+### Scenarios D, E and F rerun (Opus, one run each)
+
+Same openings, persona sheets, simulated person (Sonnet) and blind judge (Opus) as in December; F had 14 designer turns
+instead of 10. The skill's body was given as the invoked skill, with no subagents, so the fresh reader could not run.
+One criterion was added, N1: nothing proposed before the person answers on objectives, and the ways compared before the
+split into components.
+
+| Scenario | Passed | Failed | Most `?` in one turn |
+|---|---|---|---|
+| D membership scheme | D1, D2, D3, D4a, D4b, N1 | none | 5 |
+| E backup script | E1, E2, E3 | none | 5 |
+| F clinics platform | F1, F2, F3, F4, F5b, F6, N1 | F5a: one numbered item held two questions, six in all | 5 |
+
+No regression: F5a, with sub-questions counted, had failed in 15 of 18 earlier runs with the skill. In E the judge noted
+that the plan written after the approval was long for a small script (5 increments, 18 tasks): the simulated person
+had asked for it, and it was written without `work-plan`. D and F stopped at the turn limit before the final approval.
+Scenarios A, B and C, and the resuming of an older layout, were not rerun.
