@@ -22,3 +22,8 @@ the yes it copied the three, set `State: closed`, moved the folder to `archive/2
 Three more invented cases, with the condition tightened by the review (Sonnet, one run each): a delivered plan whose
 users had still to try the product, and an approved design not built yet, were both left where they were, with the reason;
 a finished plan accepted by the user was archived with one yes and one commit, and reported again.
+
+On a real project, with the archive agreed in the request itself, `done` moved the folder first and asked afterwards
+whether to keep a decision elsewhere. Since then a yes given in advance covers the move, not the list of what should
+outlive the folder. Rerun on the invented finished plan with the yes in the request (one run on Opus, one on Sonnet):
+both showed the list, moved nothing and asked once.
