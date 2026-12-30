@@ -60,5 +60,19 @@ what is corrected or removed, and asks which of two contradicting texts holds. R
 
 The marks: `work-execution` on Opus put 2 on its choices, `work-plan` on Opus 3 in the page of the design, `maieutic` on Sonnet
 6 on 11 decisions, `domain-research` on Sonnet 1 on its facts, all in the right form. These runs came before the
-review; the wording on the mark changed little after it. Not tried: `solution-shaping`, a split carried out, abandoned
-work, a folder out of git, closing through a pull request.
+review; the wording on the mark changed little after it. Not tried: `solution-shaping`, abandoned
+work, a folder out of git, **closing through a pull request**.
+
+### A real piece of work, and the open points (2026-12-30)
+
+The owner's side tried 5.4.0 on a real finished work with a guide of 237 lines and a log of decisions. Opus and Sonnet both saw
+that the guide already told the behaviour and left it alone, corrected the one entry of the log still marked as proposed,
+quoted it before and after, and waited for the yes; then one commit, a complete "Where it went" and the right archive. A
+split was carried out on request (Sonnet): an index of 14 lines and six files by area, no line lost, the links correct,
+one in another document included.
+
+One fault, in both runs: a known defect not solved, written in `progress.md`, ended among the items not kept, with no
+place proposed for it. Step 6 now says what an open point is, where to look and that only the user drops one. Rerun on two
+invented cases, each on Sonnet and Opus: a delivered plan with one finding left open and one known defect, and a change
+that leaves nothing for the documentation but has a known defect. All four runs listed every open point with a place,
+a line in a new roadmap because the project had neither issues nor roadmap, and wrote nothing before the answer.

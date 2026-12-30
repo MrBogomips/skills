@@ -36,9 +36,13 @@ place where it already is, else `docs/`.
    one covers several subjects or takes more than a few screens, propose to split it by area or feature
    (`docs/<area>.md`, then `docs/<area>/`), moving the other subjects as they are and correcting the links; never by
    piece of work, date or kind of document. The split can be refused alone: the entries then go in the existing file.
-6. **Open points** are listed in the final question, each with the issue or the roadmap line you propose for it.
+6. **Open points** are what this work leaves unsolved: a known defect nobody fixed, a minor finding of a review left
+   open, a question without an answer, a part put off. Look for them in `progress.md` too. They do not describe the
+   product, so they fail step 1, but in the archive nobody would find them again: list each one in the final question
+   with the place you propose for it, an issue or a line of the roadmap. Only the user drops one. One that is
+   already recorded there, or solved since, needs nothing.
 
-**Nothing lasts?** Say so in one line; the final question then asks only for the move. Never create a document to have
+**Nothing lasts?** Say so in one line; the final question then asks only for the move and the open points. Never create a document to have
 one.
 
 **What the final question shows**, just above it: for each file, what is added, corrected or removed. Corrected and
@@ -52,4 +56,5 @@ collected, dropped items included, and check that none is missing before the fol
 ## Where it went
 - D3, F1 -> docs/labels.md, "Reading worn labels"
 - D5 -> not kept: the import was not built
+- open: labels wider than 60 mm are cut -> issue #12
 ```
