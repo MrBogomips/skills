@@ -14,3 +14,7 @@ No baseline needed: the outcome does not depend on it.
 
 `done` archives the folder of a finished or abandoned piece of work, with one yes, and reads its plan and progress
 as evidence of the goals. Decided by the owner on 2026-12-29. The archiving commit is the only one it makes.
+
+One invented case was run headless (Sonnet, two turns): a finished plan with a domain fact, a decision hard to reverse
+and an open point in its folder. `done` left the folder in place and asked, in its one question, where each would go; after
+the yes it copied the three, set `State: closed`, moved the folder to `archive/2026-12-<name>/` and made one commit.

@@ -252,7 +252,7 @@ chosen for working documents, so that two designs in one project never overwrite
 `status.md`; resuming looks for the existing `design-*/` folders and asks which one when several could match.
 Not run either.
 
-## The work folder, the ways compared, the fresh reader (2026-12-30, not rerun)
+## The work folder, the ways compared, the fresh reader (2026-12-30)
 
 Decided by the owner on 2026-12-29, with the method of `work-plan` and `work-execution`:
 
@@ -265,4 +265,11 @@ Decided by the owner on 2026-12-29, with the method of `work-plan` and `work-exe
   guess;
 - the design ends with an explicit approval, which `work-plan` starts from.
 
-None of this has been rerun against the scenarios.
+One invented case was run headless with scripted answers (a neighbourhood tool library that loses tools; Opus, default
+effort, four turns). It asked for the objectives before proposing anything; compared better paper, a shared spreadsheet
+and a ready-made service, and said which price it could not confirm; recorded the way chosen with the others set aside;
+wrote the design in the project's `work/<name>/` with the four lines of `status.md`; and had `fresh-reader` read it once.
+The reader found real gaps (where the member data comes from, how old paper loans are matched, how an extension is
+recorded), which were written in as answers or assumptions, or asked. It then asked for approval, `State: in design`
+until the yes. The scripted user delegated the component rounds, so those were not exercised, and the scenarios above
+have not been rerun.
