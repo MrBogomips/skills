@@ -93,6 +93,7 @@ Resolution order, highest first: a flag of the run, `EDITORIAL_REVIEW_HARNESS` (
 ## Limitations
 
 - Isolation is partial and reported as warnings: codex loads your user `AGENTS.md`, Claude Code passes your account e-mail, agy keeps the conversation in its history.
+- An editor of the writer's own model family shares its habits. The run warns you; with Claude Code the prompt also names those habits, which helps but does not replace a different model.
 - The harness is never switched automatically, and a failed run is not retried with another one.
 - Texts over 150,000 characters are refused: split them by section. With agy, the text must also stay under about 120,000 bytes (with `--allow-degraded`, the editor's prompt counts too); Claude Code and codex have no such limit.
 - Language notes ship for Italian and English; language detection covers only those two.

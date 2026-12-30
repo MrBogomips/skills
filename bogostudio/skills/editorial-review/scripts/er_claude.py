@@ -1,7 +1,9 @@
 """Harness `claude` (Claude Code): one print-mode turn with the persona as the whole system prompt.
 
 --system-prompt-file replaces the built-in prompt; --safe-mode keeps CLAUDE.md, skills, plugins, hooks
-and MCP servers out; --tools "" leaves no built-in tool. The text arrives on stdin.
+and MCP servers out; --tools "" leaves no built-in tool. Two settings of the user still get past them: the
+advisor (a second model, offered as a tool) and the automatic permission mode (its rules reach the editor).
+The variable and the mode below turn them off. The text arrives on stdin.
 """
 from __future__ import annotations
 
@@ -14,6 +16,8 @@ from er_run import Outcome, events
 from er_text import ReviewError
 
 NAME = "claude"
+PROMPT_FAMILY = "claude"  # prompts/family-claude.md: only this harness gets it
+ENV = {"CLAUDE_CODE_DISABLE_ADVISOR_TOOL": "1"}
 OWN_TIMEOUT = False
 REQUIRED_FLAGS = ("--safe-mode", "--tools", "--permission-prompts")
 LEAKS = ("Claude Code adds a context block with the signed-in account's e-mail address and environment "
@@ -41,7 +45,7 @@ def check(allow_degraded: bool) -> Tuple[str, bool]:
 def command(run_dir: Path, model: str, effort: str) -> List[str]:
     return [NAME, "-p", "--safe-mode", "--system-prompt-file", str(run_dir / "prompt.md"),
             "--tools", "", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
-            "--permission-prompts", "none", "--model", model, "--effort", effort,
+            "--permission-mode", "dontAsk", "--permission-prompts", "none", "--model", model, "--effort", effort,
             "--output-format", "stream-json", "--verbose"]
 
 

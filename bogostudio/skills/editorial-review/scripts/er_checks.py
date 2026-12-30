@@ -126,14 +126,24 @@ def protected(text: str) -> Dict[str, Counter]:
 
 
 def compare(source: str, revised: str, allow_cuts: bool) -> Tuple[List[str], List[str]]:
-    """(findings, info): protected items changed or added; with allow_cuts, removals are only info."""
+    """(findings, info): protected items changed or added; with allow_cuts, removals are only info.
+
+    Inline code is compared by what it says, not by how often: a name mentioned once less, because the editor
+    cut or merged a sentence, or once more is only info while it is in both texts.
+    """
     findings, info = [], []
     src, out = protected(source), protected(revised)
     for kind in src:
         for item in src[kind] - out[kind]:
             removed_by_cut = allow_cuts and kind in CUTTABLE
+            if kind == "inline code" and out[kind][item]:
+                info.append(f"{kind} mentioned fewer times: {shorten(item)}")
+                continue
             (info if removed_by_cut else findings).append(f"{kind} missing or changed: {shorten(item)}")
         for item in out[kind] - src[kind]:
+            if kind == "inline code" and src[kind][item]:
+                info.append(f"{kind} mentioned more times: {shorten(item)}")
+                continue
             findings.append(f"{kind} not in the source: {shorten(item)}")
     return findings, info
 

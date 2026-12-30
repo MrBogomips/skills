@@ -1,6 +1,6 @@
 """Assembly of the second editor's system prompt from the modules in ../prompts/.
 
-Order, fixed: core, brief heading, purpose, domain, audience, language, language notes, special
+Order, fixed: core, the notes on the editor's own model family when there are any, brief heading, purpose, domain, audience, language, language notes, special
 instructions, house rules, glossary, form of the reply. Optional modules are left out whole, heading
 included. Placeholders are `$name` (string.Template): braces in house rules or in the text need no
 escaping, and a placeholder left unfilled stops the assembly.
@@ -103,9 +103,15 @@ def house_rules_part(brief: Brief) -> List[str]:
     return parts
 
 
-def system_prompt(brief: Brief, nonce: str) -> str:
-    """The whole system prompt for one run."""
-    parts = [load("core"), load("brief-head"), purpose_part(brief.purpose)]
+def family_part(family: str) -> List[str]:
+    """What the editor's model family is known to miss or overdo: `family-<name>.md`, if there is one."""
+    name = f"family-{family}"
+    return [load(name)] if family and (PROMPTS / f"{name}.md").is_file() else []
+
+
+def system_prompt(brief: Brief, nonce: str, family: str = "") -> str:
+    """The whole system prompt for one run. `family`: the model family of an editor that needs notes of its own."""
+    parts = [load("core"), *family_part(family), load("brief-head"), purpose_part(brief.purpose)]
     if brief.domain.strip():
         notes = ""
         if brief.domain_notes.strip():
