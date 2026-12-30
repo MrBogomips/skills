@@ -18,3 +18,7 @@ as evidence of the goals. Decided by the owner on 2026-12-29. The archiving comm
 One invented case was run headless (Sonnet, two turns): a finished plan with a domain fact, a decision hard to reverse
 and an open point in its folder. `done` left the folder in place and asked, in its one question, where each would go; after
 the yes it copied the three, set `State: closed`, moved the folder to `archive/2026-12-<name>/` and made one commit.
+
+Three more invented cases, with the condition tightened by the review (Sonnet, one run each): a delivered plan whose
+users had still to try the product, and an approved design not built yet, were both left where they were, with the reason;
+a finished plan accepted by the user was archived with one yes and one commit, and reported again.

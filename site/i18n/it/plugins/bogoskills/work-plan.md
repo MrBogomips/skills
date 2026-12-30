@@ -1,7 +1,7 @@
 ---
 source: "skills/work-plan/README.md"
-sourceHash: "646cdbfe99bd5275"
-summary: "Trasforma un design approvato in un breve piano di incrementi utilizzabili uno alla volta, a partire dalla parte incerta, e si ferma in attesa della tua approvazione."
+sourceHash: "dd77eb77a2aca1a5"
+summary: "Trasforma un design approvato in un breve piano di incrementi utilizzabili singolarmente, con la parte incerta per prima, e si ferma in attesa della tua approvazione."
 ---
 
 # work-plan
@@ -30,7 +30,7 @@ Puoi anche chiederlo a parole tue («pianifica questo», «suddividi in attivit�
 
 ## Input e output
 
-Legge il design nella cartella di lavoro `work/<name>/` (o nella cartella `design-<name>/` creata da `solution-shaping`), con le relative decisioni, ricerche e prove, oltre alle istruzioni del progetto e a `DoD.md`. Nella stessa cartella scrive `plan.md` e aggiorna `status.md`. La cartella va dove il progetto conserva i documenti di lavoro; se il progetto non lo indica, la skill propone una posizione una sola volta e registra la tua risposta nel file delle istruzioni.
+Legge il design nella cartella di lavoro `work/<name>/` (o in una cartella `design-<name>/` di una versione precedente), con le relative decisioni, ricerche e prove, oltre alle istruzioni del progetto e a `DoD.md`. Nella stessa cartella scrive `plan.md` e aggiorna `status.md`. La cartella va dove il progetto conserva i documenti di lavoro; se il progetto non lo indica, la skill propone una posizione una sola volta e registra la tua risposta nel file delle istruzioni.
 
 ## Requisiti
 
@@ -45,5 +45,5 @@ Un modello di classe Opus.
 ## Skill correlate
 
 - **Si combina con**: [`solution-shaping`](../solution-shaping/README.md): progetta la soluzione da cui parte il piano.
-- **Si combina con**: [`work-execution`](../work-execution/README.md): esegue il piano una volta che lo hai approvato.
+- **Si combina con**: [`work-execution`](../work-execution/README.md): esegue il piano dopo che lo hai approvato.
 - **Workflow**: [Progettare, pianificare, realizzare](../../README.md#design-plan-and-build): trasforma il design approvato in incrementi.
