@@ -76,3 +76,6 @@ place proposed for it. Step 6 now says what an open point is, where to look and 
 invented cases, each on Sonnet and Opus: a delivered plan with one finding left open and one known defect, and a change
 that leaves nothing for the documentation but has a known defect. All four runs listed every open point with a place,
 a line in a new roadmap because the project had neither issues nor roadmap, and wrote nothing before the answer.
+
+The owner's side then ran 5.4.1 on the same real piece of work: the known defect reached the final question, with the roadmap
+line proposed for it.

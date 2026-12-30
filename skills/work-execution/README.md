@@ -47,4 +47,5 @@ It reads `plan.md` and the design in the work folder, `changes/<name>/` (or an o
 ## Related skills
 
 - **Pairs with**: [`work-plan`](../work-plan/README.md): writes the plan it carries out.
+- **Pairs with**: [`root-cause`](../root-cause/README.md): finds why a check fails before anything is changed.
 - **Workflow**: [Design, plan and build](../../README.md#design-plan-and-build): carry out the plan, increment by increment.

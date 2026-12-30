@@ -1,16 +1,16 @@
 ---
 source: "skills/work-execution/README.md"
-sourceHash: "df723e02be17d248"
+sourceHash: "b278e7232291aeba"
 summary: "Porta a termine un piano approvato, un'attività verificata alla volta, con una revisione indipendente di ogni incremento e un registro da cui qualsiasi sessione può ripartire."
 ---
 
 # work-execution
 
-`work-execution` esegue un piano che hai approvato, senza chiedere conferma a ogni passaggio. Ogni attività si chiude con un commit e la sua prova, un agente nuovo revisiona ogni incremento e si testa il prodotto reale. Ricevi il lavoro finito, un messaggio che indica anche cosa non è stato controllato e un registro da cui un'altra sessione può ripartire.
+`work-execution` esegue un piano che hai approvato, senza chiedere conferma a ogni passaggio. Ogni attività si chiude con un commit e la relativa prova, un agente nuovo revisiona ogni incremento e si testa il prodotto reale. Ricevi il lavoro finito, un messaggio che indica anche cosa non è stato controllato e un registro da cui un'altra sessione può ripartire.
 
 ## Perché
 
-Durante un lavoro lungo, un agente tende a fermarsi per scelte che potrebbe fare da sé oppure a tirare dritto su quelle che spettano a te, e una nuova sessione non sa cosa sia già concluso. Qui le interruzioni sono poche e prefissate: ciò che non si può annullare, ciò che esce dal progetto, ciò che modifica una tua decisione oppure una questione di design o un difetto grave che l'agente non può risolvere da solo. Il registro delle attività completate permette a un'altra sessione di proseguire.
+Durante un lavoro lungo, un agente tende a fermarsi per scelte che potrebbe fare da sé oppure a tirare dritto su quelle che spettano a te. Inoltre, una nuova sessione non sa cosa sia già concluso. Qui le interruzioni sono poche e prefissate: ciò che non si può annullare, ciò che esce dal progetto, ciò che modifica una tua decisione oppure una questione di design o un difetto grave che l'agente non può risolvere da solo. Il registro delle attività completate permette a un'altra sessione di proseguire.
 
 ## Installazione
 
@@ -49,4 +49,5 @@ Legge `plan.md` e il design nella cartella di lavoro, `changes/<name>/` (o in un
 ## Skill correlate
 
 - **Si combina con**: [`work-plan`](../work-plan/README.md): scrive il piano che questa skill esegue.
+- **Si combina con**: [`root-cause`](../root-cause/README.md): trova perché un controllo fallisce prima che si modifichi qualcosa.
 - **Workflow**: [Progettare, pianificare, realizzare](../../README.md#design-plan-and-build): esegui il piano, incremento dopo incremento.

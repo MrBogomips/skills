@@ -85,7 +85,10 @@ Steps 2 to 5 repeat for each task; 6 and 7 close each increment; 8 closes the wo
    written yet, write them in `plan.md` first, one line each.
 2. **Do one task.** Write first the check that can fail, aimed at what could really break, and see it fail
    for the right reason; then make it pass. Where a test makes no sense (a text, a layout), use the proof the
-   plan names. If the project asks for more, do what the project asks.
+   plan names. If the project asks for more, do what the project asks. When a check fails and evidence does not
+   already show why, use `root-cause` before you change anything; without that skill, find the cause, add the check
+   that would have caught it, then fix, and look for the same cause elsewhere. A fix elsewhere gets a commit and a
+   line in `progress.md` of its own; in files another agent is working on, pass it on instead.
 3. **Close the task**: one commit, one line in `progress.md` and the **Now** line of `status.md`. The proof is
    the outcome of a check just run, in a few words. No proof, not done.
 
@@ -103,19 +106,18 @@ Steps 2 to 5 repeat for each task; 6 and 7 close each increment; 8 closes the wo
    which files each one owns and what they exchange. Never two agents on the same files. Without subagents, or
    when in doubt, go in sequence.
 5. **Decide and go on.** Make technical choices yourself and note each one that was a real choice under
-   **Choices** in `progress.md`, with its reason. Note there too each point where what you
-   build differs from the design, and mark what lasts (**What lasts**, above). When a constraint of the plan forces a workaround that will
-   stay in the code, note it there as a decision to confirm. Stop for the user only when a step cannot be
-   undone, leaves the project (publishing, sending, spending, installing a release), or changes a decision of
-   theirs. If the design itself does not hold, stop the work, say what showed it and go back to
-   `solution-shaping`.
+   **Choices** in `progress.md`, with its reason. Note there too each point where what you build differs from
+   the design, and mark what lasts (**What lasts**, above). When a constraint of the plan forces a workaround
+   that will stay in the code, note it there as a decision to confirm. Stop for the user only when a step cannot
+   be undone, leaves the project (publishing, sending, spending, installing a release), changes a decision of
+   theirs, or when `root-cause` says to stop. If the design itself does not hold, stop the work, say what showed it
+   and go back to `solution-shaping`.
 6. **Have it reviewed** at the end of each increment by a fresh agent that did not write the code and cannot
    change it: follow `references/review.md`. Verify each finding against the code before touching anything,
    and say so when one is wrong. Close the critical and serious ones, note the minor ones. At most three
    rounds: if a serious defect is still there, ask the user.
 7. **Try the real thing**: run the product as its user would, beyond the automated tests, with a difficult
-   case among the easy ones. For a defect, find the cause before the fix, and add the check that would have
-   caught it.
+   case among the easy ones. For a defect, find the cause first, as in step 2.
 8. **Deliver**, in a short message: what works now, what was **not** checked, what is needed from the user.
    Decisions to confirm come numbered, not among the notes: each workaround a constraint forced, with what it
    costs and what you would do without the constraint. Merge or open the pull request as the project says; if it

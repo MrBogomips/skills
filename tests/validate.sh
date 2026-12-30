@@ -285,7 +285,7 @@ FOLDER_OWNERS=" solution-shaping domain-research feasibility-trial work-plan wor
 FOLDER_TERMS=('`status.md`' '`overview.md`' '`decisions.md`' '`plan.md`' '`progress.md`' '`changes/archive/<YYYY-MM>-<name>/`'
     '`work/<name>/`' '`design-<name>/`'
     'State: in design | approved | in progress | closed | abandoned' '**Now**:' 'Read:' '`Lasts -> docs/<area>.md`')
-FOLDER_READERS=" method-guide maieutic done pause handoff "
+FOLDER_READERS=" method-guide maieutic done pause handoff root-cause "
 work_folder() { awk '/^## / { inside = ($0 ~ /^## The work folder[ \t]*$/) } inside' "$1"; }
 
 check_work_folder() {
