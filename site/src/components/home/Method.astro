@@ -1,0 +1,29 @@
+---
+// How a piece of work goes on: the folder it keeps, as the skills write it, and the skill for what turns up on the way.
+import { ARROW } from "@mrbogomips/components/line";
+import Facts from "./Facts.astro";
+import Head from "./Head.astro";
+import { skillPageOf } from "./links";
+import { HOME, type Lang } from "./text";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].method;
+---
+
+<section class="part method" aria-labelledby="method-title">
+  <div class="wrap">
+    <Head id="method-title" title={t.title} text={t.text} />
+    <div class="method__in">
+      <figure class="folder">
+        <figcaption>{t.folder}</figcaption>
+        <pre translate="no" tabindex="0">{t.files}</pre>
+      </figure>
+      <Facts lang={lang} facts={t.facts} />
+    </div>
+    <p class="more"><a href={skillPageOf(lang, "method-guide")}>{t.guide}<Fragment set:html={ARROW} /></a></p>
+  </div>
+</section>

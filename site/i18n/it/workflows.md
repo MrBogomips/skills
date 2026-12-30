@@ -1,11 +1,25 @@
 ---
 source: "README.md"
-sourceHash: "dab098a78554794d"
+sourceHash: "cd6f0647ae8aade3"
 ---
 
 ## Workflow
 
 Skill pensate per lavorare in sequenza, anche tra plugin diversi. Ogni passaggio è facoltativo: puoi saltare quelli che non ti servono. Alla voce **Skill correlate**, il README di ciascuna skill elenca le alternative e le skill con cui si combina.
+
+### Progettare, pianificare, realizzare
+
+1. [`domain-research`](skills/domain-research/README.md): i fatti su un dominio, uno strumento o un modello che non conosci bene.
+2. [`solution-shaping`](skills/solution-shaping/README.md): il progetto, con la tua approvazione.
+3. [`feasibility-trial`](skills/feasibility-trial/README.md): un dubbio che potrebbe far cadere il progetto, messo alla prova prima di costruirci sopra; può anche essere la prima attività del piano.
+4. [`work-plan`](skills/work-plan/README.md): gli incrementi e le relative prove, con la tua approvazione.
+5. [`work-execution`](skills/work-execution/README.md): il lavoro, un'attività alla volta, con una revisione di ogni incremento; un controllo che fallisce senza una causa evidente passa prima da `root-cause`. Alla fine, dopo il tuo sì, `done` porta nella documentazione ciò che resta valido e archivia la cartella di lavoro.
+
+### Progettare, mettere alla prova, passare le consegne
+
+1. [`solution-shaping`](skills/solution-shaping/README.md): elabora il progetto insieme a te, un livello per volta.
+2. [`maieutic`](skills/maieutic/README.md) in modalità hard: mette in discussione le decisioni e chiude con un pre-mortem.
+3. [`handoff`](skills/handoff/README.md): passa il progetto a chi lo realizzerà.
 
 ### Scrivere e pubblicare un articolo
 
@@ -14,20 +28,6 @@ Skill pensate per lavorare in sequenza, anche tra plugin diversi. Ogni passaggio
 3. [`image-gen`](bogostudio/skills/image-gen/README.md): la copertina o le illustrazioni.
 4. [`editorial-review`](bogostudio/skills/editorial-review/README.md): un secondo modello rivede la bozza.
 5. [`gemini-translate`](bogostudio/skills/gemini-translate/README.md): il pezzo in un'altra lingua, seguito da un altro passaggio di `editorial-review` sulla traduzione.
-
-### Progettare, mettere alla prova, passare le consegne
-
-1. [`solution-shaping`](skills/solution-shaping/README.md): elabora il progetto insieme a te, un livello per volta.
-2. [`maieutic`](skills/maieutic/README.md) in modalità hard: mette in discussione le decisioni e chiude con un pre-mortem.
-3. [`handoff`](skills/handoff/README.md): passa il progetto a chi lo realizzerà.
-
-### Progettare, pianificare, realizzare
-
-1. [`domain-research`](skills/domain-research/README.md): i fatti su un dominio, uno strumento o un modello che non conosci bene.
-2. [`solution-shaping`](skills/solution-shaping/README.md): il progetto, con la tua approvazione.
-3. [`feasibility-trial`](skills/feasibility-trial/README.md): un dubbio che potrebbe far cadere il progetto, messo alla prova prima di costruirci sopra; può anche essere la prima attività del piano.
-4. [`work-plan`](skills/work-plan/README.md): gli incrementi e le relative prove, con la tua approvazione.
-5. [`work-execution`](skills/work-execution/README.md): il lavoro, un'attività alla volta, con una revisione di ogni incremento. Poi chiudi la sessione.
 
 ### Creare una nuova skill
 

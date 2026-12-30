@@ -1,5 +1,5 @@
 ---
-// The first screen: a session as one line, going astray in four places, and a switch at each. The build draws it astray;
+// The first screen: a piece of work as one line, going astray in four places, and a switch at each. The build draws it astray;
 // play-day.ts sends the session along it, and pulls a stretch straight when its skill is on.
 import { ARROW } from "@mrbogomips/components/line";
 import Command from "@mrbogomips/components/line/Command.astro";
@@ -32,8 +32,13 @@ const stretches = STRETCHES.map((stretch, i) => ({
     <div class="opening__lead">
       <p>{t.lead}</p>
       <div class="opening__act">
-        <a class="btn btn--chalk" href={pageOf(lang, "install/")}>{t.install}<Fragment set:html={ARROW} /></a>
-        <Command lang={lang} command={COMMANDS.any} />
+        <p>{t.claude}</p>
+        <Command lang={lang} command={COMMANDS.marketplace} />
+        <Command lang={lang} command={COMMANDS.plugin("bogoskills")} />
+        <p class="opening__ways">
+          <a class="btn btn--chalk" href={pageOf(lang, "install/")}>{t.install}<Fragment set:html={ARROW} /></a>
+          <a href="#any-agent">{t.others}</a>
+        </p>
       </div>
     </div>
   </div>

@@ -1,0 +1,51 @@
+---
+// bogoskills and bogostudio side by side: what each is for, who does the work, and its skills. The groups are written in
+// text.ts; the build fails when a skill of the plugin stands in none of them, or in two.
+import { resolve } from "node:path";
+import { ARROW } from "@mrbogomips/components/line";
+import { catalog } from "../../lib/catalog.mjs";
+import Head from "./Head.astro";
+import { pageOf, skillPageOf } from "./links";
+import { HOME, type Lang } from "./text";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].pair;
+const shipped = catalog(resolve(process.cwd(), ".."));
+const plugins = Object.entries(t.plugins).map(([id, plugin]) => {
+  const found = shipped.find((one) => one.id === id);
+  if (!found) throw new Error(`home: ${id} is no plugin of the repository`);
+  const grouped = plugin.groups.flatMap(({ skills }) => skills).sort().join(" ");
+  const listed = found.skills.map(({ name }) => name).sort().join(" ");
+  if (grouped !== listed) throw new Error(`home: the groups of ${id} in text.ts hold "${grouped}", the plugin ships "${listed}"`);
+  return { ...plugin, id, version: found.version };
+});
+---
+
+<section class="part pair" aria-labelledby="pair-title">
+  <div class="wrap">
+    <Head id="pair-title" title={t.title} text={t.text} />
+    <div class="pair__in">
+      {plugins.map(({ id, version, trade, says, groups, besides, more }) => (
+        <div class="trade" aria-labelledby={`pair-${id}`} role="group">
+          <p class="trade__name"><a href={pageOf(lang, `plugins/${id}/`)} translate="no">{id}</a> <small>v{version}</small></p>
+          <h3 id={`pair-${id}`}>{trade}</h3>
+          <p>{says}</p>
+          <dl>
+            {groups.map(({ name, skills }) => (
+              <div>
+                <dt>{name}</dt>
+                <dd>{skills.map((skill) => <a href={skillPageOf(lang, skill, id)} translate="no">{skill}</a>)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="trade__besides">{besides}</p>
+          <p class="more"><a href={pageOf(lang, `plugins/${id}/`)}>{more}<Fragment set:html={ARROW} /></a></p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

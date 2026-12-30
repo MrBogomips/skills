@@ -1,10 +1,10 @@
 ---
-summary: "General-purpose skills for coding agents: handing off, pausing and closing sessions, research, designs, plans and their execution, debugging, instruction files, and creating and checking skills."
+summary: "A way of working with coding agents, from the design to the close, and skills for sessions, decisions, instruction files, and creating and checking skills."
 ---
 
 # bogoskills
 
-Skills for daily work with coding agents. They pause, close and hand off sessions, follow pull requests, research and try what a design rests on, take it to a plan and to delivery, find the cause of defects, stress-test a decision and slim down instruction files. Four more create, check and audit skills and their READMEs.
+A way of working with coding agents: research and try what a design rests on, shape it with you, plan it, carry it out, find the cause of defects, and close with evidence. Other skills pause and hand off sessions, show pull requests, stress-test a decision and slim down instruction files. Four more create and check skills and their READMEs.
 
 ## Why
 
@@ -16,19 +16,19 @@ The authoring skills answer a question the authoring tools leave out: whether a 
 
 | Skill | What it does |
 |---|---|
-| [`handoff`](handoff/README.md) | Writes a prompt that lets another session or a colleague continue a task, with a patch or zip for files they cannot access. |
-| [`done`](done/README.md) | Verifies with evidence whether the session's work meets its Definition of Done, then cleans up temporary files and merged branches and archives finished work. |
-| [`pause`](pause/README.md) | Stops background work and writes a checkpoint so you can leave and resume later in the same session. |
-| [`tldr`](tldr/README.md) | Summarizes a reply in a fixed format and optionally keeps the same footer on later long replies. |
-| [`pr-status`](pr-status/README.md) | Prints the live status of several pull requests, one line each with a status emoji, read from GitHub when you invoke it. |
-| [`maieutic`](maieutic/README.md) | Interviews you about a plan or decision in short rounds of questions with recommended answers, and logs what was decided and discarded. |
-| [`solution-shaping`](solution-shaping/README.md) | Shapes a solution with you level by level: a one-page overview of objectives and scope first, then one component at a time, only as deep as the other components need. |
+| [`method-guide`](method-guide/README.md) | Says which skill to start from, when you are asked, and what work is open. |
 | [`domain-research`](domain-research/README.md) | Answers the questions a design raises about a domain, a tool or a model, each fact with its source and what it changes. |
+| [`solution-shaping`](solution-shaping/README.md) | Shapes a solution with you level by level: a one-page overview of objectives and scope first, then one component at a time, only as deep as the other components need. |
 | [`feasibility-trial`](feasibility-trial/README.md) | Tries a doubt that could sink a design, with throwaway code and a threshold written beforehand. |
 | [`work-plan`](work-plan/README.md) | Turns an approved design into a short plan: increments usable one by one, the uncertain part first. |
 | [`work-execution`](work-execution/README.md) | Carries an approved plan to the end, one proven task at a time, with an independent review of each increment. |
 | [`root-cause`](root-cause/README.md) | Finds why something fails before anything is changed, then fixes the cause where it starts and looks for it elsewhere. |
-| [`method-guide`](method-guide/README.md) | Says which skill to start from, when you are asked, and what work is open. |
+| [`done`](done/README.md) | Verifies with evidence whether the session's work meets its Definition of Done, then cleans up temporary files and merged branches and archives finished work. |
+| [`maieutic`](maieutic/README.md) | Interviews you about a plan or decision in short rounds of questions with recommended answers, and logs what was decided and discarded. |
+| [`pause`](pause/README.md) | Stops background work and writes a checkpoint so you can leave and resume later in the same session. |
+| [`handoff`](handoff/README.md) | Writes a prompt that lets another session or a colleague continue a task, with a patch or zip for files they cannot access. |
+| [`pr-status`](pr-status/README.md) | Prints the live status of several pull requests, one line each with a status emoji, read from GitHub when you invoke it. |
+| [`tldr`](tldr/README.md) | Summarizes a reply in a fixed format and optionally keeps the same footer on later long replies. |
 | [`optimize-agents-md`](optimize-agents-md/README.md) | Slims down and restructures `AGENTS.md` and `CLAUDE.md` without changing what they tell agents. |
 | [`skill-new`](skill-new/README.md) | Decides by trial whether a new skill should exist, or distils a procedure of your own, then gets it written. |
 | [`skill-check`](skill-check/README.md) | Checks one skill or plugin against the rulebook and fixes only the findings you approve by ID. |
@@ -55,7 +55,7 @@ The authoring skills answer a question the authoring tools leave out: whether a 
 
 The plugin installs all the skills, which you invoke as `/bogoskills:<name>`.
 
-**Standalone skills: yes, except four.** Each skill also installs on its own in any agent supported by the [`skills`](https://github.com/vercel-labs/skills) CLI (requires Node.js 22.20 or later), under its own name and without the `bogoskills:` prefix. `skill-new`, `skill-check`, `skill-audit` and `skill-readme` come only with the plugin: they use its scripts, rulebook and agents, so the CLI does not list them. Without the plugin, no guide starts with the session, and `work-execution` reviews through a generic subagent.
+**Standalone skills: yes, except four.** Each skill also installs on its own in any agent supported by the [`skills`](https://github.com/vercel-labs/skills) CLI (requires Node.js 22.20 or later), under its own name and without the `bogoskills:` prefix. `skill-new`, `skill-check`, `skill-audit` and `skill-readme` come only with the plugin: they use its scripts, rulebook and agents, so the CLI does not list them. Without the plugin, no guide starts with the session, and `solution-shaping` and `work-execution` review through a generic subagent.
 
 ```bash
 npx skills add MrBogomips/skills --skill <name>

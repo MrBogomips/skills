@@ -59,7 +59,7 @@ const drawing = (shape: FanShape): string => {
         ))}
       </div>
     </div>
-    <Facts facts={t.facts} />
+    <Facts lang={lang} facts={t.facts} />
     <p class="more"><a href={skillPageOf(lang, "pause")}>{t.pause}<Fragment set:html={ARROW} /></a> <a href={skillPageOf(lang, "handoff")}>{t.handoff}<Fragment set:html={ARROW} /></a></p>
   </div>
 </section>

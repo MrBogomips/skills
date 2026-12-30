@@ -35,7 +35,7 @@ const drawing = path(`M${-FAR} ${Y}H${FAR}`) + path(route([[X, Y + 34], [X, OUT]
     <div class="proofs">
       {t.proofs.map(({ figure, says, skill, plugin }) => <p><b>{figure}</b><span>{says} <a href={skillPageOf(lang, skill, plugin)} translate="no">{skill}</a>.</span></p>)}
     </div>
-    <Facts facts={t.facts} />
+    <Facts lang={lang} facts={t.facts} />
     </div>
     <p class="more"><a href={OUTCOMES}>{t.record}<Fragment set:html={ARROW} /></a></p>
   </div>

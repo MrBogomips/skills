@@ -136,7 +136,9 @@ component and one style sheet for each part, with every word of both languages i
 
 | Part | What the reader can do | Drawn by | Moved by |
 | --- | --- | --- | --- |
-| `Opening` | Switch on the skill for each place where a session goes astray | `day.ts` | `play-day.ts` |
+| `Opening` | Switch on the skill for each step of a piece of work, where it goes astray without | `day.ts` | `play-day.ts` |
+| `Method` | Nothing: the folder of a piece of work, and the skill for what turns up on the way | CSS | |
+| `Pair` | Nothing: `bogoskills` and `bogostudio` side by side, each skill in a group of `text.ts` | CSS | |
 | `Round` (`maieutic`) | Answer three questions and read the log | `lanes.ts` | `play-round.ts` |
 | `Relay` (`pause`, `handoff`) | Choose who goes on and see what they get | `fan.ts` | `play-relay.ts` |
 | `Verdict` (`done`) | Change what the skill finds and read its report | `stops.ts`, `verdict.ts` | `play-verdict.ts` |
@@ -148,7 +150,9 @@ component and one style sheet for each part, with every word of both languages i
   browser gate compares.
 - The sequences, the skills on their own and the versions come from the READMEs and the
   `plugin.json` files at build time. The samples in `text.ts` follow the skills by hand: when `done`, `handoff`,
-  `maieutic` or `pause` change what they write or decide, update `text.ts`, and `verdict.ts` with its test.
+  `maieutic` or `pause` change what they write or decide, or the work folder changes, update `text.ts`, and
+  `verdict.ts` with its test. A skill added to `bogoskills` or `bogostudio` goes in a group of `pair` there: the
+  build fails until it does.
 - Colours, type and spaces are the harness's tokens. Some names are taken: `.day`, `.night` and `.room` are
   token classes, and `data-verdict` belongs to the harness's diagrams.
 

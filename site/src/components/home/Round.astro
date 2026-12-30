@@ -58,7 +58,7 @@ const entry = (text: string): string => `- ${text}`.replace(/\*\*(.+?)\*\*/, "<b
         ))}
       </ol>
     </div>
-    <p class="round__file">{t.file} <code translate="no">{HOME[lang].opening.places[0]!.leaves}</code></p>
+    <p class="round__file">{t.file} <code translate="no">{t.log}</code></p>
     <p class="more"><a href={skillPageOf(lang, "maieutic")}>{t.more}<Fragment set:html={ARROW} /></a> <a href={skillPageOf(lang, "solution-shaping")}>{t.shape}<Fragment set:html={ARROW} /></a></p>
   </div>
 </section>

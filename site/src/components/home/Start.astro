@@ -1,5 +1,5 @@
 ---
-// The commands: one skill or some in any agent, all of them in Claude Code, and the three other plugins.
+// The commands: the plugin in Claude Code, the skills by themselves in another agent, and the three other plugins.
 import { resolve } from "node:path";
 import { ARROW } from "@mrbogomips/components/line";
 import Command from "@mrbogomips/components/line/Command.astro";
@@ -25,16 +25,16 @@ if (unknown) throw new Error(`home: ${unknown[0]} is no plugin of the repository
     <Head id="start-title" title={t.title} text={t.text} />
     <div class="start__ways">
       <div>
-        <h3 id="any-agent">{t.any}</h3>
-        <Command lang={lang} command={COMMANDS.any} />
-        <Command lang={lang} command={COMMANDS.one} />
-        <p>{t.anySays}</p>
-      </div>
-      <div>
         <h3 id="claude-code">{t.claude}</h3>
         <Command lang={lang} command={COMMANDS.marketplace} />
         <Command lang={lang} command={COMMANDS.plugin("bogoskills")} />
         <p>{t.claudeSays}</p>
+      </div>
+      <div>
+        <h3 id="any-agent">{t.any}</h3>
+        <Command lang={lang} command={COMMANDS.any} />
+        <Command lang={lang} command={COMMANDS.one} />
+        <p>{t.anySays}</p>
       </div>
     </div>
     <h3 class="start__more" id="more-plugins">{t.plugins}</h3>

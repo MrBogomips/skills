@@ -1,16 +1,20 @@
 ---
-// The home of skills: a session with an agent as one line, the places where it goes astray, and the skill for each.
+// The home of skills: a piece of work as one line, the places where it goes astray, and the skill for each; then the method,
+// the two plugins, and the moments a reader can try.
 import "@mrbogomips/components/styles/line/figure.css";
 import "@mrbogomips/components/styles/line/controls.css";
 import "@mrbogomips/components/styles/line/command.css";
 import "./sections.css";
 import "./opening.css";
+import "./method.css";
 import "./round.css";
 import "./relay.css";
 import "./verdict.css";
 import "./rest.css";
 import Gate from "./Gate.astro";
+import Method from "./Method.astro";
 import Opening from "./Opening.astro";
+import Pair from "./Pair.astro";
 import Relay from "./Relay.astro";
 import Round from "./Round.astro";
 import Sequences from "./Sequences.astro";
@@ -27,6 +31,8 @@ const { lang } = Astro.props;
 
 <div class="bleed home">
   <Opening lang={lang} />
+  <Method lang={lang} />
+  <Pair lang={lang} />
   <Round lang={lang} />
   <Relay lang={lang} />
   <Verdict lang={lang} />

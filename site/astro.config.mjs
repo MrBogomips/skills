@@ -12,8 +12,8 @@ const repository = fileURLToPath(new URL("..", import.meta.url));
 export default defineSiteConfig("skills", {
   zoomImages: true,
   valueProposition: {
-    en: "from the plan to done, without the detours",
-    it: "dal piano al «fatto», senza giri a vuoto",
+    en: "from the idea to done, without the detours",
+    it: "dall’idea al «fatto», senza giri a vuoto",
   },
   navigation: {
     en: [{ label: "Install", path: "install/" }, { label: "Workflows", path: "workflows/" }],
