@@ -47,10 +47,6 @@ store format in `shared/store-format.md` and read the global store location from
 If you install them individually (for example, with `npx skills add`), they find neither, and
 `voice-learn` and `voice-maintain` write nothing.
 
-If you previously installed `personal-voice@mrbogomips-tools` (where the skills were named `write`,
-`learn` and `maintain`), uninstall it and install `personal-voice@mrbogomips`, because
-installations cannot move between marketplaces. Your voice store remains untouched.
-
 ## Quick start
 
 Set the voice store directory when Claude Code prompts you for it, and add the allow rules in

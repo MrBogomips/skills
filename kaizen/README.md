@@ -49,10 +49,6 @@ You can also install the `kaizen` skill on its own; see the
 out the Stop hook, so nothing offers the retrospective, and omits the `kaizen-reviewer` agent, so
 reviews run through a general-purpose subagent.
 
-Earlier versions were published as `kaizen@mrbogomips-tools` from `MrBogomips/claude-code`. Because
-installations cannot migrate between marketplaces, uninstall that version before installing
-`kaizen@mrbogomips`.
-
 ## Quick start
 
 At the end of a working session in your project, run:
