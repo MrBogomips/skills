@@ -4,7 +4,7 @@ summary: Turns an approved design into a short plan of increments you can use on
 
 # work-plan
 
-`work-plan` turns a design you approved into a plan of about a page: increments that are each usable on their own, the most uncertain part first, and one line per task with the proof that it works. It ends with a summary to approve, and starts nothing without your yes.
+`work-plan` turns a design you approved into a plan of about a page: increments that are each usable on their own, the most uncertain part first, and for each task its result and the proof that it works. It ends with a short message to approve, and starts nothing without your yes.
 
 ## Why
 

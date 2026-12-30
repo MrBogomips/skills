@@ -1,18 +1,18 @@
 ---
 source: "skills/README.md"
-sourceHash: "e02d312a1378f3eb"
-summary: "Skill di uso generale per agenti di coding: passaggio di consegne, sospensione e chiusura delle sessioni, progettazione e decisioni, file di istruzioni, creazione e verifica di skill."
+sourceHash: "f3c2141aac4de448"
+summary: "Skill di uso generale per agenti di coding: passaggio di consegne, sospensione e chiusura delle sessioni, progetti, piani ed esecuzione, file di istruzioni, creazione e verifica di skill."
 ---
 
 # bogoskills
 
-Skill per il lavoro quotidiano con gli agenti di coding. Puoi usarle per mettere in pausa e chiudere le sessioni, fare il passaggio di consegne, seguire le pull request, dare forma a un progetto, mettere alla prova un piano e snellire i file di istruzioni. Altre quattro creano, verificano e revisionano skill e i loro README.
+Skill per il lavoro quotidiano con gli agenti di coding. Puoi usarle per mettere in pausa e chiudere le sessioni, fare il passaggio di consegne, seguire le pull request, portare un lavoro dal progetto al piano e alla consegna, mettere alla prova una decisione e snellire i file di istruzioni. Altre quattro creano, verificano e revisionano skill e relativi README.
 
 ## Perché
 
-Lavorare con gli agenti ripropone in ogni progetto le stesse incombenze: passare un compito senza perdere il contesto, verificare con prove concrete che il lavoro sia concluso e mantenere `AGENTS.md` conciso e condiviso tra gli strumenti. Ogni skill si occupa di una di queste attività. La maggior parte funziona in qualsiasi agente compatibile con il formato [Agent Skills](https://agentskills.io).
+Lavorare con gli agenti ripropone in ogni progetto le stesse incombenze: passare un compito senza perdere il contesto, verificare con prove concrete che il lavoro sia concluso, mantenere `AGENTS.md` conciso e condiviso tra gli strumenti e portare un lavoro dal progetto alla consegna senza perderne le decisioni. Quasi tutte le skill si occupano di una di queste attività. La maggior parte funziona in qualsiasi agente compatibile con il formato [Agent Skills](https://agentskills.io).
 
-Le skill per creare skill rispondono a una domanda che gli strumenti di creazione tralasciano: se una skill debba esistere. Impongono un filtro sul valore effettivo prima di scriverla e verificano il risultato rispetto a regole fisse con script e un revisore indipendente in sola lettura. Il regolamento e il contratto per i README seguono scelte precise: usarli significa adottarli.
+Le skill per creare skill rispondono a una domanda che gli strumenti di creazione tralasciano: se una skill debba esistere. Impongono un filtro sul valore effettivo prima di scriverla e verificano il risultato rispetto a regole fisse, con script e un revisore indipendente in sola lettura. Il regolamento e il contratto per i README seguono scelte precise: usarli significa adottarli.
 
 ## Componenti inclusi
 
@@ -25,6 +25,9 @@ Le skill per creare skill rispondono a una domanda che gli strumenti di creazion
 | [`pr-status`](pr-status/README.md) | Stampa lo stato in tempo reale di più pull request, una per riga con un'emoji di stato, leggendolo da GitHub quando la invochi. |
 | [`maieutic`](maieutic/README.md) | Propone brevi cicli di domande con risposte consigliate su un piano o una decisione e registra ciò che è stato deciso e ciò che è stato scartato. |
 | [`solution-shaping`](solution-shaping/README.md) | Modella una soluzione insieme a te, livello per livello: prima una panoramica di una pagina su obiettivi e perimetro, poi un componente alla volta, scendendo nel dettaglio solo quanto serve agli altri componenti. |
+| [`work-plan`](work-plan/README.md) | Trasforma un progetto approvato in un piano breve: incrementi utilizzabili uno per uno, la parte incerta per prima. |
+| [`work-execution`](work-execution/README.md) | Porta a termine un piano approvato un'attività alla volta, con una prova per ciascuna e una revisione indipendente di ogni incremento. |
+| [`method-guide`](method-guide/README.md) | Indica da quale skill partire, quando ti viene chiesta una decisione e quali lavori sono aperti. |
 | [`optimize-agents-md`](optimize-agents-md/README.md) | Snellisce e ristruttura `AGENTS.md` e `CLAUDE.md` senza alterare le istruzioni per gli agenti. |
 | [`skill-new`](skill-new/README.md) | Stabilisce con prove pratiche se una nuova skill debba esistere, oppure distilla una tua procedura, e poi fa scrivere la skill. |
 | [`skill-check`](skill-check/README.md) | Verifica una skill o un plugin rispetto al regolamento e corregge solo i rilievi che approvi per ID. |
@@ -33,8 +36,14 @@ Le skill per creare skill rispondono a una domanda che gli strumenti di creazion
 
 ## Agenti
 
-- `rulebook-reviewer`: esamina skill, agenti e plugin rispetto al regolamento in un contesto pulito, in sola lettura.
+- `rulebook-reviewer`: esamina skill, agenti e plugin rispetto al regolamento, in un contesto pulito e in sola lettura.
+- `work-reviewer`: esamina un incremento di lavoro rispetto al piano e al progetto da cui nasce, in sola lettura.
+- `fresh-reader`: legge un progetto senza saperne nulla e indica che cosa dovrebbe indovinare, in sola lettura; va chiamato per nome.
 - `readme-reviewer`: rilegge ogni README in un contesto pulito e ne verifica i fatti confrontandoli con i file sorgente, in sola lettura.
+
+## Hook
+
+- `SessionStart`: mostra la guida al metodo e i lavori aperti quando una sessione inizia, viene svuotata o compattata. Puoi disattivarlo aggiungendo la riga `Bogoskills guide: off` nell'`AGENTS.md` del progetto; se superpowers è attivo, l'hook mostra una sola riga.
 
 ## Installazione
 
@@ -45,15 +54,15 @@ Le skill per creare skill rispondono a una domanda che gli strumenti di creazion
 
 Il plugin installa tutte le skill; puoi invocarle con `/bogoskills:<name>`.
 
-**Skill autonome: sì, tranne quattro.** Puoi installare singolarmente tutte le altre skill in qualsiasi agente supportato dalla CLI [`skills`](https://github.com/vercel-labs/skills) (richiede Node.js 22.20 o versione successiva): mantengono tutte le funzionalità e le invochi con il loro nome, senza il prefisso `bogoskills:`. `skill-new`, `skill-check`, `skill-audit` e `skill-readme` sono invece distribuite solo con il plugin: ne usano gli script, il regolamento e gli agenti, perciò la CLI non le elenca.
+**Skill autonome: sì, tranne quattro.** Puoi installare singolarmente tutte le altre skill in qualsiasi agente supportato dalla CLI [`skills`](https://github.com/vercel-labs/skills) (richiede Node.js 22.20 o versione successiva): mantengono tutte le funzionalità e le invochi con il loro nome, senza il prefisso `bogoskills:`. `skill-new`, `skill-check`, `skill-audit` e `skill-readme` sono invece distribuite solo con il plugin: ne usano gli script, il regolamento e gli agenti, perciò la CLI non le elenca. Senza il plugin, all'avvio della sessione non compare alcuna guida e `work-execution` affida la revisione a un subagente generico.
 
 ```bash
 npx skills add MrBogomips/skills --skill <name>
 ```
 
-Fino alla versione 4 questo plugin si chiamava `skills`, mentre le quattro skill per creare skill formavano il plugin `skill-maker`. Il marketplace migra le installazioni esistenti al nuovo nome. `/skills:done` diventa `/bogoskills:done` e `/skill-maker:skill-check` diventa `/bogoskills:skill-check`.
+Fino alla versione 4 questo plugin si chiamava `skills`, mentre le quattro skill per creare skill formavano il plugin `skill-maker`. Il marketplace migra le installazioni esistenti. `/skills:done` diventa `/bogoskills:done` e `/skill-maker:skill-check` diventa `/bogoskills:skill-check`.
 
-Nella versione 5.0.0 `ghost-writer`, `editorial-review`, `gemini-translate`, `gemini-web-research` e `image-gen` sono passate al plugin [`bogostudio`](../bogostudio/README.md): dopo un aggiornamento da `skills` non saranno più presenti finché non installi il nuovo plugin con `/plugin install bogostudio@mrbogomips`.
+Nella versione 5.0.0, `ghost-writer`, `editorial-review`, `gemini-translate`, `gemini-web-research` e `image-gen` sono passate al plugin [`bogostudio`](../bogostudio/README.md): dopo un aggiornamento da `skills` non sono più presenti finché non installi il nuovo plugin con `/plugin install bogostudio@mrbogomips`.
 
 ## Avvio rapido
 
@@ -65,11 +74,11 @@ Restituisce un verdetto sul lavoro della sessione (`NOT DONE`, `DONE` oppure `DO
 
 ## Regolamento di scrittura
 
-Le regole si trovano in [`shared/rules/`](../shared/rules/README.md), raggruppate per ID: il valore aggiunto di una skill rispetto alle funzionalità native (V); `SKILL.md` e descrizioni (S); test (T); struttura e manifest (P); agenti, hook e comandi di Claude Code (C). I file `AGENTS.md` o `CLAUDE.md` del progetto prevalgono sulla documentazione ufficiale, ed entrambi prevalgono sul regolamento. Le indicazioni degli strumenti ufficiali di creazione e della pagina sulle best practice di scrittura hanno valore consultivo: quando una regola se ne discosta, lo dichiara e ne spiega il motivo.
+Le regole si trovano in [`shared/rules/`](../shared/rules/README.md), raggruppate per ID: valore aggiunto di una skill rispetto alle funzionalità native (V); `SKILL.md` e descrizioni (S); test (T); struttura e manifest (P); agenti, hook e comandi di Claude Code (C). I file `AGENTS.md` o `CLAUDE.md` del progetto prevalgono sulla documentazione ufficiale; entrambi prevalgono sul regolamento. Le indicazioni degli strumenti ufficiali di creazione e della pagina sulle best practice di scrittura hanno valore consultivo: quando una regola se ne discosta, lo dichiara e ne spiega il motivo.
 
 ## Strumenti consigliati
 
-Fortemente consigliati per le skill per creare skill. Queste funzionano anche senza, ripiegando sui metodi manuali previsti dalle regole, ma a ogni esecuzione i report di `skill-check` e `skill-audit` segnalano ciascuno strumento mancante:
+Fortemente consigliati per le skill per creare skill. Queste funzionano anche senza, ripiegando sui metodi manuali previsti dalle regole, ma a ogni esecuzione i report di `skill-check` e `skill-audit` segnalano ogni strumento mancante:
 
 - **skill-creator**, per preparare bozze di skill ed eval e ottimizzare le descrizioni:
   `/plugin install skill-creator@claude-plugins-official`
