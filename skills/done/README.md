@@ -47,7 +47,7 @@ The response follows a fixed format: the verdict, each condition with its status
 
 `DoD.md` is optional, lives at the repository root and contains two sections: `## Requirements` holds your checklist (one condition per item, with sub-items grouped under a shared trigger such as "At a release:"), and `## On Done` lists the cleanup actions the file authorizes or disables. See [references/init.md](references/init.md) for the format.
 
-The output is a short report in the conversation. `done` changes your project's files only after your yes: it writes `DoD.md` when you run `init` or accept its offer of one, and archives the folder of a finished or abandoned piece of work, `work/<name>/`. Before moving it to `work/archive/`, it lists what should outlive it (domain facts, decisions for an ADR, open points); the same yes covers the copies, the move and their commit.
+The output is a short report in the conversation. Apart from the cleanup, `done` changes your project's files only after your yes: it writes `DoD.md` when you run `init` or accept its offer of one, and archives the folder of a finished or abandoned piece of work, `work/<name>/`. Before moving it to `work/archive/`, it lists what should outlive it (domain facts, decisions for an ADR, open points); the same yes covers the copies, the move and their commit.
 
 ## Requirements
 
