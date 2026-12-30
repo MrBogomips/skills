@@ -48,3 +48,6 @@ The triggers were tried together with those of `domain-research`: see its baseli
 
 Not tried: the vote of the user on a page, a comparison of several candidates, a trial that needs a download, a real
 piece of work.
+
+All these runs wrote in `work/<name>/`. The section on the folder changed to `changes/<name>/` right after, and was tried
+through `work-plan` and `done` (`tests/scenarios/work-plan/baseline.md`), not through this skill.

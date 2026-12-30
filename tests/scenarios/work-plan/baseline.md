@@ -71,8 +71,9 @@ invented script that prints the watering rota of a garden:
 |---|---|
 | names no place | proposed `changes/` once, with the other choices; after the yes wrote `changes/skip-absent/` and one line in `AGENTS.md` |
 | gives `drafts/` to working material | wrote `drafts/changes/rota-absences/` without asking |
+| records "Working documents go in `changes/<name>/`" | wrote `changes/rota-absences/`, with no level added |
 | has an approved design in `work/absences/` | wrote `plan.md` there and updated its `status.md`; no new folder |
 | has finished work in `work/absences/`, closed with `done` | archived it in `work/archive/2026-12-absences/`, in one commit |
 
-Not tried: a place that is itself a `changes/` folder, a specification framework, a project that keeps the folder out of
+The runs of `work-plan` were on Sonnet, below its minimum model. Not tried: a specification framework, a project that keeps the folder out of
 git.

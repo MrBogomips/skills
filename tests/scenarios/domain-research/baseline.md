@@ -51,3 +51,6 @@ Triggers: 20 requests in fresh sessions with the whole plugin loaded (Sonnet), f
 `feasibility-trial`, three for other skills and seven for none: 20 of 20 started the expected skill, or none.
 
 Not tried: older research to check again, a domain with no official source, a real piece of work.
+
+All these runs wrote in `work/<name>/`. The section on the folder changed to `changes/<name>/` right after, and was tried
+through `work-plan` and `done` (`tests/scenarios/work-plan/baseline.md`), not through this skill.
