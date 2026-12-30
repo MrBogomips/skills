@@ -44,4 +44,5 @@ A model of Opus class.
 
 - **Pairs with**: [`solution-shaping`](../solution-shaping/README.md): designs the solution that the plan starts from.
 - **Pairs with**: [`work-execution`](../work-execution/README.md): carries out the plan once you approve it.
+- **Pairs with**: [`feasibility-trial`](../feasibility-trial/README.md): tries the doubt the plan puts first.
 - **Workflow**: [Design, plan and build](../../README.md#design-plan-and-build): turn the approved design into increments.

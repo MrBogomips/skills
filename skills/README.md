@@ -1,10 +1,10 @@
 ---
-summary: "General-purpose skills for coding agents: handing off, pausing and closing sessions, designs, plans and their execution, instruction files, and creating and checking skills."
+summary: "General-purpose skills for coding agents: handing off, pausing and closing sessions, research, designs, plans and their execution, instruction files, and creating and checking skills."
 ---
 
 # bogoskills
 
-Skills for daily work with coding agents. They pause, close and hand off sessions, follow pull requests, take a piece of work from its design to a plan and to delivery, stress-test a decision and slim down instruction files. Four more create, check and audit skills and their READMEs.
+Skills for daily work with coding agents. They pause, close and hand off sessions, follow pull requests, research and try what a design rests on, take it to a plan and to delivery, stress-test a decision and slim down instruction files. Four more create, check and audit skills and their READMEs.
 
 ## Why
 
@@ -23,6 +23,8 @@ The authoring skills answer a question the authoring tools leave out: whether a 
 | [`pr-status`](pr-status/README.md) | Prints the live status of several pull requests, one line each with a status emoji, read from GitHub when you invoke it. |
 | [`maieutic`](maieutic/README.md) | Interviews you about a plan or decision in short rounds of questions with recommended answers, and logs what was decided and discarded. |
 | [`solution-shaping`](solution-shaping/README.md) | Shapes a solution with you level by level: a one-page overview of objectives and scope first, then one component at a time, only as deep as the other components need. |
+| [`domain-research`](domain-research/README.md) | Answers the questions a design raises about a domain, a tool or a model, each fact with its source and what it changes. |
+| [`feasibility-trial`](feasibility-trial/README.md) | Tries a doubt that could sink a design, with throwaway code and a threshold written beforehand. |
 | [`work-plan`](work-plan/README.md) | Turns an approved design into a short plan: increments usable one by one, the uncertain part first. |
 | [`work-execution`](work-execution/README.md) | Carries an approved plan to the end, one proven task at a time, with an independent review of each increment. |
 | [`method-guide`](method-guide/README.md) | Says which skill to start from, when you are asked, and what work is open. |

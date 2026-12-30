@@ -281,7 +281,7 @@ check_relations
 # a skill cannot read another one's files. The sections are one contract, so they must be identical.
 # FOLDER_OWNERS must have it. FOLDER_READERS use the folder without describing it: every file of the folder they
 # name must be in the section, which must keep the terms that they and hooks/session-guide.sh rely on.
-FOLDER_OWNERS=" solution-shaping work-plan work-execution "
+FOLDER_OWNERS=" solution-shaping domain-research feasibility-trial work-plan work-execution "
 FOLDER_TERMS=('`status.md`' '`overview.md`' '`decisions.md`' '`plan.md`' '`progress.md`' '`work/archive/`' '`design-<name>/`'
     'State: in design | approved | in progress | closed | abandoned' '**Now**:' 'Read:')
 FOLDER_READERS=" method-guide maieutic done pause handoff "

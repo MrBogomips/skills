@@ -141,6 +141,10 @@ A round looks like this:
      depth, *worked out*, *coarse is enough*, *deferred* or *out of scope*; cross-cutting decisions; open
      risks.
 
+   When the solution leans on a domain, a tool or a model nobody here knows, offer `domain-research`; when it leans
+   on something only a trial can tell, and a no would sink the design, `feasibility-trial`. What depends on the
+   outcome stays *assumed* until then.
+
    Write `status.md` beside it (`State: in design`): each component to work out with a working status (*open*,
    *in progress*, *done*), and the open scope questions.
    Give every item, in the overview and in the component files, an ID and a mark, *assumed* or *decided*. An

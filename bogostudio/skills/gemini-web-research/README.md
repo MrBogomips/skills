@@ -51,6 +51,7 @@ One setting persists between runs: the environment variable `GEMINI_RESEARCH_MOD
 
 ## Related skills
 
+- **Alternative**: [`domain-research`](../../../skills/domain-research/README.md): when a design has to choose, and each fact needs its consequence and the constraints of the tool, with no Gemini.
 - **Pairs with**: [`ghost-writer`](../ghost-writer/README.md): turns the researched facts into an article or essay you publish as your own.
 - **Pairs with**: [`solution-shaping`](../../../skills/solution-shaping/README.md): uses the facts in a design worked out level by level.
 - **Workflow**: [Write and publish an article](../../../README.md#write-and-publish-an-article): gather and check the facts before the brief.

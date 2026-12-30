@@ -291,6 +291,9 @@ printf '\nRead `work/<name>/progress.md`.\n' >> "$d/skills/done/SKILL.md"
 expect_pass "a reader names a file of the work folder" "$d"
 printf '\nRead `work/<name>/log.md`.\n' >> "$d/skills/done/SKILL.md"
 expect_fail "a reader names a file the folder does not have" "$d" "WORK FOLDER skills/done"
+d="$(new_repo workown2)"; write_plugin "$d"; write_skill "$d" domain-research; write_skill "$d" feasibility-trial
+expect_fail "domain-research without the section" "$d" "WORK FOLDER skills/domain-research/SKILL.md: has no section"
+expect_fail "feasibility-trial without the section" "$d" "WORK FOLDER skills/feasibility-trial/SKILL.md: has no section"
 d="$(new_repo workown)"; write_plugin "$d"; write_skill "$d" work-plan
 expect_fail "an owner of the folder without the section" "$d" "WORK FOLDER skills/work-plan/SKILL.md: has no section"
 awk '/^## / { on = ($0 == "## The work folder") } on' "$TESTS_DIR/../skills/work-plan/SKILL.md" > "$WORK/folder.md"

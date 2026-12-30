@@ -40,6 +40,8 @@ skill() { mkdir -p "$1"; touch "$1/SKILL.md"; }
 project plain; run
 has "shows the guide" "How work is done here."
 has "keeps the lines of its own skills" "-> work-plan"
+has "shows domain-research" "-> domain-research, before the design"
+has "shows feasibility-trial" "-> feasibility-trial"
 hasnt "drops the lines of skills not installed" "ui-mockup"
 hasnt "says nothing of open work when there is none" "Open work in"
 check "exits 0" "$RC" -eq 0
@@ -54,12 +56,14 @@ check "the guide is under $MAX_GUIDE characters" "$size" -lt "$MAX_GUIDE"
 
 project skills
 skill "$C/skills/ui-prototype"; skill "$P/.claude/skills/ui-mockup"
-skill "$C/plugins/cache/m/on/1.0.0/skills/root-cause"; skill "$C/plugins/cache/m/off/1.0.0/skills/domain-research"
-echo '{ "enabledPlugins": { "on@m": true, "off@m": false } }' > "$C/settings.json"; run
+skill "$C/plugins/cache/m/on/1.0.0/skills/root-cause"
+echo '{ "enabledPlugins": { "on@m": true } }' > "$C/settings.json"; run
 has "keeps a skill of the user" "-> ui-prototype"
 has "keeps a skill of the project" "-> ui-mockup"
 has "keeps a skill of an enabled plugin" "-> root-cause"
-hasnt "drops a skill of a disabled plugin" "-> domain-research"
+project disabled; skill "$C/plugins/cache/m/off/1.0.0/skills/root-cause"
+echo '{ "enabledPlugins": { "off@m": false } }' > "$C/settings.json"; run
+hasnt "drops a skill of a disabled plugin" "-> root-cause"
 
 project off; work work/a "in progress" "x" 202601010000
 off "a line of AGENTS.md turns it all off" AGENTS.md 'Bogoskills guide: off'

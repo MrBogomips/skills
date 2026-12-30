@@ -57,6 +57,8 @@ Up to version 4 the plugin was called `skills`, and the authoring skills were a 
 | [`pr-status`](skills/pr-status/SKILL.md) | Prints the live status of the pull requests you are working on, one line each: a status emoji (merged, closed, blocked, failed check, draft, not reviewed, in progress), the repository, the number, the status in words and the URL. Reads GitHub with `gh` at that moment through a tested script. Runs only when you invoke it. |
 | [`maieutic`](skills/maieutic/SKILL.md) | Interviews you about a plan, design, or decision in short rounds of up to five questions, each with a recommended answer, until every decision is settled. Looks up the facts it can find and asks you for decisions and for facts only you know. Keeps a log of what was decided and what was explicitly discarded, each with a short rationale. A hard mode plays devil's advocate and ends with a pre-mortem. |
 | [`solution-shaping`](skills/solution-shaping/SKILL.md) | Shapes a solution with you one level at a time: first a one-page overview of objectives, value, scope, constraints and components, drawn out of you, then one component at a time worked out only as far as the other components need. Each round stays on one level, asks at most five questions with a recommended answer, and parks new scope ideas for you to decide. Compares two or three ways before splitting the solution, and, where subagents exist, has a fresh agent read the result before you approve it. The design lives in an overview and one file per component, with a status file so a new session can pick it up (a small design is one file). |
+| [`domain-research`](skills/domain-research/SKILL.md) | Answers the questions a design raises about a domain, a tool or a model, the authors' own sources first. Each fact has a label (read, reported, our trial, deduced), a date and what it changes; each question ends as answered, to try or to ask. |
+| [`feasibility-trial`](skills/feasibility-trial/SKILL.md) | Tries a doubt that could sink a design, with throwaway code: threshold written beforehand, hard cases, a comparison with what is used today. Says whether it holds, what changes and what was not proved. |
 | [`work-plan`](skills/work-plan/SKILL.md) | Turns an approved design into a plan of about a page: increments usable one by one, the uncertain part first, each task with its proof. Stops for your approval. |
 | [`work-execution`](skills/work-execution/SKILL.md) | Carries an approved plan to the end: a commit and a proof for each task, an independent review of each increment, a trial of the real product. Stops mainly for what cannot be undone, leaves the project or changes a decision of yours. |
 | [`method-guide`](skills/method-guide/SKILL.md) | Says which skill to start from, when you are asked, and what work is open. The Claude Code plugin shows it when a session starts; the line `Bogoskills guide: off` in a project's `AGENTS.md` turns that off. |
@@ -116,9 +118,11 @@ Skills that work well in sequence, across plugins. Every step is optional: skip 
 
 ### Design, plan and build
 
-1. [`solution-shaping`](skills/solution-shaping/README.md): the design, with your approval.
-2. [`work-plan`](skills/work-plan/README.md): the increments and their proofs, with your approval.
-3. [`work-execution`](skills/work-execution/README.md): the work, task by task, with a review of each increment. Then close the session.
+1. [`domain-research`](skills/domain-research/README.md): the facts on a domain, a tool or a model you do not know well.
+2. [`solution-shaping`](skills/solution-shaping/README.md): the design, with your approval.
+3. [`feasibility-trial`](skills/feasibility-trial/README.md): a doubt that could sink the design, tried before you build on it; it can also be the first task of the plan.
+4. [`work-plan`](skills/work-plan/README.md): the increments and their proofs, with your approval.
+5. [`work-execution`](skills/work-execution/README.md): the work, task by task, with a review of each increment. Then close the session.
 
 ### Create a new skill
 

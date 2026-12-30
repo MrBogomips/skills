@@ -70,7 +70,8 @@ the reason on the **Now** line.
    say so and stop.
 2. **Put the uncertain part first.** Ask what could sink the plan: an assumption nobody has tried, a tool
    that may not do it, a measure that may not be reached. That is the first task, with **Passes if** and
-   **If not** written before it is tried. What depends on its outcome is not detailed yet.
+   **If not** written before it is tried (once the plan is approved, `feasibility-trial` can
+   carry it out: name it in the task). What depends on its outcome is not detailed yet.
 3. **Divide into increments.** Each one leaves something the user can really use, even if the work stopped
    there, and has a **Done when** that a person can observe. One that cannot be used alone is merged into
    another. Say in a line why they come in this order.
