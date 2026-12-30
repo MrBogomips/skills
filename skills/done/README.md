@@ -1,16 +1,18 @@
 ---
-summary: Checks on evidence whether a work session meets its Definition of Done, then tidies up temporary files, merged branches, the local integration branch and the session title.
+summary: Checks on evidence whether a work session meets its Definition of Done, tidies up, and archives finished work after bringing what lasts into the documentation.
 ---
 
 # done
 
-`done` verifies whether a work session is finished by checking every criterion against a command or a file rather than memory. When the verdict allows, it cleans up temporary files, merged branches, the local integration branch, and the session title.
+`done` verifies whether a work session is finished by checking every criterion against a command or a file rather than memory. When the verdict allows, it cleans up temporary files, merged branches, the local integration branch, and the session title. When a piece of work is over, it archives its folder and updates the documentation from it.
 
 ## Why
 
-Agents are quick to call work done even when tests passed earlier, a pull request is still open, or drafts are lying around. `done` returns a verdict backed by evidence (`NOT DONE` with what is missing, `DONE`, or `DONE, closable`) evaluated against criteria you control: the repository's `DoD.md`, project instructions, or a generic default.
+Agents are quick to call work done while a pull request is open or drafts are lying around. `done` returns a verdict backed by evidence (`NOT DONE` with what is missing, `DONE`, or `DONE, closable`) evaluated against criteria you control: the repository's `DoD.md`, project instructions, or a generic default.
 
-Cleanup removes only what is provably disposable. Merging requires your approval unless your root `DoD.md` authorizes it; deleting anything not proven merged always requires approval.
+Cleanup removes only what is provably disposable. Merging requires your approval unless your root `DoD.md` authorizes it. Deleting a branch not proven merged always requires approval, and so does any file that is neither the session's own scratch nor matched by a pattern in `DoD.md`.
+
+Nobody rereads the documents of finished work, while the pages people do read go on saying what is no longer true. Closing the work corrects them.
 
 ## Installation
 
@@ -47,7 +49,7 @@ The response follows a fixed format: the verdict, each condition with its status
 
 `DoD.md` is optional, lives at the repository root and contains two sections: `## Requirements` holds your checklist (one condition per item, with sub-items grouped under a shared trigger such as "At a release:"), and `## On Done` lists the cleanup actions the file authorizes or disables. See [references/init.md](references/init.md) for the format.
 
-The output is a short report in the conversation. Apart from the cleanup, `done` changes your project's files only after your yes: it writes `DoD.md` when you run `init` or accept its offer of one, and archives the folder of a finished or abandoned piece of work, `changes/<name>/`. Before moving it to `changes/archive/`, it lists what should outlive it (domain facts, decisions for an ADR, open points); the same yes covers the copies, the move and their commit.
+The output is a short report. Apart from the cleanup, `done` changes your files only after your yes: it writes `DoD.md` when you run `init` or accept its offer of one, and archives the folder of a finished or abandoned piece of work, `changes/<name>/`. Before moving it to `changes/archive/`, it brings what lasts into the project's documentation (`docs/` unless your instructions name another place), as a synthesis checked against the code: features, behavior, domain facts, decisions hard to reverse. You see the changes first; one yes covers them, the move and how they are committed.
 
 ## Requirements
 
@@ -55,7 +57,7 @@ A model of Sonnet class or above; a less capable model does not do this job well
 
 ## Limitations
 
-- `done` never commits (except to archive a work folder, with your yes), stashes, resets, force-pushes, or rewrites history. Uncommitted work results in a `NOT DONE` verdict.
+- `done` never commits (except to archive a work folder and update the documentation from it, with your yes), stashes, resets, force-pushes, or rewrites history. Uncommitted work results in a `NOT DONE` verdict.
 - It evaluates only the work of the current session. Other stale branches are reported separately and do not affect the verdict.
 - A criterion that cannot be verified (no `gh`, another forge, or no network) does not fail the verdict but rules out `DONE, closable`.
 

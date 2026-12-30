@@ -45,8 +45,8 @@ research and trials included, and resume from its **Now** line (from `overview.m
 
 A piece of work keeps all its documents in one folder, `changes/<name>/` (a short name, lowercase with
 hyphens), so that any session can pick it up. Only the files the work needs exist, and each fact lives in
-one of them. What holds beyond the piece of work belongs in `docs/`; `drafts/` is only for loose texts that are
-not ready yet.
+one of them. What holds beyond the piece of work goes to `docs/` when it is closed (**What lasts**, below);
+`drafts/` is only for loose texts that are not ready yet.
 
 | File | Holds | Written by |
 |---|---|---|
@@ -78,6 +78,10 @@ the reason on the **Now** line.
   only the files it admits. When the project keeps such documents out of git, it is the ignored folder it names
   for them; with none, the session's temporary folder, telling the user that it can be lost and that other
   sessions do not see it.
+- **What lasts**: a decision or a fact that will still matter when this work is over gets a mark at the end of its
+  line (in a table, of its last cell), `Lasts -> docs/<area>.md`, naming the file where the project keeps, or would
+  keep, that subject. It is for how the product behaves, the facts of its domain and the decisions hard to
+  reverse: most lines have none. `done` collects the marks when the work is closed.
 - `changes/archive/<YYYY-MM>-<name>/` holds finished work, moved there with the user's yes: never resume it or
   edit it.
 - **Older folders**, `work/<name>/` and `design-<name>/` (where the decisions may be in `<topic>-decisions.md`):
@@ -155,7 +159,7 @@ A round looks like this:
    Give every item, in the overview and in the component files, an ID and a mark, *assumed* or *decided*. An
    item is *decided* only when the user answered that item: confirming the overview as a whole leaves the
    rest *assumed*. A decided item that was a real choice carries one line of reason, and the option set
-   aside when there was one.
+   aside when there was one; one that will outlive the work also carries the mark of **What lasts**, above.
    **Each fact lives in one place.** A component file holds only that component's boundary and internal
    decisions and cites overview items by ID, never restating them. Working statuses, open scope questions
    and the **Now** line live only in `status.md`: no status headers, no summaries of the overview elsewhere.

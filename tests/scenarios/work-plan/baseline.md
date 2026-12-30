@@ -75,5 +75,6 @@ invented script that prints the watering rota of a garden:
 | has an approved design in `work/absences/` | wrote `plan.md` there and updated its `status.md`; no new folder |
 | has finished work in `work/absences/`, closed with `done` | archived it in `work/archive/2026-12-absences/`, in one commit |
 
-The runs of `work-plan` were on Sonnet, below its minimum model. Not tried: a specification framework, a project that keeps the folder out of
+These runs of `work-plan` were on Sonnet, below its minimum model. The second case was rerun on Opus with 5.4.0: the same
+folder, a design of 33 lines and a plan of 34, which `work-execution` then carried out on Opus. Not tried: a specification framework, a project that keeps the folder out of
 git.

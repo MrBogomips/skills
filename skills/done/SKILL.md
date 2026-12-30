@@ -2,10 +2,10 @@
 name: done
 description: >-
   Checks on evidence whether a work session is done against a Definition of Done (the repository's DoD.md,
-  project instructions or a generic default), then tidies up: temporary files, merged branches, the local
-  integration branch, the folder of a finished piece of work, the session title. Use when the user asks whether the work is done, or to finalize, wrap
-  up, clean up or close the session ("finalize and cleanup", "are we done?", "let's close"), or to create or
-  revise a DoD.md.
+  project instructions or a generic default), then tidies up (temporary files, merged branches, the local
+  integration branch, the session title) and archives finished work, bringing what lasts into the
+  documentation. Use when the user asks whether the work is done, or to finalize, wrap up, clean up or close
+  the session ("finalize and cleanup", "are we done?", "let's close"), or to create or revise a DoD.md.
 license: MIT
 compatibility: >-
   Any agent harness with a shell. Uses git when the work is in a repository and the GitHub CLI (gh) when it is
@@ -88,8 +88,9 @@ Only the `DoD.md` at the repository root counts. Reading its `Requirements`:
    *blocking*. An open pull request with `pr_ready: yes` is not a failure of a "merged" requirement: it only
    rules out "closable".
 5. **Gate.** Any blocking failure: NOT DONE, no treatment. With `--check`: report and stop.
-6. **Treat**, following [references/on-done.md](references/on-done.md). The `--finish` output is the new
-   snapshot: no other re-evaluation is needed.
+6. **Treat**, following [references/on-done.md](references/on-done.md), and
+   [references/lasting-docs.md](references/lasting-docs.md) when a work folder is ready to be archived. The
+   `--finish` output is the new snapshot: no other re-evaluation is needed.
 7. **Report**, in the format below.
 
 Judge only this session's work: its branches, its pull requests, the files it created. Other stale items are
@@ -124,8 +125,8 @@ delivery criterion; DONE without "closable" for a hygiene one.
 - Merging, deleting a remote branch that is not provably merged, and deleting files outside an authorized
   pattern each need the user's yes in this session.
 - Never commit, stash, reset, force-push or rewrite history; the one exception is the commit that archives a
-  work folder, with the user's yes (`references/on-done.md`). Uncommitted work that is not temporary is
-  blocking; offer to commit it as a separate step.
+  work folder and updates the documentation from it, with the user's yes (`references/on-done.md`).
+  Uncommitted work that is not temporary is blocking; offer to commit it as a separate step.
 - Delete only untracked files the session created, or that match a `Delete without asking` pattern of the
   `DoD.md`, or an untracked work folder the user chose to delete. Never tracked files.
 - Delete a branch only through `--finish` or when `merged_branches` lists it. `pr_state: MERGED` with
@@ -169,8 +170,9 @@ Always this format, in the conversation's language. The marks and outcomes never
   keeps the work open, briefly>` (what can still come back, residual work or what is not verifiable).
   `NOT DONE`: `⛔ WORK NOT FINISHED — <n> blockers`, where `<n>` counts the blocking ❌ lines, singular for 1.
 - **Question**: at most one, at the end, grouping every confirmation (files to delete, other branches, the
-  `DoD.md` offer after a run with `dod_file: none`, the work folder to archive, handoff). Nothing else is asked
-  after the verdict.
+  `DoD.md` offer after a run with `dod_file: none`, the changes to the documentation with
+  the work folder to archive, handoff). Those changes are listed just above it. Nothing else is asked after the
+  verdict.
 - A session title set by printing a command: that command is the very last line.
 
 ```text
