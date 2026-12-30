@@ -43,7 +43,7 @@ html:not(.js) .graph .js-only { display: none; }
   .node__side { position: relative; }
   .node__side::before { content: ""; position: absolute; top: 3rem; width: 1.7rem; height: .45rem; background: var(--ink); }
   .node__side--in::before { left: calc(100% + 1.7rem); } .node__side--out::before { right: calc(100% + 1.7rem); }
-  .node__side--in { padding-right: 0; } 
+  .node__side--in { padding-right: 0; }
   .node__side .links { position: relative; }
   .node__side::after { content: ""; position: absolute; top: 0; bottom: 0; width: .45rem; background: var(--ink); }
   .node__side--in::after { left: calc(100% + 1.45rem); } .node__side--out::after { right: calc(100% + 1.45rem); }
