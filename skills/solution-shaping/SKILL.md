@@ -22,26 +22,62 @@ The design is yours to write and the user's to decide. What it produces is a **h
 problem the solution answers and how the solution splits into components. It is not a requirements
 specification and not an implementation plan.
 
-It lives in a **design folder** of its own, `design-<slug>/`, where `<slug>` is a short name of the
-solution in lowercase with hyphens (`design-farmers-market/`). The folder goes where the project's
-instruction files place working documents; otherwise ask the user once where, and tell them the path. It
-holds:
+Its files go in a work folder, described below. This skill writes:
 
-- `overview.md`: the problem and the solution as a whole (step 2). It holds the items to decide and those
+- `overview.md`: the problem and the solution as a whole (step 3). It holds the items to decide and those
   decided, not a summary.
-- `component-<name>.md`: one per component worked out (step 4).
-- `status.md`: the state of the work, kept apart so that the files handed over carry none of it: the
-  working status of each component, the open scope questions and the **Now** line (the current component
-  and the next question).
+- `component-<name>.md`: one per component worked out (step 5).
+- `status.md`: after its first four lines, the working status of each component and the open scope questions.
+  They stay out of the other files, so that the files handed over carry no state of the work. Here the **Now**
+  line names the current component and the next question.
 
 The overview and the component files are what the user hands over. With no file access, print the files a
 round changed each time a component closes, at the end, and at an early close; what this text says to write
 in a file goes into the next print of it. Talk in the user's language.
 
-Before anything else, look for existing `design-*/` folders there: if the request matches one, read it and
-resume from its **Now** line (a one-pass design has none: resume from `overview.md`); if several could match,
-ask which. A new design gets a new folder; never write into another design's folder. A folder with `frame.md`
-or a single design file and no `overview.md` is in the older layout: see **Older layout** at the end.
+Before anything else, look for existing `work/<name>/` and `design-<name>/` folders where the project keeps
+them: if the request matches one, read it, the decisions, research and trials included, and resume from its
+**Now** line (from `overview.md` when there is no `status.md`); if several could match, ask which. A new
+design gets a new folder, whose path you tell the user; never write into another design's folder. A folder with
+`frame.md` or a single design file and no `overview.md` is in the older layout: see **Older layout** at the end.
+
+## The work folder
+
+A piece of work keeps all its documents in one folder, `work/<name>/` (a short name, lowercase with
+hyphens), so that any session can pick it up. Only the files the work needs exist, and each fact lives in
+one of them.
+
+| File | Holds | Written by |
+|---|---|---|
+| `status.md` | the state of the work and what to read | whoever is working on it |
+| `overview.md`, `component-<name>.md` | the design | `solution-shaping` |
+| `decisions.md` | what was decided, discarded and left open | `maieutic` |
+| `research-<topic>.md`, `trial-<doubt>.md` | facts with their source; the outcome of a trial | whoever looked or tried |
+| `plan.md` | the increments and their tasks | `work-plan` |
+| `progress.md` | one line per finished task | `work-execution` |
+
+`status.md` starts with these four lines, in this form, because other tools read them:
+
+```text
+# <Title>
+State: in design | approved | in progress | closed | abandoned
+**Now**: <the step under way>; next: <the one after it>
+Read: overview.md, decisions.md, plan.md
+```
+
+`approved` means that the user approved the design; the plan has its own `Approved:` line. Abandoned work gives
+the reason on the **Now** line.
+
+- **Where it goes**: always `<place>/work/<name>/`, where `<place>` is the one the project's instruction files
+  give to working documents. If they name `drafts/`, the folder is `drafts/work/<name>/`, never
+  `drafts/<name>/`: the `work/` level is how other sessions and tools find it. The one exception is a
+  specification framework (OpenSpec, Spec Kit): there it is the folder of its change, holding only the files
+  it admits. With no place given, propose one, once, and record the answer in the instruction file. When the
+  project keeps such documents out of git, the ignored folder it names for them; with none, the session's
+  temporary folder, telling the user that it can be lost and that other sessions do not see it.
+- `work/archive/` holds finished work, moved there with the user's yes: never resume it or edit it.
+- A `design-<name>/` folder is the older form of a work folder, where the decisions may be in
+  `<topic>-decisions.md`: use it as it is, and write the other files of the work into it.
 
 ## Rules for every round
 
@@ -86,22 +122,27 @@ A round looks like this:
 
 0. **Small design: one pass.** When the request is one component with clear objectives and scope (a script,
    a single form, a small procedure), skip the overview rounds and the components: ask one round at most,
-   then write the design in `overview.md` alone, with no `status.md`; steps 5 and 7 then apply to
-   `overview.md` only. If the answers reveal several components or open objectives, go to step 1.
+   then write the design in `overview.md` alone, with the first four lines of `status.md` and nothing else in
+   it; steps 6, 8, 9 and 10 then apply to `overview.md` only. If the answers reveal several components or open objectives, go to step 1.
 1. **Objectives first.** Before any component, ask about the objectives, who benefits and the value
    expected, and what is in and out of scope. Do not propose a structure, a solution or a phasing before the
    user has answered: offered first, it anchors the user and hides the objectives that would change it. When
    a design document already exists, ask the user whether it becomes the overview or a component before
    changing it.
-2. **Overview.** Write `overview.md`, one page, the problem first and then the solution:
+2. **Compare the ways.** With the objectives answered, put two or three ways of reaching them that really
+   differ, buying or changing nothing included when they are real: for each, a line on how it works, what it
+   gives, what it costs and what it gives up. Recommend one and say what would change your mind; the user
+   chooses. When only one way makes sense, say so and why, in a line. The choice becomes a *decided* item, with
+   the ways set aside and the reason.
+3. **Overview.** Write `overview.md`, one page, the problem first and then the solution:
    - the problem: objectives, who benefits and the value; features, each naming the objective it serves;
      scope in and out; constraints (budget, deadlines, build or buy, rules to comply with);
    - the solution: the components (pieces of the solution, not phases of the work), one line each with its
      depth, *worked out*, *coarse is enough*, *deferred* or *out of scope*; cross-cutting decisions; open
      risks.
 
-   Write `status.md` beside it: each component to work out with a working status (*open*, *in progress*,
-   *done*), the open scope questions, and the **Now** line.
+   Write `status.md` beside it (`State: in design`): each component to work out with a working status (*open*,
+   *in progress*, *done*), and the open scope questions.
    Give every item, in the overview and in the component files, an ID and a mark, *assumed* or *decided*. An
    item is *decided* only when the user answered that item: confirming the overview as a whole leaves the
    rest *assumed*. A decided item that was a real choice carries one line of reason, and the option set
@@ -109,21 +150,21 @@ A round looks like this:
    **Each fact lives in one place.** A component file holds only that component's boundary and internal
    decisions and cites overview items by ID, never restating them. Working statuses, open scope questions
    and the **Now** line live only in `status.md`: no status headers, no summaries of the overview elsewhere.
-3. **Choose a component.** If the overview shows no real uncertainty, say so and let the user choose a
-   one-pass design; then remove `status.md`. Otherwise propose the component to work on first, the one whose
+4. **Choose a component.** If the overview shows no real uncertainty, say so and let the user choose a
+   one-pass design; then only the first four lines of `status.md` stay. Otherwise propose the component to work on first, the one whose
    answer most tests the overview, and say why; the user decides. A component that lowers no risk is
    marked *coarse is enough* in the overview and is not worked out.
-4. **Work out one component** in rounds about that component only. Decide its **boundary** (what the
+5. **Work out one component** in rounds about that component only. Decide its **boundary** (what the
    overview and the other components read from it) and every internal choice that is costly to change
-   later, marked and reasoned as step 2 says. Leave the cheap internal choices open, each with the condition
+   later, marked and reasoned as step 3 says. Leave the cheap internal choices open, each with the condition
    that reopens it; do not work them out.
-5. **After every answered round**, before sending the next, rewrite the file the round was about and
-   `status.md`, so the design folder alone is enough to resume in a new session. Replace the **Now** line;
-   never add a second one. Resuming, read the design folder first and ask nothing it already answers.
-6. **Close a component** when its boundary is decided, no costly question is left, and the user has
+6. **After every answered round**, the first included, before sending the next, write or rewrite the file the round was about and
+   `status.md`, so the work folder alone is enough to resume in a new session. Replace the **Now** line;
+   never add a second one. Resuming, read the work folder first and ask nothing it already answers.
+7. **Close a component** when its boundary is decided, no costly question is left, and the user has
    confirmed your restatement of it. Then an overview round: update the component list and the risks in the
    overview, and the working statuses and open scope questions in `status.md`.
-7. **Check the design folder** before ending: read it from the top down and from the bottom up. Every
+8. **Check the design** before ending: read it from the top down and from the bottom up. Every
    feature has a component, every boundary is read by something, no component restates the overview, and
    in particular:
    - working statuses, open scope questions and the **Now** line appear only in `status.md`, and none of
@@ -132,15 +173,33 @@ A round looks like this:
    - no risk or question is still open after the decision that closed it;
    - the components in `status.md` are exactly those the overview marks *worked out*.
    Fix what fails, then check again.
-8. **End** when every component to work out is *done*, and the user accepts what is still open. Move each
-   open scope question the user accepts into the overview as an *assumed* item or an open risk, so that the
-   files handed over show it. Offer the next step without doing it.
+9. **Have it read by someone who knows nothing of it**, once the check passes: a fresh agent, the one whose type
+   ends in `fresh-reader` (`bogoskills:fresh-reader`) or, when it is not available, a generic subagent told to
+   change nothing. Give it this prompt and no explanation of the design:
+
+   ```text
+   Read <paths of overview.md and the component files>. You must build from them tomorrow, with nobody to
+   ask. Read nothing the documents do not name, and change nothing. Say, in this order: what is to be built
+   and for whom, in three sentences; what you would have to guess, the costliest first, with the passage
+   (file:line) and what you would have assumed; the passages that contradict each other. Do not judge
+   whether the design is good.
+   ```
+
+   What the user already answered, write where it is missing; what nobody decided becomes a question of a
+   last round, or an *assumed* item when it is cheap to change. A misunderstanding of what is to be built is
+   fixed in the overview. Then run the check of step 8 again on what changed; one reading is enough. Without subagents, say that nobody else has read the design.
+   A one-page design is read this way only when someone else will build it.
+10. **End** when every component to work out is *done*, and the user accepts what is still open. Move each
+    open scope question the user accepts into the overview as an *assumed* item or an open risk, so that the
+    files handed over show it. Ask for approval of the design; on a yes, set `State: approved`. Offer the next
+    step without doing it: a plan of the work (`work-plan`), or `maieutic` on a decision worth challenging.
 
 **Early close.** When the user asks to skip the rounds and have the design now, weigh what closing now
 risks; if the risk is real, say why in two or three lines and let the user choose. Closing early, write the
 design with every item the user did not answer marked *assumed*, move the open scope questions into the
-overview as step 8 says, run the check of step 7, then recap the assumptions: the 5 that matter most, one line
-each, and the number of the others.
+overview as step 10 says, run the check of step 8 and the reading of step 9 (its questions become assumptions,
+not another round), then recap the assumptions: the 5 that matter most, one line each, and the number of the
+others. Ask for approval as step 10 says.
 
 ## Older layout
 
@@ -150,7 +209,7 @@ design. Look for it too before starting a new design. Resume such a folder from 
 frame as the overview, the parts as components and a single file as a one-pass `overview.md`. Offer once to
 move it to the current layout: rename `frame.md` to `overview.md`, each `part-<name>.md` to
 `component-<name>.md` and a single file to `overview.md`, and move the working statuses, the open scope
-questions and the **Now** line into `status.md`; the folder keeps its name. If the user declines, write "older
-layout kept" on the **Now** line and do not offer again; keep the old names, name new components
-`part-<name>.md`, and wherever this text says `status.md`, use the parts list, the open scope questions and
-the **Now** line of `frame.md`.
+questions and the **Now** line into a `status.md` with its first four lines; the folder keeps its name. If the
+user declines, write "older layout kept" on the **Now** line and do not offer again; keep the old names, name
+new components `part-<name>.md`, and wherever this text says `status.md`, use the parts list, the open scope
+questions and the **Now** line of `frame.md`, with the `State:` line above it.

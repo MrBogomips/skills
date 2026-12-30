@@ -3,7 +3,7 @@ name: done
 description: >-
   Checks on evidence whether a work session is done against a Definition of Done (the repository's DoD.md,
   project instructions or a generic default), then tidies up: temporary files, merged branches, the local
-  integration branch, the session title. Use when the user asks whether the work is done, or to finalize, wrap
+  integration branch, the folder of a finished piece of work, the session title. Use when the user asks whether the work is done, or to finalize, wrap
   up, clean up or close the session ("finalize and cleanup", "are we done?", "let's close"), or to create or
   revise a DoD.md.
 license: MIT
@@ -43,6 +43,7 @@ project's safety and git rules always hold.
    | Condition | Evidence |
    |---|---|
    | Every goal met, or dropped or deferred by the user | the file, commit or output that shows it; the user's words |
+   | When the session carried out a plan: every task of its increments is done with its proof, or was dropped or deferred by the user | `plan.md` and `progress.md` of the work folder, or the project's issues when the state of tasks is kept there; a later increment not started is residual work, not a failure |
    | No question waiting for the user | the conversation |
    | No background task, subagent or long-running command still active | the harness's task list, or `jobs` |
 
@@ -112,7 +113,7 @@ listed apart and never change the verdict.
 | Verdict | When |
 |---|---|
 | **NOT DONE** | a blocking criterion fails |
-| **DONE** | everything passes, but something can still come back (pull request awaiting review or merge), residual work exists, or a criterion is not verifiable |
+| **DONE** | everything passes, but something can still come back (pull request awaiting review or merge, a work folder ready to be archived), residual work exists, or a criterion is not verifiable |
 | **DONE, closable** | everything passes and nothing can come back |
 
 A treatment that fails or that the user declines leaves its criterion failing: NOT DONE for a goal, quality or
@@ -122,10 +123,11 @@ delivery criterion; DONE without "closable" for a hygiene one.
 
 - Merging, deleting a remote branch that is not provably merged, and deleting files outside an authorized
   pattern each need the user's yes in this session.
-- Never commit, stash, reset, force-push or rewrite history. Uncommitted work that is not temporary is
+- Never commit, stash, reset, force-push or rewrite history; the one exception is the commit that archives a
+  work folder, with the user's yes (`references/on-done.md`). Uncommitted work that is not temporary is
   blocking; offer to commit it as a separate step.
 - Delete only untracked files the session created, or that match a `Delete without asking` pattern of the
-  `DoD.md`. Never tracked files.
+  `DoD.md`, or an untracked work folder the user chose to delete. Never tracked files.
 - Delete a branch only through `--finish` or when `merged_branches` lists it. `pr_state: MERGED` with
   `pr_head_matches: no` deletes nothing.
 - Run a project command only when the `DoD.md` names it; confirm first one that acts outside the work tree or
@@ -167,7 +169,8 @@ Always this format, in the conversation's language. The marks and outcomes never
   keeps the work open, briefly>` (what can still come back, residual work or what is not verifiable).
   `NOT DONE`: `⛔ WORK NOT FINISHED — <n> blockers`, where `<n>` counts the blocking ❌ lines, singular for 1.
 - **Question**: at most one, at the end, grouping every confirmation (files to delete, other branches, the
-  `DoD.md` offer after a run with `dod_file: none`, handoff). Nothing else is asked after the verdict.
+  `DoD.md` offer after a run with `dod_file: none`, the work folder to archive, handoff). Nothing else is asked
+  after the verdict.
 - A session title set by printing a command: that command is the very last line.
 
 ```text
@@ -185,6 +188,7 @@ Temporary files: SKIPPED — none
 Merge pull request: SKIPPED — already merged
 Close branch fix/login: OK — main pulled, local -D (via=pr), remote deleted
 Other merged branches: PENDING — feature/old: asked below
+Work folder: SKIPPED — none
 Project commands: OK — scripts/sync.sh exit 0
 Session title: PENDING — DONE-ACME-API-Fixing-Login, applied at your next message
 Handoff: SKIPPED — no residual work

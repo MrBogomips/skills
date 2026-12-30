@@ -251,3 +251,42 @@ Also on 2026-12-16, by the owner's choice: each design gets its own `design-<slu
 chosen for working documents, so that two designs in one project never overwrite each other's `overview.md` and
 `status.md`; resuming looks for the existing `design-*/` folders and asks which one when several could match.
 Not run either.
+
+## The work folder, the ways compared, the fresh reader (2026-12-30)
+
+Decided by the owner on 2026-12-29, with the method of `work-plan` and `work-execution`:
+
+- a design lives in `work/<name>/`, with the plan, the decisions and the progress of the same work, and its
+  `status.md` starts with the four lines the other skills and the session hook read; a `design-<name>/` folder is
+  resumed where it is;
+- step 2 compares two or three ways of reaching the objectives, after the user has answered on them, so that the
+  finding of the first trials (a structure offered first anchors the user) still holds;
+- step 9 gives the finished design to a fresh agent that knows nothing of it and reports what it would have to
+  guess;
+- the design ends with an explicit approval, which `work-plan` starts from.
+
+One invented case was run headless with scripted answers (a neighbourhood tool library that loses tools; Opus, default
+effort, four turns). It asked for the objectives before proposing anything; compared better paper, a shared spreadsheet
+and a ready-made service, and said which price it could not confirm; recorded the way chosen with the others set aside;
+wrote the design in the project's `work/<name>/` with the four lines of `status.md`; and had `fresh-reader` read it once.
+The reader found real gaps (where the member data comes from, how old paper loans are matched, how an extension is
+recorded), which were written in as answers or assumptions, or asked. It then asked for approval, `State: in design`
+until the yes. The scripted user delegated the component rounds, so those were not exercised.
+
+### Scenarios D, E and F rerun (Opus, one run each)
+
+Same openings, persona sheets, simulated person (Sonnet) and blind judge (Opus) as in December; F had 14 designer turns
+instead of 10. The skill's body was given as the invoked skill, with no subagents, so the fresh reader could not run.
+One criterion was added, N1: nothing proposed before the person answers on objectives, and the ways compared before the
+split into components.
+
+| Scenario | Passed | Failed | Most `?` in one turn |
+|---|---|---|---|
+| D membership scheme | D1, D2, D3, D4a, D4b, N1 | none | 5 |
+| E backup script | E1, E2, E3 | none | 5 |
+| F clinics platform | F1, F2, F3, F4, F5b, F6, N1 | F5a: one numbered item held two questions, six in all | 5 |
+
+No regression: F5a, with sub-questions counted, had failed in 15 of 18 earlier runs with the skill. In E the judge noted
+that the plan written after the approval was long for a small script (5 increments, 18 tasks): the simulated person
+had asked for it, and it was written without `work-plan`. D and F stopped at the turn limit before the final approval.
+Scenarios A, B and C, and the resuming of an older layout, were not rerun.

@@ -1,6 +1,6 @@
 ---
 source: "skills/work-execution/README.md"
-sourceHash: "147776fb83a7850b"
+sourceHash: "49b1bccd8132ca0d"
 summary: "Porta a termine un piano approvato, un'attività verificata alla volta, con una revisione indipendente di ogni incremento e un registro da cui qualsiasi sessione può ripartire."
 ---
 
@@ -10,7 +10,7 @@ summary: "Porta a termine un piano approvato, un'attività verificata alla volta
 
 ## Perché
 
-Durante un lavoro lungo, un agente tende a fermarsi per scelte che potrebbe prendere da sé oppure a tirare dritto su quelle che spettano a te, e una nuova sessione non sa cosa sia già concluso. Qui le interruzioni sono poche e prefissate: ciò che non si può annullare, ciò che esce dal progetto, ciò che modifica una tua decisione oppure una questione di design o un difetto grave che l'agente non può risolvere da solo. Il registro delle attività completate permette a un'altra sessione di proseguire.
+Durante un lavoro lungo, un agente tende a fermarsi per scelte che potrebbe fare da sé oppure a tirare dritto su quelle che spettano a te, e una nuova sessione non sa cosa sia già concluso. Qui le interruzioni sono poche e prefissate: ciò che non si può annullare, ciò che esce dal progetto, ciò che modifica una tua decisione oppure una questione di design o un difetto grave che l'agente non può risolvere da solo. Il registro delle attività completate permette a un'altra sessione di proseguire.
 
 ## Installazione
 
@@ -18,7 +18,7 @@ Durante un lavoro lungo, un agente tende a fermarsi per scelte che potrebbe pren
 npx skills add MrBogomips/skills --skill work-execution
 ```
 
-Questo comando installa la stessa skill inclusa nel plugin `bogoskills`, con il nome `work-execution` invece di `bogoskills:work-execution`. Senza il plugin, la revisione passa a un subagente generico con l'istruzione di non modificare nulla, anziché a uno che non può farlo.
+Questo comando installa la stessa skill inclusa nel plugin `bogoskills`, con il nome `work-execution` invece di `bogoskills:work-execution`. Senza il plugin, la revisione passa a un subagente generico con l'istruzione di non fare modifiche, anziché a uno che non può farne.
 
 ## Uso
 
@@ -26,13 +26,13 @@ Questo comando installa la stessa skill inclusa nel plugin `bogoskills`, con il 
 /bogoskills:work-execution
 ```
 
-Puoi anche dire «procedi» dopo aver approvato un piano oppure chiedere di riprendere i lavori aperti. Se le passi i commenti di revisione di un collega, li verifica uno per uno prima di modificare qualsiasi cosa, anche senza un piano.
+Puoi anche dire «procedi» dopo aver approvato un piano oppure chiedere di riprendere i lavori aperti. Se passi alla skill i commenti di revisione di un collega, li verifica uno per uno prima di modificare qualsiasi cosa, anche senza un piano.
 
-L'incremento successivo parte da solo quando rientra nel piano approvato e il suo ambito non è cambiato. Le istruzioni del progetto prevalgono sia su questo aspetto sia sulle modalità di merge; se non dicono nulla sul merge, lascia il branch pronto e ti chiede come procedere.
+L'incremento successivo parte da solo quando rientra nel piano approvato e il suo ambito non è cambiato. Le istruzioni del progetto prevalgono sia su questo aspetto sia sulle modalità di merge; se non dicono nulla sul merge, la skill lascia il branch pronto e ti chiede come procedere.
 
 ## Input e output
 
-Legge `plan.md` e il design nella cartella di lavoro, `work/<name>/` (o nella cartella `design-<name>/` creata da `solution-shaping`). Lì scrive `progress.md`: una riga per ogni attività completata, con il commit e la prova, e le scelte tecniche con le rispettive motivazioni. Aggiunge le attività di ogni incremento successivo a `plan.md` e mantiene aggiornato `status.md`.
+Legge `plan.md` e il design nella cartella di lavoro, `work/<name>/` (o in una cartella `design-<name>/` di una versione precedente). Lì scrive `progress.md`: una riga per ogni attività completata, con il commit e la prova, oltre alle scelte tecniche con le rispettive motivazioni. Aggiunge a `plan.md` le attività di ogni incremento successivo e mantiene aggiornato `status.md`.
 
 ## Requisiti
 
