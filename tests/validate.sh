@@ -276,6 +276,33 @@ check_relations() {
 
 check_relations
 
+# --- The work folder ------------------------------------------------------------
+# The skills that read or write a work folder each describe it in a "## The work folder" section, since
+# a skill cannot read another one's files. The sections are one contract, so they must be identical.
+# method-guide only names the folder and points to the skills that use it.
+work_folder() { awk '/^## / { inside = ($0 ~ /^## The work folder[ \t]*$/) } inside' "$1"; }
+
+check_work_folder() {
+    local file first="" expected="" text
+    for file in "$ROOT"/skills/*/SKILL.md; do
+        [[ -f "$file" ]] || continue
+        text="$(work_folder "$file")"
+        if [[ -z "$text" ]]; then
+            if [[ "$file" != */method-guide/SKILL.md ]] && grep -qF 'work/<name>/' "$file"; then
+                error "WORK FOLDER ${file#"$ROOT"/}: names work/<name>/ and has no section 'The work folder'"
+            fi
+            continue
+        fi
+        if [[ -z "$first" ]]; then
+            first="${file#"$ROOT"/}"; expected="$text"
+        elif [[ "$text" != "$expected" ]]; then
+            error "WORK FOLDER ${file#"$ROOT"/}: its section 'The work folder' differs from the one in $first"
+        fi
+    done
+}
+
+check_work_folder
+
 if [[ $ERRORS -gt 0 ]]; then
     echo "FAILED: $ERRORS error(s)"
     exit 1

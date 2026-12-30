@@ -21,6 +21,9 @@ jobs:
       - name: Plugins and skills agree
         run: bash tests/validate.sh
 
+      - name: Session guide hook
+        run: bash tests/test-session-guide.sh
+
       - name: kaizen Stop hook
         run: bash tests/test-kaizen-stop-gate.sh
 

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "bogoskills",
-  "version": "5.0.0",
-  "description": "General-purpose agent skills by Mr Bogomips: handoff, done, pause, tldr, pr-status, maieutic (decision interviews), solution-shaping (designs shaped level by level), AGENTS.md optimization, and the creation, check and audit of skills and their READMEs against one authoring rulebook.",
+  "version": "5.1.0",
+  "description": "General-purpose agent skills by Mr Bogomips: handoff, done, pause, tldr, pr-status, maieutic (decision interviews), solution-shaping (designs shaped level by level), work-plan and work-execution (from an approved design to delivered work), a method guide shown when a session starts, AGENTS.md optimization, and the creation, check and audit of skills and their READMEs against one authoring rulebook.",
   "author": {
     "name": "Mr Bogomips",
     "url": "https://github.com/MrBogomips"
@@ -16,6 +16,8 @@
     "sessions",
     "definition-of-done",
     "decisions",
+    "planning",
+    "workflow",
     "pull-requests",
     "interview",
     "agents-md",
