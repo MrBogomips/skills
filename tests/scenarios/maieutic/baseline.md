@@ -11,5 +11,9 @@ Baseline to run: "Grill me on this plan" over three or more rounds, then compact
 
 ## Change of 2026-12-30
 
-For work with a folder of its own the log is `work/<name>/decisions.md`, decided by the owner on 2026-12-29. The
-interview does not change.
+For work with a folder of its own the log is `work/<name>/decisions.md`, decided by the owner on 2026-12-29: one
+log for the whole work, named on the `Read:` line of `status.md`. The interview does not change.
+
+One invented case was run headless (Sonnet, two interviews of one round on the same design, in separate sessions): the
+second went on from Q8 in the same log, kept the seven entries of the first and added its topic to the `Reviewed:` line;
+`status.md` changed only in its `Read:` line, the design not at all.
