@@ -224,6 +224,14 @@ class Assembly(unittest.TestCase):
         self.assertNotIn("Notes on Italian", prompt)
         self.assertIn("written in English (United Kingdom)", prompt)
 
+    def test_the_notes_on_a_model_family_only_when_asked_for(self):
+        heading = "## Where this pair goes wrong"
+        self.assertNotIn(heading, er_prompt.system_prompt(self.brief(), NONCE))
+        self.assertNotIn(heading, er_prompt.system_prompt(self.brief(), NONCE, "gpt"))
+        prompt = er_prompt.system_prompt(self.brief(), NONCE, "claude")
+        self.assertLess(prompt.index("## Order of authority"), prompt.index(heading))
+        self.assertLess(prompt.index(heading), prompt.index("## The brief for this text"))
+
     def test_user_message_and_degraded_message(self):
         message = er_prompt.user_message("Testo {{x}} $HOME", NONCE)
         self.assertIn(f"<<<TEXT {NONCE}\nTesto {{{{x}}}} $HOME\nTEXT {NONCE}>>>", message)
@@ -260,6 +268,17 @@ class Checks(unittest.TestCase):
         out = ("---\ntitle: Guide\n---\n\n## Notes\n\nHello {name}, read [this](docs/guide.md) or mail a@b.io.\n\n"
                "# Install\n\nOpen https://example.com/docs after `make build`.\n\n```bash\necho hi\n```\n")
         self.assertTrue(er_checks.check(self.SRC, out).passed)
+
+    def test_a_name_in_code_mentioned_less_or_more_often_passes(self):
+        source = "`tool` is fast. `tool` runs `tool --all`."
+        less = er_checks.check(source, "`tool` runs `tool --all`.")
+        self.assertEqual((less.passed, less.info), (True, ["inline code mentioned fewer times: `tool`"]))
+        more = er_checks.check(source, source + " `tool` stops.")
+        self.assertEqual((more.passed, more.info), (True, ["inline code mentioned more times: `tool`"]))
+        self.assertEqual(er_checks.check(source, "`tool` is fast and runs.").findings,
+                         ["inline code missing or changed: `tool --all`"])
+        self.assertEqual(er_checks.check(source, source + " Use `tool -a`.").findings,
+                         ["inline code not in the source: `tool -a`"])
 
     def test_changed_link_placeholder_email_fail(self):
         out = (self.SRC.replace("{name}", "there").replace("docs/guide.md", "guide.md")
@@ -403,6 +422,7 @@ class Commands(unittest.TestCase):
         for flag in ("--safe-mode", "--strict-mcp-config", "--no-session-persistence", "--disable-slash-commands"):
             self.assertIn(flag, cmd)
         self.assertEqual(cmd[cmd.index("--tools") + 1], "")
+        self.assertEqual(cmd[cmd.index("--permission-mode") + 1], "dontAsk")
         self.assertEqual(cmd[cmd.index("--system-prompt-file") + 1], "/r/prompt.md")
 
     def test_codex_features_list_failure_disables_nothing_and_warns(self):
@@ -506,6 +526,7 @@ class Review(Isolated):
         self.assertEqual(cmd[cmd.index("--agent") + 1], er_agy.AGENT)
         agent = calls[0]["files"][f"ws/.agents/agents/{er_agy.AGENT}.md"]
         self.assertIn("# The second editor", agent)
+        self.assertNotIn("## Where this pair goes wrong", agent)
         self.assertEqual(calls[0]["env"][er_run.GUARD_ENV], "1")
         self.assertTrue(calls[0]["kw"]["start_new_session"])
         self.assertFalse(Path(calls[0]["cwd"]).parent.exists())  # run dir removed after success
@@ -515,6 +536,8 @@ class Review(Isolated):
         self.assertIsNone(code, err)
         self.assertEqual(result["revised"], "Rivisto.")
         self.assertEqual(result["stats"]["input_tokens"], 2502)
+        self.assertEqual(calls[0]["env"]["CLAUDE_CODE_DISABLE_ADVISOR_TOOL"], "1")
+        self.assertIn("## Where this pair goes wrong", calls[0]["files"]["prompt.md"])
         self.assertEqual(Path(calls[0]["cwd"]).name, "ws")
 
     def test_codex_review_reads_the_last_message_file(self):

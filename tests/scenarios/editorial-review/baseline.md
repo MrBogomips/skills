@@ -40,3 +40,32 @@ cut filler (opener, closer, promotional adjectives); the agy and Claude Code edi
 promotional claims under `Queries:`, although the prompt asks to drop no content: material for the pending
 baseline. The codex revision kept the promotional sentence and reworded it ("affidabile, scalabile e
 adatto a carichi elevati").
+
+## The Claude Code backend, 2026-12-30 (1.1.0)
+
+**Isolation.** Probe with the skill's own command on Claude Code 2.1.358, asking the editor to list what it can see: no
+built-in tool, no skill, no instruction file (a marker planted in one was not seen), no MCP server. Two user settings did
+get through: the advisor (a second model, offered as a tool with its instructions) and the rules of the automatic
+permission mode. `CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1` removes the first and `--permission-mode dontAsk` the second, each
+tried alone; both are now part of the command. What is left: a line of identity, the environment block and the account
+e-mail. The recursion guard was tried live: exit 1, cause `recursion`.
+
+**Prompt.** Three texts (a README in English, a page in Italian, an invented text full of machine-writing marks), each
+with `opus` at high effort and `fable` at low, `--writer claude`, before and after.
+
+| | Before | After |
+|---|---|---|
+| Runs that ended with exit 0 | 3 of 6 | 6 of 6 |
+| README in English: passages changed, `opus` / `fable` | 40 / 14 | 11 / 6 |
+| Page in Italian: passages changed, `opus` / `fable` | 40 / 17 | 16 / 1 |
+| Text full of marks: marks left | none seen | none seen |
+
+Meaning and strength of the claims held in all twelve. The faults that came back were two. The checker refused a revision
+that cut a sentence of filler because a name in code was then mentioned once less: a name that is still in the text is now
+only noted. And `opus` rewrote prose that had nothing wrong, turned words into code, split commands: hence
+`prompts/family-claude.md`, added only with this backend, which asks for a named fault before each change and lists the
+marks this family does not hear in its own prose. Fourteen more reviews on this repository's own pages then showed two
+habits left, now named there too: a repeated form of a list rewritten, the serial comma dropped. On three of those pages
+run again, neither came back.
+
+Not tried: the same comparison with an editor of another family, and a blind count by a reader who does not know the version.

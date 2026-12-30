@@ -161,7 +161,7 @@ def turn(module, run: Dict[str, object], prompt: str, message: str, degraded: bo
     deadline = int(run["timeout"]) + (er_run.BACKSTOP_SECONDS if module.OWN_TIMEOUT else 0)
     try:
         code = er_run.launch(cmd, cwd, run_dir, stdin_path=stdin, started=module.started,
-                             deadline_s=deadline, env=er_run.child_env())
+                             deadline_s=deadline, env=er_run.child_env(getattr(module, "ENV", None)))
     except er_run.NotStarted:
         raise start_failure(run, run_dir, module,
                             f"did not start the turn within {er_run.START_TIMEOUT_SECONDS}s") from None
@@ -309,7 +309,7 @@ def run_review(argv: List[str]) -> int:
     brief = build_brief(args, source)
     module = HARNESSES[str(run["harness"])]
     nonce = er_prompt.new_nonce()
-    prompt = er_prompt.system_prompt(brief, nonce)
+    prompt = er_prompt.system_prompt(brief, nonce, getattr(module, "PROMPT_FAMILY", ""))
     if args.print_prompt:
         degraded = bool(args.allow_degraded and module is er_agy)
         message = (er_prompt.degraded_message(prompt, source, nonce) if degraded

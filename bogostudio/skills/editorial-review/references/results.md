@@ -10,7 +10,7 @@ The script prints one JSON object on stdout for every run, and a one-line `ERROR
 | `persona` | `system-prompt`, or `user-message` in agy's degraded mode |
 | `brief` | the purpose, languages, domain, audience, special instructions and house-rule files sent |
 | `editor_notes` | `changes`, `queries`, `kept`, and `purpose` when the editor identified it; in the language of delivery |
-| `checks` | `restored` (code blocks or frontmatter put back from the source), `findings`, `info` |
+| `checks` | `restored` (code blocks or frontmatter put back from the source), `findings`, `info` (such as a name in code now mentioned fewer or more times) |
 | `warnings` | each with a `code` (below) |
 | `run_dir` | on failure: the harness's stream and log, kept for diagnosis |
 
