@@ -1,6 +1,6 @@
 ---
 source: "bogostudio/skills/editorial-review/README.md"
-sourceHash: "e541ed5a36e6eb33"
+sourceHash: "95bc9f13d8d6c142"
 summary: "Fa rivedere un testo o un file da un secondo modello nel ruolo di editor, tramite agy, Claude Code o codex sulla tua macchina; adatta la revisione a scopo, pubblico e lingua e applica le tue regole di scrittura."
 ---
 
@@ -95,6 +95,7 @@ Ordine di risoluzione, dalla priorità più alta: un flag dell'esecuzione, `EDIT
 ## Limiti
 
 - L'isolamento è parziale e viene segnalato con avvisi: codex carica il tuo `AGENTS.md` utente, Claude Code passa l'e-mail del tuo account, agy conserva la conversazione nella propria cronologia.
+- Un editor della stessa famiglia di modelli di chi ha scritto il testo ne condivide le abitudini. L'esecuzione ti avvisa; con Claude Code il prompt indica anche quelle abitudini: aiuta, ma non sostituisce un modello diverso.
 - L'harness non cambia mai in automatico e un'esecuzione fallita non viene ritentata con un altro.
 - I testi oltre i 150.000 caratteri vengono rifiutati: dividili per sezione. Con agy il testo deve anche restare sotto i 120.000 byte circa (con `--allow-degraded` conta anche il prompt dell'editor); Claude Code e codex non hanno questo limite.
 - Le note linguistiche sono disponibili per italiano e inglese; il rilevamento della lingua copre solo queste due.

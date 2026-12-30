@@ -68,4 +68,8 @@ marks this family does not hear in its own prose. Fourteen more reviews on this 
 habits left, now named there too: a repeated form of a list rewritten, the serial comma dropped. On three of those pages
 run again, neither came back.
 
+Then the reviews of this release's site, with the same version: 32 Italian pages and three lists of English strings, `opus` at
+high effort. All 35 ended with exit 0. Of the changes, four were refused on reading: one turned a phrase around, one said
+"methods" where the page says "options", one called a component a part, one named a skill where the sentence needed none.
+
 Not tried: the same comparison with an editor of another family, and a blind count by a reader who does not know the version.
