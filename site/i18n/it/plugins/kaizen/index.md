@@ -1,6 +1,6 @@
 ---
 source: "kaizen/README.md"
-sourceHash: "4a014700524b5091"
+sourceHash: "8e1a516d4133b018"
 summary: "Retrospettiva di una sessione di Claude Code che riconduce errori, rilavorazioni e ambiguità alla skill, alla regola o all'impostazione da cui derivano e applica al progetto solo le piccole correzioni che indichi."
 ---
 
@@ -31,8 +31,6 @@ La retrospettiva parte da ciò che è successo, mai da una lettura dei file. Ogn
 - `Stop`: propone la retrospettiva con un messaggio di una riga, al massimo una volta per sessione, dopo modifiche estese, dopo una modifica alla configurazione degli agenti, a un lockfile o a una migrazione, oppure dopo attriti. Non blocca mai, e puoi disattivarlo con `KAIZEN_STOP_HOOK=0`.
 
 ## Installazione
-
-Le versioni precedenti erano pubblicate come `kaizen@mrbogomips-tools` da `MrBogomips/claude-code`. Se ne hai installata una, disinstallala prima di installare `kaizen@mrbogomips`: un'installazione non può migrare da un marketplace all'altro.
 
 ```text
 /plugin marketplace add MrBogomips/claude-plugins
