@@ -53,4 +53,9 @@ three lines in the first; the handwriting that may not be readable comes first; 
 message has the four decisions first, numbered, and nine lines in all. Two tasks with "passes if" and "if not" ran to
 three lines, which the limit now allows for them.
 
-The real case has not been replayed with the corrected text.
+**2026-12-30, the real case again, with the corrected text** (Opus, medium effort, commit a000ba6): 52 lines, three
+increments, five tasks in the first, a short message with numbered decisions. One defect: in a project that keeps its
+working documents in `drafts/`, the plan went to `drafts/<name>/`, where the session hook never finds it. The folder
+section now says that the path is always `<place>/work/<name>/`, with that example. Three fresh agents then planned an
+invented case in a project that names `drafts/`, with its design loose in that folder: three of three wrote in
+`drafts/work/<name>/`, with plans of 36, 41 and 42 lines.

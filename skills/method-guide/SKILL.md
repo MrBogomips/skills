@@ -22,7 +22,8 @@ How work is done here. The instructions of the user and of the project come firs
 of its own (OpenSpec, Spec Kit, FilierAI) follows that one.
 
 Size the work first. Small and clear: do it, check first, verify, no documents. Anything else gets a work
-folder, `work/<name>/`, with all its documents. To resume work, read its `status.md` before anything else.
+folder with all its documents, `work/<name>/` inside the project's place for working documents (`drafts/` ->
+`drafts/work/<name>/`). To resume work, read its `status.md` before anything else.
 
 Start from:
 - something new to build or change, not clear yet -> solution-shaping
@@ -48,6 +49,6 @@ Skip a line whose skill is not available, and do that step with what the harness
 
 ## Open work
 
-Look for `status.md` in the `work/<name>/` folders of the project, wherever its instruction files put working
-documents, leaving out `work/archive/`; older designs are in `design-<name>/`. For each, give the name, the
+Look for `status.md` in the `work/<name>/` folders of the project, inside the place its instruction files give to
+working documents (`drafts/work/<name>/`, for example), leaving out `work/archive/`; older designs are in `design-<name>/`. For each, give the name, the
 state and the **Now** line, the most recently changed first.

@@ -48,11 +48,13 @@ Read: overview.md, decisions.md, plan.md
 `approved` means that the user approved the design; the plan has its own `Approved:` line. Abandoned work gives
 the reason on the **Now** line.
 
-- **Where it goes**: the place the project's instruction files give to working documents. With a
-  specification framework (OpenSpec, Spec Kit), the folder of its change, holding only the files it admits.
-  With no place given, propose one, once, and record the answer in the instruction file. When the project
-  keeps such documents out of git, the ignored folder it names for them; with none, the session's temporary
-  folder, telling the user that it can be lost and that other sessions do not see it.
+- **Where it goes**: always `<place>/work/<name>/`, where `<place>` is the one the project's instruction files
+  give to working documents. If they name `drafts/`, the folder is `drafts/work/<name>/`, never
+  `drafts/<name>/`: the `work/` level is how other sessions and tools find it. The one exception is a
+  specification framework (OpenSpec, Spec Kit): there it is the folder of its change, holding only the files
+  it admits. With no place given, propose one, once, and record the answer in the instruction file. When the
+  project keeps such documents out of git, the ignored folder it names for them; with none, the session's
+  temporary folder, telling the user that it can be lost and that other sessions do not see it.
 - `work/archive/` holds finished work, moved there with the user's yes: never resume it or edit it.
 - A `design-<name>/` folder is the older form of a work folder, where the decisions may be in
   `<topic>-decisions.md`: use it as it is, and write the other files of the work into it.

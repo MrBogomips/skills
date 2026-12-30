@@ -26,3 +26,6 @@
 ## Still to try
 
 The same requests with and without the guide, including requests where no skill should start.
+
+Seen in one real project on 2026-12-30: the guide reaches the context when superpowers is off in the project's settings,
+leaves out the skills not installed, and at "where were we?" the session found the open work and the trial still to do.
