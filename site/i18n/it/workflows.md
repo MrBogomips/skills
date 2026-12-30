@@ -1,6 +1,6 @@
 ---
 source: "README.md"
-sourceHash: "0f0001627a93863a"
+sourceHash: "dab098a78554794d"
 ---
 
 ## Workflow
@@ -23,9 +23,11 @@ Skill pensate per lavorare in sequenza, anche tra plugin diversi. Ogni passaggio
 
 ### Progettare, pianificare, realizzare
 
-1. [`solution-shaping`](skills/solution-shaping/README.md): il progetto, con la tua approvazione.
-2. [`work-plan`](skills/work-plan/README.md): gli incrementi e le relative prove, con la tua approvazione.
-3. [`work-execution`](skills/work-execution/README.md): il lavoro, un'attività alla volta, con una revisione di ogni incremento. Poi chiudi la sessione.
+1. [`domain-research`](skills/domain-research/README.md): i fatti su un dominio, uno strumento o un modello che non conosci bene.
+2. [`solution-shaping`](skills/solution-shaping/README.md): il progetto, con la tua approvazione.
+3. [`feasibility-trial`](skills/feasibility-trial/README.md): un dubbio che potrebbe far cadere il progetto, messo alla prova prima di costruirci sopra; può anche essere la prima attività del piano.
+4. [`work-plan`](skills/work-plan/README.md): gli incrementi e le relative prove, con la tua approvazione.
+5. [`work-execution`](skills/work-execution/README.md): il lavoro, un'attività alla volta, con una revisione di ogni incremento. Poi chiudi la sessione.
 
 ### Creare una nuova skill
 

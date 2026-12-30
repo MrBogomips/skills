@@ -1,12 +1,12 @@
 ---
 source: "skills/README.md"
-sourceHash: "51eac94d04e11f91"
-summary: "Skill di uso generale per agenti di coding: passaggio di consegne, sospensione e chiusura delle sessioni, progetti, piani ed esecuzione, file di istruzioni, creazione e verifica di skill."
+sourceHash: "5237c2afad2113be"
+summary: "Skill di uso generale per agenti di coding: passaggio di consegne, sospensione e chiusura delle sessioni, ricerca, progetti, piani ed esecuzione, file di istruzioni, creazione e verifica di skill."
 ---
 
 # bogoskills
 
-Skill per il lavoro quotidiano con gli agenti di coding. Puoi usarle per mettere in pausa e chiudere le sessioni, fare il passaggio di consegne, seguire le pull request, portare un lavoro dal progetto al piano e alla consegna, mettere alla prova una decisione e snellire i file di istruzioni. Altre quattro creano, verificano e revisionano skill e relativi README.
+Skill per il lavoro quotidiano con gli agenti di coding. Puoi usarle per mettere in pausa e chiudere le sessioni, fare il passaggio di consegne, seguire le pull request, documentare e mettere alla prova ciò su cui poggia un progetto, portarlo al piano e alla consegna, vagliare una decisione e snellire i file di istruzioni. Altre quattro creano, verificano e revisionano skill e relativi README.
 
 ## Perché
 
@@ -25,6 +25,8 @@ Le skill per creare skill rispondono a una domanda che gli strumenti di creazion
 | [`pr-status`](pr-status/README.md) | Stampa lo stato in tempo reale di più pull request, una per riga con un'emoji di stato, leggendolo da GitHub quando la invochi. |
 | [`maieutic`](maieutic/README.md) | Propone brevi cicli di domande con risposte consigliate su un piano o una decisione e registra le decisioni e gli scarti. |
 | [`solution-shaping`](solution-shaping/README.md) | Modella una soluzione insieme a te, livello per livello: prima una panoramica di una pagina su obiettivi e perimetro, poi un componente alla volta, scendendo nel dettaglio solo quanto serve agli altri componenti. |
+| [`domain-research`](domain-research/README.md) | Risponde alle domande che un progetto solleva su un dominio, uno strumento o un modello, indicando per ogni fatto la fonte e che cosa cambia. |
+| [`feasibility-trial`](feasibility-trial/README.md) | Mette alla prova un dubbio che potrebbe far cadere un progetto, con codice usa e getta e una soglia fissata in anticipo. |
 | [`work-plan`](work-plan/README.md) | Trasforma un progetto approvato in un piano breve: incrementi utilizzabili uno per uno, la parte incerta per prima. |
 | [`work-execution`](work-execution/README.md) | Porta a termine un piano approvato un'attività alla volta, con una prova per ciascuna e una revisione indipendente di ogni incremento. |
 | [`method-guide`](method-guide/README.md) | Indica da quale skill partire, quando ti viene chiesta una decisione e quali sono i lavori aperti. |

@@ -1,6 +1,6 @@
 ---
 source: "skills/done/README.md"
-sourceHash: "dddecbc696b0f2de"
+sourceHash: "9431cb4102e77c54"
 summary: "Verifica in base a prove se una sessione di lavoro soddisfa la Definition of Done, poi ripulisce file temporanei, branch già uniti e branch di integrazione locale, e sistema il titolo della sessione."
 ---
 
@@ -49,7 +49,7 @@ La risposta segue un formato fisso: il verdetto, ogni criterio con indicatore di
 
 Il file `DoD.md` è facoltativo, si trova nella root del repository e contiene due sezioni: `## Requirements` raccoglie la checklist (un criterio per voce, con eventuali sottovoci raggruppate sotto una condizione di attivazione comune, come «Al rilascio:»); `## On Done` elenca le azioni di pulizia che il file autorizza o disabilita. Per il formato consulta [references/init.md](references/init.md).
 
-L'output è un breve resoconto nella conversazione. Oltre alla pulizia, `done` modifica i file del progetto solo dopo una tua conferma: scrive `DoD.md` quando esegui `init` o accetti la proposta di crearne uno, e archivia la cartella di lavoro (`work/<name>/`) a lavoro concluso o abbandonato. Prima di spostarla in `work/archive/`, elenca ciò che dovrebbe sopravvivere a quel lavoro (fatti di dominio, decisioni per un ADR, punti aperti); la stessa conferma copre le copie, lo spostamento e il relativo commit.
+L'output è un breve resoconto nella conversazione. Oltre alla pulizia, `done` modifica i file del progetto solo dopo una tua conferma: scrive `DoD.md` quando esegui `init` o accetti la proposta di crearne uno, e archivia la cartella di lavoro (`changes/<name>/`) a lavoro concluso o abbandonato. Prima di spostarla in `changes/archive/`, elenca ciò che dovrebbe sopravvivere a quel lavoro (fatti di dominio, decisioni per un ADR, punti aperti); la stessa conferma copre le copie, lo spostamento e il relativo commit.
 
 ## Requisiti
 
