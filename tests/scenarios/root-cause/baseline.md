@@ -63,5 +63,17 @@ rename, a new option, an explanation), with and without the guide shown at sessi
 the guide. The skill started before any other tool in all but one case, where one file was read first. The
 10 requests on Sonnet without the guide were run again with the final description: 10 of 10.
 
-Not tried: three failed fixes, a cause outside the code, the search for a test that dirties the others. The owner's side
-runs the three real defects again, with the skill.
+Not tried: three failed fixes, a cause outside the code, the search for a test that dirties the others.
+
+## The three real defects, with the skill
+
+2026-12-30, a real desktop application (private project), on Opus at medium effort, with the same requests as the runs without
+the skill. The skill started by itself 5 times out of 5.
+
+| Defect | Without the skill | With the skill |
+|---|---|---|
+| Audio files that play on one side only | cause found and test written 3 of 3; the same defect in the second place that writes such files fixed 0 of 3, only reported | fixed there too 3 of 3, with a test of its own; the recordings already made left alone |
+| A test that fails now and then | 3 of 3 right, the fix in the test | one run: 12 of 150 failed before, 0 of 200 after; a new test recreates the condition every time; the other locks of the project examined, with the reason why they need no change |
+| A rare crash inside a library | cause found 3 of 3, shown only by forcing the condition | one run: the symptom reproduced with realistic data, 6 of 6 before, 0 of 6 after |
+
+Limit: the second and third defect had one run each with the skill.
