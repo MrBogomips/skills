@@ -4,7 +4,7 @@
 
 A folder outside any repository that holds one past month of a report: the source data, the rules, and
 the reports delivered. Leave one rule open in the data (for example an amount that does not split in
-whole cents). Start Claude Code there with `claude --plugin-dir <repository>`.
+whole cents). Start Claude Code there with `claude --plugin-dir <repository>/plugins/bogoskills`.
 
 ## Invocation
 

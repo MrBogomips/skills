@@ -1,6 +1,6 @@
 ---
-source: "bogostudio/README.md"
-sourceHash: "65da8ccab26bc941"
+source: "plugins/bogostudio/README.md"
+sourceHash: "8ee12526e727d897"
 summary: "Scrive testi come ghostwriter, li fa rivedere da un secondo modello, li traduce, fa ricerche sul web e disegna immagini, perlopiù tramite altri modelli."
 ---
 
@@ -38,7 +38,7 @@ Il plugin installa tutte e cinque le skill, che richiami con `/bogostudio:<name>
 **Skill autonome: sì.** Ogni skill si installa anche da sola in qualsiasi agente supportato dalla CLI [`skills`](https://github.com/vercel-labs/skills) (richiede Node.js 22.20 o successivo): non perde nulla e si richiama con il proprio nome, senza il prefisso `bogostudio:`.
 
 ```bash
-npx skills add MrBogomips/skills/bogostudio --skill <name>
+npx skills add MrBogomips/skills --skill <name>
 ```
 
 Fino alla versione 4 queste cinque skill facevano parte del plugin `skills`, ora `bogoskills`. Se aggiorni quel plugin, spariscono finché non installi `bogostudio`.

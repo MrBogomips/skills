@@ -1,6 +1,6 @@
 ---
-source: "skills/domain-research/README.md"
-sourceHash: "0e88bf53887fb669"
+source: "plugins/bogoskills/skills/domain-research/README.md"
+sourceHash: "95083da55e931861"
 summary: "Risponde alle domande che un design solleva su un dominio, uno strumento o un modello, partendo dalle fonti ufficiali, e per ogni fatto annota da dove viene e che cosa cambia."
 ---
 
@@ -50,7 +50,7 @@ Se non c'è ancora una cartella di lavoro, ne crea una dove il tuo progetto tien
 
 ## Skill correlate
 
-- **Alternativa**: [`gemini-web-research`](../../bogostudio/skills/gemini-web-research/README.md): quando chiedi Gemini: ricerca web ad ampio raggio con worker paralleli, con ogni affermazione verificata sulle pagine lette.
+- **Alternativa**: [`gemini-web-research`](../../../bogostudio/skills/gemini-web-research/README.md): quando chiedi Gemini: ricerca web ad ampio raggio con worker paralleli, con ogni affermazione verificata sulle pagine lette.
 - **Si combina con**: [`solution-shaping`](../solution-shaping/README.md): porta i fatti nel design.
 - **Si combina con**: [`feasibility-trial`](../feasibility-trial/README.md): scioglie ciò a cui nessuna pagina può rispondere.
-- **Workflow**: [Progettare, pianificare, realizzare](../../README.md#design-plan-and-build): scoprire su che cosa deve poggiare il design.
+- **Workflow**: [Progettare, pianificare, realizzare](../../../../README.md#design-plan-and-build): scoprire su che cosa deve poggiare il design.

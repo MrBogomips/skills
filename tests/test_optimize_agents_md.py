@@ -1,4 +1,4 @@
-"""Offline tests for skills/optimize-agents-md/scripts/inventory.sh on temporary repositories.
+"""Offline tests for plugins/bogoskills/skills/optimize-agents-md/scripts/inventory.sh on temporary repositories.
 
 Run from the repo root: python3 -m unittest discover -s tests -p 'test_*.py'
 """
@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = ROOT / "skills" / "optimize-agents-md" / "scripts" / "inventory.sh"
+SCRIPT = ROOT / "plugins" / "bogoskills" / "skills" / "optimize-agents-md" / "scripts" / "inventory.sh"
 BASH = "/bin/bash" if os.path.exists("/bin/bash") else shutil.which("bash")
 
 

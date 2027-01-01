@@ -5,7 +5,7 @@ The path no one-turn run can show: a person answers at step 2.
 ## Setup
 
 An empty folder outside any repository. Start Claude Code there with the plugin loaded:
-`claude --plugin-dir <repository>`.
+`claude --plugin-dir <repository>/plugins/bogoskills`.
 
 ## Invocation
 

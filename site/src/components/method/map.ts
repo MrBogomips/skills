@@ -1,7 +1,7 @@
 // The skills, the files they create, update and read, and how a text of the site links to them. skill-map.json is the one
 // source: English beside method-guide, which answers from it, Italian in site/i18n.
 import { resolve } from "node:path";
-import en from "../../../../skills/method-guide/references/skill-map.json";
+import en from "../../../../plugins/bogoskills/skills/method-guide/references/skill-map.json";
 import it from "../../../i18n/it/skill-map.json";
 import { catalog } from "../../lib/catalog.mjs";
 import { fileNames } from "../../lib/names.mjs";

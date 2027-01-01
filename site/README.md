@@ -59,7 +59,7 @@ writes these pages, which git ignores (their Italian versions are under [Transla
 
 | Page | Written from |
 | --- | --- |
-| `plugins/<plugin>/` | The plugin's README (`skills/README.md` for the `bogoskills` plugin) and its version in `plugin.json` |
+| `plugins/<plugin>/` | The plugin's README and its version in `plugin.json` |
 | `plugins/<plugin>/<skill>/` | The skill's README, after a line naming its plugin, version and source folder |
 | `install/` | The "Skills and plugins", "Install" and "Plugins" sections of the repository `README.md` |
 
@@ -87,7 +87,7 @@ translation under `i18n/it/`, at the page's path: `install.md`, `plugins/<plugin
 
 ```md
 ---
-source: "skills/done/README.md"
+source: "plugins/bogoskills/skills/done/README.md"
 sourceHash: "d1f2fead6abb0022"
 summary: "Verifica sulla base di prove se una sessione di lavoro soddisfa la propria Definition of Done, …"
 ---
@@ -168,7 +168,7 @@ The pages are in MDX with the front matter and an opening line; the rest is in `
 | `skills-and-files/` | `Recap` | The skill map |
 | `map/` | `Graph` | The skill map |
 
-- The skill map is `skills/method-guide/references/skill-map.json`, with its Italian twin in `i18n/it/skill-map.json`:
+- The skill map is `plugins/bogoskills/skills/method-guide/references/skill-map.json`, with its Italian twin in `i18n/it/skill-map.json`:
   who starts each skill, what it creates, updates and reads, what it calls and what comes next.
   `tests/validate.sh` keeps the two in step with each other and with the skills.
 - In a text, a name in backquotes becomes a link: a skill or a plugin to its page, a file of the method to the map.

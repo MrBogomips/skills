@@ -1,4 +1,4 @@
-"""Offline tests for skills/pr-status/scripts/pr_status.py: no network, no real gh.
+"""Offline tests for plugins/bogoskills/skills/pr-status/scripts/pr_status.py: no network, no real gh.
 
 Run from the repo root: python3 -m unittest discover -s tests -p 'test_*.py'
 """
@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-SCRIPTS = Path(__file__).resolve().parent.parent / "skills" / "pr-status" / "scripts"
+SCRIPTS = Path(__file__).resolve().parent.parent / "plugins" / "bogoskills" / "skills" / "pr-status" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import pr_status as ps  # noqa: E402
 

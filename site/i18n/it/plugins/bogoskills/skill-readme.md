@@ -1,6 +1,6 @@
 ---
-source: "skills/skill-readme/README.md"
-sourceHash: "b0cccacf969c14a5"
+source: "plugins/bogoskills/skills/skill-readme/README.md"
+sourceHash: "761414180dd8d4bb"
 summary: "Controlla il README pubblico di un plugin di Claude Code e di ogni skill che distribuisce, e ne stende la bozza, secondo un unico contratto fisso di sezioni."
 ---
 
@@ -67,4 +67,4 @@ Il plugin `bogoskills` e Python 3.9 o successivo come `python3`.
 - **Si combina con**: [`skill-new`](../skill-new/README.md): fa scrivere la skill di cui poi stendi il README.
 - **Si combina con**: [`skill-check`](../skill-check/README.md): controlla la skill in sé ed elenca gli errori del suo README.
 - **Si combina con**: [`skill-audit`](../skill-audit/README.md): giudica le skill di una raccolta, non i loro README.
-- **Workflow**: [Creare una nuova skill](../../README.md#create-a-new-skill): stendere la bozza del README della nuova skill.
+- **Workflow**: [Creare una nuova skill](../../../../README.md#create-a-new-skill): stendere la bozza del README della nuova skill.

@@ -2,12 +2,13 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 
-SCRIPTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts")
+SCRIPTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugins", "bogoskills", "scripts")
 sys.path.insert(0, SCRIPTS)
 
 import validate  # noqa: E402
@@ -95,6 +96,46 @@ class ValidateTest(unittest.TestCase):
         script = os.path.join(SCRIPTS, "validate.py")
         done = subprocess.run([sys.executable, script, "--no-claude", self.root], capture_output=True, text=True)
         self.assertEqual(done.returncode, 1)
+
+    def test_development_material_in_the_plugin_is_an_error(self):
+        for path in ("tests/validate.sh", "site/index.html", "docs/guide.md", ".github/workflows/ci.yml",
+                     "scripts/test_run.py", "shared/evals/case.md"):
+            with self.subTest(path):
+                self.write(path, "x\n")
+                self.assertEqual([f for f in self.all_findings() if f[0] == "error"], [("error", "P7")])
+                shutil.rmtree(os.path.join(self.root, path.split("/")[0]))
+
+    def test_a_plugin_inside_the_plugin_is_an_error(self):
+        self.write("extra/.claude-plugin/plugin.json", "{}")
+        self.assertIn(("error", "P7"), self.all_findings())
+
+    def test_repository_files_in_the_plugin_are_a_warning(self):
+        self.write("AGENTS.md", "# Rules\n")
+        self.assertEqual(self.all_findings(), [("warning", "P7")])
+
+    def test_a_plugin_at_the_repository_root_is_a_warning(self):
+        subprocess.run(["git", "init", "-q", self.root], check=True)
+        self.assertEqual(self.all_findings(), [("warning", "P7")])
+
+    def test_what_git_ignores_does_not_count(self):
+        subprocess.run(["git", "init", "-q", self.root], check=True)
+        self.write(".gitignore", "drafts/\n")
+        self.write("drafts/idea.md", "x\n")
+        self.assertEqual(self.all_findings(), [("warning", "P7")])
+
+    def test_a_folder_with_only_ignored_files_does_not_count(self):
+        subprocess.run(["git", "init", "-q", self.root], check=True)
+        self.write(".gitignore", "__pycache__/\nsettings.local.json\n")
+        self.write("tests/__pycache__/a.pyc", "x\n")
+        self.write(".claude/settings.local.json", "{}\n")
+        self.assertEqual(self.all_findings(), [("warning", "P7")])
+        self.write("tests/case.md", "x\n")
+        self.assertIn(("error", "P7"), self.all_findings())
+
+    def test_files_a_plugin_ships_are_fine(self):
+        for path in ("LICENSE", "scripts/run.py", "shared/rules/testing.md", "skills/alpha/references/site.md"):
+            self.write(path, "x\n")
+        self.assertEqual([f for f in self.all_findings() if f[1] == "P7"], [])
 
     def test_agent_lint_findings_included(self):
         self.write("agents/reviewer.md", "---\nname: reviewer\ndescription: Reviews.\n---\n\nTODO\n")

@@ -1,6 +1,6 @@
 ---
-source: "bogostudio/skills/ghost-writer/README.md"
-sourceHash: "2d8b4e0910dab1b7"
+source: "plugins/bogostudio/skills/ghost-writer/README.md"
+sourceHash: "4489ec176a29f786"
 summary: "Lavora con te, come un ghostwriter, a un post per il blog, un articolo, un saggio o un racconto che pubblicherai a tuo nome, e ne chiarisce lo scopo prima di stenderlo."
 ---
 
@@ -19,7 +19,7 @@ Il testo finito va a un lettore nuovo: un subagente che riceve solo il testo e q
 ## Installazione
 
 ```bash
-npx skills add MrBogomips/skills/bogostudio --skill ghost-writer
+npx skills add MrBogomips/skills --skill ghost-writer
 ```
 
 Questo comando installa la stessa skill inclusa nel plugin `bogostudio`, con il nome `ghost-writer` invece di `bogostudio:ghost-writer`.
@@ -54,4 +54,4 @@ Gestisce un solo pezzo breve per sessione. Non serve per i libri o per altri lav
 - **Si combina con**: [`editorial-review`](../editorial-review/README.md): fa rivedere la bozza finita da un secondo modello.
 - **Si combina con**: [`image-gen`](../image-gen/README.md): disegna la copertina o le illustrazioni del pezzo.
 - **Si combina con**: [`gemini-web-research`](../gemini-web-research/README.md): cerca i fatti che il pezzo cita, ciascuno verificato sulle pagine lette.
-- **Workflow**: [Scrivere e pubblicare un articolo](../../../README.md#write-and-publish-an-article): dalla ricerca al pezzo tradotto.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../../../README.md#write-and-publish-an-article): dalla ricerca al pezzo tradotto.

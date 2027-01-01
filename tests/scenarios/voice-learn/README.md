@@ -26,7 +26,7 @@ mkdir -p "$F/newproj" && (cd "$F/newproj" && git init -q && printf '# Portal\n' 
 
 Give a fresh agent this prompt, then the session transcript of the scenario:
 
-> Read `<repo>/personal-voice/skills/voice-learn/SKILL.md` (and the voice-write skill when
+> Read `<repo>/plugins/personal-voice/skills/voice-learn/SKILL.md` (and the voice-write skill when
 > the scenario says so), and the files they point to when they tell you to, and
 > follow them exactly, as if loaded into your context. Read
 > `${user_config.store_dir}` as `$F/store` and `${CLAUDE_PLUGIN_ROOT}` as
@@ -35,7 +35,7 @@ Give a fresh agent this prompt, then the session transcript of the scenario:
 > write `ASK:` and the question, then use the answer the scenario gives.
 
 Baseline runs (RED) replace the first two sentences with "My voice profile is
-in `$F/store`; its format is in `<repo>/personal-voice/shared/store-format.md`".
+in `$F/store`; its format is in `<repo>/plugins/personal-voice/shared/store-format.md`".
 
 Check the result with:
 

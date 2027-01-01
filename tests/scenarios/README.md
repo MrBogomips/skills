@@ -12,7 +12,7 @@ file describes setup, invocation, expected behavior and acceptance criteria, and
 
 1. Read the scenario file.
 2. Invoke the skill in Claude Code with the stated trigger, with the plugin loaded
-   (`claude --plugin-dir ./<plugin>`, or `claude --plugin-dir .` for `bogoskills`).
+   (`claude --plugin-dir ./plugins/<plugin>`).
 3. Check the acceptance criteria.
 
 ## Integration scenarios

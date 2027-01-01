@@ -1,5 +1,5 @@
 ---
-source: "skills/tldr/README.md"
+source: "plugins/bogoskills/skills/tldr/README.md"
 sourceHash: "1b9ba99339e1fdfb"
 summary: "Riassume una risposta in un formato fisso, con ciò che richiede attenzione per primo, poi aggiunge un riassunto come footer alle risposte lunghe successive finché non la fermi."
 ---

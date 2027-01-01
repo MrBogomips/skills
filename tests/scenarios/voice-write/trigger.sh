@@ -21,11 +21,11 @@ prompt="$2"
 
 plugin_args=()
 if [[ "$marketplace" == "1" ]]; then
-    for dir in "$REPO_ROOT"/*/; do
+    for dir in "$REPO_ROOT"/plugins/*/; do
         [[ -f "$dir.claude-plugin/plugin.json" ]] && plugin_args+=(--plugin-dir "${dir%/}")
     done
 else
-    plugin_args=(--plugin-dir "$REPO_ROOT/personal-voice")
+    plugin_args=(--plugin-dir "$REPO_ROOT/plugins/personal-voice")
 fi
 
 mkdir -p "$workdir"

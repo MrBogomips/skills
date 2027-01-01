@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Structural validation: .claude-plugin/plugin.json describes the root plugin that ships
-# every skill under skills/; each top-level folder with its own .claude-plugin/plugin.json
-# is a separate plugin named after its folder; every skill has Agent Skills-compliant
-# frontmatter. Catches what `claude plugin validate --strict` does not: a skill directory
+# Structural validation: every folder of plugins/ is a plugin named after its folder, with its own
+# .claude-plugin/plugin.json, and no plugin sits anywhere else: Claude Code copies a plugin's whole
+# folder, so one at the root would ship the tests and the site too (rule P7). Every skill has Agent
+# Skills-compliant frontmatter. Catches what `claude plugin validate --strict` does not: a skill directory
 # without a SKILL.md, frontmatter names that differ from their directory, a `skills` field
 # that would stop Claude Code from loading all of a plugin's skills/, a plugin folder whose
 # name differs from its plugin, a stray marketplace.json. In a repository that keeps
-# tests/scenarios/, also a skill with no recorded value-gate outcome (rule V1). Also a root skill
+# tests/scenarios/, also a skill with no recorded value-gate outcome (rule V1). Also a skill
 # that needs the plugin's own files or settings without the mark that keeps it out of the `skills`
 # CLI (metadata.internal: true), or that carries the mark without needing them. Also the
 # "Related skills" sections of the skill READMEs: links resolve, Alternative and Pairs with are
@@ -16,7 +16,6 @@
 set -euo pipefail
 
 ROOT="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
-MANIFEST="$ROOT/.claude-plugin/plugin.json"
 RESERVED_PREFIX_RE='^(claude|anthropic|anthropics|cc-plugin)-'
 NAME_RE='^[a-z0-9]+(-[a-z0-9]+)*$'
 SEMVER_RE='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$'
@@ -26,7 +25,6 @@ SCENARIOS="$ROOT/tests/scenarios"
 GATE_PENDING="$SCENARIOS/gate-pending.txt"
 GATE_OUTCOME_RE='(outcome|value gate): *(go|reshape)'
 PLUGIN_FILES_RE='CLAUDE_PLUGIN_(ROOT|DATA|OPTION_)|\$[{]user_config[.]'
-STANDALONE_RE='^\*\*Standalone skills: yes\.\*\*'
 ERRORS=0
 TAB="$(printf '\t')"
 
@@ -85,8 +83,8 @@ is_plugin_only() {
     ' "$1"
 }
 
-# check_channel <dir> <rel>: a skill that installs alone, or sits beside skills that do, reads the plugin's folder or settings if and only if it
-# is marked plugin-only, because the `skills` CLI installs the skill's folder alone.
+# check_channel <dir> <rel>: a skill reads the plugin's folder or settings if and only if it is marked
+# plugin-only, because the `skills` CLI lists the skills of every plugin and installs a skill's folder alone.
 check_channel() {
     local dir="$1" rel="$2" uses=0 marked=0
     [[ -f "$dir/SKILL.md" ]] || return 0
@@ -157,33 +155,35 @@ check_skills() {
 
 command -v jq >/dev/null 2>&1 || fatal "jq is required (brew install jq / apt-get install jq)"
 ROOT="$(cd "$ROOT" 2>/dev/null && pwd)" || fatal "not a directory: ${1:-}"
-MANIFEST="$ROOT/.claude-plugin/plugin.json"
+METHOD="$ROOT/plugins/bogoskills"   # the plugin of the method: work folder, skill map, marks
 SCENARIOS="$ROOT/tests/scenarios"
 GATE_PENDING="$SCENARIOS/gate-pending.txt"
-[[ -f "$MANIFEST" ]] || fatal "missing $MANIFEST"
-jq empty "$MANIFEST" 2>/dev/null || fatal "plugin.json is not valid JSON"
+[[ -d "$ROOT/plugins" ]] || fatal "missing $ROOT/plugins"
 
-check_plugin "$MANIFEST" "plugin.json"
-ROOT_PLUGIN="$LAST_PLUGIN"
-check_skills "$ROOT" "."
-SUMMARY="OK: $COUNT skill(s) in plugin $ROOT_PLUGIN"
-for d in "$ROOT"/skills/*/; do
-    [[ -d "$d" ]] && check_channel "${d%/}" "./skills/$(basename "$d")"
+# A plugin outside plugins/: at the root it would ship the whole repository.
+for m in "$ROOT"/.claude-plugin/plugin.json "$ROOT"/*/.claude-plugin/plugin.json; do
+    [[ -f "$m" ]] && error "PLUGIN OUTSIDE plugins/ ${m#"$ROOT"/}: move the plugin to plugins/<name>/, because its whole folder is installed"
 done
 
-# Top-level plugin folders: <folder>/.claude-plugin/plugin.json, named after the folder.
-for m in "$ROOT"/*/.claude-plugin/plugin.json; do
-    [[ -f "$m" ]] || continue
-    dir="$(dirname "$(dirname "$m")")"
-    folder="$(basename "$dir")"
-    check_plugin "$m" "$folder/.claude-plugin/plugin.json" "$folder"
-    check_skills "$dir" "./$folder"
-    if [[ -f "$dir/README.md" ]] && grep -qE "$STANDALONE_RE" "$dir/README.md"; then
-        for d in "$dir"/skills/*/; do
-            [[ -d "$d" ]] && check_channel "${d%/}" "./$folder/skills/$(basename "$d")"
-        done
-    fi
-    SUMMARY="$SUMMARY; plugin $LAST_PLUGIN with $COUNT skill(s)"
+for m in "$ROOT"/.claude-plugin/marketplace.json "$ROOT"/*/.claude-plugin/marketplace.json; do
+    [[ -f "$m" ]] && error "STRAY ${m#"$ROOT"/}: the marketplace lives in its own repository"
+done
+for d in skills agents hooks; do
+    [[ -d "$ROOT/$d" ]] && error "OUTSIDE plugins/ $d/: no plugin ships it, move it to plugins/<name>/$d/"
+done
+
+SUMMARY="OK:"
+for dir in "$ROOT"/plugins/*/; do
+    [[ -d "$dir" ]] || continue
+    dir="${dir%/}"; folder="$(basename "$dir")"; m="$dir/.claude-plugin/plugin.json"
+    if [[ ! -f "$m" ]]; then error "MISSING plugins/$folder/.claude-plugin/plugin.json"; continue; fi
+    LAST_PLUGIN="$folder"
+    check_plugin "$m" "plugins/$folder/.claude-plugin/plugin.json" "$folder"
+    check_skills "$dir" "plugins/$folder"
+    for d in "$dir"/skills/*/; do
+        [[ -d "$d" ]] && check_channel "${d%/}" "plugins/$folder/skills/$(basename "$d")"
+    done
+    SUMMARY="$SUMMARY plugin $LAST_PLUGIN with $COUNT skill(s);"
 done
 
 # --- Related skills and workflows ---------------------------------------------
@@ -233,7 +233,7 @@ check_relations() {
     local rels members readme skill dir label target path resolved other anchor
     rels="$(mktemp)"; members="$(mktemp)"
     [[ -f "$ROOT/README.md" ]] && workflow_members "$ROOT/README.md" | sort -u > "$members"
-    for readme in "$ROOT"/skills/*/README.md "$ROOT"/*/skills/*/README.md; do
+    for readme in "$ROOT"/plugins/*/skills/*/README.md; do
         [[ -f "$readme" ]] || continue
         dir="$(dirname "$readme")"; skill="$(basename "$dir")"
         while IFS="$TAB" read -r label target; do
@@ -290,7 +290,7 @@ work_folder() { awk '/^## / { inside = ($0 ~ /^## The work folder[ \t]*$/) } ins
 
 check_work_folder() {
     local file skill first="" expected="" text name term
-    for file in "$ROOT"/skills/*/SKILL.md; do
+    for file in "$METHOD"/skills/*/SKILL.md; do
         [[ -f "$file" ]] || continue
         skill="$(basename "$(dirname "$file")")"
         text="$(work_folder "$file")"
@@ -316,11 +316,11 @@ check_work_folder() {
     done
     [[ -n "$expected" ]] || return 0
     for skill in $FOLDER_READERS; do
-        [[ -d "$ROOT/skills/$skill" ]] || continue
-        for name in $(grep -rhoE '(changes|work)/<name>/[A-Za-z0-9<>./-]+[A-Za-z0-9>]' "$ROOT/skills/$skill" | sort -u); do
+        [[ -d "$METHOD/skills/$skill" ]] || continue
+        for name in $(grep -rhoE '(changes|work)/<name>/[A-Za-z0-9<>./-]+[A-Za-z0-9>]' "$METHOD/skills/$skill" | sort -u); do
             name="${name#*/<name>/}"
             [[ "$expected" == *"\`$name\`"* ]] ||
-                error "WORK FOLDER skills/$skill: names $name in the work folder, which is not in the section of $first"
+                error "WORK FOLDER plugins/bogoskills/skills/$skill: names $name in the work folder, which is not in the section of $first"
         done
     done
 }
@@ -331,7 +331,7 @@ check_work_folder
 # skills/method-guide/references/skill-map.json says what every skill creates, updates, reads and calls. The site builds
 # its table and its map from it. It must list the skills there are, point only at things it lists, and say
 # nothing that the skill does not: the files and the skills it gives to one must be named in that skill's folder.
-SKILL_MAP="$ROOT/skills/method-guide/references/skill-map.json"
+SKILL_MAP="$METHOD/skills/method-guide/references/skill-map.json"
 # What the two languages have in common: every key, no text.
 MAP_SHAPE='{a: (.artifacts | map_values({where} + (with_entries(select(.key | IN("origin","unchanged","readers"))) | map_values(type)))), s: (.skills | map_values({plugin, group} + with_entries(select(.value | type == "object")) | map_values(if type == "object" then keys else . end)))}'
 
@@ -341,9 +341,9 @@ check_skill_map() {
     jq -e . "$SKILL_MAP" >/dev/null 2>&1 || { error "SKILL MAP is not valid JSON"; return; }
     listed="$(jq -r '.skills | to_entries[] | select(.value.plugin == "bogoskills") | .key' "$SKILL_MAP")"
     for skill in $listed; do
-        [[ -f "$ROOT/skills/$skill/SKILL.md" ]] || error "SKILL MAP lists $skill, which is not in skills/"
+        [[ -f "$METHOD/skills/$skill/SKILL.md" ]] || error "SKILL MAP lists $skill, which is not in skills/"
     done
-    for skill in "$ROOT"/skills/*/; do
+    for skill in "$METHOD"/skills/*/; do
         skill="$(basename "$skill")"
         printf '%s\n' "$listed" | grep -Fqx "$skill" || error "SKILL MAP lacks the skill $skill"
     done
@@ -355,8 +355,8 @@ check_skill_map() {
     # A file is looked for by its name up to a placeholder ("research-" for research-<topic>.md), or by another name the map
     # gives it ("the design" for overview.md); a skill it calls, by its name.
     while IFS="$TAB" read -r skill relation target word; do
-        [[ -d "$ROOT/skills/$skill" ]] || continue
-        grep -rqiE --exclude=skill-map.json -- "$word" "$ROOT/skills/$skill" ||
+        [[ -d "$METHOD/skills/$skill" ]] || continue
+        grep -rqiE --exclude=skill-map.json -- "$word" "$METHOD/skills/$skill" ||
             error "SKILL MAP $skill: $relation names '$target', and nothing in skills/$skill names it ($word)"
     done < <(jq -r '. as $m | .skills | to_entries[] | select(.value.plugin == "bogoskills") | .key as $s | .value
         | (("reads","creates","updates") as $r | (.[$r] // {}) | keys[] as $a | ($m.artifacts[$a].path // "") as $p
@@ -393,14 +393,14 @@ check_skill_map() {
 check_skill_map
 
 # The mark of what outlives a piece of work has one form, because `done` searches for it.
-if [[ -d "$ROOT/skills" ]]; then
+if [[ -d "$METHOD/skills" ]]; then
     while IFS= read -r line; do
         [[ -n "$line" ]] && error "LASTS ${line#"$ROOT"/}: the mark is written 'Lasts -> <file>'"
-    done <<< "$(grep -rnE --include='*.md' 'Lasts' "$ROOT/skills" | sed 's/Lasts -> *//g; s/`Lasts ->`//g' | grep 'Lasts' | cut -d: -f1,2)"
+    done <<< "$(grep -rnE --include='*.md' 'Lasts' "$METHOD/skills" | sed 's/Lasts -> *//g; s/`Lasts ->`//g' | grep 'Lasts' | cut -d: -f1,2)"
 fi
 
 if [[ $ERRORS -gt 0 ]]; then
     echo "FAILED: $ERRORS error(s)"
     exit 1
 fi
-echo "$SUMMARY"
+echo "${SUMMARY%;}"

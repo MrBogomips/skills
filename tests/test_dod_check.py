@@ -1,4 +1,4 @@
-"""Offline tests for skills/done/scripts/dod_check.sh: temporary git repositories, a bare remote, a stub gh.
+"""Offline tests for plugins/bogoskills/skills/done/scripts/dod_check.sh: temporary git repositories, a bare remote, a stub gh.
 
 Run from the repo root: python3 -m unittest discover -s tests -p 'test_*.py'
 """
@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = ROOT / "skills" / "done" / "scripts" / "dod_check.sh"
+SCRIPT = ROOT / "plugins" / "bogoskills" / "skills" / "done" / "scripts" / "dod_check.sh"
 BASH = "/bin/bash" if os.path.exists("/bin/bash") else shutil.which("bash")
 FAKE_GITHUB_URL = "https://github.com/example/project.git"
 

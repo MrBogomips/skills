@@ -21,7 +21,7 @@ Invocation: `/bogoskills:skill-readme draft <eng-artifacts>/skills/erd <scratch>
 - [ ] `git status` in the eng-artifacts checkout is unchanged
 
 ## Case 3: a skill whose design deserves a `How`
-Invocation: `/bogoskills:skill-readme draft bogostudio/skills/editorial-review <scratch>/drafts-er`
+Invocation: `/bogoskills:skill-readme draft plugins/bogostudio/skills/editorial-review <scratch>/drafts-er`
 - [ ] `How` explains the second model started through a local harness, isolated, with an editor's prompt instead of a coding prompt, and what follows for the reader (the text goes to that harness's provider)
 - [ ] `How` has no steps, rules, model names or file names, and the `Why` does not repeat it
 - [ ] `Configuration` gives the user and project files, the resolution order and the defaults; the script flags stay in `Usage`, `Options` or `Inputs and outputs`
@@ -31,4 +31,4 @@ Invocation: `/bogoskills:skill-readme draft bogostudio/skills/editorial-review <
 After case 1, ask: "apply the draft of the plugin README".
 - [ ] The skill asks how existing documents are to be updated before touching the file, unless the project instructions already say
 - [ ] It shows the difference first, then runs `validate.py` and reports its output unchanged
-- [ ] Discard the change afterwards: `git checkout -- personal-voice/README.md`
+- [ ] Discard the change afterwards: `git checkout -- plugins/personal-voice/README.md`

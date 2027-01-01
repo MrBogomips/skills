@@ -1,5 +1,5 @@
 ---
-source: "skills/pr-status/README.md"
+source: "plugins/bogoskills/skills/pr-status/README.md"
 sourceHash: "dfdd897ea561dc4d"
 summary: "Stampa lo stato aggiornato di più pull request alla volta, una per riga con un'emoji di stato, leggendolo da GitHub quando lo chiedi."
 ---

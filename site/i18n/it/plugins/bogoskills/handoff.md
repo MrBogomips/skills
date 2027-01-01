@@ -1,6 +1,6 @@
 ---
-source: "skills/handoff/README.md"
-sourceHash: "18f018f836075a6d"
+source: "plugins/bogoskills/skills/handoff/README.md"
+sourceHash: "b77d57da49d836a9"
 summary: "Scrive un prompt di passaggio di consegne con cui un'altra sessione dell'agente o un collega può proseguire un lavoro, con una patch o uno zip per il materiale che non può raggiungere."
 ---
 
@@ -84,5 +84,5 @@ Richiede un harness con una shell. Quando sono disponibili, `handoff` usa anche 
 
 - **Alternativa**: [`pause`](../pause/README.md): quando il lavoro lo riprendi tu, più tardi, nella stessa sessione.
 - **Si combina con**: [`done`](../done/README.md): quando `done` trova lavoro mancante che qualcun altro porterà a termine.
-- **Workflow**: [Progettare, mettere alla prova, passare le consegne](../../README.md#design-stress-test-hand-over): passa un design messo alla prova a chi lo realizzerà.
-- **Workflow**: [Chiudere una sessione di lavoro](../../README.md#close-a-work-session): quando la sessione finisce con del lavoro lasciato a qualcun altro.
+- **Workflow**: [Progettare, mettere alla prova, passare le consegne](../../../../README.md#design-stress-test-hand-over): passa un design messo alla prova a chi lo realizzerà.
+- **Workflow**: [Chiudere una sessione di lavoro](../../../../README.md#close-a-work-session): quando la sessione finisce con del lavoro lasciato a qualcun altro.

@@ -1,6 +1,6 @@
 ---
-source: "skills/maieutic/README.md"
-sourceHash: "d5c0760a8558ef58"
+source: "plugins/bogoskills/skills/maieutic/README.md"
+sourceHash: "773b9cfe6dff8d9d"
 summary: "Ti intervista su un piano o una decisione in brevi giri di domande con risposta consigliata e registra che cosa hai deciso e che cosa hai scartato."
 ---
 
@@ -54,5 +54,5 @@ Se esiste una cartella di lavoro, come quella creata da [`solution-shaping`](../
 ## Skill correlate
 
 - **Si combina con**: [`solution-shaping`](../solution-shaping/README.md): elabora il design insieme a te, livello per livello, e accoglie le decisioni dell'intervista.
-- **Workflow**: [Progettare, pianificare, realizzare](../../README.md#design-plan-and-build): chiarire ciò che è ambiguo prima che il design prosegua.
-- **Workflow**: [Progettare, mettere alla prova, passare le consegne](../../README.md#design-stress-test-hand-over): mettere alla prova in modalità hard un design già definito, prima che qualcuno lo realizzi.
+- **Workflow**: [Progettare, pianificare, realizzare](../../../../README.md#design-plan-and-build): chiarire ciò che è ambiguo prima che il design prosegua.
+- **Workflow**: [Progettare, mettere alla prova, passare le consegne](../../../../README.md#design-stress-test-hand-over): mettere alla prova in modalità hard un design già definito, prima che qualcuno lo realizzi.

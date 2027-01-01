@@ -3,7 +3,7 @@
 
 Usage: official_drift.py [--baseline PATH] [--out FILE] [--refresh]
 
-Compares shared/official-baseline.json with upstream: the last commit touching each plugin
+Compares plugins/bogoskills/shared/official-baseline.json with upstream: the last commit touching each plugin
 folder (GitHub API) and the sha256 of each documentation page. On drift it writes an issue body to --out;
 with no drift it writes nothing. --refresh records the current commits and hashes in the baseline instead.
 Exit status: 0 done (drift or not), 1 a fetch failed (nothing written), 2 bad usage.
@@ -23,8 +23,8 @@ from typing import Callable, Dict, List, Optional, Tuple
 Fetch = Callable[[str], Tuple[int, bytes]]
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-DEFAULT_BASELINE = os.path.join(ROOT, "shared", "official-baseline.json")
-RULES_DIR = os.path.join(ROOT, "shared", "rules")
+DEFAULT_BASELINE = os.path.join(ROOT, "plugins", "bogoskills", "shared", "official-baseline.json")
+RULES_DIR = os.path.join(ROOT, "plugins", "bogoskills", "shared", "rules")
 TIMEOUT_SECONDS = 30
 _SOURCE = re.compile(r"^Official source:\s*(.+?)(?:\s*·.*)?$")
 _RULE = re.compile(r"^###\s+([A-Z]\d+)\.")

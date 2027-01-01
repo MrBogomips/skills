@@ -7,11 +7,11 @@ needs a live session: reading sources, drafting, the fact review.
 ## Setup
 
 ```bash
-cd <repo> && claude --plugin-dir .
+cd <repo> && claude --plugin-dir ./plugins/bogoskills
 git status --short > "<scratch>/before.txt"       # the runs must leave the repository untouched
 ```
 
-Targets used below: `personal-voice/` (a plugin in a subfolder, with a README that predates the
+Targets used below: `plugins/personal-voice/` (a plugin in a subfolder, with a README that predates the
 contract) and, in a checkout of `MrBogomips/eng-artifacts`, `skills/erd/` (a skill with a README, a
 `summary:` and custom sections).
 

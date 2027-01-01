@@ -97,8 +97,8 @@ class OfficialDriftTest(unittest.TestCase):
         self.assertFalse(os.path.exists(self.out))
 
     def test_baseline_rules_match_rule_files(self):
-        rules_dir = os.path.join(ROOT, "shared", "rules")
-        with open(os.path.join(ROOT, "shared", "official-baseline.json"), encoding="utf-8") as handle:
+        rules_dir = os.path.join(ROOT, "plugins", "bogoskills", "shared", "rules")
+        with open(os.path.join(ROOT, "plugins", "bogoskills", "shared", "official-baseline.json"), encoding="utf-8") as handle:
             data = json.load(handle)
         recorded = {entry["key"]: sorted(entry["rules"]) for entry in data["plugins"] + data["pages"]}
         cited = official_drift.rule_sources(rules_dir)

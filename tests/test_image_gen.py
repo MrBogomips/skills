@@ -24,7 +24,7 @@ except ImportError:
     Image = None
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT_PATH = ROOT / "bogostudio" / "skills" / "image-gen" / "scripts" / "image_gen.py"
+SCRIPT_PATH = ROOT / "plugins" / "bogostudio" / "skills" / "image-gen" / "scripts" / "image_gen.py"
 FAKE_KEY = "AIzaSyFAKEFAKEFAKEFAKEFAKEFAKE0123456789"
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 32
 JPEG = b"\xff\xd8\xff\xe0" + b"0" * 32

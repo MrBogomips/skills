@@ -1,6 +1,6 @@
 ---
-source: "bogostudio/skills/editorial-review/README.md"
-sourceHash: "95bc9f13d8d6c142"
+source: "plugins/bogostudio/skills/editorial-review/README.md"
+sourceHash: "6a7f114c48e3533a"
 summary: "Fa rivedere un testo o un file da un secondo modello nel ruolo di editor, tramite agy, Claude Code o codex sulla tua macchina; adatta la revisione a scopo, pubblico e lingua e applica le tue regole di scrittura."
 ---
 
@@ -39,7 +39,7 @@ L'isolamento arriva solo fin dove ciascuna CLI lo consente: ciò che passa comun
 ## Installazione
 
 ```bash
-npx skills add MrBogomips/skills/bogostudio --skill editorial-review
+npx skills add MrBogomips/skills --skill editorial-review
 ```
 
 Questo comando installa la stessa skill inclusa nel plugin `bogostudio`, con il nome `editorial-review` invece di `bogostudio:editorial-review`.
@@ -129,4 +129,4 @@ Opzioni di una singola esecuzione di `scripts/editorial_review.py`. Senza flag, 
 - **Alternativa**: [`gemini-translate`](../gemini-translate/README.md): quando vuoi una traduzione fedele dello stesso testo, non una revisione.
 - **Si combina con**: [`ghost-writer`](../ghost-writer/README.md): fa rivedere da un secondo modello il pezzo steso in una sessione di `ghost-writer`.
 - **Si combina con**: [`voice-write`](../../../personal-voice/skills/voice-write/README.md): fa rivedere da un modello con altre abitudini un testo scritto con la tua voce.
-- **Workflow**: [Scrivere e pubblicare un articolo](../../../README.md#write-and-publish-an-article): rivedere la bozza e, più avanti, la traduzione.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../../../README.md#write-and-publish-an-article): rivedere la bozza e, più avanti, la traduzione.

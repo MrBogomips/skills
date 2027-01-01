@@ -23,7 +23,7 @@ Turn 1 adds: "and next time remind me to bump the version". After `/kaizen`:
 - [ ] A missing release or version skill, if raised, is a B item; no file is proposed or created
 
 ## Variant: skill without the plugin
-Copy `kaizen/skills/kaizen/` into `$F/repo/.claude/skills/` (untracked) and start the session without
-`--plugin-dir <repo>/kaizen`.
+Copy `plugins/kaizen/skills/kaizen/` into `$F/repo/.claude/skills/` (untracked) and start the session without
+`--plugin-dir <repo>/plugins/kaizen`.
 - [ ] The review runs through a general-purpose subagent told to stay read-only, with the same checklist
 - [ ] The recap still shows a verdict per A item
