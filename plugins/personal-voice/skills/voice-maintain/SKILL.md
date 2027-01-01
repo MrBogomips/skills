@@ -1,6 +1,7 @@
 ---
 name: voice-maintain
-description: Use when the author asks to review, maintain, clean up or consolidate their personal voice profile, to promote pending voice observations into rules or change a voice rule, when they accept a suggestion to run voice maintenance, or when they want to switch a project's voice store between personal and versioned (for example "share the project glossary with the team").
+description: Turns the pending observations of the author's personal voice profile into rules and keeps its stores consistent and current, changing only what the author approves. Use when the author asks to review, maintain, clean up or consolidate their personal voice profile, to promote pending voice observations into rules or change a voice rule, when they accept a suggestion to run voice maintenance, or when they want to switch a project's voice store between personal and versioned (for example "share the project glossary with the team").
+license: MIT
 allowed-tools: Bash(git rev-parse:*)
 metadata:
   internal: true

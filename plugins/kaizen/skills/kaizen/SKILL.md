@@ -1,6 +1,7 @@
 ---
 name: kaizen
 description: "Retrospective of the current Claude Code session: links the errors, reworks, corrections and ambiguities met in it to the skills, agents, rules, CLAUDE.md, memory, hooks, MCP tools and settings behind them, proposes small reviewed edits with options to the project's own files, and gives advice only for user, plugin or managed assets. Use when the user runs /kaizen, accepts the kaizen offer, or asks what to fix in the project's skills, rules or settings after this session. Not for static audits of instruction files, pruning memory or CLAUDE.md, cross-session reports, or writing new skills."
+license: MIT
 ---
 
 # kaizen

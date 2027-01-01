@@ -6,6 +6,7 @@ description: >-
   Google Gemini API ("Nano Banana" models, billed to the user's API key). Use whenever an image is to be
   generated or an existing one changed ("make the sky purple"), including when the user names Codex, ChatGPT or
   OpenAI image generation, or Google, Gemini, Nano Banana or Imagen, or says to use their Google/Gemini API key.
+  Not for charts, diagrams or SVG.
 license: MIT
 compatibility: >-
   Needs Python 3.9+ (standard library; Pillow only for --fit) and either the codex CLI on PATH, logged in

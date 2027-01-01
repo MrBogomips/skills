@@ -1,6 +1,6 @@
 ---
 name: skill-audit
-description: Audits a collection of skills or plugins against the bogoskills authoring rulebook, including whether each still earns its place over native model and harness features, and gives each skill a verdict (keep, improve, merge or retire) with its reasons and top findings, without changing anything. Use when asked to audit, take stock of, review, prune, clean up or deduplicate a set of skills or plugins, or to find obsolete or unused ones, such as a repository, a marketplace folder or a user's skills folder. Not for checking or fixing one skill (skill-check) or for READMEs (skill-readme).
+description: Audits a collection of skills or plugins against the bogoskills authoring rulebook, including whether each still earns its place over native model and harness features, and gives each skill a verdict (keep, improve, merge or retire) with its reasons and top findings, without changing anything. Use when asked to audit, take stock of, review, prune, clean up or deduplicate a set of skills or plugins (a repository, a marketplace folder, a user's skills folder), or to find obsolete or unused ones. Not for checking or fixing one skill (skill-check) or for READMEs (skill-readme).
 license: MIT
 argument-hint: "<folder holding skills or plugins> [--custom]"
 effort: high

@@ -1,6 +1,6 @@
 ---
 name: skill-readme
-description: Inventories, checks and drafts the public README.md of a Claude Code plugin and of each skill it ships, against a fixed section contract (Why, Use cases, Usage, Installation and so on) that a catalog can extract. Use when asked to write, draft, review, check, audit or restructure the README of a plugin or a skill, to document a plugin for its users or for a marketplace or showcase site, to list what a plugin distributes, or to link a skill to the related skills of its repository. Check mode is read-only; draft mode writes drafts beside the work, never over an existing README. Not for writing SKILL.md, AGENTS.md or API documentation.
+description: Inventories, checks and drafts the public README.md of a Claude Code plugin and of each skill it ships, against a fixed section contract that a catalog can extract; drafts never overwrite an existing README. Use when asked to write, draft, review, check, audit or restructure the README of a plugin or a skill, to document a plugin for its users or for a marketplace or showcase site, to list what a plugin distributes, or to link a skill to the related skills of its repository. Not for writing SKILL.md, AGENTS.md or API documentation.
 license: MIT
 argument-hint: "check|draft <plugin or skill folder> [output folder]"
 effort: high

@@ -2,11 +2,10 @@
 name: feasibility-trial
 description: >-
   Settles with a throwaway experiment whether something a design relies on really works, and records the
-  outcome, what changes and what was not proved. Use when a choice rests on
-  something nobody has tried, or when the user asks for a spike, a proof of concept, a feasibility check or a
-  comparison of candidates on real cases ("will this work?", "try it before we build on it", "which of these
-  two models is good enough?"). Not for facts a page can answer (domain-research), testing code that ships, or
-  a first version to keep.
+  outcome, what changes and what was not proved. Use when a choice rests on something nobody has tried, or when
+  the user asks for a spike, a proof of concept, a feasibility check or a comparison of candidates on real cases
+  ("will this work?", "try it before we build on it", "which of these two models is good enough?"). Not for
+  facts a page can answer (domain-research), testing code that ships, or a first version to keep.
 license: MIT
 compatibility: Any agent harness with access to files and a shell.
 metadata:
