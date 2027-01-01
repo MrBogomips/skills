@@ -19,7 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -121,16 +121,14 @@ def _check_plugin_only(root: str, inv: Dict[str, Any]) -> List[Finding]:
     return found
 
 
-def _git_ignored(root: str, paths: List[str]) -> Set[str]:
-    """The paths that git ignores: they are not in the repository, so no install copies them."""
-    if not paths:
-        return set()
+def _in_repository(root: str, path: str) -> bool:
+    """Whether git holds something at `path`, or would on the next add. True outside git, where nothing tells."""
     try:
-        done = subprocess.run(["git", "-C", root, "check-ignore", "-z", "--stdin"], input="\0".join(paths),
+        done = subprocess.run(["git", "-C", root, "ls-files", "--cached", "--others", "--exclude-standard", "--", path],
                               capture_output=True, encoding="utf-8", errors="replace", timeout=GIT_TIMEOUT_SECONDS)
     except (OSError, subprocess.TimeoutExpired):
-        return set()
-    return {path for path in done.stdout.split("\0") if path}
+        return True
+    return done.returncode != 0 or bool(done.stdout.strip())
 
 
 def _check_shipped(root: str, inv: Dict[str, Any]) -> List[Finding]:
@@ -157,8 +155,7 @@ def _check_shipped(root: str, inv: Dict[str, Any]) -> List[Finding]:
                 found.append(finding("warning", path, 1, "P7", "file of the repository inside the plugin: it ships with it"))
             elif name.endswith(".py") and (name.startswith("test_") or name.endswith("_test.py")):
                 found.append(finding("error", path, 1, "P7", "test file inside the plugin: it ships with it"))
-    ignored = _git_ignored(root, [item["path"] for item in found])
-    found = [item for item in found if item["path"] not in ignored]
+    found = [item for item in found if _in_repository(root, item["path"])]
     if os.path.exists(os.path.join(root, ".git")):
         found.insert(0, finding("warning", root, 1, "P7",
                                 "the plugin is the whole repository, so every tracked file ships: move it to "

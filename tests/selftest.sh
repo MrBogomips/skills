@@ -147,6 +147,11 @@ expect_fail "plugin at the repository root" "$d" "PLUGIN OUTSIDE plugins/ .claud
 d="$(new_repo beside)"; write_plugin "$d"; mkdir -p "$d/extra/.claude-plugin"; printf '{}' > "$d/extra/.claude-plugin/plugin.json"
 expect_fail "plugin beside plugins/" "$d" "PLUGIN OUTSIDE plugins/ extra/.claude-plugin/plugin.json"
 
+d="$(new_repo rootmarket)"; write_plugin "$d"; mkdir -p "$d/.claude-plugin"; printf '{}' > "$d/.claude-plugin/marketplace.json"
+expect_fail "marketplace.json at the repository root" "$d" "STRAY .claude-plugin/marketplace.json"
+d="$(new_repo rootskill)"; write_plugin "$d"; mkdir -p "$d/skills/alpha"
+expect_fail "skills at the repository root" "$d" "OUTSIDE plugins/ skills/"
+
 # --- plugin-only skills ---------------------------------------
 
 # write_plugin_skill <repo> <folder> <extra frontmatter> <body>

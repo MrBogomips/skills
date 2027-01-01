@@ -1,8 +1,8 @@
 # Scenario: Check mode
 
 ## Case 1: plugin in a subfolder
-Invocation: `/bogoskills:skill-readme check personal-voice`
-- [ ] The inventory lists the plugin and `voice-write`, `voice-learn`, `voice-maintain`, and no skill of the root plugin or of `kaizen`
+Invocation: `/bogoskills:skill-readme check plugins/personal-voice`
+- [ ] The inventory lists the plugin and `voice-write`, `voice-learn`, `voice-maintain`, and no skill of `bogoskills` or of `kaizen`
 - [ ] The notes copy the lint findings of `plugins/personal-voice/README.md` with their line numbers
 - [ ] The three missing skill READMEs appear as findings
 - [ ] The `readme-reviewer` agent is dispatched once; its findings carry a `file:line` as evidence

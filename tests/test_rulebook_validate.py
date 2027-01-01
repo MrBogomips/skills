@@ -123,6 +123,15 @@ class ValidateTest(unittest.TestCase):
         self.write("drafts/idea.md", "x\n")
         self.assertEqual(self.all_findings(), [("warning", "P7")])
 
+    def test_a_folder_with_only_ignored_files_does_not_count(self):
+        subprocess.run(["git", "init", "-q", self.root], check=True)
+        self.write(".gitignore", "__pycache__/\nsettings.local.json\n")
+        self.write("tests/__pycache__/a.pyc", "x\n")
+        self.write(".claude/settings.local.json", "{}\n")
+        self.assertEqual(self.all_findings(), [("warning", "P7")])
+        self.write("tests/case.md", "x\n")
+        self.assertIn(("error", "P7"), self.all_findings())
+
     def test_files_a_plugin_ships_are_fine(self):
         for path in ("LICENSE", "scripts/run.py", "shared/rules/testing.md", "skills/alpha/references/site.md"):
             self.write(path, "x\n")

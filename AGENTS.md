@@ -59,7 +59,7 @@ A skill of `bogoskills` or `bogostudio` has to work in every harness the `skills
 
 Skills, agents, hooks and shared files belong to `bogoskills` by default. Another plugin is for a component that users switch on and off on its own, that has settings of its own (`userConfig`), or that rests on other models and agent CLIs (`bogostudio`): a plugin is on or off as a whole. Today these are `bogostudio`, `kaizen` and `personal-voice`. No skill of `bogoskills` depends on another plugin: where one names a skill of theirs, it is optional. The rules below are for every plugin.
 
-- **Folder**: `plugins/<plugin>/`, never the repository root and never beside `plugins/`. `tests/validate.sh` and rule P7 of `validate.py` fail otherwise.
+- **Folder**: `plugins/<plugin>/`, never the repository root and never beside `plugins/`. `tests/validate.sh` fails otherwise; `validate.py` reports development material inside a plugin's folder (rule P7).
 - **Manifest**: `plugins/<plugin>/.claude-plugin/plugin.json`, with `name` equal to the folder name, a semver `version`, and no `skills` field. No `marketplace.json`.
 - **Marketplace entry**: in `MrBogomips/claude-plugins`, with source `{"source": "git-subdir", "url": "https://github.com/MrBogomips/skills.git", "path": "plugins/<plugin>"}` and no `version`. Claude Code checks out only that folder, so a plugin may use nothing outside it.
 - **Skill names**: the frontmatter `name` equals the directory, and names are specific enough to install at user scope (`voice-write`, not `write`). Skills hand off to each other as `<plugin>:<skill>`.

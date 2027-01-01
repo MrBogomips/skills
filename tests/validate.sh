@@ -165,6 +165,13 @@ for m in "$ROOT"/.claude-plugin/plugin.json "$ROOT"/*/.claude-plugin/plugin.json
     [[ -f "$m" ]] && error "PLUGIN OUTSIDE plugins/ ${m#"$ROOT"/}: move the plugin to plugins/<name>/, because its whole folder is installed"
 done
 
+for m in "$ROOT"/.claude-plugin/marketplace.json "$ROOT"/*/.claude-plugin/marketplace.json; do
+    [[ -f "$m" ]] && error "STRAY ${m#"$ROOT"/}: the marketplace lives in its own repository"
+done
+for d in skills agents hooks; do
+    [[ -d "$ROOT/$d" ]] && error "OUTSIDE plugins/ $d/: no plugin ships it, move it to plugins/<name>/$d/"
+done
+
 SUMMARY="OK:"
 for dir in "$ROOT"/plugins/*/; do
     [[ -d "$dir" ]] || continue

@@ -162,8 +162,8 @@ about. Leave the section out when there are none; never list a skill only becaus
 ## Related skills
 
 - **Alternative**: [`other-skill`](../other-skill/README.md): when the reader should use it instead.
-- **Pairs with**: [`partner`](../../plugin/skills/partner/README.md): what it adds when used together.
-- **Workflow**: [Ship a release](../../../README.md#ship-a-release): this skill's step in it.
+- **Pairs with**: [`partner`](../../../plugin/skills/partner/README.md): what it adds when used together.
+- **Workflow**: [Ship a release](../../../../README.md#ship-a-release): this skill's step in it.
 ```
 
 - **Three types**, by what the reader does. `Alternative`: the other skill instead of this one, with
