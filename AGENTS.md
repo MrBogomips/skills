@@ -99,7 +99,8 @@ The authoring rulebook rests on official sources (the official plugins and docum
 ## Working documents
 
 - **Authoritative**: each plugin folder in `plugins/`.
-- **AI working material** (brainstorms, draft skills, plans) stays in the session scratchpad; nothing is written to the repo for it. Folders that a tool or a plugin would create by default (`docs/<tool>/...`) follow this rule too.
+- **Local private documents** (private reports, comparisons and analyses not committed to the repository) live in `.localdocs/`, which is excluded from git via `.gitignore`.
+- **AI working material** (brainstorms, draft skills, plans) stays in the session scratchpad; nothing is committed to the repo for it. Folders that a tool or a plugin would create by default (`docs/<tool>/...`) follow this rule too.
 
 ## Codex interop
 
