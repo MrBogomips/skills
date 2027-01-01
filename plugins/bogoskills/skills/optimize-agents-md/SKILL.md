@@ -2,11 +2,10 @@
 name: optimize-agents-md
 description: >-
   Slims down and restructures a project's agent instruction files (AGENTS.md, CLAUDE.md, nested ones,
-  .claude/rules) without changing what they tell agents: removes history, resolves conflicts with the project's
-  skills, and moves detail that only some folders or tasks need into files that load on demand. Use when the user
-  asks to optimize, slim, shrink, clean up, restructure, split or modularize CLAUDE.md or AGENTS.md, or says the
-  instruction file is too long. Not for creating a first AGENTS.md (the harness's /init) or porting a Claude Code
-  setup to Codex (Codex's /import).
+  .claude/rules) without changing what they tell agents unless the user approves it: less context on every run,
+  no history, no conflicts with the project's skills. Use when the user asks to optimize, slim, shrink, clean
+  up, restructure, split or modularize CLAUDE.md or AGENTS.md, or says the instruction file is too long. Not for
+  creating a first AGENTS.md (the harness's /init) or porting a Claude Code setup to Codex (Codex's /import).
 license: MIT
 compatibility: >-
   Any agent harness with a shell and file access. scripts/inventory.sh needs bash and standard BSD/GNU tools; git is

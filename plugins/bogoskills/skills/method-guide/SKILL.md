@@ -3,9 +3,9 @@ name: method-guide
 description: >-
   Says which skill to start from for a piece of work and when to stop for the user: size the work first, then
   design, plan, carry out and close, with one folder for its documents. Use at the start of work in a harness
-  that does not show this guide by itself, or when the user asks how work is done here, which skill comes
-  next, which skill writes or reads a file, or what work is open ("where were we?", "what's open?", "which skill do I use?"). Not for doing the
-  work itself: each step has a skill of its own.
+  that does not show this guide by itself, or when the user asks how work is done here, which skill comes next,
+  which skill writes or reads a file, or what work is open ("where were we?", "what's open?", "which skill do I
+  use?"). Not for doing the work itself: each step has a skill of its own.
 license: MIT
 compatibility: Any agent harness with access to files.
 ---

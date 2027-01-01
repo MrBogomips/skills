@@ -1,14 +1,12 @@
 ---
 name: editorial-review
 description: >-
-  Has a text or file revised by a second editor: another model, started as an editor (not as a coding
-  agent) through an agent CLI installed on this machine (agy, Claude Code or codex), so the revision does
-  not share the habits of whoever wrote the text. The text is sent to that CLI's provider. Fits the
-  revision to purpose, domain, audience and language, applies the project's writing rules, and can
-  deliver the result in another language. Use only when the user explicitly asks for an editorial review
-  or a second editor, names this skill, or asks to configure it; never on the agent's own initiative,
-  and not inferred from a request to edit, polish or proofread.
-  Not for a faithful translation, code review, or writing new content.
+  Has a text or file revised by a second editor, another model run through an agent CLI on this machine (agy,
+  Claude Code or codex), so the revision does not share the writer's habits. The text is sent to that CLI's
+  provider. Fits purpose, audience and language, applies the project's writing rules, and can deliver the result
+  in another language. Use only when the user explicitly asks for an editorial review or a second editor, names
+  this skill, or asks to configure it; never on the agent's own initiative, and not inferred from a request to
+  edit, polish or proofread. Not for a faithful translation, code review, or writing new content.
 license: MIT
 compatibility: >-
   Needs Python 3.9+ (standard library only) and at least one of agy 1.3.4+, Claude Code or codex on PATH,

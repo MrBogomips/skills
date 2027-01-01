@@ -4,7 +4,7 @@ description: >-
   Translates text or files through the Google Gemini API into a target language and register (formal,
   professional, technical, informal), detecting the source language and keeping Markdown, code and placeholders
   intact. Use only when the user asks to translate with Gemini or invokes this skill: every call is billed to
-  their Gemini API key.
+  their Gemini API key. Not for revising a text in its own language (editorial-review).
 license: MIT
 compatibility: >-
   Needs Python 3.9+ (standard library only), network access, and a Gemini API key in GEMINI_API_KEY or

@@ -1,11 +1,10 @@
 ---
 name: ghost-writer
 description: >-
-  Runs the writing of a short piece the user will publish as their own, an article (blog post, article, essay) or
-  a short story, the way a ghost writer works with a client. Runs only when the user invokes /ghost-writer or
-  $ghost-writer, or asks for the ghost-writer by name; never on a writing request made in other words. Not for
-  books or other work spanning several sessions, emails and chat messages, code documentation, or revising a text
-  that already exists.
+  Runs the writing of a short piece the user will publish as their own, an article (blog post, article, essay)
+  or a short story, the way a ghost writer works with a client. Runs only when the user invokes /ghost-writer or
+  $ghost-writer; never on a writing request made in other words. Not for books or other work spanning several
+  sessions, emails and chat messages, code documentation, or revising a text that already exists.
 license: MIT
 compatibility: >-
   Any agent harness. Uses a subagent for the reader test and web search for research when the harness has them,

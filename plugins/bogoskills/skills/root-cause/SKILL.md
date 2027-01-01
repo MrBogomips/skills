@@ -1,11 +1,11 @@
 ---
 name: root-cause
 description: >-
-  Finds why something fails before anything is changed, then fixes the cause where it starts and looks
-  for it elsewhere, with a test that keeps it from coming back. Use before any fix, for a bug, a failing or flaky test, a
-  crash, a wrong result or any behavior nobody expected, also when the request is only to fix it ("X doesn't
-  work, fix it", "why does this fail?", "this test fails now and then", "it worked yesterday"). Not for a typo, or
-  for a cause that evidence has already shown.
+  Finds why something fails before anything is changed, then fixes the cause where it starts and looks for it
+  elsewhere, with a test that keeps it from coming back. Use before any fix, for a bug, a failing or flaky test,
+  a crash, a wrong result or any behavior nobody expected, also when the request is only to fix it ("X doesn't
+  work, fix it", "why does this fail?", "this test fails now and then", "it worked yesterday"). Not for a typo,
+  or for a cause that evidence has already shown.
 license: MIT
 compatibility: Any agent harness with access to files and a shell.
 metadata:

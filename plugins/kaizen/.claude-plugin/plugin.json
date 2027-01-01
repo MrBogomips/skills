@@ -1,6 +1,6 @@
 {
   "name": "kaizen",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Session retrospective — links the errors, reworks and ambiguities of a session to the skills, rules, CLAUDE.md, memory, hooks and settings behind them, and applies only explicitly authorized, reviewed fixes to the project's own files",
   "author": {
     "name": "MrBogomips",
