@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, posix } from "node:path";
 import { pluginSlug, skillSlug } from "./catalog.mjs";
 
-export const SKILL_MAP = { en: "skills/method-guide/references/skill-map.json", it: "site/i18n/it/skill-map.json" };
+export const SKILL_MAP = { en: "plugins/bogoskills/skills/method-guide/references/skill-map.json", it: "site/i18n/it/skill-map.json" };
 
 /** The ways a sample calls a file of the method, besides its path. */
 const SAMPLES = [

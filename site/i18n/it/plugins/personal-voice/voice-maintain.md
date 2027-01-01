@@ -1,6 +1,6 @@
 ---
-source: "personal-voice/skills/voice-maintain/README.md"
-sourceHash: "b9e091afe7ea0b12"
+source: "plugins/personal-voice/skills/voice-maintain/README.md"
+sourceHash: "12aaa547bff00c57"
 summary: "Rivede il tuo profilo di voce quando lo chiedi, propone quali osservazioni promuovere a regole e che cosa unire o togliere, e fa passare l'archivio di un progetto da personale a versionato e viceversa."
 ---
 
@@ -64,4 +64,4 @@ Il plugin `personal-voice` con l'impostazione [`store_dir`](../../README.md#conf
 ## Skill correlate
 
 - **Si combina con**: [`voice-learn`](../voice-learn/README.md): registra le osservazioni che questa skill rivede.
-- **Workflow**: [Scrivere con la propria voce e mantenerla aggiornata](../../../README.md#write-in-your-voice-and-keep-it-current): promuovere le osservazioni a regole e sfoltire il profilo.
+- **Workflow**: [Scrivere con la propria voce e mantenerla aggiornata](../../../../README.md#write-in-your-voice-and-keep-it-current): promuovere le osservazioni a regole e sfoltire il profilo.

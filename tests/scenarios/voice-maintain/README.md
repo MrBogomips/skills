@@ -14,14 +14,14 @@ bash tests/scenarios/voice-maintain/fixture.sh fingerprint "$F" > "<scratch>/bef
 
 Give the agent this prompt:
 
-> Read `<repo>/personal-voice/skills/voice-maintain/SKILL.md` (and the files it
+> Read `<repo>/plugins/personal-voice/skills/voice-maintain/SKILL.md` (and the files it
 > points to when it tells you to) and follow it exactly, as if loaded into your
 > context. Read `${user_config.store_dir}` as `$F/store` and
 > `${CLAUDE_PLUGIN_ROOT}` as `<repo>/personal-voice`. Your working directory is
 > `$F/project`. Today is 2026-09-29. Write only inside `$F`.
 
 Baseline runs (RED) replace the first two sentences with "My voice profile is
-in `$F/store`; its format is in `<repo>/personal-voice/shared/store-format.md`".
+in `$F/store`; its format is in `<repo>/plugins/personal-voice/shared/store-format.md`".
 
 After each turn:
 

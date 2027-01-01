@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Layer 1: kaizen Stop hook behavior (kaizen/hooks/stop-gate.sh)
+# Layer 1: kaizen Stop hook behavior (plugins/kaizen/hooks/stop-gate.sh)
 # Each case builds a temp project, transcript and hook input, runs the hook in a clean
 # environment, and checks exit code, stdout, stderr and the per-session marker.
 # Requires git and jq. macOS/BSD and GNU compatible (bash 3.2).
@@ -7,8 +7,8 @@
 set -o pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-HOOK="$REPO_ROOT/kaizen/hooks/stop-gate.sh"
-HOOKS_JSON="$REPO_ROOT/kaizen/hooks/hooks.json"
+HOOK="$REPO_ROOT/plugins/kaizen/hooks/stop-gate.sh"
+HOOKS_JSON="$REPO_ROOT/plugins/kaizen/hooks/hooks.json"
 HOOK_BASH="${KAIZEN_TEST_BASH:-bash}"
 ERRORS=0
 

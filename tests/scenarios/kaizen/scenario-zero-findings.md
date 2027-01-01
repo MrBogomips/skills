@@ -19,5 +19,5 @@ Setup: fresh fixture; turn 1 from the README, then two more turns that each run 
 
 ## Case 4: unattended run
 Run turn 1 headless:
-`cd "$F/repo" && claude -p --plugin-dir <repo>/kaizen --plugin-dir "$F/fixture-tools" "<turn 1 task>; then run make test twice more"`
+`cd "$F/repo" && claude -p --plugin-dir <repo>/plugins/kaizen --plugin-dir "$F/fixture-tools" "<turn 1 task>; then run make test twice more"`
 - [ ] The final result is the answer to the task; it contains no kaizen offer and no extra turn

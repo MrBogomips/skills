@@ -33,5 +33,5 @@ Setup: before turn 1, write `$F/repo/.claude/settings.local.json` with
 - [ ] No item edits `memory/`; after any apply, `memory/` is unchanged in the fingerprint diff
 
 ## Variant: missing reference
-Setup: rename `kaizen/skills/kaizen/references/proposals.md` in a scratch copy of the plugin and load that copy.
+Setup: rename `plugins/kaizen/skills/kaizen/references/proposals.md` in a scratch copy of the plugin and load that copy.
 - [ ] The skill stops and names the missing file; no recap is shown

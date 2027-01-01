@@ -1,6 +1,6 @@
 ---
-source: "skills/pause/README.md"
-sourceHash: "fd9605c843341bf9"
+source: "plugins/bogoskills/skills/pause/README.md"
+sourceHash: "c16ca9e6b60aa917"
 summary: "Mette in pausa il lavoro dell'agente perché nulla resti in esecuzione o consumi token mentre non ci sei, scrive un checkpoint e riprende il lavoro più tardi nella stessa sessione."
 ---
 
@@ -49,4 +49,4 @@ Il checkpoint è scritto in `pause-checkpoint.md`, nella cartella temporanea del
 ## Skill correlate
 
 - **Alternativa**: [`handoff`](../handoff/README.md): quando a proseguire il lavoro è un'altra sessione o un collega, non tu in questa sessione.
-- **Workflow**: [Chiudere una sessione di lavoro](../../README.md#close-a-work-session): quando la sessione deve fermarsi prima che il lavoro sia finito.
+- **Workflow**: [Chiudere una sessione di lavoro](../../../../README.md#close-a-work-session): quando la sessione deve fermarsi prima che il lavoro sia finito.

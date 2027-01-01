@@ -1,6 +1,6 @@
 ---
-source: "skills/skill-audit/README.md"
-sourceHash: "1c78342c0f7a1f47"
+source: "plugins/bogoskills/skills/skill-audit/README.md"
+sourceHash: "c1d73fc127171d4e"
 summary: "Esamina una cartella di skill o di plugin e dà a ogni skill un verdetto (mantenere, migliorare, unire o ritirare), senza modificare nulla."
 ---
 
@@ -31,7 +31,7 @@ Legge ogni skill della cartella, gli esiti registrati per ciascuna (`baseline.md
 
 ## Requisiti
 
-Il plugin `bogoskills` e Python 3.9 o successivo, disponibile come `python3`. skill-creator e plugin-dev sono consigliati: vedi il [README del plugin](../README.md#recommended-tools).
+Il plugin `bogoskills` e Python 3.9 o successivo, disponibile come `python3`. skill-creator e plugin-dev sono consigliati: vedi il [README del plugin](../../README.md#recommended-tools).
 
 ## Limiti
 

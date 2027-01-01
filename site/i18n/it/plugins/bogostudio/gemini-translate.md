@@ -1,6 +1,6 @@
 ---
-source: "bogostudio/skills/gemini-translate/README.md"
-sourceHash: "1a54b691462daab9"
+source: "plugins/bogostudio/skills/gemini-translate/README.md"
+sourceHash: "6f544fbe264fa5f1"
 summary: "Traduce testo e file Markdown con Google Gemini in qualsiasi lingua e nel registro che scegli, lasciando intatti codice, link e segnaposto."
 ---
 
@@ -15,7 +15,7 @@ Le traduzioni di un agente generico si leggono spesso come traduzioni: sintassi 
 ## Installazione
 
 ```bash
-npx skills add MrBogomips/skills/bogostudio --skill gemini-translate
+npx skills add MrBogomips/skills --skill gemini-translate
 ```
 
 Questo comando installa la stessa skill inclusa nel plugin `bogostudio`, con il nome `gemini-translate` invece di `bogostudio:gemini-translate`.
@@ -73,4 +73,4 @@ Opzioni di `scripts/gemini_translate.py`:
 ## Skill correlate
 
 - **Alternativa**: [`editorial-review`](../editorial-review/README.md): quando il testo va anche rivisto per i suoi lettori, o riscritto nella lingua di destinazione da un secondo editor.
-- **Workflow**: [Scrivere e pubblicare un articolo](../../../README.md#write-and-publish-an-article): tradurre il pezzo rivisto per i lettori di un'altra lingua.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../../../README.md#write-and-publish-an-article): tradurre il pezzo rivisto per i lettori di un'altra lingua.

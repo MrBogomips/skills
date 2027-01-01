@@ -1,6 +1,6 @@
 ---
-source: "bogostudio/skills/gemini-web-research/README.md"
-sourceHash: "af43905dae2b92de"
+source: "plugins/bogostudio/skills/gemini-web-research/README.md"
+sourceHash: "74c5079993541eaf"
 summary: "Delega la ricerca web a worker Gemini in parallelo tramite la CLI agy e restituisce una risposta in cui ogni fatto è stato verificato sulle pagine lette dai worker."
 ---
 
@@ -19,7 +19,7 @@ La ricerca non gira nel contesto del tuo agente e non pesa sul suo consumo. Ogni
 ## Installazione
 
 ```bash
-npx skills add MrBogomips/skills/bogostudio --skill gemini-web-research
+npx skills add MrBogomips/skills --skill gemini-web-research
 ```
 
 Questo comando installa la stessa skill inclusa nel plugin `bogostudio`, con il nome `gemini-web-research` invece di `bogostudio:gemini-web-research`.
@@ -57,6 +57,6 @@ Una sola impostazione resta valida tra un'esecuzione e l'altra: la variabile d'a
 
 ## Skill correlate
 
-- **Alternativa**: [`domain-research`](../../../skills/domain-research/README.md): quando nel design devi fare una scelta e di ogni fatto ti servono la conseguenza e i vincoli dello strumento, senza Gemini.
+- **Alternativa**: [`domain-research`](../../../bogoskills/skills/domain-research/README.md): quando nel design devi fare una scelta e di ogni fatto ti servono la conseguenza e i vincoli dello strumento, senza Gemini.
 - **Si combina con**: [`ghost-writer`](../ghost-writer/README.md): trasforma i fatti raccolti in un articolo o in un saggio che pubblichi a tuo nome.
-- **Workflow**: [Scrivere e pubblicare un articolo](../../../README.md#write-and-publish-an-article): raccogliere e verificare i fatti prima del brief.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../../../README.md#write-and-publish-an-article): raccogliere e verificare i fatti prima del brief.

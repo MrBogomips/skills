@@ -1,6 +1,6 @@
 ---
-source: "skills/root-cause/README.md"
-sourceHash: "4f58aee0b1c977c3"
+source: "plugins/bogoskills/skills/root-cause/README.md"
+sourceHash: "34588c920fd06ef1"
 summary: "Prima di qualsiasi modifica trova perché qualcosa non funziona, poi corregge la causa dove nasce e cerca lo stesso errore altrove, con un test che gli impedisce di ripresentarsi."
 ---
 
@@ -51,4 +51,4 @@ La skill legge l'errore, i log, il codice e la sua cronologia, e lavora su copie
 ## Skill correlate
 
 - **Si combina con**: [`work-execution`](../work-execution/README.md): per un difetto che emerge mentre si esegue un piano.
-- **Workflow**: [Progettare, pianificare, realizzare](../../README.md#design-plan-and-build): trovare perché un controllo fallisce, quando la causa non è evidente.
+- **Workflow**: [Progettare, pianificare, realizzare](../../../../README.md#design-plan-and-build): trovare perché un controllo fallisce, quando la causa non è evidente.

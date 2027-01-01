@@ -1,6 +1,6 @@
 ---
-source: "kaizen/skills/kaizen/README.md"
-sourceHash: "3ca9fc0b4e717cbe"
+source: "plugins/kaizen/skills/kaizen/README.md"
+sourceHash: "35468f65631c67c1"
 summary: "Esamina la sessione corrente di Claude Code e trasforma i suoi errori, rilavorazioni e ambiguità in piccole correzioni ai file del progetto, applicate solo per le voci che indichi."
 ---
 
@@ -17,7 +17,7 @@ Quando una riga di `CLAUDE.md` indica il comando sbagliato, una skill punta a un
 La skill è inclusa nel [plugin `kaizen`](../../README.md#installation). Puoi anche installarla da sola con la [CLI `skills`](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add MrBogomips/skills/kaizen -g
+npx skills add MrBogomips/skills --skill kaizen -g
 ```
 
 Installata da sola, non ha l'hook Stop che propone la retrospettiva né l'agente `kaizen-reviewer`, quindi la revisione passa da un subagente generico.
@@ -52,7 +52,7 @@ Legge la sessione corrente con la sua trascrizione. Dei file di istruzioni del p
 
 ## Skill correlate
 
-- **Alternativa**: [`optimize-agents-md`](../../../skills/optimize-agents-md/README.md): quando i file di istruzioni sono troppo lunghi o si sovrappongono, qualunque cosa sia successa nella sessione.
-- **Si combina con**: [`done`](../../../skills/done/README.md): verifica la sessione rispetto alla sua Definition of Done e riordina dopo la retrospettiva.
-- **Workflow**: [Chiudere una sessione di lavoro](../../../README.md#close-a-work-session): trasformare gli attriti della sessione in correzioni prima di chiuderla.
-- **Workflow**: [Mantenere snelle le istruzioni per gli agenti](../../../README.md#keep-agent-instructions-lean): correggere le istruzioni a partire da ciò che è andato storto, poi snellirle.
+- **Alternativa**: [`optimize-agents-md`](../../../bogoskills/skills/optimize-agents-md/README.md): quando i file di istruzioni sono troppo lunghi o si sovrappongono, qualunque cosa sia successa nella sessione.
+- **Si combina con**: [`done`](../../../bogoskills/skills/done/README.md): verifica la sessione rispetto alla sua Definition of Done e riordina dopo la retrospettiva.
+- **Workflow**: [Chiudere una sessione di lavoro](../../../../README.md#close-a-work-session): trasformare gli attriti della sessione in correzioni prima di chiuderla.
+- **Workflow**: [Mantenere snelle le istruzioni per gli agenti](../../../../README.md#keep-agent-instructions-lean): correggere le istruzioni a partire da ciò che è andato storto, poi snellirle.

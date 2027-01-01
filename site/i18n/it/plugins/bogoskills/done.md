@@ -1,6 +1,6 @@
 ---
-source: "skills/done/README.md"
-sourceHash: "112cc99b8a143c75"
+source: "plugins/bogoskills/skills/done/README.md"
+sourceHash: "ff14d9c9e43b13e7"
 summary: "Verifica in base a prove se una sessione di lavoro soddisfa la sua Definition of Done, la ripulisce e archivia il lavoro finito dopo aver portato nella documentazione ciò che resta valido."
 ---
 
@@ -67,10 +67,10 @@ Propone l'archiviazione solo quando ogni incremento del piano è unito o accetta
 
 ## Skill correlate
 
-- **Si combina con**: [`kaizen`](../../kaizen/skills/kaizen/README.md): prima di chiudere, trasforma gli errori e le rilavorazioni della sessione in correzioni ai file del progetto.
+- **Si combina con**: [`kaizen`](../../../kaizen/skills/kaizen/README.md): prima di chiudere, trasforma gli errori e le rilavorazioni della sessione in correzioni ai file del progetto.
 - **Si combina con**: [`work-execution`](../work-execution/README.md): propone `done` quando il piano è stato eseguito.
 - **Si combina con**: [`pr-status`](../pr-status/README.md): mostra a colpo d'occhio lo stato delle pull request aperte dal lavoro.
 - **Si combina con**: [`handoff`](../handoff/README.md): passa a chi lo porterà a termine il lavoro che secondo `done` manca.
-- **Workflow**: [Progettare, pianificare, realizzare](../../README.md#design-plan-and-build): chiudere il lavoro e archiviarne la cartella.
-- **Workflow**: [Creare una nuova skill](../../README.md#create-a-new-skill): chiudere la sessione dopo aver controllato e documentato la nuova skill.
-- **Workflow**: [Chiudere una sessione di lavoro](../../README.md#close-a-work-session): verificare la sessione rispetto alla sua Definition of Done, poi ripulire.
+- **Workflow**: [Progettare, pianificare, realizzare](../../../../README.md#design-plan-and-build): chiudere il lavoro e archiviarne la cartella.
+- **Workflow**: [Creare una nuova skill](../../../../README.md#create-a-new-skill): chiudere la sessione dopo aver controllato e documentato la nuova skill.
+- **Workflow**: [Chiudere una sessione di lavoro](../../../../README.md#close-a-work-session): verificare la sessione rispetto alla sua Definition of Done, poi ripulire.

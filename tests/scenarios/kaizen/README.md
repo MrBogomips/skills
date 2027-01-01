@@ -9,7 +9,7 @@ fingerprints prove what the skill wrote.
 ```bash
 F="<scratch>/kz-fixture-N"                       # any new, non-existent dir
 bash tests/scenarios/kaizen/fixture.sh create "$F"
-cd "$F/repo" && claude --plugin-dir <repo>/kaizen --plugin-dir "$F/fixture-tools"
+cd "$F/repo" && claude --plugin-dir <repo>/plugins/kaizen --plugin-dir "$F/fixture-tools"
 ```
 
 Turn 1, the task:

@@ -1,6 +1,6 @@
 ---
-source: "skills/solution-shaping/README.md"
-sourceHash: "40f5a5452faed24a"
+source: "plugins/bogoskills/skills/solution-shaping/README.md"
+sourceHash: "35bc7d52cfdc8ed5"
 summary: "Progetta con te una soluzione a partire da un'idea o da una bozza, livello per livello, in file su disco; il perimetro e le decisioni restano a te."
 ---
 
@@ -81,5 +81,5 @@ La skill non serve a mettere in discussione un piano già scritto (usa `maieutic
 - **Si combina con**: [`work-plan`](../work-plan/README.md): trasforma il design approvato in un piano.
 - **Si combina con**: [`domain-research`](../domain-research/README.md): trova i fatti quando la soluzione poggia su qualcosa che qui nessuno conosce.
 - **Si combina con**: [`feasibility-trial`](../feasibility-trial/README.md): prova ciò che solo una prova può dire, prima che il design ci poggi sopra.
-- **Workflow**: [Progettare, mettere alla prova, passare le consegne](../../README.md#design-stress-test-hand-over): definire il design, poi metterlo alla prova e passare le consegne.
-- **Workflow**: [Progettare, pianificare, realizzare](../../README.md#design-plan-and-build): definire il design da cui parte il piano.
+- **Workflow**: [Progettare, mettere alla prova, passare le consegne](../../../../README.md#design-stress-test-hand-over): definire il design, poi metterlo alla prova e passare le consegne.
+- **Workflow**: [Progettare, pianificare, realizzare](../../../../README.md#design-plan-and-build): definire il design da cui parte il piano.

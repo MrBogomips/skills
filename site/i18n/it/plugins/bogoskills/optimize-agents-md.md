@@ -1,6 +1,6 @@
 ---
-source: "skills/optimize-agents-md/README.md"
-sourceHash: "9a04640acb7ed2b9"
+source: "plugins/bogoskills/skills/optimize-agents-md/README.md"
+sourceHash: "5f33a4861d5d2569"
 summary: "Snellisce e ristruttura i file AGENTS.md e CLAUDE.md di un progetto senza cambiare ciò che dicono agli agenti; ogni modifica è proposta come diff che approvi tu."
 ---
 
@@ -62,5 +62,5 @@ Legge tutti i file di istruzioni del progetto (`AGENTS.md`, `CLAUDE.md`, file an
 
 ## Skill correlate
 
-- **Alternativa**: [`kaizen`](../../kaizen/skills/kaizen/README.md): quando le correzioni devono nascere da ciò che è andato storto in una sessione, non dalle dimensioni e dalla struttura dei file.
-- **Workflow**: [Mantenere snelle le istruzioni per gli agenti](../../README.md#keep-agent-instructions-lean): snellire i file di istruzioni dopo averli corretti.
+- **Alternativa**: [`kaizen`](../../../kaizen/skills/kaizen/README.md): quando le correzioni devono nascere da ciò che è andato storto in una sessione, non dalle dimensioni e dalla struttura dei file.
+- **Workflow**: [Mantenere snelle le istruzioni per gli agenti](../../../../README.md#keep-agent-instructions-lean): snellire i file di istruzioni dopo averli corretti.

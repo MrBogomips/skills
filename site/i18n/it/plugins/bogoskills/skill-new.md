@@ -1,6 +1,6 @@
 ---
-source: "skills/skill-new/README.md"
-sourceHash: "4803d3fcaa785d65"
+source: "plugins/bogoskills/skills/skill-new/README.md"
+sourceHash: "63bc3b8dcd498a4b"
 summary: "Decide con una prova se una nuova skill debba esistere, distilla senza prova le tue procedure operative, poi fa scrivere la skill."
 ---
 
@@ -35,7 +35,7 @@ L'esito è registrato insieme al materiale di test del tuo progetto, nella posiz
 
 ## Requisiti
 
-Il plugin `bogoskills`, su un modello di classe Sonnet o superiore, e Python 3.9 o successivo per il controllo finale con `skill-check`. skill-creator e plugin-dev sono consigliati: vedi il [README del plugin](../README.md#recommended-tools).
+Il plugin `bogoskills`, su un modello di classe Sonnet o superiore, e Python 3.9 o successivo per il controllo finale con `skill-check`. skill-creator e plugin-dev sono consigliati: vedi il [README del plugin](../../README.md#recommended-tools).
 
 ## Limiti
 
@@ -48,4 +48,4 @@ Il plugin `bogoskills`, su un modello di classe Sonnet o superiore, e Python 3.9
 
 - **Si combina con**: [`skill-check`](../skill-check/README.md): controlla la nuova skill rispetto al regolamento di scrittura, una volta scritta.
 - **Si combina con**: [`skill-readme`](../skill-readme/README.md): stende la bozza del README pubblico della nuova skill.
-- **Workflow**: [Creare una nuova skill](../../README.md#create-a-new-skill): decidere con una prova se la skill debba esistere, oppure distillare una tua procedura, poi farla scrivere.
+- **Workflow**: [Creare una nuova skill](../../../../README.md#create-a-new-skill): decidere con una prova se la skill debba esistere, oppure distillare una tua procedura, poi farla scrivere.

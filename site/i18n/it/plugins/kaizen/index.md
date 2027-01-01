@@ -1,5 +1,5 @@
 ---
-source: "kaizen/README.md"
+source: "plugins/kaizen/README.md"
 sourceHash: "8e1a516d4133b018"
 summary: "Retrospettiva di una sessione di Claude Code che riconduce errori, rilavorazioni e ambiguità alla skill, alla regola o all'impostazione da cui derivano e applica al progetto solo le piccole correzioni che indichi."
 ---

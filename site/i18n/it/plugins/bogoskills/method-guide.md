@@ -1,6 +1,6 @@
 ---
-source: "skills/method-guide/README.md"
-sourceHash: "cdda8162fddab388"
+source: "plugins/bogoskills/skills/method-guide/README.md"
+sourceHash: "9015010645f33a96"
 summary: "Indica da quale skill partire per un lavoro, in quali momenti ti viene chiesta una decisione e quali lavori sono aperti nel progetto."
 ---
 
@@ -46,4 +46,4 @@ All'avvio di una sessione l'agente legge la sezione «The guide» di [`SKILL.md`
 
 ## Skill correlate
 
-- **Workflow**: [Progettare, pianificare, realizzare](../../README.md#design-plan-and-build): l'ordine che la guida dà all'agente.
+- **Workflow**: [Progettare, pianificare, realizzare](../../../../README.md#design-plan-and-build): l'ordine che la guida dà all'agente.

@@ -15,7 +15,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-SCRIPTS = Path(__file__).resolve().parent.parent / "bogostudio" / "skills" / "editorial-review" / "scripts"
+SCRIPTS = Path(__file__).resolve().parent.parent / "plugins" / "bogostudio" / "skills" / "editorial-review" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import editorial_review as cli  # noqa: E402
 import er_agy  # noqa: E402

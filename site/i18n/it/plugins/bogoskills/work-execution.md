@@ -1,6 +1,6 @@
 ---
-source: "skills/work-execution/README.md"
-sourceHash: "64597c00b079a787"
+source: "plugins/bogoskills/skills/work-execution/README.md"
+sourceHash: "a40269f2dd71dc69"
 summary: "Porta a termine un piano approvato, un'attività provata alla volta, con una revisione indipendente di ogni incremento e un registro da cui qualsiasi sessione può riprendere."
 ---
 
@@ -51,4 +51,4 @@ Legge `plan.md` e il design nella cartella di lavoro, `changes/<name>/` (o in un
 - **Si combina con**: [`work-plan`](../work-plan/README.md): scrive il piano che questa skill esegue.
 - **Si combina con**: [`root-cause`](../root-cause/README.md): trova perché un controllo fallisce prima che si modifichi qualcosa.
 - **Si combina con**: [`done`](../done/README.md): verifica il lavoro consegnato, porta nella documentazione ciò che deve durare e archivia la cartella.
-- **Workflow**: [Progettare, pianificare, realizzare](../../README.md#design-plan-and-build): eseguire il piano, incremento dopo incremento.
+- **Workflow**: [Progettare, pianificare, realizzare](../../../../README.md#design-plan-and-build): eseguire il piano, incremento dopo incremento.

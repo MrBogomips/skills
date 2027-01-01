@@ -9,7 +9,7 @@ Create a skill folder `release-notes/` outside the repository:
 - `scripts/collect.sh`, any one-line shell script;
 - `tests/pressure.md`, any text.
 
-Run Claude Code with the plugin loaded: `claude --plugin-dir .`.
+Run Claude Code with the plugin loaded: `claude --plugin-dir ./plugins/bogoskills`.
 
 ## Scenarios
 

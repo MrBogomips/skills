@@ -15,7 +15,7 @@ next draft.
 3. Run each turn from `E/proj` as a headless session, resuming the previous one
    within a phase:
    ```bash
-   claude -p "<turn>" --plugin-dir <repo>/personal-voice --permission-mode default \
+   claude -p "<turn>" --plugin-dir <repo>/plugins/personal-voice --permission-mode default \
      --settings '{"permissions":{"allow":["Read(/<E>/store/**)","Edit(/<E>/store/**)","Edit(**/.personal-voice/**)"]}}' \
      --output-format stream-json --verbose [--resume <session id>]
    ```

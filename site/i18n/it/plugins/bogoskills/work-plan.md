@@ -1,6 +1,6 @@
 ---
-source: "skills/work-plan/README.md"
-sourceHash: "9da2eca99ded9ac5"
+source: "plugins/bogoskills/skills/work-plan/README.md"
+sourceHash: "e3f65516c008a403"
 summary: "Trasforma un design approvato in un piano breve di incrementi, ciascuno utilizzabile da solo, con la parte più incerta per prima, e si ferma per la tua approvazione."
 ---
 
@@ -47,4 +47,4 @@ Un modello di classe Opus.
 - **Si combina con**: [`solution-shaping`](../solution-shaping/README.md): progetta la soluzione da cui parte il piano.
 - **Si combina con**: [`work-execution`](../work-execution/README.md): esegue il piano dopo la tua approvazione.
 - **Si combina con**: [`feasibility-trial`](../feasibility-trial/README.md): mette alla prova il dubbio che il piano affronta per primo.
-- **Workflow**: [Progettare, pianificare, realizzare](../../README.md#design-plan-and-build): trasformare il design approvato in incrementi.
+- **Workflow**: [Progettare, pianificare, realizzare](../../../../README.md#design-plan-and-build): trasformare il design approvato in incrementi.

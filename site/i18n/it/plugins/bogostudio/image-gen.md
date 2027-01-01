@@ -1,6 +1,6 @@
 ---
-source: "bogostudio/skills/image-gen/README.md"
-sourceHash: "bcdadf3844340be4"
+source: "plugins/bogostudio/skills/image-gen/README.md"
+sourceHash: "3911660dd4d58171"
 summary: "Genera o modifica immagini raster e le salva nel percorso indicato, usando la CLI codex con la tua quota Codex oppure, quando lo chiedi, l'API Google Gemini con la tua chiave."
 ---
 
@@ -17,7 +17,7 @@ La spesa resta sotto il tuo controllo: la skill chiama l'API Gemini solo quando 
 ## Installazione
 
 ```bash
-npx skills add MrBogomips/skills/bogostudio --skill image-gen
+npx skills add MrBogomips/skills --skill image-gen
 ```
 
 Questo comando installa la stessa skill inclusa nel plugin `bogostudio`, con il nome `image-gen` anziché `bogostudio:image-gen`.
@@ -84,4 +84,4 @@ Opzioni di `scripts/image_gen.py`:
 ## Skill correlate
 
 - **Si combina con**: [`ghost-writer`](../ghost-writer/README.md): guida la stesura del pezzo che illustri.
-- **Workflow**: [Scrivere e pubblicare un articolo](../../../README.md#write-and-publish-an-article): generare la copertina o le illustrazioni del pezzo.
+- **Workflow**: [Scrivere e pubblicare un articolo](../../../../README.md#write-and-publish-an-article): generare la copertina o le illustrazioni del pezzo.

@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts")
+SCRIPTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugins", "bogoskills", "scripts")
 sys.path.insert(0, SCRIPTS)
 
 import readme_lint  # noqa: E402

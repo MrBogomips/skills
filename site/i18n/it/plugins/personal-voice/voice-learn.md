@@ -1,6 +1,6 @@
 ---
-source: "personal-voice/skills/voice-learn/README.md"
-sourceHash: "c9c3c702f524d9d5"
+source: "plugins/personal-voice/skills/voice-learn/README.md"
+sourceHash: "50d6e98dd6b38b95"
 summary: "Registra come scrivi, ricavandolo dalle revisioni che fai alle bozze di Claude e dai testi scritti da te, in osservazioni che restano nel profilo di voce in attesa della tua revisione."
 ---
 
@@ -79,4 +79,4 @@ Il plugin `personal-voice` con [`store_dir`](../../README.md#configuration) conf
 
 - **Si combina con**: [`voice-maintain`](../voice-maintain/README.md): trasforma in regole approvate le osservazioni che `voice-learn` ha registrato.
 - **Si combina con**: [`voice-write`](../voice-write/README.md): scrive le bozze di cui `voice-learn` registra le revisioni.
-- **Workflow**: [Scrivere con la propria voce e mantenerla aggiornata](../../../README.md#write-in-your-voice-and-keep-it-current): registrare come hai rivisto un testo scritto per te.
+- **Workflow**: [Scrivere con la propria voce e mantenerla aggiornata](../../../../README.md#write-in-your-voice-and-keep-it-current): registrare come hai rivisto un testo scritto per te.

@@ -1,6 +1,6 @@
 ---
-source: "skills/skill-check/README.md"
-sourceHash: "b8ed8edf95922d17"
+source: "plugins/bogoskills/skills/skill-check/README.md"
+sourceHash: "e1b9dd9bd89f5dd9"
 summary: "Controlla una skill o un plugin rispetto al regolamento di scrittura di bogoskills e corregge solo i rilievi che approvi indicandone l'ID."
 ---
 
@@ -30,7 +30,7 @@ Legge la skill o il plugin con i suoi script e i suoi riferimenti, il regolament
 
 ## Requisiti
 
-Il plugin `bogoskills` e Python 3.9 o successivo, disponibile come `python3`. skill-creator e plugin-dev sono consigliati: vedi il [README del plugin](../README.md#recommended-tools).
+Il plugin `bogoskills` e Python 3.9 o successivo, disponibile come `python3`. skill-creator e plugin-dev sono consigliati: vedi il [README del plugin](../../README.md#recommended-tools).
 
 ## Limiti
 
@@ -43,4 +43,4 @@ Il plugin `bogoskills` e Python 3.9 o successivo, disponibile come `python3`. sk
 - **Alternativa**: [`skill-audit`](../skill-audit/README.md): per un'intera cartella di skill, con un verdetto per ciascuna (mantenere, migliorare, unire o ritirare).
 - **Si combina con**: [`skill-new`](../skill-new/README.md): decide se una skill debba esistere e la fa scrivere; `skill-check` poi la controlla.
 - **Si combina con**: [`skill-readme`](../skill-readme/README.md): corregge gli errori dei README elencati dal controllo.
-- **Workflow**: [Creare una nuova skill](../../README.md#create-a-new-skill): controllare la nuova skill rispetto al regolamento di scrittura.
+- **Workflow**: [Creare una nuova skill](../../../../README.md#create-a-new-skill): controllare la nuova skill rispetto al regolamento di scrittura.

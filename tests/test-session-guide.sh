@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Tests of the bogoskills SessionStart hook (hooks/session-guide.sh) on small projects written to a
+# Tests of the bogoskills SessionStart hook (plugins/bogoskills/hooks/session-guide.sh) on small projects written to a
 # temporary folder. Requires jq; bash 3.2 compatible.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-HOOK="$ROOT/hooks/session-guide.sh"
+HOOK="$ROOT/plugins/bogoskills/hooks/session-guide.sh"
 WORK="$(mktemp -d)" || exit 1
 trap 'rm -rf "${WORK:?}"' EXIT
 FAILED=0
@@ -22,7 +22,7 @@ check() { if [ "$2" "$3" "$4" ]; then pass "$1"; else fail "$1 ($2 $3 $4)"; fi; 
 project() { P="$WORK/$1/project"; C="$WORK/$1/config"; mkdir -p "$P" "$C"; }
 # run [plugin-root]: sets OUT and RC.
 run() {
-    OUT="$(echo '{"source":"startup"}' | CLAUDE_PROJECT_DIR="$P" CLAUDE_CONFIG_DIR="$C" CLAUDE_PLUGIN_ROOT="${1:-$ROOT}" /bin/bash "$HOOK")"
+    OUT="$(echo '{"source":"startup"}' | CLAUDE_PROJECT_DIR="$P" CLAUDE_CONFIG_DIR="$C" CLAUDE_PLUGIN_ROOT="${1:-$ROOT/plugins/bogoskills}" /bin/bash "$HOOK")"
     RC=$?
 }
 # work <folder> <state> <now> <yyyymmddhhmm>
@@ -48,10 +48,10 @@ hasnt "says nothing of open work when there is none" "Open work in"
 check "exits 0" "$RC" -eq 0
 
 # With every skill it names installed, the hook prints the whole guide of the method-guide skill.
-project full; guide="$(awk '/^## The guide/ { on = 1; next } /^## / { on = 0 } on' "$ROOT/skills/method-guide/SKILL.md")"
+project full; guide="$(awk '/^## The guide/ { on = 1; next } /^## / { on = 0 } on' "$ROOT/plugins/bogoskills/skills/method-guide/SKILL.md")"
 for name in $(printf '%s\n' "$guide" | sed -n 's/^- .* -> \([a-z-]*\).*/\1/p'); do skill "$C/skills/$name"; done; run
 check "the text is the one of the method-guide skill" "$OUT" = "$guide"
-size="$(awk '/^## The guide/ { on = 1; next } /^## / { on = 0 } on' "$ROOT/skills/method-guide/SKILL.md" | wc -c | tr -d ' ')"
+size="$(awk '/^## The guide/ { on = 1; next } /^## / { on = 0 } on' "$ROOT/plugins/bogoskills/skills/method-guide/SKILL.md" | wc -c | tr -d ' ')"
 check "the guide has a text" "$size" -gt 1000
 check "the guide is under $MAX_GUIDE characters" "$size" -lt "$MAX_GUIDE"
 
@@ -147,7 +147,7 @@ project broken; mkdir -p "$WORK/empty"; run "$WORK/empty"
 has "says in one line that the guide is missing" "could not be shown"
 check "and lets the session start" "$RC" -eq 0
 
-config="$ROOT/hooks/hooks.json"
+config="$ROOT/plugins/bogoskills/hooks/hooks.json"
 check "hooks.json runs it at startup, after /clear and after a compaction" \
     "$(jq -r '.hooks.SessionStart[0].matcher' "$config")" = "startup|clear|compact"
 check "hooks.json names the script" "$(jq -r '.hooks.SessionStart[0].hooks[0].command' "$config")" = \

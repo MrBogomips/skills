@@ -9,7 +9,7 @@ not already deliver, and are unlikely to deliver soon: a method, a process, a di
 integration of tools the user owns, never a copy of a capability they already have.
 
 The gate itself is rules V1–V7 of the authoring rulebook, in
-[`shared/rules/value.md`](shared/rules/value.md): what counts as value, how the
+[`plugins/bogoskills/shared/rules/value.md`](plugins/bogoskills/shared/rules/value.md): what counts as value, how the
 baseline measures it, the three outcomes (go, reshape, drop), shortcut skills, and how a skill declares
 its minimum model and effort. That file is the single source, here and in every project that installs
 the `bogoskills` plugin; the authoring rules (how a skill is written) live beside it.

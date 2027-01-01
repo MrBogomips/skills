@@ -1,6 +1,6 @@
 ---
-source: "skills/feasibility-trial/README.md"
-sourceHash: "024abf2f580c503a"
+source: "plugins/bogoskills/skills/feasibility-trial/README.md"
+sourceHash: "4395d1f3865547b4"
 summary: "Mette alla prova, con codice usa e getta, un dubbio che potrebbe far cadere un design: usa casi difficili e una soglia scritta in anticipo, e dice che cosa la prova non dimostra."
 ---
 
@@ -50,4 +50,4 @@ Scrive `trial-<doubt>.md` nella cartella di lavoro: il criterio con la sua data,
 - **Si combina con**: [`solution-shaping`](../solution-shaping/README.md): porta l'esito nel design.
 - **Si combina con**: [`work-plan`](../work-plan/README.md): mette il dubbio per primo nel piano, con la sua soglia.
 - **Si combina con**: [`domain-research`](../domain-research/README.md): risponde prima alle domande a cui può rispondere una pagina.
-- **Workflow**: [Progettare, pianificare, realizzare](../../README.md#design-plan-and-build): provare ciò che potrebbe far cadere il design.
+- **Workflow**: [Progettare, pianificare, realizzare](../../../../README.md#design-plan-and-build): provare ciò che potrebbe far cadere il design.

@@ -237,8 +237,8 @@ export function usesSection(name, map, here, lang) {
 
 /** The guide the agent reads, from the skill itself: English in every language, as the agent gets it. */
 function guideText(root) {
-  const text = readFileSync(join(root, "skills/method-guide/SKILL.md"), "utf8");
-  return `\`\`\`text\n${installSections(text, "skills/method-guide/SKILL.md", ["The guide"]).replace(/^## The guide\n+/, "").replace(/^<!--.*-->\n?/gm, "").trim()}\n\`\`\``;
+  const text = readFileSync(join(root, "plugins/bogoskills/skills/method-guide/SKILL.md"), "utf8");
+  return `\`\`\`text\n${installSections(text, "plugins/bogoskills/skills/method-guide/SKILL.md", ["The guide"]).replace(/^## The guide\n+/, "").replace(/^<!--.*-->\n?/gm, "").trim()}\n\`\`\``;
 }
 const GUIDE_MARK = "<!-- site:guide -->";
 

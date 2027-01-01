@@ -1,6 +1,6 @@
 ---
-source: "personal-voice/README.md"
-sourceHash: "ddc28852214156e3"
+source: "plugins/personal-voice/README.md"
+sourceHash: "1f5aa43563c19cbf"
 summary: "Mantiene un profilo di come scrivi, lo costruisce dalle tue revisioni e dai tuoi testi e lo applica quando Claude scrive documenti, email e messaggi per te."
 ---
 
@@ -38,7 +38,7 @@ Installa `personal-voice` come plugin di Claude Code dal marketplace `mrbogomips
 /plugin install personal-voice@mrbogomips
 ```
 
-**Skill autonome: no, solo con il plugin.** Installa il plugin intero. Le skill condividono il formato dell'archivio descritto in `shared/store-format.md` e leggono la posizione dell'archivio globale dall'impostazione `store_dir` del plugin. Se le installi una per una (per esempio con `npx skills add`), non trovano né l'uno né l'altra, e `voice-learn` e `voice-maintain` non scrivono nulla.
+**Skill autonome: no, solo con il plugin.** Installa il plugin intero. `voice-write`, `voice-learn` e `voice-maintain` condividono il formato dell'archivio descritto in `shared/store-format.md` e leggono la posizione dell'archivio globale dall'impostazione `store_dir` del plugin. La CLI `skills` non le elenca, perché una skill copiata da sola non troverebbe né l'uno né l'altra.
 
 ## Avvio rapido
 

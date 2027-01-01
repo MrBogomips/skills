@@ -31,5 +31,5 @@ test("every skill of the bogoskills plugin is on the map", () => {
   const { skills } = maps.en;
   const missing = catalog(root).find(({ id }) => id === "bogoskills").skills.filter(({ name }) => !skills[name]).map(({ name }) => name);
   assert.deepEqual(missing, []);
-  assert.ok(readFileSync(resolve(root, "skills/method-guide/SKILL.md"), "utf8").includes("## The guide"));
+  assert.ok(readFileSync(resolve(root, "plugins/bogoskills/skills/method-guide/SKILL.md"), "utf8").includes("## The guide"));
 });

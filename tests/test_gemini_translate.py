@@ -15,7 +15,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = ROOT / "bogostudio" / "skills" / "gemini-translate" / "scripts" / "gemini_translate.py"
+SCRIPT = ROOT / "plugins" / "bogostudio" / "skills" / "gemini-translate" / "scripts" / "gemini_translate.py"
 FAKE_KEY = "AIzaSyFAKEFAKEFAKEFAKEFAKEFAKE0123456789"
 
 

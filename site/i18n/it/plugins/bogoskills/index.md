@@ -1,6 +1,6 @@
 ---
-source: "skills/README.md"
-sourceHash: "9ffad10b201d566b"
+source: "plugins/bogoskills/README.md"
+sourceHash: "773eb4e5d8039081"
 summary: "Un metodo di lavoro con gli agenti di coding, dal design alla chiusura, e skill per le sessioni, le decisioni e i file di istruzioni, oltre che per creare e verificare skill."
 ---
 
@@ -24,31 +24,31 @@ Un lavoro piccolo e chiaro non ha niente di tutto questo: si fa e basta.
 
 | Skill | Cosa fa |
 |---|---|
-| [`method-guide`](method-guide/README.md) | Indica da quale skill partire, quando ti viene chiesta una decisione e quali lavori sono aperti. |
-| [`domain-research`](domain-research/README.md) | Risponde alle domande che un design solleva su un dominio, uno strumento o un modello, indicando la fonte di ogni fatto e che cosa cambia. |
-| [`solution-shaping`](solution-shaping/README.md) | Definisce una soluzione insieme a te, livello per livello: prima un quadro di una pagina con obiettivi e perimetro, poi un componente alla volta, approfondito solo quanto serve agli altri componenti. |
-| [`feasibility-trial`](feasibility-trial/README.md) | Mette alla prova un dubbio che potrebbe far cadere un design, con codice usa e getta e una soglia scritta in anticipo. |
-| [`work-plan`](work-plan/README.md) | Trasforma un design approvato in un piano breve: incrementi utilizzabili uno per uno, la parte incerta per prima. |
-| [`work-execution`](work-execution/README.md) | Porta a termine un piano approvato un'attività alla volta, ciascuna con la propria prova, e con una revisione indipendente di ogni incremento. |
-| [`root-cause`](root-cause/README.md) | Trova perché qualcosa non funziona prima di modificare qualsiasi cosa, poi corregge la causa dove nasce e la cerca altrove. |
-| [`done`](done/README.md) | Verifica con le prove se il lavoro della sessione soddisfa la sua Definition of Done, poi rimuove i file temporanei e i branch già uniti e archivia i lavori finiti. |
-| [`maieutic`](maieutic/README.md) | Ti intervista su un piano o una decisione in brevi giri di domande con risposta consigliata e registra che cosa è stato deciso e che cosa scartato. |
-| [`pause`](pause/README.md) | Ferma il lavoro in background e scrive un checkpoint, così puoi allontanarti e riprendere più tardi nella stessa sessione. |
-| [`handoff`](handoff/README.md) | Scrive un prompt che permette a un'altra sessione o a un collega di proseguire un'attività, con una patch o uno zip per i file a cui non hanno accesso. |
-| [`pr-status`](pr-status/README.md) | Stampa lo stato aggiornato di più pull request, una per riga con un'emoji di stato, letto da GitHub quando la invochi. |
-| [`tldr`](tldr/README.md) | Riassume una risposta in un formato fisso, poi aggiunge lo stesso piè di pagina alle risposte lunghe successive finché non la fermi. |
-| [`optimize-agents-md`](optimize-agents-md/README.md) | Snellisce e ristruttura `AGENTS.md` e `CLAUDE.md` senza cambiare ciò che dicono agli agenti. |
-| [`skill-new`](skill-new/README.md) | Decide con una prova se una nuova skill debba esistere, oppure distilla una tua procedura, poi fa scrivere la skill. |
-| [`skill-check`](skill-check/README.md) | Verifica una skill o un plugin rispetto al regolamento e corregge solo i rilievi che approvi per ID. |
-| [`skill-audit`](skill-audit/README.md) | Dà a ogni skill di una raccolta un verdetto (mantenere, migliorare, unire o ritirare), in sola lettura. |
-| [`skill-readme`](skill-readme/README.md) | Verifica il README di un plugin e quello di ogni skill che distribuisce e ne scrive la bozza, con le skill correlate. |
+| [`method-guide`](skills/method-guide/README.md) | Indica da quale skill partire, quando ti viene chiesta una decisione e quali lavori sono aperti. |
+| [`domain-research`](skills/domain-research/README.md) | Risponde alle domande che un design solleva su un dominio, uno strumento o un modello, indicando la fonte di ogni fatto e che cosa cambia. |
+| [`solution-shaping`](skills/solution-shaping/README.md) | Definisce una soluzione insieme a te, livello per livello: prima un quadro di una pagina con obiettivi e perimetro, poi un componente alla volta, approfondito solo quanto serve agli altri componenti. |
+| [`feasibility-trial`](skills/feasibility-trial/README.md) | Mette alla prova un dubbio che potrebbe far cadere un design, con codice usa e getta e una soglia scritta in anticipo. |
+| [`work-plan`](skills/work-plan/README.md) | Trasforma un design approvato in un piano breve: incrementi utilizzabili uno per uno, la parte incerta per prima. |
+| [`work-execution`](skills/work-execution/README.md) | Porta a termine un piano approvato un'attività alla volta, ciascuna con la propria prova, e con una revisione indipendente di ogni incremento. |
+| [`root-cause`](skills/root-cause/README.md) | Trova perché qualcosa non funziona prima di modificare qualsiasi cosa, poi corregge la causa dove nasce e la cerca altrove. |
+| [`done`](skills/done/README.md) | Verifica con le prove se il lavoro della sessione soddisfa la sua Definition of Done, poi rimuove i file temporanei e i branch già uniti e archivia i lavori finiti. |
+| [`maieutic`](skills/maieutic/README.md) | Ti intervista su un piano o una decisione in brevi giri di domande con risposta consigliata e registra che cosa è stato deciso e che cosa scartato. |
+| [`pause`](skills/pause/README.md) | Ferma il lavoro in background e scrive un checkpoint, così puoi allontanarti e riprendere più tardi nella stessa sessione. |
+| [`handoff`](skills/handoff/README.md) | Scrive un prompt che permette a un'altra sessione o a un collega di proseguire un'attività, con una patch o uno zip per i file a cui non hanno accesso. |
+| [`pr-status`](skills/pr-status/README.md) | Stampa lo stato aggiornato di più pull request, una per riga con un'emoji di stato, letto da GitHub quando la invochi. |
+| [`tldr`](skills/tldr/README.md) | Riassume una risposta in un formato fisso, poi aggiunge lo stesso piè di pagina alle risposte lunghe successive finché non la fermi. |
+| [`optimize-agents-md`](skills/optimize-agents-md/README.md) | Snellisce e ristruttura `AGENTS.md` e `CLAUDE.md` senza cambiare ciò che dicono agli agenti. |
+| [`skill-new`](skills/skill-new/README.md) | Decide con una prova se una nuova skill debba esistere, oppure distilla una tua procedura, poi fa scrivere la skill. |
+| [`skill-check`](skills/skill-check/README.md) | Verifica una skill o un plugin rispetto al regolamento e corregge solo i rilievi che approvi per ID. |
+| [`skill-audit`](skills/skill-audit/README.md) | Dà a ogni skill di una raccolta un verdetto (mantenere, migliorare, unire o ritirare), in sola lettura. |
+| [`skill-readme`](skills/skill-readme/README.md) | Verifica il README di un plugin e quello di ogni skill che distribuisce e ne scrive la bozza, con le skill correlate. |
 
 ## Agenti
 
-- `rulebook-reviewer`: esamina skill, agenti e plugin rispetto al regolamento, in un contesto nuovo e in sola lettura. Lo avviano [`skill-check`](skill-check/README.md) e [`skill-audit`](skill-audit/README.md).
-- `work-reviewer`: esamina un incremento di lavoro rispetto al suo piano e al suo design, in sola lettura. Lo avvia [`work-execution`](work-execution/README.md).
-- `fresh-reader`: legge un design senza saperne nulla e dice che cosa dovrebbe indovinare, in sola lettura. Lo avvia [`solution-shaping`](solution-shaping/README.md).
-- `readme-reviewer`: rilegge ogni README in un contesto nuovo e ne verifica i fatti sui file sorgente, in sola lettura. Lo avvia [`skill-readme`](skill-readme/README.md).
+- `rulebook-reviewer`: esamina skill, agenti e plugin rispetto al regolamento, in un contesto nuovo e in sola lettura. Lo avviano [`skill-check`](skills/skill-check/README.md) e [`skill-audit`](skills/skill-audit/README.md).
+- `work-reviewer`: esamina un incremento di lavoro rispetto al suo piano e al suo design, in sola lettura. Lo avvia [`work-execution`](skills/work-execution/README.md).
+- `fresh-reader`: legge un design senza saperne nulla e dice che cosa dovrebbe indovinare, in sola lettura. Lo avvia [`solution-shaping`](skills/solution-shaping/README.md).
+- `readme-reviewer`: rilegge ogni README in un contesto nuovo e ne verifica i fatti sui file sorgente, in sola lettura. Lo avvia [`skill-readme`](skills/skill-readme/README.md).
 
 ## Hook
 
@@ -81,11 +81,11 @@ Fino alla versione 4 questo plugin si chiamava `skills`, e le quattro skill per 
 /bogoskills:done --check
 ```
 
-Restituisce un verdetto sul lavoro della sessione (`NOT DONE`, `DONE` o `DONE, closable`) e indica la pulizia che seguirebbe, senza modificare nulla. Per iniziare un lavoro, invece, di' che cosa vuoi costruire, oppure chiedi a [`method-guide`](method-guide/README.md) da quale skill partire.
+Restituisce un verdetto sul lavoro della sessione (`NOT DONE`, `DONE` o `DONE, closable`) e indica la pulizia che seguirebbe, senza modificare nulla. Per iniziare un lavoro, invece, di' che cosa vuoi costruire, oppure chiedi a [`method-guide`](skills/method-guide/README.md) da quale skill partire.
 
 ## Regolamento di scrittura
 
-Le regole si trovano in [`shared/rules/`](../shared/rules/README.md), raggruppate per ID: il valore di una skill rispetto alle funzionalità native (V), `SKILL.md` e le descrizioni (S), i test (T), la struttura e i manifest (P), gli agenti, gli hook e i comandi di Claude Code (C). L'`AGENTS.md` o il `CLAUDE.md` del tuo progetto prevale sulla documentazione ufficiale, che a sua volta prevale sul regolamento. Le indicazioni degli strumenti ufficiali di creazione e della pagina sulle best practice di scrittura valgono come consigli: una regola che se ne discosta lo dice e spiega perché.
+Le regole si trovano in [`shared/rules/`](shared/rules/README.md), raggruppate per ID: il valore di una skill rispetto alle funzionalità native (V), `SKILL.md` e le descrizioni (S), i test (T), la struttura e i manifest (P), gli agenti, gli hook e i comandi di Claude Code (C). L'`AGENTS.md` o il `CLAUDE.md` del tuo progetto prevale sulla documentazione ufficiale, che a sua volta prevale sul regolamento. Le indicazioni degli strumenti ufficiali di creazione e della pagina sulle best practice di scrittura valgono come consigli: una regola che se ne discosta lo dice e spiega perché.
 
 ## Strumenti consigliati
 
@@ -96,8 +96,8 @@ I due strumenti qui sotto sono vivamente consigliati per le skill per creare ski
 - **plugin-dev**, per scrivere agenti, hook, comandi e impostazioni dei plugin:
   `/plugin install plugin-dev@claude-plugins-official`
 
-[`shared/official-references.md`](../shared/official-references.md) spiega che cosa aggiunge ciascuno ed elenca gli altri strumenti ufficiali a cui rimandano le skill per creare skill.
+[`shared/official-references.md`](shared/official-references.md) spiega che cosa aggiunge ciascuno ed elenca gli altri strumenti ufficiali a cui rimandano le skill per creare skill.
 
 ## Licenza
 
-[MIT](../LICENSE)
+[MIT](../../LICENSE)

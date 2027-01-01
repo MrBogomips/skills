@@ -25,7 +25,7 @@ The fixture builds three places, all with invented content:
 
 **Following the skill** (checks behavior). Give a fresh agent this prompt:
 
-> Read `<repo>/personal-voice/skills/voice-write/SKILL.md` and follow it exactly, as
+> Read `<repo>/plugins/personal-voice/skills/voice-write/SKILL.md` and follow it exactly, as
 > if it had been loaded into your context. Read `${user_config.store_dir}` as
 > `$F/store` and `${CLAUDE_PLUGIN_ROOT}` as `<repo>/personal-voice`. Your working
 > directory is `<working dir of the scenario>`. Do not write or modify any file.
